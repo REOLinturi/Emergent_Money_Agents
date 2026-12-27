@@ -77,6 +77,34 @@ kasvaako saman kumppanin sarjojen määrä vain yhtä keskusta kohti,
 kasvaako peitto eri kumppaneilla, ja näkyykö vastaava kasvu myös
 maksureitin arvossa. Älä korvaa keskeytynyttä paria uusinnalla.
 
+## Mitä jos molemmat sarjatyypit lasketaan mukaan?
+
+Neljä ensimmäistä varmennettua täyttä sarjaa, kierrokset 101–3 000.
+Luvut koskevat g0:aa. Tapahtuma on aina kahden peräkkäisen toteutuneen
+varastokaupan muodostama kolmen eri tuotteen sarja, paitsi viimeisessä
+sarakkeessa, joka mittaa suoran kulutusoston maksuyhteyttä.
+
+| Siemen / väestö | Kaikista sarjoista | Kaikista keskuksista | Eri kumppanien keskuksista | Kpl / keskus, sama | Kpl / keskus, eri | Maksuyhteyksistä |
+|:--|--:|--:|--:|--:|--:|--:|
+| 2161 / 10k | 1,424 % | 0,679 % | 0,676 % | 39,80 | 2,04 | 0,541 % |
+| 2161 / 20k | 1,367 % | 0,686 % | 0,683 % | 38,18 | 1,99 | 0,509 % |
+| 2162 / 10k | 1,461 % | 0,697 % | 0,693 % | 35,63 | 2,11 | 0,529 % |
+| 2163 / 10k | 1,382 % | 0,677 % | 0,674 % | 38,46 | 2,03 | 0,539 % |
+
+Ensimmäinen osuus on (sama + eri) / (sama + eri kaikilla tuotteilla),
+ei kahden prosenttiluvun keskiarvo. Toinen käyttää samaa laskua laskien
+yhden aloitteentekijän kerran **tuotetta, päivää ja tyyppiä** kohden.
+Henkilö voi olla saman päivän molemmissa tyypeissä. Näistä ei saa
+erillisten ihmisten määrää. Viimeisessä jakaja on kaikilla tuotteilla
+yhteensä havaittujen maksaja–vastaanottaja–tuote–päivien määrä.
+
+Toistot selittävät huomattavan osan g0:n näkyvyydestä lukumäärissä.
+Niiden poistaminen välitapahtumien tunnusluvusta ei kuitenkaan ole sama
+kuin ostokäyttäytymisen muuttaminen. Ensisijaista maksureitin aika-arvoa
+ei oikaista tällä luvulla: se käyttää jo eri, palautukset hyvittävää laskentaa.
+Tilannekuvan saa [parivertailun](GPU_YEAR_END.md) HTML-raporttiin myös
+lyhyemmissä jaksoissa. Nämä ovat toteutuneiden vaihtojen kuvauksia.
+
 ## Toisto
 
 Valmiin postin luku ei käytä GPU:ta eikä kirjoita postiin. Korvaa polku ja

@@ -146,6 +146,14 @@ def collapse(windows):
         relative[name]={k:divide(v,den[k]) for k,v in sub.items()}
         relative[name].update(coverage=divide(sub['medium'],sub['issued']),
                               broad=divide(sub['pay_both'],sub['pay_people']))
+        if all(side+'_'+key in keys for side in ('same','other') for key in ('three','centres')):
+            # One owner can appear on both sides on the same day. Count
+            # owner/product/day/type, never represent the sum as people.
+            for key in ('three', 'centres'):
+                a, b = 'same_'+key, 'other_'+key
+                relative[name]['combined_'+key] = divide(sub[a]+sub[b], den[a]+den[b])
+            for side in ('same','other'):
+                relative[name][side+'_intensity'] = divide(sub[side+'_three'], sub[side+'_centres'])
     rank={}
     for k,series in total.items():
         if amounts[k]:

@@ -93,7 +93,8 @@ def money_stats(item):
     for group in ('g0', 'rare', 'new', 'small', 'last10'):
         for metric in ('pay', 'pay_value', 'medium', 'medium_net', 'distribution', 'issued',
                        'pay_both', 'consumed', 'coverage', 'same_three', 'other_three',
-                       'same_centres', 'other_centres'):
+                       'same_centres', 'other_centres', 'combined_three', 'combined_centres',
+                       'same_intensity', 'other_intensity', 'pay_edges'):
             out[f'{group}_{metric}'] = item['shares'][group][metric]
         relative = out[group+'_medium']
         # If issued > 0 and no medium was identified, the contribution is 0,

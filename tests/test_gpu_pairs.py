@@ -123,6 +123,27 @@ def test_intermediate_shares_deduplicate_by_day():
     s = p.money_stats(report.collapse([v]))
     assert s['g0_same_three'] == .999 and s['g0_same_centres'] == .5
     assert s['new_other_centres'] is None
+    assert s['g0_same_intensity'] == 999
+    assert s['g0_other_intensity'] is None
+    assert s['g0_combined_centres'] == .5 and s['g0_combined_three'] == .999
+
+
+def test_bridge_share_weights_types_by_observed_count_not_mean_of_percentages():
+    a = window(101, 100, 10, 30)
+    b = window(111, 100, 10, 30)
+    a['products']['same_three'][0] = 90
+    a['products']['same_centres'][0] = 1
+    b['products']['other_three'][99] = 10
+    b['products']['other_centres'][99] = 5
+    b['products']['pay_edges'][0] = 2
+    b['products']['pay_edges'][99] = 6
+    s = p.money_stats(report.collapse([a, b]))
+    assert s['g0_combined_three'] == .9
+    assert s['g0_combined_centres'] == pytest.approx(1/6)
+    assert s['g0_pay_edges'] == .25
+    assert s['new_other_intensity'] == 2 and s['new_same_intensity'] is None
+    assert s['new_combined_three'] == .1 and s['new_combined_centres'] == pytest.approx(5/6)
+    assert s['rare_medium'] == .25 and s['medium'] == .4
 
 
 def test_record_status_without_treating_it_as_result(tmp_path):
