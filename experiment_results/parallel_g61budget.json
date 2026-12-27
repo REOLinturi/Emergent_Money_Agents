@@ -1,0 +1,3704 @@
+{
+  "complete": true,
+  "deps": {
+    "experiment_results/parallel_g53sparse.json": "1315849e192d7078e0a39154b701f9058868edc8ab6b67b332cb082ae5ab483b",
+    "experiment_results\\parallel_g58fresh100.json": "72f51f83a3966a1a0e16ae5cecc5c4b6b28cc72d31169145ddbd71b3637bbe5c",
+    "experiment_results\\parallel_g58mid.json": "ed69072e065f031e92398b0158b014ad666c04828838e4072bf0ee43aef4e889",
+    "experiment_results\\parallel_g59fresh50.json": "97bfc4959febf41774253b1e3fd7c0c00b8f7d0c5a61c364f71b7695ff0a073d",
+    "experiment_results\\parallel_g60main.json": "6d4ae1c1b35bbc814691f1804cfbe10546504b5fd2d10df886939997c043dadd"
+  },
+  "periods": 3000,
+  "runs": {
+    "10000": {
+      "architecture_bytes": 1191320992,
+      "checkpoint": {
+        "bytes": 567528783.0,
+        "count": 1,
+        "day": 202,
+        "restore": 1.0651121998671442,
+        "write": 0.9209375998470932
+      },
+      "filled": {
+        "begin": 101,
+        "count": 110,
+        "day_without_disk": 0.6217590091030367,
+        "device": 0.5761193781900643,
+        "end": 210,
+        "mean_accepted": 831862.1727272727,
+        "mean_agents_per_group": 308.45941082378033,
+        "mean_degree_timing": 0.0002510507635001164,
+        "mean_stale": 130252.89090909091,
+        "means": {
+          "friction_share_of_output_value": 0.25096039465909575,
+          "living_standard_gini": 0.2851474746957536,
+          "living_standard_mean": 23.646568340620266,
+          "living_standard_median": 21.711159885680797,
+          "rare_goods_exchange_media_share": 0.17966341805171693,
+          "retailer_share": 0.12506836363636364
+        },
+        "one_way_fraction": 0.03444561002943243,
+        "p10_p50_p90": [
+          0.5701940700644628,
+          0.6212539999978617,
+          0.6704603201244027
+        ]
+      },
+      "final": {
+        "avg_overlap": 1.0058816281628162,
+        "contact_hhi": 0.000101578104,
+        "directed_arcs": 1000000,
+        "max_incoming": 145,
+        "mutual_pairs": 467665,
+        "no_incoming": 0,
+        "one_way": 64670,
+        "out_slots": 100,
+        "overlap_vs_uniform": 1.0058816382236446,
+        "p50_p95_p99_incoming": [
+          101.0,
+          120.0,
+          128.0
+        ],
+        "population": 10000,
+        "top_one_pct_share": 0.013215,
+        "uniform_overlap": 0.9999999899979997
+      },
+      "first": {
+        "begin": 1,
+        "count": 100,
+        "day_without_disk": 0.5229588560061529,
+        "device": 0.48425243799807505,
+        "end": 100,
+        "mean_accepted": 1074764.26,
+        "mean_agents_per_group": 345.66737900540306,
+        "mean_degree_timing": -0.007535316192791758,
+        "mean_stale": 198111.12,
+        "means": {
+          "friction_share_of_output_value": 0.14421940202796824,
+          "living_standard_gini": 0.18611878622498973,
+          "living_standard_mean": 5.679781601239426,
+          "living_standard_median": 5.373807838955255,
+          "rare_goods_exchange_media_share": 0.2477382214960645,
+          "retailer_share": 0.09065750999999998
+        },
+        "one_way_fraction": 0.04712412934162883,
+        "p10_p50_p90": [
+          0.39811150003224616,
+          0.5570602500811219,
+          0.6070557000348344
+        ]
+      },
+      "half": false,
+      "host_mirror_bytes": 232585600,
+      "intervals": [
+        {
+          "begin": 101,
+          "count": 10,
+          "day_without_disk": 0.6616014700382948,
+          "device": 0.6192404399625957,
+          "end": 110,
+          "mean_accepted": 920452.2,
+          "mean_agents_per_group": 312.56109481915934,
+          "mean_degree_timing": 0.0024255216704037233,
+          "mean_stale": 198819.8,
+          "means": {
+            "friction_share_of_output_value": 0.22000382725979545,
+            "living_standard_gini": 0.26298857779852536,
+            "living_standard_mean": 17.764221960695323,
+            "living_standard_median": 16.62977871218704,
+            "rare_goods_exchange_media_share": 0.219440835143621,
+            "retailer_share": 0.1195074
+          },
+          "one_way_fraction": 0.01618095975000114,
+          "p10_p50_p90": [
+            0.639366660034284,
+            0.6625228000339121,
+            0.6792353601194918
+          ]
+        },
+        {
+          "begin": 111,
+          "count": 10,
+          "day_without_disk": 0.6172350499778986,
+          "device": 0.5699113499838859,
+          "end": 120,
+          "mean_accepted": 808525.2,
+          "mean_agents_per_group": 311.5530303030303,
+          "mean_degree_timing": -0.003221140311237468,
+          "mean_stale": 132875.5,
+          "means": {
+            "friction_share_of_output_value": 0.2032119878026138,
+            "living_standard_gini": 0.28416591480494235,
+            "living_standard_mean": 15.452669209696495,
+            "living_standard_median": 14.246186300389382,
+            "rare_goods_exchange_media_share": 0.21963661771558138,
+            "retailer_share": 0.1286176
+          },
+          "one_way_fraction": 0.016724154052341227,
+          "p10_p50_p90": [
+            0.551916000014171,
+            0.6097072999691591,
+            0.6970830998383463
+          ]
+        },
+        {
+          "begin": 121,
+          "count": 10,
+          "day_without_disk": 0.5957002800190822,
+          "device": 0.5540254399878904,
+          "end": 130,
+          "mean_accepted": 827017.3,
+          "mean_agents_per_group": 312.5,
+          "mean_degree_timing": 0.00037398658497211196,
+          "mean_stale": 129770.8,
+          "means": {
+            "friction_share_of_output_value": 0.2600884842562525,
+            "living_standard_gini": 0.2711301481704909,
+            "living_standard_mean": 18.744928039178912,
+            "living_standard_median": 17.68217076239188,
+            "rare_goods_exchange_media_share": 0.20630747312896075,
+            "retailer_share": 0.1293951
+          },
+          "one_way_fraction": 0.021561459476119788,
+          "p10_p50_p90": [
+            0.5442797199590131,
+            0.6058500000508502,
+            0.6383874801220373
+          ]
+        },
+        {
+          "begin": 131,
+          "count": 10,
+          "day_without_disk": 0.654042059998028,
+          "device": 0.6114782899618149,
+          "end": 140,
+          "mean_accepted": 896048.0,
+          "mean_agents_per_group": 311.5530303030303,
+          "mean_degree_timing": 0.0026040234747639595,
+          "mean_stale": 160800.3,
+          "means": {
+            "friction_share_of_output_value": 0.24966125511705997,
+            "living_standard_gini": 0.2595737903431313,
+            "living_standard_mean": 23.781136455526685,
+            "living_standard_median": 22.5206912960775,
+            "rare_goods_exchange_media_share": 0.18754402249728053,
+            "retailer_share": 0.1205686
+          },
+          "one_way_fraction": 0.029462930557291572,
+          "p10_p50_p90": [
+            0.6302965797949582,
+            0.6598267999943346,
+            0.6741516801062971
+          ]
+        },
+        {
+          "begin": 141,
+          "count": 10,
+          "day_without_disk": 0.6006525500211864,
+          "device": 0.5517987600760534,
+          "end": 150,
+          "mean_accepted": 792810.4,
+          "mean_agents_per_group": 310.6060606060606,
+          "mean_degree_timing": 0.0014105620247577056,
+          "mean_stale": 104455.6,
+          "means": {
+            "friction_share_of_output_value": 0.22511617294060549,
+            "living_standard_gini": 0.27915422043108407,
+            "living_standard_mean": 22.89798328891899,
+            "living_standard_median": 21.303175213930977,
+            "rare_goods_exchange_media_share": 0.1841941203162108,
+            "retailer_share": 0.12103380000000001
+          },
+          "one_way_fraction": 0.03082300635814061,
+          "p10_p50_p90": [
+            0.5820960400626063,
+            0.5974602000787854,
+            0.6223672599066049
+          ]
+        },
+        {
+          "begin": 151,
+          "count": 10,
+          "day_without_disk": 0.6094090800033882,
+          "device": 0.554293160000816,
+          "end": 160,
+          "mean_accepted": 814133.8,
+          "mean_agents_per_group": 310.6060606060606,
+          "mean_degree_timing": -0.00034087720194143895,
+          "mean_stale": 106101.6,
+          "means": {
+            "friction_share_of_output_value": 0.2584615949190482,
+            "living_standard_gini": 0.29238705829091793,
+            "living_standard_mean": 24.47691089288277,
+            "living_standard_median": 22.67147097531129,
+            "rare_goods_exchange_media_share": 0.18182557952497944,
+            "retailer_share": 0.12159689999999998
+          },
+          "one_way_fraction": 0.03685954323478524,
+          "p10_p50_p90": [
+            0.5882278798846527,
+            0.6103532500565052,
+            0.6367517000529915
+          ]
+        },
+        {
+          "begin": 161,
+          "count": 10,
+          "day_without_disk": 0.6402562299510464,
+          "device": 0.5975611800095066,
+          "end": 170,
+          "mean_accepted": 871189.7,
+          "mean_agents_per_group": 306.8181818181818,
+          "mean_degree_timing": 0.0019634310001359332,
+          "mean_stale": 138505.2,
+          "means": {
+            "friction_share_of_output_value": 0.2527082917838323,
+            "living_standard_gini": 0.28795684501606233,
+            "living_standard_mean": 28.908423506608738,
+            "living_standard_median": 26.77926997244837,
+            "rare_goods_exchange_media_share": 0.16813360148760734,
+            "retailer_share": 0.11859909999999999
+          },
+          "one_way_fraction": 0.04541628533946166,
+          "p10_p50_p90": [
+            0.619182389928028,
+            0.636105649988167,
+            0.6609363898169249
+          ]
+        },
+        {
+          "begin": 171,
+          "count": 10,
+          "day_without_disk": 0.6627797800349071,
+          "device": 0.6186335000209511,
+          "end": 180,
+          "mean_accepted": 869776.0,
+          "mean_agents_per_group": 304.9242424242424,
+          "mean_degree_timing": -0.008303841510996862,
+          "mean_stale": 154676.0,
+          "means": {
+            "friction_share_of_output_value": 0.2538348178081597,
+            "living_standard_gini": 0.28727746317598934,
+            "living_standard_mean": 31.34049568992226,
+            "living_standard_median": 28.874386432303396,
+            "rare_goods_exchange_media_share": 0.15581834799650027,
+            "retailer_share": 0.11803080000000002
+          },
+          "one_way_fraction": 0.05058957708651423,
+          "p10_p50_p90": [
+            0.6496691899374127,
+            0.6594665499869734,
+            0.6825580200180411
+          ]
+        },
+        {
+          "begin": 181,
+          "count": 10,
+          "day_without_disk": 0.5770495200064033,
+          "device": 0.530054649990052,
+          "end": 190,
+          "mean_accepted": 769361.5,
+          "mean_agents_per_group": 303.9772727272727,
+          "mean_degree_timing": 0.000557947203688341,
+          "mean_stale": 101512.2,
+          "means": {
+            "friction_share_of_output_value": 0.25152131682221995,
+            "living_standard_gini": 0.3083967391199662,
+            "living_standard_mean": 24.920311370908344,
+            "living_standard_median": 22.137012274028145,
+            "rare_goods_exchange_media_share": 0.14883798066293516,
+            "retailer_share": 0.1295065
+          },
+          "one_way_fraction": 0.04619115981238989,
+          "p10_p50_p90": [
+            0.5529244499281049,
+            0.5742112000007182,
+            0.6084239000221714
+          ]
+        },
+        {
+          "begin": 191,
+          "count": 10,
+          "day_without_disk": 0.6131531500024721,
+          "device": 0.5642683600075543,
+          "end": 200,
+          "mean_accepted": 788110.9,
+          "mean_agents_per_group": 303.9772727272727,
+          "mean_degree_timing": 0.0030495822117941216,
+          "mean_stale": 100601.6,
+          "means": {
+            "friction_share_of_output_value": 0.29918441907881443,
+            "living_standard_gini": 0.2946081564962309,
+            "living_standard_mean": 26.19662756359016,
+            "living_standard_median": 23.679705572373784,
+            "rare_goods_exchange_media_share": 0.14767657640937148,
+            "retailer_share": 0.13193059999999998
+          },
+          "one_way_fraction": 0.04691738180502262,
+          "p10_p50_p90": [
+            0.5780355900526046,
+            0.6169511498883367,
+            0.648498629941605
+          ]
+        },
+        {
+          "begin": 201,
+          "count": 10,
+          "day_without_disk": 0.6074699300806969,
+          "device": 0.5660480300895869,
+          "end": 210,
+          "mean_accepted": 793058.9,
+          "mean_agents_per_group": 303.9772727272727,
+          "mean_degree_timing": 0.002242363252161154,
+          "mean_stale": 104663.2,
+          "means": {
+            "friction_share_of_output_value": 0.2867721734616516,
+            "living_standard_gini": 0.3089833080059484,
+            "living_standard_mean": 25.628543768894268,
+            "living_standard_median": 22.298911231047025,
+            "rare_goods_exchange_media_share": 0.15688244368583812,
+            "retailer_share": 0.1369656
+          },
+          "one_way_fraction": 0.040374554777709445,
+          "p10_p50_p90": [
+            0.5961543799145147,
+            0.6066826500464231,
+            0.6163113000802696
+          ]
+        }
+      ],
+      "measured_bytes": 1191331840,
+      "pages": 6,
+      "peak_including_pending_release_upper_bound": 4.851236,
+      "peak_pages": 4.721236,
+      "population": 10000,
+      "sample_count": 5,
+      "sample_mean_new_caller_share": 0.39276,
+      "spare": 14518583296,
+      "startup": 1.511283100116998
+    },
+    "20000": {
+      "architecture_bytes": 2408493792,
+      "checkpoint": {
+        "bytes": 1133677567.0,
+        "count": 6,
+        "day": 1500,
+        "restore": 2.3065291999373585,
+        "write": 1.9525009832189728
+      },
+      "filled": {
+        "begin": 101,
+        "count": 110,
+        "day_without_disk": 1.162487438183532,
+        "device": 1.0610928463707254,
+        "end": 210,
+        "mean_accepted": 1679870.3727272728,
+        "mean_agents_per_group": 354.7100152775785,
+        "mean_degree_timing": -0.002486017546747213,
+        "mean_stale": 163530.36363636365,
+        "means": {
+          "friction_share_of_output_value": 0.2605796909189746,
+          "living_standard_gini": 0.27589578059603137,
+          "living_standard_mean": 25.525850169981016,
+          "living_standard_median": 23.708862253556998,
+          "rare_goods_exchange_media_share": 0.16988521846990287,
+          "retailer_share": 0.12949824090909093
+        },
+        "one_way_fraction": 0.03332123445607202,
+        "p10_p50_p90": [
+          1.0641153398901224,
+          1.1698395499261096,
+          1.2470580200664698
+        ]
+      },
+      "final": {
+        "avg_overlap": 0.5161315365768289,
+        "contact_hhi": 5.2110573e-05,
+        "cycle": 3000,
+        "directed_arcs": 2000000,
+        "distinct_out_vs_living": -0.17835203865196736,
+        "in_vs_living": 0.4564027544946254,
+        "in_vs_out_breadth": -0.4680571294498435,
+        "max_incoming": 306,
+        "mutual_pairs": 909845,
+        "no_incoming": 0,
+        "one_way": 180310,
+        "out_slots": 100,
+        "overlap_vs_uniform": 1.0322630757345734,
+        "p50_p95_p99_incoming": [
+          97.0,
+          136.0,
+          175.0
+        ],
+        "population": 20000,
+        "posted": [
+          107270,
+          1484047,
+          11994,
+          8006,
+          10589,
+          8006,
+          54922
+        ],
+        "top_one_pct_share": 0.0201345,
+        "uniform_overlap": 0.499999998749875,
+        "unique_outgoing": {
+          "maximum": 2743,
+          "mean": 2108.22295,
+          "minimum": 1101,
+          "p10_p50_p90": [
+            1652.9,
+            2151.0,
+            2489.0
+          ]
+        },
+        "unique_outgoing_share": 0.10541641832091604
+      },
+      "first": {
+        "begin": 1,
+        "count": 100,
+        "day_without_disk": 0.949195212002378,
+        "device": 0.8652649900014512,
+        "end": 100,
+        "mean_accepted": 2134613.82,
+        "mean_agents_per_group": 407.77505970237326,
+        "mean_degree_timing": -0.007378635363348795,
+        "mean_stale": 196638.26,
+        "means": {
+          "friction_share_of_output_value": 0.1466838314528354,
+          "living_standard_gini": 0.1910475784639352,
+          "living_standard_mean": 5.837714613208813,
+          "living_standard_median": 5.526181472816326,
+          "rare_goods_exchange_media_share": 0.24765004078706693,
+          "retailer_share": 0.09557151
+        },
+        "one_way_fraction": 0.04726028148735587,
+        "p10_p50_p90": [
+          0.737577789858915,
+          0.9993581998860464,
+          1.1047621698817238
+        ]
+      },
+      "half": false,
+      "host_mirror_bytes": 465165600,
+      "intervals": [
+        {
+          "begin": 101,
+          "count": 10,
+          "day_without_disk": 1.1736956300213932,
+          "device": 1.074663310032338,
+          "end": 110,
+          "mean_accepted": 1752906.0,
+          "mean_agents_per_group": 358.46434267486904,
+          "mean_degree_timing": -0.0013605775148970004,
+          "mean_stale": 201877.0,
+          "means": {
+            "friction_share_of_output_value": 0.2101863127303356,
+            "living_standard_gini": 0.24889476711304664,
+            "living_standard_mean": 16.530629148230922,
+            "living_standard_median": 15.61402164211361,
+            "rare_goods_exchange_media_share": 0.22201337545331304,
+            "retailer_share": 0.12294079999999999
+          },
+          "one_way_fraction": 0.015502314442417335,
+          "p10_p50_p90": [
+            1.0349695598240942,
+            1.194814300048165,
+            1.2582245000870897
+          ]
+        },
+        {
+          "begin": 111,
+          "count": 10,
+          "day_without_disk": 1.052561360015534,
+          "device": 0.9531796700088307,
+          "end": 120,
+          "mean_accepted": 1586732.9,
+          "mean_agents_per_group": 358.44155844155847,
+          "mean_degree_timing": -0.0017195573076705922,
+          "mean_stale": 142926.6,
+          "means": {
+            "friction_share_of_output_value": 0.23310273211575652,
+            "living_standard_gini": 0.27593579172102395,
+            "living_standard_mean": 16.23527792455887,
+            "living_standard_median": 15.51637544101404,
+            "rare_goods_exchange_media_share": 0.20841693059521887,
+            "retailer_share": 0.12672895
+          },
+          "one_way_fraction": 0.01844551152875194,
+          "p10_p50_p90": [
+            1.0087735700653866,
+            1.0444138000020757,
+            1.1159934900933877
+          ]
+        },
+        {
+          "begin": 121,
+          "count": 10,
+          "day_without_disk": 1.1735578399617226,
+          "device": 1.0804414599668235,
+          "end": 130,
+          "mean_accepted": 1807701.0,
+          "mean_agents_per_group": 357.7922077922079,
+          "mean_degree_timing": -0.0023942251543290294,
+          "mean_stale": 200571.7,
+          "means": {
+            "friction_share_of_output_value": 0.25182163675835484,
+            "living_standard_gini": 0.2618468472959473,
+            "living_standard_mean": 21.358981675400717,
+            "living_standard_median": 20.190594704648742,
+            "rare_goods_exchange_media_share": 0.1945095798048077,
+            "retailer_share": 0.1234215
+          },
+          "one_way_fraction": 0.025053700805608894,
+          "p10_p50_p90": [
+            1.1387115499703213,
+            1.1728215498151258,
+            1.2175980500178412
+          ]
+        },
+        {
+          "begin": 131,
+          "count": 10,
+          "day_without_disk": 1.177259389986284,
+          "device": 1.0886670500272886,
+          "end": 140,
+          "mean_accepted": 1808315.0,
+          "mean_agents_per_group": 356.5390749601276,
+          "mean_degree_timing": -0.002476532858477976,
+          "mean_stale": 199917.1,
+          "means": {
+            "friction_share_of_output_value": 0.23016852980860286,
+            "living_standard_gini": 0.2709686469676146,
+            "living_standard_mean": 25.596201176591318,
+            "living_standard_median": 24.00797429682138,
+            "rare_goods_exchange_media_share": 0.18023299626998684,
+            "retailer_share": 0.1205044
+          },
+          "one_way_fraction": 0.030834119055584894,
+          "p10_p50_p90": [
+            1.1632705099182203,
+            1.1720877500483766,
+            1.208984010014683
+          ]
+        },
+        {
+          "begin": 141,
+          "count": 10,
+          "day_without_disk": 1.2304207700304688,
+          "device": 1.1292975700460375,
+          "end": 150,
+          "mean_accepted": 1794604.4,
+          "mean_agents_per_group": 354.6365914786968,
+          "mean_degree_timing": -0.004147252929748293,
+          "mean_stale": 185160.5,
+          "means": {
+            "friction_share_of_output_value": 0.23371252385589,
+            "living_standard_gini": 0.27006961763644627,
+            "living_standard_mean": 30.477030160065063,
+            "living_standard_median": 28.335838733248625,
+            "rare_goods_exchange_media_share": 0.17333074046616642,
+            "retailer_share": 0.1165883
+          },
+          "one_way_fraction": 0.03373707319563019,
+          "p10_p50_p90": [
+            1.1842308098915963,
+            1.2337942500598729,
+            1.2670514300931246
+          ]
+        },
+        {
+          "begin": 151,
+          "count": 10,
+          "day_without_disk": 1.2463985500158743,
+          "device": 1.124406860023737,
+          "end": 160,
+          "mean_accepted": 1705991.8,
+          "mean_agents_per_group": 354.01002506265667,
+          "mean_degree_timing": -0.00277565223861553,
+          "mean_stale": 165638.2,
+          "means": {
+            "friction_share_of_output_value": 0.23152335314917175,
+            "living_standard_gini": 0.2825681679473421,
+            "living_standard_mean": 30.077177687842926,
+            "living_standard_median": 28.001735912071922,
+            "rare_goods_exchange_media_share": 0.1669676249987499,
+            "retailer_share": 0.1240296
+          },
+          "one_way_fraction": 0.0366769640979517,
+          "p10_p50_p90": [
+            1.156978620076552,
+            1.2263366499682888,
+            1.3179925101343541
+          ]
+        },
+        {
+          "begin": 161,
+          "count": 10,
+          "day_without_disk": 1.1635918599786237,
+          "device": 1.0477058599703013,
+          "end": 170,
+          "mean_accepted": 1613573.5,
+          "mean_agents_per_group": 352.1303258145364,
+          "mean_degree_timing": -0.006544768643729932,
+          "mean_stale": 145056.6,
+          "means": {
+            "friction_share_of_output_value": 0.27580111053460477,
+            "living_standard_gini": 0.292297480694754,
+            "living_standard_mean": 29.75839175688214,
+            "living_standard_median": 27.814502314608887,
+            "rare_goods_exchange_media_share": 0.15717549132756742,
+            "retailer_share": 0.1329566
+          },
+          "one_way_fraction": 0.040725321778028706,
+          "p10_p50_p90": [
+            1.1219476600643248,
+            1.1602082500467077,
+            1.2059838498244062
+          ]
+        },
+        {
+          "begin": 171,
+          "count": 10,
+          "day_without_disk": 1.127704059984535,
+          "device": 1.0395134400343522,
+          "end": 180,
+          "mean_accepted": 1565367.9,
+          "mean_agents_per_group": 352.75689223057645,
+          "mean_degree_timing": -0.00019486965062607333,
+          "mean_stale": 135845.4,
+          "means": {
+            "friction_share_of_output_value": 0.2886286170479514,
+            "living_standard_gini": 0.29301468329879127,
+            "living_standard_mean": 26.3552382709262,
+            "living_standard_median": 24.064442247799757,
+            "rare_goods_exchange_media_share": 0.1467700202367084,
+            "retailer_share": 0.14060695
+          },
+          "one_way_fraction": 0.03933612028201166,
+          "p10_p50_p90": [
+            1.0725223000859843,
+            1.1041813000338152,
+            1.2407658099196852
+          ]
+        },
+        {
+          "begin": 181,
+          "count": 10,
+          "day_without_disk": 1.0785085099982097,
+          "device": 0.9877124899998307,
+          "end": 190,
+          "mean_accepted": 1542178.4,
+          "mean_agents_per_group": 353.38345864661653,
+          "mean_degree_timing": -0.006201624248885073,
+          "mean_stale": 122424.5,
+          "means": {
+            "friction_share_of_output_value": 0.31157076915001236,
+            "living_standard_gini": 0.284706332143038,
+            "living_standard_mean": 26.06564734438347,
+            "living_standard_median": 23.996863417093188,
+            "rare_goods_exchange_media_share": 0.1437832227167256,
+            "retailer_share": 0.14154155
+          },
+          "one_way_fraction": 0.03991483734955696,
+          "p10_p50_p90": [
+            1.0528344700345769,
+            1.0743224499747157,
+            1.103363589849323
+          ]
+        },
+        {
+          "begin": 191,
+          "count": 10,
+          "day_without_disk": 1.187083899974823,
+          "device": 1.0748721400042995,
+          "end": 200,
+          "mean_accepted": 1665464.1,
+          "mean_agents_per_group": 352.1303258145364,
+          "mean_degree_timing": 8.806239049103451e-05,
+          "mean_stale": 154924.8,
+          "means": {
+            "friction_share_of_output_value": 0.30784723950357834,
+            "living_standard_gini": 0.2786402819158155,
+            "living_standard_mean": 28.273928304658103,
+            "living_standard_median": 25.938481021261037,
+            "rare_goods_exchange_media_share": 0.14160979645778446,
+            "retailer_share": 0.13859230000000003
+          },
+          "one_way_fraction": 0.043516278735759,
+          "p10_p50_p90": [
+            1.1451903698965906,
+            1.188842250034213,
+            1.2164782701293007
+          ]
+        },
+        {
+          "begin": 201,
+          "count": 10,
+          "day_without_disk": 1.1765799500513823,
+          "device": 1.0715614599641412,
+          "end": 210,
+          "mean_accepted": 1635739.1,
+          "mean_agents_per_group": 351.52536513698044,
+          "mean_degree_timing": 0.0003808051422691123,
+          "mean_stale": 144491.6,
+          "means": {
+            "friction_share_of_output_value": 0.29201377545446194,
+            "living_standard_gini": 0.2759109698225254,
+            "living_standard_mean": 30.055848420251436,
+            "living_standard_median": 27.316655058445765,
+            "rare_goods_exchange_media_share": 0.13392762484190324,
+            "retailer_share": 0.1365697
+          },
+          "one_way_fraction": 0.04512003167253262,
+          "p10_p50_p90": [
+            1.1051725399913266,
+            1.1562796999933198,
+            1.2454980101669206
+          ]
+        }
+      ],
+      "measured_bytes": 2408501760,
+      "pages": 8,
+      "peak_including_pending_release_upper_bound": 4.911677,
+      "peak_pages": 4.781677,
+      "population": 20000,
+      "sample_count": 2,
+      "sample_mean_new_caller_share": 0.41147500000000004,
+      "spare": 13289652224,
+      "startup": 6.860595399979502
+    },
+    "50000": {
+      "architecture_bytes": 4716012192,
+      "checkpoint": {
+        "bytes": 2806613406.0,
+        "count": 1,
+        "day": 211,
+        "restore": 5.478611300000921,
+        "write": 4.7913625000510365
+      },
+      "filled": {
+        "begin": 101,
+        "count": 110,
+        "day_without_disk": 2.664822928182019,
+        "device": 2.4349174254510384,
+        "end": 210,
+        "mean_accepted": 4160006.1636363636,
+        "mean_agents_per_group": 433.74829992065173,
+        "mean_degree_timing": -0.0018263680487105053,
+        "mean_stale": 155689.33636363636,
+        "means": {
+          "friction_share_of_output_value": 0.24919239628864412,
+          "living_standard_gini": 0.28707260761636033,
+          "living_standard_mean": 25.767331970099075,
+          "living_standard_median": 23.74080072926921,
+          "rare_goods_exchange_media_share": 0.18218973400577634,
+          "retailer_share": 0.1272692890909091
+        },
+        "one_way_fraction": 0.03207889477821097,
+        "p10_p50_p90": [
+          2.370888739824295,
+          2.690830699983053,
+          2.912461030087434
+        ]
+      },
+      "final": {
+        "avg_overlap": 0.20116631372627453,
+        "contact_hhi": 2.031622904e-05,
+        "directed_arcs": 5000000,
+        "max_incoming": 155,
+        "mutual_pairs": 2341867,
+        "no_incoming": 0,
+        "one_way": 316266,
+        "out_slots": 100,
+        "overlap_vs_uniform": 1.0058315690337214,
+        "p50_p95_p99_incoming": [
+          101.0,
+          119.0,
+          128.0
+        ],
+        "population": 50000,
+        "top_one_pct_share": 0.0133048,
+        "uniform_overlap": 0.1999999999199968
+      },
+      "first": {
+        "begin": 1,
+        "count": 100,
+        "day_without_disk": 2.227811824986711,
+        "device": 2.0088226880063305,
+        "end": 100,
+        "mean_accepted": 5308810.12,
+        "mean_agents_per_group": 462.58966676342766,
+        "mean_degree_timing": -0.00696430584752001,
+        "mean_stale": 193720.93,
+        "means": {
+          "friction_share_of_output_value": 0.1479848638097334,
+          "living_standard_gini": 0.19129638651535558,
+          "living_standard_mean": 5.752531393159094,
+          "living_standard_median": 5.450838041505924,
+          "rare_goods_exchange_media_share": 0.24752788066857145,
+          "retailer_share": 0.09907089799999999
+        },
+        "one_way_fraction": 0.04796681822178262,
+        "p10_p50_p90": [
+          1.8181337600806728,
+          2.3191574499942362,
+          2.63907261013519
+        ]
+      },
+      "half": false,
+      "host_mirror_bytes": 1162905600,
+      "intervals": [
+        {
+          "begin": 101,
+          "count": 10,
+          "day_without_disk": 2.6383976000128313,
+          "device": 2.4170280599733815,
+          "end": 110,
+          "mean_accepted": 4278983.1,
+          "mean_agents_per_group": 431.8034977113333,
+          "mean_degree_timing": -0.0006556308427522388,
+          "mean_stale": 164033.4,
+          "means": {
+            "friction_share_of_output_value": 0.21505467681886964,
+            "living_standard_gini": 0.2743355625370193,
+            "living_standard_mean": 17.022226359799735,
+            "living_standard_median": 16.286559173652936,
+            "rare_goods_exchange_media_share": 0.2133020794614126,
+            "retailer_share": 0.11764318
+          },
+          "one_way_fraction": 0.016618644742953062,
+          "p10_p50_p90": [
+            2.539073649956845,
+            2.6312715500826016,
+            2.7655402899952604
+          ]
+        },
+        {
+          "begin": 111,
+          "count": 10,
+          "day_without_disk": 2.7723883300554006,
+          "device": 2.519889880018309,
+          "end": 120,
+          "mean_accepted": 4591439.4,
+          "mean_agents_per_group": 434.05911753974567,
+          "mean_degree_timing": -0.0014586865434230043,
+          "mean_stale": 207414.2,
+          "means": {
+            "friction_share_of_output_value": 0.2122063161587379,
+            "living_standard_gini": 0.27811811863533126,
+            "living_standard_mean": 22.2045009157608,
+            "living_standard_median": 21.205273585792604,
+            "rare_goods_exchange_media_share": 0.21206774079509913,
+            "retailer_share": 0.11075758
+          },
+          "one_way_fraction": 0.024887467751398395,
+          "p10_p50_p90": [
+            2.7057204300304876,
+            2.7930984501726925,
+            2.8471736500039695
+          ]
+        },
+        {
+          "begin": 121,
+          "count": 10,
+          "day_without_disk": 2.8772514099953694,
+          "device": 2.6237187600228937,
+          "end": 130,
+          "mean_accepted": 4665369.8,
+          "mean_agents_per_group": 431.0602795768108,
+          "mean_degree_timing": -0.0007925799810727649,
+          "mean_stale": 218597.0,
+          "means": {
+            "friction_share_of_output_value": 0.2160451406875504,
+            "living_standard_gini": 0.27118089628766334,
+            "living_standard_mean": 27.731118557459883,
+            "living_standard_median": 26.594396009013394,
+            "rare_goods_exchange_media_share": 0.21050008352045674,
+            "retailer_share": 0.10618098000000001
+          },
+          "one_way_fraction": 0.034369429835979994,
+          "p10_p50_p90": [
+            2.7743098698789255,
+            2.8300274501089007,
+            3.0318581999279557
+          ]
+        },
+        {
+          "begin": 131,
+          "count": 10,
+          "day_without_disk": 2.7547074899775907,
+          "device": 2.527472739992663,
+          "end": 140,
+          "mean_accepted": 4277035.8,
+          "mean_agents_per_group": 434.0395591677845,
+          "mean_degree_timing": -0.000853217974897092,
+          "mean_stale": 184310.7,
+          "means": {
+            "friction_share_of_output_value": 0.23087010363237584,
+            "living_standard_gini": 0.29131263665963747,
+            "living_standard_mean": 23.98690590470307,
+            "living_standard_median": 22.135188538565323,
+            "rare_goods_exchange_media_share": 0.19440047218098006,
+            "retailer_share": 0.12699738
+          },
+          "one_way_fraction": 0.032386635622736665,
+          "p10_p50_p90": [
+            2.3853114200523122,
+            2.839494399842806,
+            2.933181170001626
+          ]
+        },
+        {
+          "begin": 141,
+          "count": 10,
+          "day_without_disk": 2.3247856399742886,
+          "device": 2.094613500055857,
+          "end": 150,
+          "mean_accepted": 3562491.6,
+          "mean_agents_per_group": 434.0658677743163,
+          "mean_degree_timing": -0.0022419765948308305,
+          "mean_stale": 104048.0,
+          "means": {
+            "friction_share_of_output_value": 0.2443322776526899,
+            "living_standard_gini": 0.3196502300439669,
+            "living_standard_mean": 20.99592402805793,
+            "living_standard_median": 19.055981171672805,
+            "rare_goods_exchange_media_share": 0.18037040295984358,
+            "retailer_share": 0.1407549
+          },
+          "one_way_fraction": 0.031943513915934564,
+          "p10_p50_p90": [
+            2.2146212799241765,
+            2.319613300031051,
+            2.4348775399383156
+          ]
+        },
+        {
+          "begin": 151,
+          "count": 10,
+          "day_without_disk": 2.439623660012148,
+          "device": 2.212225059978664,
+          "end": 160,
+          "mean_accepted": 3912016.4,
+          "mean_agents_per_group": 432.9149527800202,
+          "mean_degree_timing": 0.002067079295614004,
+          "mean_stale": 123315.2,
+          "means": {
+            "friction_share_of_output_value": 0.30790110012152605,
+            "living_standard_gini": 0.2765426829479508,
+            "living_standard_mean": 26.136020016625526,
+            "living_standard_median": 24.315351934723942,
+            "rare_goods_exchange_media_share": 0.18047216594963655,
+            "retailer_share": 0.13369808
+          },
+          "one_way_fraction": 0.03103575946154009,
+          "p10_p50_p90": [
+            2.3472655601101,
+            2.4252608000533655,
+            2.5499560300959274
+          ]
+        },
+        {
+          "begin": 161,
+          "count": 10,
+          "day_without_disk": 2.7126135599799452,
+          "device": 2.495514940004796,
+          "end": 170,
+          "mean_accepted": 4268493.1,
+          "mean_agents_per_group": 434.8090859088387,
+          "mean_degree_timing": -0.005366193344625864,
+          "mean_stale": 165994.2,
+          "means": {
+            "friction_share_of_output_value": 0.26863298820517245,
+            "living_standard_gini": 0.2690667875292365,
+            "living_standard_mean": 27.926918585206362,
+            "living_standard_median": 26.165270993823043,
+            "rare_goods_exchange_media_share": 0.1700775658523271,
+            "retailer_share": 0.12913813999999998
+          },
+          "one_way_fraction": 0.03472555689500822,
+          "p10_p50_p90": [
+            2.608605920034461,
+            2.730985249974765,
+            2.7761900800978765
+          ]
+        },
+        {
+          "begin": 171,
+          "count": 10,
+          "day_without_disk": 2.713883890002035,
+          "device": 2.4911427399609236,
+          "end": 180,
+          "mean_accepted": 4151372.2,
+          "mean_agents_per_group": 432.94091820486517,
+          "mean_degree_timing": -0.002974309716600578,
+          "mean_stale": 153075.5,
+          "means": {
+            "friction_share_of_output_value": 0.24739633244711284,
+            "living_standard_gini": 0.2735673482530598,
+            "living_standard_mean": 28.79277444042151,
+            "living_standard_median": 26.81917130405111,
+            "rare_goods_exchange_media_share": 0.1625221420927025,
+            "retailer_share": 0.13177424
+          },
+          "one_way_fraction": 0.03747476557269425,
+          "p10_p50_p90": [
+            2.534851880092174,
+            2.7853819999145344,
+            2.8872340999078006
+          ]
+        },
+        {
+          "begin": 181,
+          "count": 10,
+          "day_without_disk": 2.483720159996301,
+          "device": 2.248099169950001,
+          "end": 190,
+          "mean_accepted": 3738287.7,
+          "mean_agents_per_group": 435.55853652121306,
+          "mean_degree_timing": -0.004041953356995798,
+          "mean_stale": 101480.3,
+          "means": {
+            "friction_share_of_output_value": 0.25180915870656445,
+            "living_standard_gini": 0.30403264203356206,
+            "living_standard_mean": 26.498518482872676,
+            "living_standard_median": 23.504173006090504,
+            "rare_goods_exchange_media_share": 0.16661537572277405,
+            "retailer_share": 0.13546937999999997
+          },
+          "one_way_fraction": 0.034859007775137264,
+          "p10_p50_p90": [
+            2.398857699939981,
+            2.4740817000856623,
+            2.5906165899243208
+          ]
+        },
+        {
+          "begin": 191,
+          "count": 10,
+          "day_without_disk": 2.684883930021897,
+          "device": 2.4609723600093276,
+          "end": 200,
+          "mean_accepted": 4046293.1,
+          "mean_agents_per_group": 434.42094742102626,
+          "mean_degree_timing": -0.004671710430808111,
+          "mean_stale": 132993.9,
+          "means": {
+            "friction_share_of_output_value": 0.2807781283441656,
+            "living_standard_gini": 0.3022511713835467,
+            "living_standard_mean": 29.326830417510376,
+            "living_standard_median": 25.916284973596863,
+            "rare_goods_exchange_media_share": 0.16033672779421876,
+            "retailer_share": 0.13481756
+          },
+          "one_way_fraction": 0.03595720735109377,
+          "p10_p50_p90": [
+            2.613361370097846,
+            2.6731399501441047,
+            2.8003763400483876
+          ]
+        },
+        {
+          "begin": 201,
+          "count": 10,
+          "day_without_disk": 2.910796539974399,
+          "device": 2.6934144699946048,
+          "end": 210,
+          "mean_accepted": 4268285.6,
+          "mean_agents_per_group": 435.5585365212131,
+          "mean_degree_timing": 0.0008991309545767201,
+          "mean_stale": 157320.3,
+          "means": {
+            "friction_share_of_output_value": 0.26609013640032014,
+            "living_standard_gini": 0.2977406074689898,
+            "living_standard_mean": 32.81891396267194,
+            "living_standard_median": 29.151157330978748,
+            "rare_goods_exchange_media_share": 0.15342231773408907,
+            "retailer_share": 0.13273076
+          },
+          "one_way_fraction": 0.03956447994014271,
+          "p10_p50_p90": [
+            2.846918989974074,
+            2.9130355500383303,
+            2.9880820699268953
+          ]
+        }
+      ],
+      "measured_bytes": 4716021760,
+      "pages": 6,
+      "peak_including_pending_release_upper_bound": 4.809957,
+      "peak_pages": 4.679957,
+      "population": 50000,
+      "sample_count": 4,
+      "sample_mean_new_caller_share": 0.40185,
+      "spare": 10955522048,
+      "startup": 2.1376618000213057
+    },
+    "100000": {
+      "architecture_bytes": 9121893792,
+      "checkpoint": {
+        "bytes": 5675508009.0,
+        "count": 1,
+        "day": 211,
+        "restore": 9.522563199978322,
+        "write": 10.008658099919558
+      },
+      "filled": {
+        "begin": 101,
+        "count": 110,
+        "day_without_disk": 4.991199063632468,
+        "device": 4.524369174542583,
+        "end": 210,
+        "mean_accepted": 8329165.3545454545,
+        "mean_agents_per_group": 469.39230946447066,
+        "mean_degree_timing": -0.001688142034078918,
+        "mean_stale": 157436.36363636365,
+        "means": {
+          "friction_share_of_output_value": 0.25451570801112405,
+          "living_standard_gini": 0.2825479501125302,
+          "living_standard_mean": 24.797949727367776,
+          "living_standard_median": 23.059123374503535,
+          "rare_goods_exchange_media_share": 0.18473551050440043,
+          "retailer_share": 0.12866052272727274
+        },
+        "one_way_fraction": 0.03296991378451868,
+        "p10_p50_p90": [
+          4.559191150008701,
+          5.013253499986604,
+          5.395289860037155
+        ]
+      },
+      "final": {
+        "avg_overlap": 0.1010070730707307,
+        "contact_hhi": 1.02006063e-05,
+        "directed_arcs": 10000000,
+        "max_incoming": 156,
+        "mutual_pairs": 4651412,
+        "no_incoming": 0,
+        "one_way": 697176,
+        "out_slots": 100,
+        "overlap_vs_uniform": 1.010070730808316,
+        "p50_p95_p99_incoming": [
+          102.0,
+          120.0,
+          130.0
+        ],
+        "population": 100000,
+        "top_one_pct_share": 0.0135348,
+        "uniform_overlap": 0.0999999999899998
+      },
+      "first": {
+        "begin": 1,
+        "count": 100,
+        "day_without_disk": 4.3327971079805865,
+        "device": 3.9177081269957124,
+        "end": 100,
+        "mean_accepted": 10601383.67,
+        "mean_agents_per_group": 486.08553060771453,
+        "mean_degree_timing": -0.005337756742945999,
+        "mean_stale": 190318.77,
+        "means": {
+          "friction_share_of_output_value": 0.14794668603712272,
+          "living_standard_gini": 0.19337290376676666,
+          "living_standard_mean": 5.8401794171632675,
+          "living_standard_median": 5.548004282866031,
+          "rare_goods_exchange_media_share": 0.2467659741368541,
+          "retailer_share": 0.09925056399999999
+        },
+        "one_way_fraction": 0.04780278742614359,
+        "p10_p50_p90": [
+          3.6999111100332813,
+          4.501325200079009,
+          5.1534518398810185
+        ]
+      },
+      "half": false,
+      "host_mirror_bytes": 2325805600,
+      "intervals": [
+        {
+          "begin": 101,
+          "count": 10,
+          "day_without_disk": 5.112631079973653,
+          "device": 4.615627230005339,
+          "end": 110,
+          "mean_accepted": 8809788.9,
+          "mean_agents_per_group": 467.074416359783,
+          "mean_degree_timing": -0.0004706112202206715,
+          "mean_stale": 181171.0,
+          "means": {
+            "friction_share_of_output_value": 0.21611334100197213,
+            "living_standard_gini": 0.2756915663279216,
+            "living_standard_mean": 18.3541425880936,
+            "living_standard_median": 17.503549674299705,
+            "rare_goods_exchange_media_share": 0.21053098613205315,
+            "retailer_share": 0.11599363
+          },
+          "one_way_fraction": 0.01656522098957445,
+          "p10_p50_p90": [
+            4.941289740032516,
+            5.124979550018907,
+            5.221268969937228
+          ]
+        },
+        {
+          "begin": 111,
+          "count": 10,
+          "day_without_disk": 5.177097140019759,
+          "device": 4.73333051004447,
+          "end": 120,
+          "mean_accepted": 9088069.7,
+          "mean_agents_per_group": 468.3907543082457,
+          "mean_degree_timing": -0.0005779169503185869,
+          "mean_stale": 197426.0,
+          "means": {
+            "friction_share_of_output_value": 0.20950215520936707,
+            "living_standard_gini": 0.2721036187797926,
+            "living_standard_mean": 23.907986321347785,
+            "living_standard_median": 22.787769404309945,
+            "rare_goods_exchange_media_share": 0.2047371970306468,
+            "retailer_share": 0.10669645000000001
+          },
+          "one_way_fraction": 0.023963735665451597,
+          "p10_p50_p90": [
+            5.08654016002547,
+            5.165789500111714,
+            5.28189852994401
+          ]
+        },
+        {
+          "begin": 121,
+          "count": 10,
+          "day_without_disk": 5.2483822800219055,
+          "device": 4.754528549965471,
+          "end": 130,
+          "mean_accepted": 8688385.0,
+          "mean_agents_per_group": 469.04686805367567,
+          "mean_degree_timing": -0.002806444731581946,
+          "mean_stale": 195322.3,
+          "means": {
+            "friction_share_of_output_value": 0.21396429341256998,
+            "living_standard_gini": 0.26761327588821743,
+            "living_standard_mean": 23.204194824761338,
+            "living_standard_median": 22.014077681621696,
+            "rare_goods_exchange_media_share": 0.20947946013497365,
+            "retailer_share": 0.11468073000000001
+          },
+          "one_way_fraction": 0.029235916686472803,
+          "p10_p50_p90": [
+            4.727231319993734,
+            5.385375050129369,
+            5.663284049998038
+          ]
+        },
+        {
+          "begin": 131,
+          "count": 10,
+          "day_without_disk": 4.418164049950429,
+          "device": 3.975458649988286,
+          "end": 140,
+          "mean_accepted": 7395098.4,
+          "mean_agents_per_group": 468.6080983638858,
+          "mean_degree_timing": 0.0024991978627143417,
+          "mean_stale": 111127.3,
+          "means": {
+            "friction_share_of_output_value": 0.24960491139550864,
+            "living_standard_gini": 0.30482300905307397,
+            "living_standard_mean": 19.934903822889428,
+            "living_standard_median": 18.916622452406227,
+            "rare_goods_exchange_media_share": 0.19988068429013972,
+            "retailer_share": 0.12985483
+          },
+          "one_way_fraction": 0.03061510310667401,
+          "p10_p50_p90": [
+            4.2305693499045445,
+            4.415854100021534,
+            4.574132230039686
+          ]
+        },
+        {
+          "begin": 141,
+          "count": 10,
+          "day_without_disk": 4.9109053399879485,
+          "device": 4.458497210033238,
+          "end": 150,
+          "mean_accepted": 8526657.9,
+          "mean_agents_per_group": 467.9581358653136,
+          "mean_degree_timing": -0.001849539029442899,
+          "mean_stale": 164823.3,
+          "means": {
+            "friction_share_of_output_value": 0.28395190823781835,
+            "living_standard_gini": 0.2749650041053829,
+            "living_standard_mean": 24.52103487093858,
+            "living_standard_median": 23.18747358447238,
+            "rare_goods_exchange_media_share": 0.1874418833863985,
+            "retailer_share": 0.13020015
+          },
+          "one_way_fraction": 0.031293280805836016,
+          "p10_p50_p90": [
+            4.756083429977298,
+            4.94188924995251,
+            5.039008249994367
+          ]
+        },
+        {
+          "begin": 151,
+          "count": 10,
+          "day_without_disk": 5.210099769965746,
+          "device": 4.7244285200024025,
+          "end": 160,
+          "mean_accepted": 8671393.4,
+          "mean_agents_per_group": 469.2683225669186,
+          "mean_degree_timing": -0.000946460827908267,
+          "mean_stale": 165745.9,
+          "means": {
+            "friction_share_of_output_value": 0.24555957244436305,
+            "living_standard_gini": 0.27720876298379926,
+            "living_standard_mean": 26.497297321482915,
+            "living_standard_median": 24.686810201372104,
+            "rare_goods_exchange_media_share": 0.1773874236397775,
+            "retailer_share": 0.12994567
+          },
+          "one_way_fraction": 0.03151097953876709,
+          "p10_p50_p90": [
+            5.080747679900378,
+            5.157247500028461,
+            5.322072799876332
+          ]
+        },
+        {
+          "begin": 161,
+          "count": 10,
+          "day_without_disk": 5.246210780018009,
+          "device": 4.7797489099670205,
+          "end": 170,
+          "mean_accepted": 8563457.3,
+          "mean_agents_per_group": 469.70916192505655,
+          "mean_degree_timing": -0.007647525991269184,
+          "mean_stale": 158343.3,
+          "means": {
+            "friction_share_of_output_value": 0.23169665360797106,
+            "living_standard_gini": 0.2855259377761261,
+            "living_standard_mean": 27.84557669854912,
+            "living_standard_median": 25.633596423433534,
+            "rare_goods_exchange_media_share": 0.18285014170550462,
+            "retailer_share": 0.13326866999999998
+          },
+          "one_way_fraction": 0.035515807383076456,
+          "p10_p50_p90": [
+            5.034087709989398,
+            5.248855950077996,
+            5.421904089930467
+          ]
+        },
+        {
+          "begin": 171,
+          "count": 10,
+          "day_without_disk": 5.0758727500448,
+          "device": 4.599916380015202,
+          "end": 180,
+          "mean_accepted": 8296251.1,
+          "mean_agents_per_group": 469.9306458648637,
+          "mean_degree_timing": -0.0044996887963466275,
+          "mean_stale": 157073.1,
+          "means": {
+            "friction_share_of_output_value": 0.27231902989935336,
+            "living_standard_gini": 0.28053995632277634,
+            "living_standard_mean": 29.57076233184531,
+            "living_standard_median": 27.698377069381433,
+            "rare_goods_exchange_media_share": 0.1730890138933734,
+            "retailer_share": 0.13478114
+          },
+          "one_way_fraction": 0.042923086067151464,
+          "p10_p50_p90": [
+            4.966928039956838,
+            5.013253499986604,
+            5.191856440110132
+          ]
+        },
+        {
+          "begin": 181,
+          "count": 10,
+          "day_without_disk": 4.726779779978097,
+          "device": 4.2872153599746525,
+          "end": 190,
+          "mean_accepted": 7699349.9,
+          "mean_agents_per_group": 471.7023113973717,
+          "mean_degree_timing": -0.0009711742061828116,
+          "mean_stale": 131808.0,
+          "means": {
+            "friction_share_of_output_value": 0.27860064043314103,
+            "living_standard_gini": 0.2977998441851134,
+            "living_standard_mean": 25.215567019983375,
+            "living_standard_median": 22.669401853485134,
+            "rare_goods_exchange_media_share": 0.1653447006475324,
+            "retailer_share": 0.14135408
+          },
+          "one_way_fraction": 0.039761318030240446,
+          "p10_p50_p90": [
+            4.5564783400157465,
+            4.647758000064641,
+            4.9804284599144015
+          ]
+        },
+        {
+          "begin": 191,
+          "count": 10,
+          "day_without_disk": 4.693529630010016,
+          "device": 4.256313709984534,
+          "end": 200,
+          "mean_accepted": 7692339.0,
+          "mean_agents_per_group": 471.03584876273055,
+          "mean_degree_timing": -0.0028613059383412963,
+          "mean_stale": 121660.9,
+          "means": {
+            "friction_share_of_output_value": 0.3041398218489402,
+            "living_standard_gini": 0.28576404101903863,
+            "living_standard_mean": 26.029698409249004,
+            "living_standard_median": 23.65063975122705,
+            "rare_goods_exchange_media_share": 0.15795874756419126,
+            "retailer_share": 0.14157239000000002
+          },
+          "one_way_fraction": 0.040390237611732924,
+          "p10_p50_p90": [
+            4.595678910054266,
+            4.693360099918209,
+            4.7936032299418
+          ]
+        },
+        {
+          "begin": 201,
+          "count": 10,
+          "day_without_disk": 5.083517099986784,
+          "device": 4.582995889987797,
+          "end": 210,
+          "mean_accepted": 8190028.3,
+          "mean_agents_per_group": 470.5908406413323,
+          "mean_degree_timing": 0.0015619074540298508,
+          "mean_stale": 147298.9,
+          "means": {
+            "friction_share_of_output_value": 0.29422046063136,
+            "living_standard_gini": 0.2859924347965904,
+            "living_standard_mean": 27.69628279190514,
+            "living_standard_median": 24.902039023529674,
+            "rare_goods_exchange_media_share": 0.16339037712381335,
+            "retailer_share": 0.13691800999999998
+          },
+          "one_way_fraction": 0.043889225633078705,
+          "p10_p50_p90": [
+            4.920356170088053,
+            5.0452486999565735,
+            5.298169109970331
+          ]
+        }
+      ],
+      "measured_bytes": 9121902080,
+      "pages": 6,
+      "peak_including_pending_release_upper_bound": 4.8671942,
+      "peak_pages": 4.7371942,
+      "population": 100000,
+      "sample_count": 4,
+      "sample_mean_new_caller_share": 0.40120749999999994,
+      "spare": 6517948416,
+      "startup": 2.7948538998607546
+    }
+  },
+  "scenarios": {
+    "10000": {
+      "dense": 1432585600,
+      "eligible_contact_days": 2949500000,
+      "host": 232585600,
+      "max_contact_days": 3000000000,
+      "memory": {
+        "half": {
+          "13": {
+            "contacts": 32000000,
+            "dating": 29240000,
+            "index": 84000000,
+            "personal": 224000000,
+            "pool": 988000000,
+            "preflight_min_free": 2368137920,
+            "readout": 1390400,
+            "scratch": 310130592,
+            "total": 1679160992,
+            "work": 10400000
+          },
+          "4": {
+            "contacts": 32000000,
+            "dating": 29240000,
+            "index": 84000000,
+            "personal": 224000000,
+            "pool": 304000000,
+            "preflight_min_free": 1615737920,
+            "readout": 1390400,
+            "scratch": 310130592,
+            "total": 995160992,
+            "work": 10400000
+          },
+          "5": {
+            "contacts": 32000000,
+            "dating": 29240000,
+            "index": 84000000,
+            "personal": 224000000,
+            "pool": 380000000,
+            "preflight_min_free": 1699337920,
+            "readout": 1390400,
+            "scratch": 310130592,
+            "total": 1071160992,
+            "work": 10400000
+          },
+          "6": {
+            "contacts": 32000000,
+            "dating": 29240000,
+            "index": 84000000,
+            "personal": 224000000,
+            "pool": 456000000,
+            "preflight_min_free": 1782937920,
+            "readout": 1390400,
+            "scratch": 310130592,
+            "total": 1147160992,
+            "work": 10400000
+          },
+          "7": {
+            "contacts": 32000000,
+            "dating": 29240000,
+            "index": 84000000,
+            "personal": 224000000,
+            "pool": 532000000,
+            "preflight_min_free": 1866537920,
+            "readout": 1390400,
+            "scratch": 310130592,
+            "total": 1223160992,
+            "work": 10400000
+          },
+          "8": {
+            "contacts": 32000000,
+            "dating": 29240000,
+            "index": 84000000,
+            "personal": 224000000,
+            "pool": 608000000,
+            "preflight_min_free": 1950137920,
+            "readout": 1390400,
+            "scratch": 310130592,
+            "total": 1299160992,
+            "work": 10400000
+          }
+        },
+        "normal": {
+          "13": {
+            "contacts": 32000000,
+            "dating": 25400000,
+            "index": 84000000,
+            "personal": 224000000,
+            "pool": 1092000000,
+            "preflight_min_free": 2478313920,
+            "readout": 1390400,
+            "scratch": 310130592,
+            "total": 1779320992,
+            "work": 10400000
+          },
+          "4": {
+            "contacts": 32000000,
+            "dating": 25400000,
+            "index": 84000000,
+            "personal": 224000000,
+            "pool": 336000000,
+            "preflight_min_free": 1646713920,
+            "readout": 1390400,
+            "scratch": 310130592,
+            "total": 1023320992,
+            "work": 10400000
+          },
+          "5": {
+            "contacts": 32000000,
+            "dating": 25400000,
+            "index": 84000000,
+            "personal": 224000000,
+            "pool": 420000000,
+            "preflight_min_free": 1739113920,
+            "readout": 1390400,
+            "scratch": 310130592,
+            "total": 1107320992,
+            "work": 10400000
+          },
+          "6": {
+            "contacts": 32000000,
+            "dating": 25400000,
+            "index": 84000000,
+            "personal": 224000000,
+            "pool": 504000000,
+            "preflight_min_free": 1831513920,
+            "readout": 1390400,
+            "scratch": 310130592,
+            "total": 1191320992,
+            "work": 10400000
+          },
+          "7": {
+            "contacts": 32000000,
+            "dating": 25400000,
+            "index": 84000000,
+            "personal": 224000000,
+            "pool": 588000000,
+            "preflight_min_free": 1923913920,
+            "readout": 1390400,
+            "scratch": 310130592,
+            "total": 1275320992,
+            "work": 10400000
+          },
+          "8": {
+            "contacts": 32000000,
+            "dating": 25400000,
+            "index": 84000000,
+            "personal": 224000000,
+            "pool": 672000000,
+            "preflight_min_free": 2016313921,
+            "readout": 1390400,
+            "scratch": 310130592,
+            "total": 1359320992,
+            "work": 10400000
+          }
+        }
+      },
+      "network": {
+        "full_addresses": 1000000,
+        "inbound_callers_can_exceed_k": true,
+        "max_incoming": 9999,
+        "mean_incoming": 100,
+        "outgoing_named_at_most": 3000,
+        "outgoing_used_at_most": 2999,
+        "random_only_expected_distinct": 2613.9324799367987,
+        "random_only_share": 0.26141938993267316,
+        "selected_share_limit": 0.3000300030003,
+        "uniform_reciprocal_fraction": 0.010001000100010001,
+        "uniform_shared": 0.9999999899979997
+      },
+      "projected": {
+        "100": {
+          "checkpoint_bytes": 567528783.0,
+          "device": 0.5761193781900643,
+          "device_only_speedup_hours": {
+            "1": 0.523062538887454,
+            "1.5": 0.3638799980956953,
+            "2": 0.28428872769981595,
+            "2.5": 0.23653396546228836,
+            "4": 0.1649018221059969
+          },
+          "hours": 0.523062538887454,
+          "main_without_save": 0.6217590091030367,
+          "perfect_parallel_equivalents_3h": 1,
+          "seconds_per_day": 0.6276750466649448,
+          "source_population": 10000,
+          "speedup_for_10s": 0.06276750466649447,
+          "speedup_for_3h": 0.17435417962915134,
+          "throughput_3h": 2777.777777777778,
+          "time_multiplier": 1.0,
+          "using_full_days_ratio_from_20000_hours": 0.5239613415948813,
+          "writes_tb": 0.01702586349
+        },
+        "25": {
+          "checkpoint_bytes": 567528783.0,
+          "device": 0.5761193781900643,
+          "device_only_speedup_hours": {
+            "1": 0.5460859788836313,
+            "1.5": 0.38690343809187266,
+            "2": 0.3073121676959933,
+            "2.5": 0.2595574054584657,
+            "4": 0.18792526210217425
+          },
+          "hours": 0.5460859788836313,
+          "main_without_save": 0.6217590091030367,
+          "perfect_parallel_equivalents_3h": 1,
+          "seconds_per_day": 0.6553031746603576,
+          "source_population": 10000,
+          "speedup_for_10s": 0.06553031746603576,
+          "speedup_for_3h": 0.18202865962787712,
+          "throughput_3h": 2777.777777777778,
+          "time_multiplier": 1.0,
+          "using_full_days_ratio_from_20000_hours": 0.5469847815910586,
+          "writes_tb": 0.06810345396
+        },
+        "250": {
+          "checkpoint_bytes": 567528783.0,
+          "device": 0.5761193781900643,
+          "device_only_speedup_hours": {
+            "1": 0.5184578508882186,
+            "1.5": 0.35927531009645985,
+            "2": 0.2796840397005805,
+            "2.5": 0.2319292774630529,
+            "4": 0.16029713410676147
+          },
+          "hours": 0.5184578508882186,
+          "main_without_save": 0.6217590091030367,
+          "perfect_parallel_equivalents_3h": 1,
+          "seconds_per_day": 0.6221494210658622,
+          "source_population": 10000,
+          "speedup_for_10s": 0.06221494210658622,
+          "speedup_for_3h": 0.17281928362940618,
+          "throughput_3h": 2777.777777777778,
+          "time_multiplier": 1.0,
+          "using_full_days_ratio_from_20000_hours": 0.5193566535956459,
+          "writes_tb": 0.006810345396
+        },
+        "5": {
+          "checkpoint_bytes": 567528783.0,
+          "device": 0.5761193781900643,
+          "device_only_speedup_hours": {
+            "1": 0.6688776588632438,
+            "1.5": 0.5096951180714852,
+            "2": 0.43010384767560583,
+            "2.5": 0.3823490854380782,
+            "4": 0.31071694208178674
+          },
+          "hours": 0.6688776588632438,
+          "main_without_save": 0.6217590091030367,
+          "perfect_parallel_equivalents_3h": 1,
+          "seconds_per_day": 0.8026531906358926,
+          "source_population": 10000,
+          "speedup_for_10s": 0.08026531906358926,
+          "speedup_for_3h": 0.22295921962108128,
+          "throughput_3h": 2777.777777777778,
+          "time_multiplier": 1.0,
+          "using_full_days_ratio_from_20000_hours": 0.6697764615706711,
+          "writes_tb": 0.3405172698
+        },
+        "500": {
+          "checkpoint_bytes": 567528783.0,
+          "device": 0.5761193781900643,
+          "device_only_speedup_hours": {
+            "1": 0.5169229548884734,
+            "1.5": 0.3577404140967147,
+            "2": 0.2781491437008353,
+            "2.5": 0.23039438146330773,
+            "4": 0.1587622381070163
+          },
+          "hours": 0.5169229548884734,
+          "main_without_save": 0.6217590091030367,
+          "perfect_parallel_equivalents_3h": 1,
+          "seconds_per_day": 0.6203075458661681,
+          "source_population": 10000,
+          "speedup_for_10s": 0.06203075458661681,
+          "speedup_for_3h": 0.17230765162949113,
+          "throughput_3h": 2777.777777777778,
+          "time_multiplier": 1.0,
+          "using_full_days_ratio_from_20000_hours": 0.5178217575959007,
+          "writes_tb": 0.003405172698
+        }
+      }
+    },
+    "100000": {
+      "dense": 14325805600,
+      "eligible_contact_days": 29495000000,
+      "host": 2325805600,
+      "lifted_25_hours": 4.515897423347147,
+      "max_contact_days": 30000000000,
+      "memory": {
+        "half": {
+          "13": {
+            "contacts": 320000000,
+            "dating": 292400000,
+            "index": 840000000,
+            "personal": 2240000000,
+            "pool": 9880000000,
+            "preflight_min_free": 16012713921,
+            "readout": 13763200,
+            "scratch": 310130592,
+            "total": 14000293792,
+            "work": 104000000
+          },
+          "4": {
+            "contacts": 320000000,
+            "dating": 292400000,
+            "index": 840000000,
+            "personal": 2240000000,
+            "pool": 3040000000,
+            "preflight_min_free": 8488713921,
+            "readout": 13763200,
+            "scratch": 310130592,
+            "total": 7160293792,
+            "work": 104000000
+          },
+          "5": {
+            "contacts": 320000000,
+            "dating": 292400000,
+            "index": 840000000,
+            "personal": 2240000000,
+            "pool": 3800000000,
+            "preflight_min_free": 9324713920,
+            "readout": 13763200,
+            "scratch": 310130592,
+            "total": 7920293792,
+            "work": 104000000
+          },
+          "6": {
+            "contacts": 320000000,
+            "dating": 292400000,
+            "index": 840000000,
+            "personal": 2240000000,
+            "pool": 4560000000,
+            "preflight_min_free": 10160713920,
+            "readout": 13763200,
+            "scratch": 310130592,
+            "total": 8680293792,
+            "work": 104000000
+          },
+          "7": {
+            "contacts": 320000000,
+            "dating": 292400000,
+            "index": 840000000,
+            "personal": 2240000000,
+            "pool": 5320000000,
+            "preflight_min_free": 10996713920,
+            "readout": 13763200,
+            "scratch": 310130592,
+            "total": 9440293792,
+            "work": 104000000
+          },
+          "8": {
+            "contacts": 320000000,
+            "dating": 292400000,
+            "index": 840000000,
+            "personal": 2240000000,
+            "pool": 6080000000,
+            "preflight_min_free": 11832713920,
+            "readout": 13763200,
+            "scratch": 310130592,
+            "total": 10200293792,
+            "work": 104000000
+          }
+        },
+        "normal": {
+          "13": {
+            "contacts": 320000000,
+            "dating": 254000000,
+            "index": 840000000,
+            "personal": 2240000000,
+            "pool": 10920000000,
+            "preflight_min_free": 17114473921,
+            "readout": 13763200,
+            "scratch": 310130592,
+            "total": 15001893792,
+            "work": 104000000
+          },
+          "4": {
+            "contacts": 320000000,
+            "dating": 254000000,
+            "index": 840000000,
+            "personal": 2240000000,
+            "pool": 3360000000,
+            "preflight_min_free": 8798473920,
+            "readout": 13763200,
+            "scratch": 310130592,
+            "total": 7441893792,
+            "work": 104000000
+          },
+          "5": {
+            "contacts": 320000000,
+            "dating": 254000000,
+            "index": 840000000,
+            "personal": 2240000000,
+            "pool": 4200000000,
+            "preflight_min_free": 9722473920,
+            "readout": 13763200,
+            "scratch": 310130592,
+            "total": 8281893792,
+            "work": 104000000
+          },
+          "6": {
+            "contacts": 320000000,
+            "dating": 254000000,
+            "index": 840000000,
+            "personal": 2240000000,
+            "pool": 5040000000,
+            "preflight_min_free": 10646473920,
+            "readout": 13763200,
+            "scratch": 310130592,
+            "total": 9121893792,
+            "work": 104000000
+          },
+          "7": {
+            "contacts": 320000000,
+            "dating": 254000000,
+            "index": 840000000,
+            "personal": 2240000000,
+            "pool": 5880000000,
+            "preflight_min_free": 11570473920,
+            "readout": 13763200,
+            "scratch": 310130592,
+            "total": 9961893792,
+            "work": 104000000
+          },
+          "8": {
+            "contacts": 320000000,
+            "dating": 254000000,
+            "index": 840000000,
+            "personal": 2240000000,
+            "pool": 6720000000,
+            "preflight_min_free": 12494473921,
+            "readout": 13763200,
+            "scratch": 310130592,
+            "total": 10801893792,
+            "work": 104000000
+          }
+        }
+      },
+      "network": {
+        "full_addresses": 10000000,
+        "inbound_callers_can_exceed_k": true,
+        "max_incoming": 99999,
+        "mean_incoming": 100,
+        "outgoing_named_at_most": 3000,
+        "outgoing_used_at_most": 2999,
+        "random_only_expected_distinct": 2958.3259528234234,
+        "random_only_share": 0.029583555363787872,
+        "selected_share_limit": 0.03000030000300003,
+        "uniform_reciprocal_fraction": 0.001000010000100001,
+        "uniform_shared": 0.0999999999899998
+      },
+      "projected": {
+        "100": {
+          "checkpoint_bytes": 5675508009.0,
+          "device": 4.524369174542583,
+          "device_only_speedup_hours": {
+            "1": 4.224449093980501,
+            "1.5": 2.9732971107515134,
+            "2": 2.3477211191370198,
+            "2.5": 1.9723755241683238,
+            "4": 1.4093571317152795
+          },
+          "hours": 4.224449093980501,
+          "main_without_save": 4.991199063632468,
+          "perfect_parallel_equivalents_3h": 2,
+          "seconds_per_day": 5.069338912776601,
+          "source_population": 100000,
+          "speedup_for_10s": 0.5069338912776601,
+          "speedup_for_3h": 1.4081496979935002,
+          "throughput_3h": 27777.777777777777,
+          "time_multiplier": 1.0,
+          "using_full_days_ratio_from_20000_hours": 4.231664274084079,
+          "writes_tb": 0.17026524027
+        },
+        "25": {
+          "checkpoint_bytes": 5675508009.0,
+          "device": 4.524369174542583,
+          "device_only_speedup_hours": {
+            "1": 4.47466554647849,
+            "1.5": 3.2235135632495027,
+            "2": 2.597937571635009,
+            "2.5": 2.2225919766663127,
+            "4": 1.6595735842132684
+          },
+          "hours": 4.47466554647849,
+          "main_without_save": 4.991199063632468,
+          "perfect_parallel_equivalents_3h": 2,
+          "seconds_per_day": 5.369598655774188,
+          "source_population": 100000,
+          "speedup_for_10s": 0.5369598655774188,
+          "speedup_for_3h": 1.4915551821594966,
+          "throughput_3h": 27777.777777777777,
+          "time_multiplier": 1.0,
+          "using_full_days_ratio_from_20000_hours": 4.481880726582069,
+          "writes_tb": 0.68106096108
+        },
+        "250": {
+          "checkpoint_bytes": 5675508009.0,
+          "device": 4.524369174542583,
+          "device_only_speedup_hours": {
+            "1": 4.174405803480903,
+            "1.5": 2.9232538202519156,
+            "2": 2.297677828637422,
+            "2.5": 1.922332233668726,
+            "4": 1.3593138412156818
+          },
+          "hours": 4.174405803480903,
+          "main_without_save": 4.991199063632468,
+          "perfect_parallel_equivalents_3h": 2,
+          "seconds_per_day": 5.009286964177083,
+          "source_population": 100000,
+          "speedup_for_10s": 0.5009286964177083,
+          "speedup_for_3h": 1.391468601160301,
+          "throughput_3h": 27777.777777777777,
+          "time_multiplier": 1.0,
+          "using_full_days_ratio_from_20000_hours": 4.181620983584482,
+          "writes_tb": 0.068106096108
+        },
+        "5": {
+          "checkpoint_bytes": 5675508009.0,
+          "device": 4.524369174542583,
+          "device_only_speedup_hours": {
+            "1": 5.809153293134431,
+            "1.5": 4.5580013099054435,
+            "2": 3.93242531829095,
+            "2.5": 3.557079723322254,
+            "4": 2.9940613308692092
+          },
+          "hours": 5.809153293134431,
+          "main_without_save": 4.991199063632468,
+          "perfect_parallel_equivalents_3h": 2,
+          "seconds_per_day": 6.970983951761317,
+          "source_population": 100000,
+          "speedup_for_10s": 0.6970983951761317,
+          "speedup_for_3h": 1.9363844310448102,
+          "throughput_3h": 27777.777777777777,
+          "time_multiplier": 1.0,
+          "using_full_days_ratio_from_20000_hours": 5.816368473238009,
+          "writes_tb": 3.4053048054
+        },
+        "500": {
+          "checkpoint_bytes": 5675508009.0,
+          "device": 4.524369174542583,
+          "device_only_speedup_hours": {
+            "1": 4.157724706647704,
+            "1.5": 2.9065727234187166,
+            "2": 2.280996731804223,
+            "2.5": 1.905651136835527,
+            "4": 1.3426327443824824
+          },
+          "hours": 4.157724706647704,
+          "main_without_save": 4.991199063632468,
+          "perfect_parallel_equivalents_3h": 2,
+          "seconds_per_day": 4.9892696479772445,
+          "source_population": 100000,
+          "speedup_for_10s": 0.49892696479772447,
+          "speedup_for_3h": 1.3859082355492347,
+          "throughput_3h": 27777.777777777777,
+          "time_multiplier": 1.0,
+          "using_full_days_ratio_from_20000_hours": 4.164939886751283,
+          "writes_tb": 0.034053048054
+        }
+      }
+    },
+    "1000000": {
+      "dense": 143258005600,
+      "eligible_contact_days": 294950000000,
+      "host": 23258005600,
+      "max_contact_days": 300000000000,
+      "memory": {
+        "half": {
+          "13": {
+            "contacts": 3200000000,
+            "dating": 2924000000,
+            "index": 8400000000,
+            "personal": 22400000000,
+            "pool": 98800000000,
+            "preflight_min_free": 152458473920,
+            "readout": 137508800,
+            "scratch": 310130592,
+            "total": 137211639392,
+            "work": 1040000000
+          },
+          "4": {
+            "contacts": 3200000000,
+            "dating": 2924000000,
+            "index": 8400000000,
+            "personal": 22400000000,
+            "pool": 30400000000,
+            "preflight_min_free": 77218473920,
+            "readout": 137508800,
+            "scratch": 310130592,
+            "total": 68811639392,
+            "work": 1040000000
+          },
+          "5": {
+            "contacts": 3200000000,
+            "dating": 2924000000,
+            "index": 8400000000,
+            "personal": 22400000000,
+            "pool": 38000000000,
+            "preflight_min_free": 85578473920,
+            "readout": 137508800,
+            "scratch": 310130592,
+            "total": 76411639392,
+            "work": 1040000000
+          },
+          "6": {
+            "contacts": 3200000000,
+            "dating": 2924000000,
+            "index": 8400000000,
+            "personal": 22400000000,
+            "pool": 45600000000,
+            "preflight_min_free": 93938473920,
+            "readout": 137508800,
+            "scratch": 310130592,
+            "total": 84011639392,
+            "work": 1040000000
+          },
+          "7": {
+            "contacts": 3200000000,
+            "dating": 2924000000,
+            "index": 8400000000,
+            "personal": 22400000000,
+            "pool": 53200000000,
+            "preflight_min_free": 102298473921,
+            "readout": 137508800,
+            "scratch": 310130592,
+            "total": 91611639392,
+            "work": 1040000000
+          },
+          "8": {
+            "contacts": 3200000000,
+            "dating": 2924000000,
+            "index": 8400000000,
+            "personal": 22400000000,
+            "pool": 60800000000,
+            "preflight_min_free": 110658473921,
+            "readout": 137508800,
+            "scratch": 310130592,
+            "total": 99211639392,
+            "work": 1040000000
+          }
+        },
+        "normal": {
+          "13": {
+            "contacts": 3200000000,
+            "dating": 2540000000,
+            "index": 8400000000,
+            "personal": 22400000000,
+            "pool": 109200000000,
+            "preflight_min_free": 163476073920,
+            "readout": 137508800,
+            "scratch": 310130592,
+            "total": 147227639392,
+            "work": 1040000000
+          },
+          "4": {
+            "contacts": 3200000000,
+            "dating": 2540000000,
+            "index": 8400000000,
+            "personal": 22400000000,
+            "pool": 33600000000,
+            "preflight_min_free": 80316073920,
+            "readout": 137508800,
+            "scratch": 310130592,
+            "total": 71627639392,
+            "work": 1040000000
+          },
+          "5": {
+            "contacts": 3200000000,
+            "dating": 2540000000,
+            "index": 8400000000,
+            "personal": 22400000000,
+            "pool": 42000000000,
+            "preflight_min_free": 89556073920,
+            "readout": 137508800,
+            "scratch": 310130592,
+            "total": 80027639392,
+            "work": 1040000000
+          },
+          "6": {
+            "contacts": 3200000000,
+            "dating": 2540000000,
+            "index": 8400000000,
+            "personal": 22400000000,
+            "pool": 50400000000,
+            "preflight_min_free": 98796073921,
+            "readout": 137508800,
+            "scratch": 310130592,
+            "total": 88427639392,
+            "work": 1040000000
+          },
+          "7": {
+            "contacts": 3200000000,
+            "dating": 2540000000,
+            "index": 8400000000,
+            "personal": 22400000000,
+            "pool": 58800000000,
+            "preflight_min_free": 108036073921,
+            "readout": 137508800,
+            "scratch": 310130592,
+            "total": 96827639392,
+            "work": 1040000000
+          },
+          "8": {
+            "contacts": 3200000000,
+            "dating": 2540000000,
+            "index": 8400000000,
+            "personal": 22400000000,
+            "pool": 67200000000,
+            "preflight_min_free": 117276073921,
+            "readout": 137508800,
+            "scratch": 310130592,
+            "total": 105227639392,
+            "work": 1040000000
+          }
+        }
+      },
+      "network": {
+        "full_addresses": 100000000,
+        "inbound_callers_can_exceed_k": true,
+        "max_incoming": 999999,
+        "mean_incoming": 100,
+        "outgoing_named_at_most": 3000,
+        "outgoing_used_at_most": 2999,
+        "random_only_expected_distinct": 2995.8000839081374,
+        "random_only_share": 0.0029958030797112172,
+        "selected_share_limit": 0.003000003000003,
+        "uniform_reciprocal_fraction": 0.0001000001000001,
+        "uniform_shared": 0.00999999999999
+      },
+      "projected": {
+        "100": {
+          "checkpoint_bytes": 56755080090.0,
+          "device": 45.243691745425835,
+          "device_only_speedup_hours": {
+            "1": 42.244490939805004,
+            "1.5": 29.73297110751513,
+            "2": 23.47721119137019,
+            "2.5": 19.723755241683232,
+            "4": 14.093571317152787
+          },
+          "hours": 42.244490939805004,
+          "main_without_save": 49.91199063632468,
+          "perfect_parallel_equivalents_3h": 15,
+          "seconds_per_day": 50.693389127766004,
+          "source_population": 100000,
+          "speedup_for_10s": 5.0693389127766,
+          "speedup_for_3h": 14.081496979935002,
+          "throughput_3h": 277777.77777777775,
+          "time_multiplier": 10.0,
+          "using_full_days_ratio_from_20000_hours": 42.31664274084079,
+          "writes_tb": 1.7026524027
+        },
+        "25": {
+          "checkpoint_bytes": 56755080090.0,
+          "device": 45.243691745425835,
+          "device_only_speedup_hours": {
+            "1": 44.746655464784894,
+            "1.5": 32.235135632495016,
+            "2": 25.97937571635008,
+            "2.5": 22.22591976666312,
+            "4": 16.595735842132676
+          },
+          "hours": 44.746655464784894,
+          "main_without_save": 49.91199063632468,
+          "perfect_parallel_equivalents_3h": 15,
+          "seconds_per_day": 53.695986557741875,
+          "source_population": 100000,
+          "speedup_for_10s": 5.369598655774188,
+          "speedup_for_3h": 14.915551821594965,
+          "throughput_3h": 277777.77777777775,
+          "time_multiplier": 10.0,
+          "using_full_days_ratio_from_20000_hours": 44.81880726582068,
+          "writes_tb": 6.8106096108
+        },
+        "250": {
+          "checkpoint_bytes": 56755080090.0,
+          "device": 45.243691745425835,
+          "device_only_speedup_hours": {
+            "1": 41.74405803480903,
+            "1.5": 29.23253820251915,
+            "2": 22.976778286374213,
+            "2.5": 19.223322336687254,
+            "4": 13.593138412156808
+          },
+          "hours": 41.74405803480903,
+          "main_without_save": 49.91199063632468,
+          "perfect_parallel_equivalents_3h": 14,
+          "seconds_per_day": 50.09286964177083,
+          "source_population": 100000,
+          "speedup_for_10s": 5.009286964177083,
+          "speedup_for_3h": 13.914686011603008,
+          "throughput_3h": 277777.77777777775,
+          "time_multiplier": 10.0,
+          "using_full_days_ratio_from_20000_hours": 41.816209835844816,
+          "writes_tb": 0.68106096108
+        },
+        "5": {
+          "checkpoint_bytes": 56755080090.0,
+          "device": 45.243691745425835,
+          "device_only_speedup_hours": {
+            "1": 58.091532931344304,
+            "1.5": 45.580013099054426,
+            "2": 39.324253182909494,
+            "2.5": 35.57079723322253,
+            "4": 29.940613308692086
+          },
+          "hours": 58.091532931344304,
+          "main_without_save": 49.91199063632468,
+          "perfect_parallel_equivalents_3h": 20,
+          "seconds_per_day": 69.70983951761316,
+          "source_population": 100000,
+          "speedup_for_10s": 6.970983951761316,
+          "speedup_for_3h": 19.3638443104481,
+          "throughput_3h": 277777.77777777775,
+          "time_multiplier": 10.0,
+          "using_full_days_ratio_from_20000_hours": 58.16368473238009,
+          "writes_tb": 34.053048054
+        },
+        "500": {
+          "checkpoint_bytes": 56755080090.0,
+          "device": 45.243691745425835,
+          "device_only_speedup_hours": {
+            "1": 41.577247066477035,
+            "1.5": 29.065727234187158,
+            "2": 22.809967318042222,
+            "2.5": 19.05651136835526,
+            "4": 13.426327443824816
+          },
+          "hours": 41.577247066477035,
+          "main_without_save": 49.91199063632468,
+          "perfect_parallel_equivalents_3h": 14,
+          "seconds_per_day": 49.89269647977244,
+          "source_population": 100000,
+          "speedup_for_10s": 4.989269647977244,
+          "speedup_for_3h": 13.859082355492344,
+          "throughput_3h": 277777.77777777775,
+          "time_multiplier": 10.0,
+          "using_full_days_ratio_from_20000_hours": 41.64939886751282,
+          "writes_tb": 0.34053048054
+        }
+      }
+    },
+    "20000": {
+      "dense": 2865165600,
+      "eligible_contact_days": 5899000000,
+      "host": 465165600,
+      "lifted_25_hours": 1.0483479766718424,
+      "max_contact_days": 6000000000,
+      "memory": {
+        "half": {
+          "13": {
+            "contacts": 64000000,
+            "dating": 58480000,
+            "index": 168000000,
+            "personal": 448000000,
+            "pool": 1976000000,
+            "preflight_min_free": 3884201921,
+            "readout": 2763200,
+            "scratch": 310130592,
+            "total": 3048173792,
+            "work": 20800000
+          },
+          "4": {
+            "contacts": 64000000,
+            "dating": 58480000,
+            "index": 168000000,
+            "personal": 448000000,
+            "pool": 608000000,
+            "preflight_min_free": 2379401920,
+            "readout": 2763200,
+            "scratch": 310130592,
+            "total": 1680173792,
+            "work": 20800000
+          },
+          "5": {
+            "contacts": 64000000,
+            "dating": 58480000,
+            "index": 168000000,
+            "personal": 448000000,
+            "pool": 760000000,
+            "preflight_min_free": 2546601920,
+            "readout": 2763200,
+            "scratch": 310130592,
+            "total": 1832173792,
+            "work": 20800000
+          },
+          "6": {
+            "contacts": 64000000,
+            "dating": 58480000,
+            "index": 168000000,
+            "personal": 448000000,
+            "pool": 912000000,
+            "preflight_min_free": 2713801920,
+            "readout": 2763200,
+            "scratch": 310130592,
+            "total": 1984173792,
+            "work": 20800000
+          },
+          "7": {
+            "contacts": 64000000,
+            "dating": 58480000,
+            "index": 168000000,
+            "personal": 448000000,
+            "pool": 1064000000,
+            "preflight_min_free": 2881001920,
+            "readout": 2763200,
+            "scratch": 310130592,
+            "total": 2136173792,
+            "work": 20800000
+          },
+          "8": {
+            "contacts": 64000000,
+            "dating": 58480000,
+            "index": 168000000,
+            "personal": 448000000,
+            "pool": 1216000000,
+            "preflight_min_free": 3048201920,
+            "readout": 2763200,
+            "scratch": 310130592,
+            "total": 2288173792,
+            "work": 20800000
+          }
+        },
+        "normal": {
+          "13": {
+            "contacts": 64000000,
+            "dating": 50800000,
+            "index": 168000000,
+            "personal": 448000000,
+            "pool": 2184000000,
+            "preflight_min_free": 4104553921,
+            "readout": 2763200,
+            "scratch": 310130592,
+            "total": 3248493792,
+            "work": 20800000
+          },
+          "4": {
+            "contacts": 64000000,
+            "dating": 50800000,
+            "index": 168000000,
+            "personal": 448000000,
+            "pool": 672000000,
+            "preflight_min_free": 2441353920,
+            "readout": 2763200,
+            "scratch": 310130592,
+            "total": 1736493792,
+            "work": 20800000
+          },
+          "5": {
+            "contacts": 64000000,
+            "dating": 50800000,
+            "index": 168000000,
+            "personal": 448000000,
+            "pool": 840000000,
+            "preflight_min_free": 2626153920,
+            "readout": 2763200,
+            "scratch": 310130592,
+            "total": 1904493792,
+            "work": 20800000
+          },
+          "6": {
+            "contacts": 64000000,
+            "dating": 50800000,
+            "index": 168000000,
+            "personal": 448000000,
+            "pool": 1008000000,
+            "preflight_min_free": 2810953920,
+            "readout": 2763200,
+            "scratch": 310130592,
+            "total": 2072493792,
+            "work": 20800000
+          },
+          "7": {
+            "contacts": 64000000,
+            "dating": 50800000,
+            "index": 168000000,
+            "personal": 448000000,
+            "pool": 1176000000,
+            "preflight_min_free": 2995753920,
+            "readout": 2763200,
+            "scratch": 310130592,
+            "total": 2240493792,
+            "work": 20800000
+          },
+          "8": {
+            "contacts": 64000000,
+            "dating": 50800000,
+            "index": 168000000,
+            "personal": 448000000,
+            "pool": 1344000000,
+            "preflight_min_free": 3180553920,
+            "readout": 2763200,
+            "scratch": 310130592,
+            "total": 2408493792,
+            "work": 20800000
+          }
+        }
+      },
+      "network": {
+        "full_addresses": 2000000,
+        "inbound_callers_can_exceed_k": true,
+        "max_incoming": 19999,
+        "mean_incoming": 100,
+        "outgoing_named_at_most": 3000,
+        "outgoing_used_at_most": 2999,
+        "random_only_expected_distinct": 2798.647968362453,
+        "random_only_share": 0.13993939538789205,
+        "selected_share_limit": 0.15000750037501875,
+        "uniform_reciprocal_fraction": 0.005000250012500625,
+        "uniform_shared": 0.499999998749875
+      },
+      "observation": {
+        "audit": 137.82485589710996,
+        "checkpoint_interval": 500,
+        "days": 3000,
+        "full_days": {
+          "begin": 101,
+          "count": 2900,
+          "day_without_disk": 1.1645735378644493,
+          "device": 1.0726515721395644,
+          "end": 3000,
+          "mean_accepted": 1575306.8848275861,
+          "mean_agents_per_group": 349.44351589092946,
+          "mean_degree_timing": -0.0022807338627537227,
+          "mean_stale": 128144.48137931034,
+          "means": {
+            "friction_share_of_output_value": 0.3171381434802809,
+            "living_standard_gini": 0.32841837044849626,
+            "living_standard_mean": 33.251531931681406,
+            "living_standard_median": 28.024407268724566,
+            "rare_goods_exchange_media_share": 0.10154937499044485,
+            "retailer_share": 0.15262350431034485
+          },
+          "one_way_fraction": 0.06562751609020585,
+          "p10_p50_p90": [
+            1.0425673600286245,
+            1.1707643999252468,
+            1.2652200400596485
+          ]
+        },
+        "later_vs_early": 1.001794513740447,
+        "prices": "retail",
+        "stages": [
+          {
+            "begin": 1,
+            "count": 100,
+            "day_without_disk": 0.949195212002378,
+            "device": 0.8652649900014512,
+            "end": 100,
+            "mean_accepted": 2134613.82,
+            "mean_agents_per_group": 407.77505970237326,
+            "mean_degree_timing": -0.007378635363348795,
+            "mean_stale": 196638.26,
+            "means": {
+              "friction_share_of_output_value": 0.1466838314528354,
+              "living_standard_gini": 0.1910475784639352,
+              "living_standard_mean": 5.837714613208813,
+              "living_standard_median": 5.526181472816326,
+              "rare_goods_exchange_media_share": 0.24765004078706693,
+              "retailer_share": 0.09557151
+            },
+            "one_way_fraction": 0.04726028148735587,
+            "p10_p50_p90": [
+              0.737577789858915,
+              0.9993581998860464,
+              1.1047621698817238
+            ]
+          },
+          {
+            "begin": 101,
+            "count": 100,
+            "day_without_disk": 1.1610781869967468,
+            "device": 1.060045985011384,
+            "end": 200,
+            "mean_accepted": 1684283.5,
+            "mean_agents_per_group": 355.02848029163835,
+            "mean_degree_timing": -0.0027726998156488458,
+            "mean_stale": 165434.24,
+            "means": {
+              "friction_share_of_output_value": 0.2574362824654258,
+              "living_standard_gini": 0.27589426167338194,
+              "living_standard_mean": 25.072850344953967,
+              "living_standard_median": 23.348082973068117,
+              "rare_goods_exchange_media_share": 0.17348097783270292,
+              "retailer_share": 0.128791095
+            },
+            "one_way_fraction": 0.03217536121442738,
+            "p10_p50_p90": [
+              1.0544510800624267,
+              1.1714069000445306,
+              1.2470580200664698
+            ]
+          },
+          {
+            "begin": 201,
+            "count": 100,
+            "day_without_disk": 1.146588677004911,
+            "device": 1.0517843119916506,
+            "end": 300,
+            "mean_accepted": 1567907.96,
+            "mean_agents_per_group": 350.9528130671507,
+            "mean_degree_timing": -0.0015423860574841027,
+            "mean_stale": 128895.86,
+            "means": {
+              "friction_share_of_output_value": 0.30032703595625043,
+              "living_standard_gini": 0.30623718188146526,
+              "living_standard_mean": 28.874184838242794,
+              "living_standard_median": 25.083508150682135,
+              "rare_goods_exchange_media_share": 0.13989148041276755,
+              "retailer_share": 0.14330613
+            },
+            "one_way_fraction": 0.046669136114341814,
+            "p10_p50_p90": [
+              1.0084727701265366,
+              1.1552010499872267,
+              1.2570888800546527
+            ]
+          },
+          {
+            "begin": 301,
+            "count": 100,
+            "day_without_disk": 1.1851804200001061,
+            "device": 1.0919882710068487,
+            "end": 400,
+            "mean_accepted": 1606210.06,
+            "mean_agents_per_group": 350.64385100682756,
+            "mean_degree_timing": -0.0029925999094156104,
+            "mean_stale": 141798.3,
+            "means": {
+              "friction_share_of_output_value": 0.2896105317086939,
+              "living_standard_gini": 0.3204570056877195,
+              "living_standard_mean": 30.70285470162891,
+              "living_standard_median": 25.98123413934125,
+              "rare_goods_exchange_media_share": 0.12232633793787319,
+              "retailer_share": 0.14546552000000001
+            },
+            "one_way_fraction": 0.051156559186287254,
+            "p10_p50_p90": [
+              1.0884416899411007,
+              1.187459450098686,
+              1.2689289599191398
+            ]
+          },
+          {
+            "begin": 401,
+            "count": 100,
+            "day_without_disk": 1.152870263007935,
+            "device": 1.0623408759990707,
+            "end": 500,
+            "mean_accepted": 1556250.33,
+            "mean_agents_per_group": 350.2851957479907,
+            "mean_degree_timing": -0.00047211636430976944,
+            "mean_stale": 124911.63,
+            "means": {
+              "friction_share_of_output_value": 0.3162485382012751,
+              "living_standard_gini": 0.32173701701044727,
+              "living_standard_mean": 33.606412984508935,
+              "living_standard_median": 28.38122479739227,
+              "rare_goods_exchange_media_share": 0.10767999975701419,
+              "retailer_share": 0.14593193499999998
+            },
+            "one_way_fraction": 0.057519171738906555,
+            "p10_p50_p90": [
+              1.049108379893005,
+              1.160539700067602,
+              1.2423159998608753
+            ]
+          },
+          {
+            "begin": 501,
+            "count": 100,
+            "day_without_disk": 1.1987053870013915,
+            "device": 1.1056889549992048,
+            "end": 600,
+            "mean_accepted": 1579469.32,
+            "mean_agents_per_group": 350.39754558810824,
+            "mean_degree_timing": -0.0006991528524693899,
+            "mean_stale": 130715.07,
+            "means": {
+              "friction_share_of_output_value": 0.3046191293044491,
+              "living_standard_gini": 0.32262187495352757,
+              "living_standard_mean": 30.318245528238844,
+              "living_standard_median": 25.448091356576324,
+              "rare_goods_exchange_media_share": 0.10586620078953604,
+              "retailer_share": 0.154013665
+            },
+            "one_way_fraction": 0.05434763367230203,
+            "p10_p50_p90": [
+              1.1220653800060973,
+              1.2060734000988305,
+              1.266791090113111
+            ]
+          },
+          {
+            "begin": 601,
+            "count": 100,
+            "day_without_disk": 1.1713513379986398,
+            "device": 1.0775425940100103,
+            "end": 700,
+            "mean_accepted": 1555982.47,
+            "mean_agents_per_group": 350.83614207933635,
+            "mean_degree_timing": -0.0024888175304410795,
+            "mean_stale": 122809.57,
+            "means": {
+              "friction_share_of_output_value": 0.3206409831314162,
+              "living_standard_gini": 0.3337687516114521,
+              "living_standard_mean": 32.682660489853006,
+              "living_standard_median": 27.066753819425728,
+              "rare_goods_exchange_media_share": 0.09849243378581013,
+              "retailer_share": 0.15238909500000003
+            },
+            "one_way_fraction": 0.056408514679474504,
+            "p10_p50_p90": [
+              1.0343186498852446,
+              1.1848313000518829,
+              1.2733028199290857
+            ]
+          },
+          {
+            "begin": 701,
+            "count": 100,
+            "day_without_disk": 1.2110726390033961,
+            "device": 1.1216941310092807,
+            "end": 800,
+            "mean_accepted": 1600883.18,
+            "mean_agents_per_group": 350.1015469708756,
+            "mean_degree_timing": -0.0007006113356618141,
+            "mean_stale": 128466.36,
+            "means": {
+              "friction_share_of_output_value": 0.3020187228906578,
+              "living_standard_gini": 0.3184134712461212,
+              "living_standard_mean": 35.429496709164084,
+              "living_standard_median": 30.340169086626606,
+              "rare_goods_exchange_media_share": 0.09382108017271791,
+              "retailer_share": 0.15118236
+            },
+            "one_way_fraction": 0.061945881647654015,
+            "p10_p50_p90": [
+              1.0896977300057187,
+              1.2251917000394315,
+              1.315780690032989
+            ]
+          },
+          {
+            "begin": 801,
+            "count": 100,
+            "day_without_disk": 1.1468521290225908,
+            "device": 1.056902499999851,
+            "end": 900,
+            "mean_accepted": 1559008.27,
+            "mean_agents_per_group": 350.41483017889556,
+            "mean_degree_timing": -0.0026870389866454282,
+            "mean_stale": 125887.17,
+            "means": {
+              "friction_share_of_output_value": 0.32849157196526785,
+              "living_standard_gini": 0.31912944933390547,
+              "living_standard_mean": 33.45868229686162,
+              "living_standard_median": 28.59998731913539,
+              "rare_goods_exchange_media_share": 0.09092963669785105,
+              "retailer_share": 0.16237085999999998
+            },
+            "one_way_fraction": 0.06490217014692296,
+            "p10_p50_p90": [
+              1.0422707200283186,
+              1.1416667500743642,
+              1.253633830137551
+            ]
+          },
+          {
+            "begin": 901,
+            "count": 100,
+            "day_without_disk": 1.1841614080057479,
+            "device": 1.0943931810022332,
+            "end": 1000,
+            "mean_accepted": 1561747.56,
+            "mean_agents_per_group": 349.6197390026792,
+            "mean_degree_timing": -0.0034286722357781056,
+            "mean_stale": 126167.07,
+            "means": {
+              "friction_share_of_output_value": 0.32109916570686103,
+              "living_standard_gini": 0.33653782107339686,
+              "living_standard_mean": 30.430446574492912,
+              "living_standard_median": 25.081669077312963,
+              "rare_goods_exchange_media_share": 0.09904913341195747,
+              "retailer_share": 0.158093075
+            },
+            "one_way_fraction": 0.06020022211528219,
+            "p10_p50_p90": [
+              1.1175043899798767,
+              1.1952302500139922,
+              1.2388199399458244
+            ]
+          },
+          {
+            "begin": 1001,
+            "count": 100,
+            "day_without_disk": 1.1385219780146145,
+            "device": 1.048430908001028,
+            "end": 1100,
+            "mean_accepted": 1570056.54,
+            "mean_agents_per_group": 349.9870365569096,
+            "mean_degree_timing": 0.0004982217280285036,
+            "mean_stale": 129619.96,
+            "means": {
+              "friction_share_of_output_value": 0.322746730019449,
+              "living_standard_gini": 0.3261871011114835,
+              "living_standard_mean": 32.546539213976395,
+              "living_standard_median": 27.449231200863107,
+              "rare_goods_exchange_media_share": 0.09507242222832293,
+              "retailer_share": 0.15775191
+            },
+            "one_way_fraction": 0.06450846668235273,
+            "p10_p50_p90": [
+              1.0083414799300954,
+              1.148258849978447,
+              1.2313771199434995
+            ]
+          },
+          {
+            "begin": 1101,
+            "count": 100,
+            "day_without_disk": 1.1923344570142218,
+            "device": 1.102144740014337,
+            "end": 1200,
+            "mean_accepted": 1578442.52,
+            "mean_agents_per_group": 349.4404113732609,
+            "mean_degree_timing": -0.002249494903169369,
+            "mean_stale": 129890.59,
+            "means": {
+              "friction_share_of_output_value": 0.3148461758311973,
+              "living_standard_gini": 0.3254246070004719,
+              "living_standard_mean": 31.89617723408785,
+              "living_standard_median": 26.825605447675883,
+              "rare_goods_exchange_media_share": 0.10201986464670589,
+              "retailer_share": 0.15431971
+            },
+            "one_way_fraction": 0.06293905463215728,
+            "p10_p50_p90": [
+              1.0883847200078889,
+              1.1984398999484256,
+              1.2777010599384084
+            ]
+          },
+          {
+            "begin": 1201,
+            "count": 100,
+            "day_without_disk": 1.1777041819994338,
+            "device": 1.0890188179910183,
+            "end": 1300,
+            "mean_accepted": 1592596.78,
+            "mean_agents_per_group": 347.86319246391855,
+            "mean_degree_timing": -0.003033708185253681,
+            "mean_stale": 123288.56,
+            "means": {
+              "friction_share_of_output_value": 0.3135050163673021,
+              "living_standard_gini": 0.3325301252831256,
+              "living_standard_mean": 40.92575464396304,
+              "living_standard_median": 35.20225950134903,
+              "rare_goods_exchange_media_share": 0.08797642950827443,
+              "retailer_share": 0.14690782
+            },
+            "one_way_fraction": 0.07539198967864295,
+            "p10_p50_p90": [
+              1.0764451500494032,
+              1.1782362500671297,
+              1.2725642999866977
+            ]
+          },
+          {
+            "begin": 1301,
+            "count": 100,
+            "day_without_disk": 1.1697329399921,
+            "device": 1.0720931819919497,
+            "end": 1400,
+            "mean_accepted": 1575604.16,
+            "mean_agents_per_group": 348.9607639789129,
+            "mean_degree_timing": -0.0001976153773627646,
+            "mean_stale": 129916.62,
+            "means": {
+              "friction_share_of_output_value": 0.33627528791526046,
+              "living_standard_gini": 0.32935823867724745,
+              "living_standard_mean": 34.1172947131469,
+              "living_standard_median": 28.76137668969917,
+              "rare_goods_exchange_media_share": 0.09566102016516614,
+              "retailer_share": 0.155445315
+            },
+            "one_way_fraction": 0.07210519804669721,
+            "p10_p50_p90": [
+              1.0576527800410986,
+              1.1553110999520868,
+              1.2745693599805237
+            ]
+          },
+          {
+            "begin": 1401,
+            "count": 100,
+            "day_without_disk": 1.1733509110170417,
+            "device": 1.0766618780000135,
+            "end": 1500,
+            "mean_accepted": 1530928.07,
+            "mean_agents_per_group": 349.0147783251232,
+            "mean_degree_timing": -0.0026160351721368435,
+            "mean_stale": 119649.57,
+            "means": {
+              "friction_share_of_output_value": 0.3306934136679508,
+              "living_standard_gini": 0.34576184869785304,
+              "living_standard_mean": 30.871341532911988,
+              "living_standard_median": 25.116610609925427,
+              "rare_goods_exchange_media_share": 0.09536699662177549,
+              "retailer_share": 0.15947789999999998
+            },
+            "one_way_fraction": 0.06829042595058042,
+            "p10_p50_p90": [
+              1.0355404899921268,
+              1.1944474000483751,
+              1.259245629911311
+            ]
+          },
+          {
+            "begin": 1501,
+            "count": 100,
+            "day_without_disk": 1.1586619280045851,
+            "device": 1.0671830110019074,
+            "end": 1600,
+            "mean_accepted": 1583362.96,
+            "mean_agents_per_group": 349.80986950133973,
+            "mean_degree_timing": -0.005001389005240906,
+            "mean_stale": 132898.17,
+            "means": {
+              "friction_share_of_output_value": 0.31491120860494676,
+              "living_standard_gini": 0.33193309323674997,
+              "living_standard_mean": 32.21002146222363,
+              "living_standard_median": 26.845616552775915,
+              "rare_goods_exchange_media_share": 0.09719726329369018,
+              "retailer_share": 0.153463825
+            },
+            "one_way_fraction": 0.07065809471758769,
+            "p10_p50_p90": [
+              1.0021067400695756,
+              1.150283700088039,
+              1.327621260099113
+            ]
+          },
+          {
+            "begin": 1601,
+            "count": 100,
+            "day_without_disk": 1.1550411360082216,
+            "device": 1.0678896480053663,
+            "end": 1700,
+            "mean_accepted": 1573415.39,
+            "mean_agents_per_group": 346.7822463815882,
+            "mean_degree_timing": 0.000651782502166795,
+            "mean_stale": 117971.62,
+            "means": {
+              "friction_share_of_output_value": 0.31616348557650986,
+              "living_standard_gini": 0.3409125085053066,
+              "living_standard_mean": 39.87824034844596,
+              "living_standard_median": 33.7229067679791,
+              "rare_goods_exchange_media_share": 0.09485242632444882,
+              "retailer_share": 0.140247985
+            },
+            "one_way_fraction": 0.08183449889860299,
+            "p10_p50_p90": [
+              1.0406619801418855,
+              1.1658682499546558,
+              1.2298952100798488
+            ]
+          },
+          {
+            "begin": 1701,
+            "count": 100,
+            "day_without_disk": 1.1227456559776328,
+            "device": 1.032198823010549,
+            "end": 1800,
+            "mean_accepted": 1559338.49,
+            "mean_agents_per_group": 347.6815944009645,
+            "mean_degree_timing": -0.0048283708534354215,
+            "mean_stale": 125552.19,
+            "means": {
+              "friction_share_of_output_value": 0.34691692059211326,
+              "living_standard_gini": 0.34133467074835655,
+              "living_standard_mean": 32.93035847745738,
+              "living_standard_median": 27.278530424076813,
+              "rare_goods_exchange_media_share": 0.09175750537669726,
+              "retailer_share": 0.15601742000000002
+            },
+            "one_way_fraction": 0.0816870812956076,
+            "p10_p50_p90": [
+              0.9994399301242083,
+              1.1182435000082478,
+              1.2233360599959269
+            ]
+          },
+          {
+            "begin": 1801,
+            "count": 100,
+            "day_without_disk": 1.1631729219993576,
+            "device": 1.065951411006972,
+            "end": 1900,
+            "mean_accepted": 1568325.07,
+            "mean_agents_per_group": 348.0468412410337,
+            "mean_degree_timing": -0.0025383905178537,
+            "mean_stale": 127510.59,
+            "means": {
+              "friction_share_of_output_value": 0.3188452863478093,
+              "living_standard_gini": 0.33353886554101175,
+              "living_standard_mean": 31.651532332892288,
+              "living_standard_median": 26.343871682023256,
+              "rare_goods_exchange_media_share": 0.09927425926411881,
+              "retailer_share": 0.15460583000000003
+            },
+            "one_way_fraction": 0.06948268065369892,
+            "p10_p50_p90": [
+              1.0588644100353122,
+              1.1641671501565725,
+              1.2436205500038342
+            ]
+          },
+          {
+            "begin": 1901,
+            "count": 100,
+            "day_without_disk": 1.2252382430038415,
+            "device": 1.1291748700058089,
+            "end": 2000,
+            "mean_accepted": 1576788.69,
+            "mean_agents_per_group": 349.26108374384245,
+            "mean_degree_timing": -0.0013007898507207821,
+            "mean_stale": 127094.5,
+            "means": {
+              "friction_share_of_output_value": 0.3103986555137276,
+              "living_standard_gini": 0.3312192304103212,
+              "living_standard_mean": 34.664255082555535,
+              "living_standard_median": 29.116814330263775,
+              "rare_goods_exchange_media_share": 0.09699948388534117,
+              "retailer_share": 0.155198125
+            },
+            "one_way_fraction": 0.06736254557990265,
+            "p10_p50_p90": [
+              1.0721186698880047,
+              1.2621571000199765,
+              1.3263097699265927
+            ]
+          },
+          {
+            "begin": 2001,
+            "count": 100,
+            "day_without_disk": 1.1521434090076945,
+            "device": 1.0563246540143154,
+            "end": 2100,
+            "mean_accepted": 1565279.09,
+            "mean_agents_per_group": 349.630432012234,
+            "mean_degree_timing": -0.0028250659631273555,
+            "mean_stale": 123616.35,
+            "means": {
+              "friction_share_of_output_value": 0.33663460128867884,
+              "living_standard_gini": 0.33613094097155594,
+              "living_standard_mean": 32.672747397149585,
+              "living_standard_median": 27.198270790305454,
+              "rare_goods_exchange_media_share": 0.09779284857013883,
+              "retailer_share": 0.15995313
+            },
+            "one_way_fraction": 0.06853025807685197,
+            "p10_p50_p90": [
+              1.0300571099156515,
+              1.170119100017473,
+              1.2393886999692767
+            ]
+          },
+          {
+            "begin": 2101,
+            "count": 100,
+            "day_without_disk": 1.1765213959966787,
+            "device": 1.0848263729969039,
+            "end": 2200,
+            "mean_accepted": 1569667.36,
+            "mean_agents_per_group": 348.53286049723977,
+            "mean_degree_timing": -0.004955276795433379,
+            "mean_stale": 125461.76,
+            "means": {
+              "friction_share_of_output_value": 0.3110017577010017,
+              "living_standard_gini": 0.33225242090454893,
+              "living_standard_mean": 33.13465755111598,
+              "living_standard_median": 27.790800017041484,
+              "rare_goods_exchange_media_share": 0.0958913640397396,
+              "retailer_share": 0.15250529999999998
+            },
+            "one_way_fraction": 0.07169018281682304,
+            "p10_p50_p90": [
+              1.0846193701028823,
+              1.179394849925302,
+              1.2819990700343624
+            ]
+          },
+          {
+            "begin": 2201,
+            "count": 100,
+            "day_without_disk": 1.1409873380046338,
+            "device": 1.0513050540164113,
+            "end": 2300,
+            "mean_accepted": 1588327.19,
+            "mean_agents_per_group": 348.23481116584577,
+            "mean_degree_timing": -0.0023290222254525564,
+            "mean_stale": 120648.45,
+            "means": {
+              "friction_share_of_output_value": 0.3082802549649696,
+              "living_standard_gini": 0.33044242052514866,
+              "living_standard_mean": 39.49755448460859,
+              "living_standard_median": 33.704164135785156,
+              "rare_goods_exchange_media_share": 0.09020338393451459,
+              "retailer_share": 0.14009686500000001
+            },
+            "one_way_fraction": 0.07756135560457163,
+            "p10_p50_p90": [
+              1.0675797800300644,
+              1.1409743999829516,
+              1.2098972600419073
+            ]
+          },
+          {
+            "begin": 2301,
+            "count": 100,
+            "day_without_disk": 1.1606118240160868,
+            "device": 1.0700568199926055,
+            "end": 2400,
+            "mean_accepted": 1556655.47,
+            "mean_agents_per_group": 348.04468066718533,
+            "mean_degree_timing": -0.003719122353736924,
+            "mean_stale": 128182.69,
+            "means": {
+              "friction_share_of_output_value": 0.3382285593488097,
+              "living_standard_gini": 0.33169352046134065,
+              "living_standard_mean": 32.39496432479694,
+              "living_standard_median": 27.066203578873438,
+              "rare_goods_exchange_media_share": 0.0942397045562195,
+              "retailer_share": 0.16199540499999998
+            },
+            "one_way_fraction": 0.07098231569507156,
+            "p10_p50_p90": [
+              1.0416286300867796,
+              1.1539881500648335,
+              1.3062191400444136
+            ]
+          },
+          {
+            "begin": 2401,
+            "count": 100,
+            "day_without_disk": 1.1853196260100232,
+            "device": 1.0896497070090845,
+            "end": 2500,
+            "mean_accepted": 1572811.42,
+            "mean_agents_per_group": 349.27155703402286,
+            "mean_degree_timing": 0.001352098633302682,
+            "mean_stale": 127172.14,
+            "means": {
+              "friction_share_of_output_value": 0.31557384062984156,
+              "living_standard_gini": 0.338872718485842,
+              "living_standard_mean": 31.170032637483374,
+              "living_standard_median": 25.708914524101925,
+              "rare_goods_exchange_media_share": 0.10446713819426774,
+              "retailer_share": 0.15586759
+            },
+            "one_way_fraction": 0.06499905118949352,
+            "p10_p50_p90": [
+              1.0696787200635298,
+              1.1871463500428945,
+              1.2958850498776884
+            ]
+          },
+          {
+            "begin": 2501,
+            "count": 100,
+            "day_without_disk": 1.146581505993381,
+            "device": 1.053797656975221,
+            "end": 2600,
+            "mean_accepted": 1567476.89,
+            "mean_agents_per_group": 348.77063348025246,
+            "mean_degree_timing": -0.004211880416716731,
+            "mean_stale": 128553.44,
+            "means": {
+              "friction_share_of_output_value": 0.3264882811311461,
+              "living_standard_gini": 0.32943785946085435,
+              "living_standard_mean": 33.94724702292794,
+              "living_standard_median": 28.8341774766989,
+              "rare_goods_exchange_media_share": 0.09354693160884009,
+              "retailer_share": 0.15839903999999996
+            },
+            "one_way_fraction": 0.07166126066458307,
+            "p10_p50_p90": [
+              1.0100759500870482,
+              1.1299955999711528,
+              1.2740713499486447
+            ]
+          },
+          {
+            "begin": 2601,
+            "count": 100,
+            "day_without_disk": 1.1381821020017377,
+            "device": 1.0466830599983223,
+            "end": 2700,
+            "mean_accepted": 1576785.42,
+            "mean_agents_per_group": 350.3543341111401,
+            "mean_degree_timing": -0.0018671667905515172,
+            "mean_stale": 130790.63,
+            "means": {
+              "friction_share_of_output_value": 0.3191614982402985,
+              "living_standard_gini": 0.3256070754923446,
+              "living_standard_mean": 31.63695649497496,
+              "living_standard_median": 26.764000699408886,
+              "rare_goods_exchange_media_share": 0.09846721748423755,
+              "retailer_share": 0.15742283499999998
+            },
+            "one_way_fraction": 0.06756280762667123,
+            "p10_p50_p90": [
+              1.0222036800114438,
+              1.1370683999266475,
+              1.2458613601047546
+            ]
+          },
+          {
+            "begin": 2701,
+            "count": 100,
+            "day_without_disk": 1.1277220729831605,
+            "device": 1.0393519759969785,
+            "end": 2800,
+            "mean_accepted": 1568621.05,
+            "mean_agents_per_group": 349.6845562181316,
+            "mean_degree_timing": -0.0019244882331184462,
+            "mean_stale": 126679.2,
+            "means": {
+              "friction_share_of_output_value": 0.32623193487211727,
+              "living_standard_gini": 0.324074767062321,
+              "living_standard_mean": 32.95371910250966,
+              "living_standard_median": 27.780437092768253,
+              "rare_goods_exchange_media_share": 0.09537591196929912,
+              "retailer_share": 0.160849515
+            },
+            "one_way_fraction": 0.0642576675864448,
+            "p10_p50_p90": [
+              0.9846950700972229,
+              1.1524191499920562,
+              1.2244041300844402
+            ]
+          },
+          {
+            "begin": 2801,
+            "count": 100,
+            "day_without_disk": 1.1782370019890367,
+            "device": 1.0934296839870512,
+            "end": 2900,
+            "mean_accepted": 1590750.34,
+            "mean_agents_per_group": 349.0168290392845,
+            "mean_degree_timing": -0.00242808020381271,
+            "mean_stale": 128823.08,
+            "means": {
+              "friction_share_of_output_value": 0.3076692966591884,
+              "living_standard_gini": 0.3331337837004141,
+              "living_standard_mean": 37.97379316318333,
+              "living_standard_median": 31.778485915581133,
+              "rare_goods_exchange_media_share": 0.10043770269701023,
+              "retailer_share": 0.152627415
+            },
+            "one_way_fraction": 0.07051065599646517,
+            "p10_p50_p90": [
+              1.1102157598361373,
+              1.1819272499997169,
+              1.2398540199268608
+            ]
+          },
+          {
+            "begin": 2901,
+            "count": 100,
+            "day_without_disk": 1.131961520994082,
+            "device": 1.0483425130019897,
+            "end": 3000,
+            "mean_accepted": 1546924.11,
+            "mean_agents_per_group": 347.19330471122305,
+            "mean_degree_timing": -0.004833392948378713,
+            "mean_stale": 117784.58,
+            "means": {
+              "friction_share_of_output_value": 0.3419419943255306,
+              "living_standard_gini": 0.34949011225867693,
+              "living_standard_mean": 36.64540433040445,
+              "living_standard_median": 30.088812636255543,
+              "rare_goods_exchange_media_share": 0.08679471955586206,
+              "retailer_share": 0.15138495500000002
+            },
+            "one_way_fraction": 0.07854224988451437,
+            "p10_p50_p90": [
+              1.0055701800156385,
+              1.1385848501231521,
+              1.224176779971458
+            ]
+          }
+        ],
+        "timing_hours": 0.967749385251793,
+        "total": 3634.9700764999725,
+        "total_with_startup": 3641.93630829989
+      },
+      "projected": {
+        "100": {
+          "checkpoint_bytes": 1133677567.0,
+          "device": 1.0610928463707254,
+          "device_only_speedup_hours": {
+            "1": 0.9790855892858471,
+            "1.5": 0.6861507972973981,
+            "2": 0.5396834013031737,
+            "2.5": 0.451802963706639,
+            "4": 0.319982307311837
+          },
+          "hours": 0.9790855892858471,
+          "main_without_save": 1.162487438183532,
+          "perfect_parallel_equivalents_3h": 1,
+          "seconds_per_day": 1.1749027071430165,
+          "source_population": 20000,
+          "speedup_for_10s": 0.11749027071430165,
+          "speedup_for_3h": 0.32636186309528237,
+          "throughput_3h": 5555.555555555556,
+          "time_multiplier": 1.0,
+          "using_full_days_ratio_from_20000_hours": 0.9807660584732527,
+          "writes_tb": 0.03401032701
+        },
+        "25": {
+          "checkpoint_bytes": 1133677567.0,
+          "device": 1.0610928463707254,
+          "device_only_speedup_hours": {
+            "1": 1.0278981138663215,
+            "1.5": 0.7349633218778725,
+            "2": 0.5884959258836481,
+            "2.5": 0.5006154882871133,
+            "4": 0.3687948318923113
+          },
+          "hours": 1.0278981138663215,
+          "main_without_save": 1.162487438183532,
+          "perfect_parallel_equivalents_3h": 1,
+          "seconds_per_day": 1.2334777366395857,
+          "source_population": 20000,
+          "speedup_for_10s": 0.12334777366395858,
+          "speedup_for_3h": 0.34263270462210715,
+          "throughput_3h": 5555.555555555556,
+          "time_multiplier": 1.0,
+          "using_full_days_ratio_from_20000_hours": 1.029578583053727,
+          "writes_tb": 0.13604130804
+        },
+        "250": {
+          "checkpoint_bytes": 1133677567.0,
+          "device": 1.0610928463707254,
+          "device_only_speedup_hours": {
+            "1": 0.9693230843697522,
+            "1.5": 0.6763882923813033,
+            "2": 0.5299208963870788,
+            "2.5": 0.44204045879054416,
+            "4": 0.31021980239574215
+          },
+          "hours": 0.9693230843697522,
+          "main_without_save": 1.162487438183532,
+          "perfect_parallel_equivalents_3h": 1,
+          "seconds_per_day": 1.1631877012437026,
+          "source_population": 20000,
+          "speedup_for_10s": 0.11631877012437027,
+          "speedup_for_3h": 0.3231076947899174,
+          "throughput_3h": 5555.555555555556,
+          "time_multiplier": 1.0,
+          "using_full_days_ratio_from_20000_hours": 0.9710035535571578,
+          "writes_tb": 0.013604130804
+        },
+        "5": {
+          "checkpoint_bytes": 1133677567.0,
+          "device": 1.0610928463707254,
+          "device_only_speedup_hours": {
+            "1": 1.288231578295518,
+            "1.5": 0.995296786307069,
+            "2": 0.8488293903128444,
+            "2.5": 0.7609489527163098,
+            "4": 0.6291282963215079
+          },
+          "hours": 1.288231578295518,
+          "main_without_save": 1.162487438183532,
+          "perfect_parallel_equivalents_3h": 1,
+          "seconds_per_day": 1.5458778939546216,
+          "source_population": 20000,
+          "speedup_for_10s": 0.15458778939546217,
+          "speedup_for_3h": 0.429410526098506,
+          "throughput_3h": 5555.555555555556,
+          "time_multiplier": 1.0,
+          "using_full_days_ratio_from_20000_hours": 1.2899120474829235,
+          "writes_tb": 0.6802065402
+        },
+        "500": {
+          "checkpoint_bytes": 1133677567.0,
+          "device": 1.0610928463707254,
+          "device_only_speedup_hours": {
+            "1": 0.9660689160643873,
+            "1.5": 0.6731341240759383,
+            "2": 0.5266667280817139,
+            "2.5": 0.4387862904851792,
+            "4": 0.3069656340903772
+          },
+          "hours": 0.9660689160643873,
+          "main_without_save": 1.162487438183532,
+          "perfect_parallel_equivalents_3h": 1,
+          "seconds_per_day": 1.1592826992772647,
+          "source_population": 20000,
+          "speedup_for_10s": 0.11592826992772647,
+          "speedup_for_3h": 0.32202297202146246,
+          "throughput_3h": 5555.555555555556,
+          "time_multiplier": 1.0,
+          "using_full_days_ratio_from_20000_hours": 0.9677493852517929,
+          "writes_tb": 0.006802065402
+        }
+      }
+    },
+    "50000": {
+      "dense": 7162905600,
+      "eligible_contact_days": 14747500000,
+      "host": 1162905600,
+      "lifted_25_hours": 2.310008403348426,
+      "max_contact_days": 15000000000,
+      "memory": {
+        "half": {
+          "13": {
+            "contacts": 160000000,
+            "dating": 146200000,
+            "index": 420000000,
+            "personal": 1120000000,
+            "pool": 4940000000,
+            "preflight_min_free": 8432393921,
+            "readout": 6881600,
+            "scratch": 310130592,
+            "total": 7155212192,
+            "work": 52000000
+          },
+          "4": {
+            "contacts": 160000000,
+            "dating": 146200000,
+            "index": 420000000,
+            "personal": 1120000000,
+            "pool": 1520000000,
+            "preflight_min_free": 4670393920,
+            "readout": 6881600,
+            "scratch": 310130592,
+            "total": 3735212192,
+            "work": 52000000
+          },
+          "5": {
+            "contacts": 160000000,
+            "dating": 146200000,
+            "index": 420000000,
+            "personal": 1120000000,
+            "pool": 1900000000,
+            "preflight_min_free": 5088393920,
+            "readout": 6881600,
+            "scratch": 310130592,
+            "total": 4115212192,
+            "work": 52000000
+          },
+          "6": {
+            "contacts": 160000000,
+            "dating": 146200000,
+            "index": 420000000,
+            "personal": 1120000000,
+            "pool": 2280000000,
+            "preflight_min_free": 5506393920,
+            "readout": 6881600,
+            "scratch": 310130592,
+            "total": 4495212192,
+            "work": 52000000
+          },
+          "7": {
+            "contacts": 160000000,
+            "dating": 146200000,
+            "index": 420000000,
+            "personal": 1120000000,
+            "pool": 2660000000,
+            "preflight_min_free": 5924393920,
+            "readout": 6881600,
+            "scratch": 310130592,
+            "total": 4875212192,
+            "work": 52000000
+          },
+          "8": {
+            "contacts": 160000000,
+            "dating": 146200000,
+            "index": 420000000,
+            "personal": 1120000000,
+            "pool": 3040000000,
+            "preflight_min_free": 6342393920,
+            "readout": 6881600,
+            "scratch": 310130592,
+            "total": 5255212192,
+            "work": 52000000
+          }
+        },
+        "normal": {
+          "13": {
+            "contacts": 160000000,
+            "dating": 127000000,
+            "index": 420000000,
+            "personal": 1120000000,
+            "pool": 5460000000,
+            "preflight_min_free": 8983273920,
+            "readout": 6881600,
+            "scratch": 310130592,
+            "total": 7656012192,
+            "work": 52000000
+          },
+          "4": {
+            "contacts": 160000000,
+            "dating": 127000000,
+            "index": 420000000,
+            "personal": 1120000000,
+            "pool": 1680000000,
+            "preflight_min_free": 4825273920,
+            "readout": 6881600,
+            "scratch": 310130592,
+            "total": 3876012192,
+            "work": 52000000
+          },
+          "5": {
+            "contacts": 160000000,
+            "dating": 127000000,
+            "index": 420000000,
+            "personal": 1120000000,
+            "pool": 2100000000,
+            "preflight_min_free": 5287273920,
+            "readout": 6881600,
+            "scratch": 310130592,
+            "total": 4296012192,
+            "work": 52000000
+          },
+          "6": {
+            "contacts": 160000000,
+            "dating": 127000000,
+            "index": 420000000,
+            "personal": 1120000000,
+            "pool": 2520000000,
+            "preflight_min_free": 5749273920,
+            "readout": 6881600,
+            "scratch": 310130592,
+            "total": 4716012192,
+            "work": 52000000
+          },
+          "7": {
+            "contacts": 160000000,
+            "dating": 127000000,
+            "index": 420000000,
+            "personal": 1120000000,
+            "pool": 2940000000,
+            "preflight_min_free": 6211273920,
+            "readout": 6881600,
+            "scratch": 310130592,
+            "total": 5136012192,
+            "work": 52000000
+          },
+          "8": {
+            "contacts": 160000000,
+            "dating": 127000000,
+            "index": 420000000,
+            "personal": 1120000000,
+            "pool": 3360000000,
+            "preflight_min_free": 6673273921,
+            "readout": 6881600,
+            "scratch": 310130592,
+            "total": 5556012192,
+            "work": 52000000
+          }
+        }
+      },
+      "network": {
+        "full_addresses": 5000000,
+        "inbound_callers_can_exceed_k": true,
+        "max_incoming": 49999,
+        "mean_incoming": 100,
+        "outgoing_named_at_most": 3000,
+        "outgoing_used_at_most": 2999,
+        "random_only_expected_distinct": 2917.366268154788,
+        "random_only_share": 0.05834849233294242,
+        "selected_share_limit": 0.06000120002400048,
+        "uniform_reciprocal_fraction": 0.002000040000800016,
+        "uniform_shared": 0.1999999999199968
+      },
+      "projected": {
+        "100": {
+          "checkpoint_bytes": 2806613406.0,
+          "device": 2.4349174254510384,
+          "device_only_speedup_hours": {
+            "1": 2.2484745970077937,
+            "1.5": 1.5760539671366227,
+            "2": 1.2398436522010372,
+            "2.5": 1.0381174632396861,
+            "4": 0.7355281797976593
+          },
+          "hours": 2.2484745970077937,
+          "main_without_save": 2.664822928182019,
+          "perfect_parallel_equivalents_3h": 1,
+          "seconds_per_day": 2.698169516409352,
+          "source_population": 50000,
+          "speedup_for_10s": 0.2698169516409352,
+          "speedup_for_3h": 0.7494915323359312,
+          "throughput_3h": 13888.888888888889,
+          "time_multiplier": 1.0,
+          "using_full_days_ratio_from_20000_hours": 2.2523268131037364,
+          "writes_tb": 0.08419840218
+        },
+        "25": {
+          "checkpoint_bytes": 2806613406.0,
+          "device": 2.4349174254510384,
+          "device_only_speedup_hours": {
+            "1": 2.368258659509069,
+            "1.5": 1.6958380296378985,
+            "2": 1.3596277147023133,
+            "2.5": 1.1579015257409617,
+            "4": 0.855312242298935
+          },
+          "hours": 2.368258659509069,
+          "main_without_save": 2.664822928182019,
+          "perfect_parallel_equivalents_3h": 1,
+          "seconds_per_day": 2.841910391410883,
+          "source_population": 50000,
+          "speedup_for_10s": 0.28419103914108834,
+          "speedup_for_3h": 0.7894195531696897,
+          "throughput_3h": 13888.888888888889,
+          "time_multiplier": 1.0,
+          "using_full_days_ratio_from_20000_hours": 2.3721108756050118,
+          "writes_tb": 0.33679360872
+        },
+        "250": {
+          "checkpoint_bytes": 2806613406.0,
+          "device": 2.4349174254510384,
+          "device_only_speedup_hours": {
+            "1": 2.2245177845075386,
+            "1.5": 1.5520971546363675,
+            "2": 1.215886839700782,
+            "2.5": 1.014160650739431,
+            "4": 0.7115713672974041
+          },
+          "hours": 2.2245177845075386,
+          "main_without_save": 2.664822928182019,
+          "perfect_parallel_equivalents_3h": 1,
+          "seconds_per_day": 2.669421341409046,
+          "source_population": 50000,
+          "speedup_for_10s": 0.2669421341409046,
+          "speedup_for_3h": 0.7415059281691795,
+          "throughput_3h": 13888.888888888889,
+          "time_multiplier": 1.0,
+          "using_full_days_ratio_from_20000_hours": 2.2283700006034812,
+          "writes_tb": 0.033679360872
+        },
+        "5": {
+          "checkpoint_bytes": 2806613406.0,
+          "device": 2.4349174254510384,
+          "device_only_speedup_hours": {
+            "1": 3.0071069928492076,
+            "1.5": 2.3346863629780366,
+            "2": 1.9984760480424515,
+            "2.5": 1.7967498590811,
+            "4": 1.4941605756390732
+          },
+          "hours": 3.0071069928492076,
+          "main_without_save": 2.664822928182019,
+          "perfect_parallel_equivalents_3h": 2,
+          "seconds_per_day": 3.608528391419049,
+          "source_population": 50000,
+          "speedup_for_10s": 0.3608528391419049,
+          "speedup_for_3h": 1.0023689976164025,
+          "throughput_3h": 13888.888888888889,
+          "time_multiplier": 1.0,
+          "using_full_days_ratio_from_20000_hours": 3.0109592089451502,
+          "writes_tb": 1.6839680436
+        },
+        "500": {
+          "checkpoint_bytes": 2806613406.0,
+          "device": 2.4349174254510384,
+          "device_only_speedup_hours": {
+            "1": 2.2165321803407867,
+            "1.5": 1.544111550469616,
+            "2": 1.2079012355340304,
+            "2.5": 1.0061750465726793,
+            "4": 0.7035857631306524
+          },
+          "hours": 2.2165321803407867,
+          "main_without_save": 2.664822928182019,
+          "perfect_parallel_equivalents_3h": 1,
+          "seconds_per_day": 2.659838616408944,
+          "source_population": 50000,
+          "speedup_for_10s": 0.2659838616408944,
+          "speedup_for_3h": 0.7388440601135956,
+          "throughput_3h": 13888.888888888889,
+          "time_multiplier": 1.0,
+          "using_full_days_ratio_from_20000_hours": 2.2203843964367294,
+          "writes_tb": 0.016839680436
+        }
+      }
+    }
+  },
+  "scope": "Translate device work and independent address choices to population scenarios.\n\nStrictly offline: do not feed a global result or a network rank into a turn.\nGB is decimal. Memory is an allocation model, not an available-VRAM reading.\nTime is a conditional projection, not a 3,000-day observation.\n",
+  "script": "9332766e15e8b8c02c834d491c763e21b5a1f4b5ebc5320413e73e6bbb5b172a"
+}
