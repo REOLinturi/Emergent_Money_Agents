@@ -103,6 +103,44 @@ jatkoa voi tutkia ilman --chain-valintaa. Silloin älä väitä mitanneesi puutt
 alkua. Älä yhdistä eri yrityksiä, päällekkäisiä jaksoja tai epäonnistuneita polkuja.
 Keskeneräisen tilannekuvan olemassaolo ei todista, että prosessi on juuri nyt elossa.
 
+### Avaa saapunut tulos paikallisesti
+
+Käytä tässä uutta lukijakopiota, ei käynnissä olevan simulaation hakemistoa.
+Python 3.11:n vakiokirjasto riittää. Jäljempänä oletetaan, että pyydetyn ajon
+kaikki valmistuneet osat kuuluvat samaan ketjuun ja yllä oleva tarkistus onnistui.
+Älä yhdistä kokeiluja samalla siemenellä pelkän siemenen perusteella.
+
+~~~powershell
+Set-Location ..\EM-lukija
+$id = 'tower-100k-01'
+$parts = @(Get-ChildItem -LiteralPath "$box\responses\$id" -File |
+  Where-Object { $_.Name -match '^\d{4}-\d{4}-(complete|paused)-[a-f0-9]{12}\.json$' } |
+  Sort-Object Name | ForEach-Object { $_.FullName })
+if ($parts.Count -eq 0) { throw 'Ei vielä valmistuneita jaksoja' }
+& $py -m scripts.gpu_money_report --reply @parts --out "tmp/$id.json" --html "tmp/$id.html"
+~~~
+
+Avaa lukijakopion tmp-kansiosta syntynyt HTML. Kannettavan koe löytyy
+vaihtamalla tunnukseksi laptop-10k-01. Raportti ei pyydä tietoja verkosta.
+Kun molemmat tulokset ovat saatavana, tornin raporttiin saa myös 10 000:n
+talouskäyrän. Käytä edelleen tornin $parts-listaa ja erikseen tarkistettua
+kannettavan vastausta. Vertailu rajataan samoihin päiviin, ei nopeuksiin:
+
+~~~powershell
+$ctrl = @(Get-ChildItem "$box\responses\laptop-10k-01\0001-3000-complete-*.json" -File)
+if ($ctrl.Count -ne 1) { throw 'Tarvitaan yksi täysi 10 000:n verrokki' }
+& $py -m scripts.gpu_money_report --reply @parts --control $ctrl[0].FullName --out tmp/vertailu.json --html tmp/vertailu.html
+~~~
+
+Se sisältää vain siirretyt tiedot ja 20 000 henkilön vanhat, kalenteriltaan
+vastaavat talousluvut. Jos saat vasta yhden jatko-osan, voit antaa pelkästään
+sen polun --reply-argumentiksi ja tarkastella sen omia päiviä. Eri kohdekoneiden,
+ohjelmaversioiden tai mittausmenetelmien osia ei niputeta yhdeksi mittaukseksi.
+Uusinta-ajoissa käytä uusia tulosnimiä. Älä vie generoituja HTML-tiedostoja
+postilaatikkoon. Se ei ole sivuston julkaisuhaara.
+
+### Uuden kokeen tilaaminen
+
 Uusi työ: lähetä uusi uniikki tunnus. Esimerkkipyyntö **ei käynnistä ajoa**:
 
 ~~~powershell

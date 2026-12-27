@@ -123,3 +123,56 @@ kauppakertoja ja hintoja ei yhdistetä yhdeksi indeksiksi.
   100 000:lla havaintokirjan tilantarve on noin 28,16 GB, ei mitattu
   suorituskykylupaus. Tarkista aina Check -Money. Älä siirrä suuren koneen
   asetuksia sellaisenaan kannettavalle.
+
+## Tulosten lukeminen
+
+Maksukirja ei ole agenttien käytettävissä. Päivän ja jakson lyhyet tiedot
+näkee progress.json-tiedostosta. Kun ajo on päättynyt, luo interaktiivinen
+HTML ja komponenttikooste luotetusta koodikopiosta. Tiedostot ovat paikallisia,
+ja vastaanotetulle aineistolle on [oma ohje](GPU_EXCHANGE.md).
+
+~~~powershell
+$py = '.\.venv\Scripts\python.exe'
+$dir = 'runs/gpu10_money_routes_2161'
+& $py -m scripts.gpu_money_report --run $dir --out tmp/talous.json --html tmp/talous.html
+& $py -m scripts.gpu_money_audit --run $dir --out tmp/tase.json
+~~~
+
+Raportti käyttää vain vakiokirjastoa. Jälkimmäinen täydentävä tarkistus vaatii
+NumPyn, paikallisen raakadatan ja tilatallenteet. Se lukee tiedostoja, ei lataa
+CPU- tai GPU-simulaattoria. Vapaaehtoinen --matched lisää alkuperäisessä
+tutkimustyöpuussa vertailun G67- ja G71-haaroihin. Se tarvitsee myös tiedostot
+population_states_20k.json, parallel_g67payments.json ja parallel_g71alllegs.json
+experiment_results-kansiosta. Näitä ei tarvita vastauksen vastaanottamiseen.
+
+Kansantalouden perusvertailussa numerot ovat samojen kierrosten keskiarvoja.
+Ensimmäiset sata kierrosta esitetään tarvittaessa erikseen. Lasku tarkoittaa
+täysien kymmenen kierroksen jaksojen mediaanielintasojen keskiarvon pudotusta
+vähintään 20 % juoksevasta huipusta, palautuminen vähintään 25 % nousua paikallisesta
+pohjasta. Palautuminen ei siis vaadi paluuta vanhaan huippuun. Jaksot eivät
+ole riippumattomia otoksia. Tarkistus vertailee lisäksi siirrettyjä jaksorajoja.
+
+**Mittausraja:** vanhan G60:n elintasoluvussa efektiivisen lisäkorin laskenta
+alkaa jo tason 1 yläpuolella. Kun tavoitetaso on alle 1,05, päiväkohtainen
+kulutuspäätös perustuu kuitenkin vain peruskoriin. Yhteismitallisuuden vuoksi
+raportin makrovertailu säilyttää vanhan määritelmän kummallekin väestölle.
+Uusi kulutuksen tuotejakauma käyttää kirjattua kulutusta eli päivän todellista
+tavoitetta vähennettynä täyttymättömillä tarpeilla. Kun suorassa ostossa
+puuttumaan jää alle 0,5 yksikköä, alkuperäinen ostosääntö kuittaa jäännöksen
+nollaksi (inventory.cu). Puskurivähennys on 1/3 yksikköä. Lisäksi mm.
+pilaantumisen raportointi käyttää osittain 32-bittisiä lukuja. Kirjattu
+kulutus ei siksi ole sama asia kuin mitattu tavaraerä. Paikallinen tarkistus
+laskee myös tuotekohtaisen taseen: tuotanto − vaihtohävikki − pilaantuminen
+− varastomuutos. Se ilmoittaa poikkeamat jokaisen peräkkäisen päivän
+tuoteryhmässä (ensimmäistä päivää edeltävää varastoa ei päätellä) sekä
+erikseen jakson alussa käytetyssä luokituksessa. Luokitusta ei muuteta
+jälkikäteen. Vanhassa otsikkoluvussa myös joustavat kysyntäpainot ovat
+päivän lopusta, toteutuneessa kulutuksessa päivän alusta. Siksi tarkistin
+laskee jokaisesta tilatallenteesta uudestaan sekä joustavan korin että
+niukimman tuotteen rajoittaman kiinteän korin. Vain ryhmäluvut tallennetaan.
+
+**Ennakoivuustarkistus** vertaa edellisen jakson maksukärkien ja viimeisen
+kierroksen vanhan kiertoindeksin viittä kärkituotetta seuraavan jakson toteumaan.
+Sama viiden tuotteen määrä ja sama seuraava jakso, ei jälkikäteistä valintaa.
+Alle viisi positiivista havaintoa sisältävät jaksot jätetään tästä laskusta pois.
+Ryhmitelty aineisto ei osoita kenenkään odotuksia tai syy-seuraussuhdetta.

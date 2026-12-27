@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Vaihdannan jäljet | Emergent Money</title>
+<style>
+:root{--ink:#132f32;--muted:#4e6262;--paper:#f5f2e9;--line:#c8d0c7;--green:#00695a;--gold:#ab4a20;--blue:#335d82;--card:#fffef9;--mono:'Cascadia Mono',Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.48 'Segoe UI Variable','Trebuchet MS',sans-serif;
+background:linear-gradient(140deg,#e1eee5 0,transparent 32rem),var(--paper)}
+main,footer{width:min(1260px,94%);margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--ink);gap:10px}
+header b, .kicker{font:600 .82rem/1.3 var(--mono);letter-spacing:.065em;text-transform:uppercase}
+h1,h2,h3{font-family:Georgia,serif;letter-spacing:-.03em;line-height:1.13;margin:0;font-weight:normal}
+h1{font-size:clamp(2.2rem,4.6vw,4.1rem);max-width:740px}
+h2{font-size:clamp(1.7rem,2.4vw,2.4rem)}
+h3{font-size:1.32rem}
+p{margin:.65em 0;max-width:74ch}
+a{color:inherit}
+#identity,footer,.sub,.unit,.key{font-family:var(--mono);font-size:.84rem}
+strong{font-weight:600}
+small,.sub,.muted,footer{color:var(--muted)}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;padding:35px 0 25px}
+.kicker{color:var(--green);display:block;margin-bottom:12px}
+.hero p{margin-bottom:0;font-size:1rem}
+label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:.95rem;min-width:0}
+[hidden]{display:none!important}
+#switch{flex-direction:row;align-items:center;font-weight:400}
+#withControl{accent-color:var(--blue)}
+select,button{font:inherit;color:var(--ink);border:1px solid #879e95;background:var(--card);border-radius:8px;cursor:pointer;padding:9px 12px;max-width:100%}
+button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+:focus-visible{outline:3px solid #4880b5;outline-offset:3px}
+#range{min-width:185px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);color:var(--card);border-radius:15px;overflow:hidden}
+.tile{padding:21px 23px;border-right:1px solid #577270}
+.tile strong{font:normal clamp(1.8rem,3.2vw,2.8rem)/1.2 Georgia,serif;display:block;margin:6px 0;color:#fffbeb}
+.tile span{display:block;color:#c5ded5;font-size:.9rem}
+.tile b{font-weight:600;font-size:.92rem}
+.card{margin-top:22px;border:1px solid var(--line);border-radius:15px;background:var(--card);padding:clamp(16px,2.2vw,30px)}
+.split{display:grid;grid-template-columns:1.5fr 1fr;gap:24px}
+.flex{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}
+.nav button{font-size:.93rem}
+.charts{margin-top:24px}
+.chart svg{width:100%;display:block;touch-action:pan-y}
+svg text{font:12px var(--mono);fill:var(--muted)}
+#tip,#mtip{font: .85rem/1.5 var(--mono);min-height:1.8em;padding-top:7px}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:.95rem;align-items:center}
+.legend span:before{display:inline-block;width:23px;border-bottom:3px solid var(--green);vertical-align:middle;content:"";margin-right:7px}
+.legend .ref:before{border-color:var(--gold);border-bottom-style:dashed}
+.legend .alt:before{border-color:var(--blue)}
+.description{color:var(--muted);max-width:75ch;font-size:.95rem;margin-bottom:0}
+.chart{margin-top:10px}
+.chart:focus-visible{border-radius:4px}
+#leader{border-left:1px solid var(--line);padding-left:24px}
+.bar{display:grid;grid-template-columns:42px minmax(30px,1fr) 68px;gap:12px;align-items:center;width:100%;border:0;background:transparent;padding:7px 4px;font: .9rem var(--mono);text-align:left}
+.bar div{background:#edf1ed;border-radius:4px;overflow:hidden;height:13px}
+.bar i{display:block;background:var(--green);height:100%}
+.bar.rare i{background:var(--gold)}
+.bar.selected{background:#e2eee7}
+.bar:hover{box-shadow:0 0 0 1px var(--green)}
+.bar b{text-align:right;font-weight:500}
+.rule{margin:20px 0;border:0;border-top:1px solid var(--line)}
+#info{margin-top:1.25rem}
+table{width:100%;border-collapse:collapse;font: .94rem var(--mono);font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:10px 6px;border-bottom:1px solid #dee4dd}
+th{font:600 .89rem/1.3 'Segoe UI',sans-serif;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left}
+.gridlines{overflow:auto}
+details{border-top:1px solid var(--line);padding:15px 0}
+details:last-of-type{padding-bottom:0}
+summary{font-size:1.05rem;cursor:pointer;font-weight:600}
+footer{padding:25px 0 34px}
+@media(max-width:900px){.hero{align-items:flex-start;flex-direction:column}.tiles{grid-template-columns:1fr 1fr}.tile{border-bottom:1px solid #577270}.split{grid-template-columns:1fr}#leader{border-left:0;border-top:1px solid var(--line);padding:19px 0 0}}
+@media(max-width:600px){main,footer{width:94%}header{flex-direction:column;align-items:flex-start;gap:4px}.hero{padding:23px 4px 18px}.tile{padding:13px}.tile strong{font-size:1.8rem}.tile b,.tile span{font-size:.83rem}.nav button{padding:7px 8px}#identity{font-size:.75rem}#range{min-width:0}table{font-size:.79rem}td,th{padding:9px 3px}.card{margin-top:13px}.legend{gap:9px;font-size:.85rem}.key{font-size:.75rem}.kicker{font-size:.74rem}}
+@media print{body{background:white}main{width:98%}.card{break-inside:avoid}.tiles{background:white;color:var(--ink);border:1px solid}.tile strong,.tile span{color:var(--ink)}.nav{display:none}header{break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Emergent Money &nbsp; / &nbsp; Tutkimusajo</b><div id="identity"></div></header>
+<section class="hero">
+<div><span class="kicker" id="eyebrow"></span><h1>Vaihdannan jäljet</h1>
+<p id="intro">Kuinka usein tavaralla maksettiin, kuinka monen kanssa ja kuinka suuri osa sen kierrosta vaati välittäjää?</p></div>
+<label>Valittu jakso<select id="range"></select></label>
+</section>
+<div class="tiles" id="tiles"></div>
+<section class="card" id="money">
+<div class="flex"><div><span class="kicker">01 &nbsp; Käyttötapa</span><h2>Millä maksettiin?</h2></div>
+<label>Korostettu ryhmä<select id="group">
+<option value="rare">Alkuperäiset g0–g24</option><option value="small">25 vähiten kulutettua</option>
+<option value="new">Uudet pienikulutuksiset</option><option value="last">g90–g99</option>
+<option value="chosen">Yksittäinen tuote</option></select></label></div>
+<div class="nav" id="measures"></div>
+<div class="split">
+<div><p id="method" class="description"></p>
+<div class="chart" id="moneychart" tabindex="0" role="group" aria-label="Osuudet ajan mukaan. Selaa nuolinäppäimillä."></div>
+<div class="legend"><span id="groupLegend"></span><span class="alt" id="productLegend"></span></div>
+<div id="mtip" aria-live="polite"></div><hr class="rule">
+<div class="flex"><h3 id="productTitle">Tuotteen eri roolit</h3><label>Tuote<select id="good"></select></label></div>
+<div class="gridlines" id="roles"></div><p class="description" id="roleText"></p>
+<h3>Toistuiko vai levisikö?</h3>
+<div class="gridlines" id="repeat"></div>
+<p class="description">Tässä nimittäjä on sarakkeen oma käyttäjäkunta. Keskellä on henkilö, joka sai ja sitten luovutti saman tuotteen peräkkäisissä varastokaupoissa kahta eri vastiketta vastaan. Henkilö lasketaan kerran kutakin tuotetta ja kierrosta kohti. Sama tavaraerä ei ole tunnistettavissa.</p>
+</div>
+<aside id="leader"><h3 id="rankTitle"></h3><p class="sub" id="rankDesc"></p>
+<div id="bars"></div>
+<p class="description">Palkin valinta vaihtaa tarkasteltavaa tuotetta. Ruskea = g0–g24. Pisin palkki vastaa suurinta osuutta, ei 100 prosenttia.</p>
+<hr class="rule"><h3>Välitys ja jakelu</h3><div id="flows"></div></aside>
+</div>
+</section>
+<section class="card" id="macro">
+<div class="flex"><div><span class="kicker">02 &nbsp; Kansantalous</span><h2>Miten elintaso kehittyi?</h2></div>
+<label>Vertailtava mittari<select id="measure"></select></label></div>
+<div class="chart" id="macrochart" tabindex="0" role="group" aria-label="Talousmittari ajan mukaan. Selaa nuolinäppäimillä."></div>
+<div class="legend"><span id="population"></span><span class="ref">20 000 / G60</span>
+<label id="switch" hidden><input type="checkbox" checked id="withControl"> <span class="alt">10 000 / maksukirja</span></label></div>
+<div id="tip" aria-live="polite"></div>
+<p class="description" id="unit"></p><hr class="rule"><div class="gridlines" id="macroTable"></div>
+<p class="description">Aikasarjat esitetään kymmenen kierroksen jaksoissa. Ne eivät ole riippumattomia otoksia. Ensimmäiset 100 kierrosta ovat verkon rakentumista. Samakaan satunnaissiemen ei lukitse rinnakkaisten kauppojen järjestystä. Molemmissa käytetään samaa vanhaa elintasomittaria: juuri perustason yläpuolella (1–1,05) se voi laskea mukaan tavoitteen lisän, vaikka käytössä oli peruskori. Pienen kulutuksen ryhmä käyttää sen sijaan toteutunutta kirjanpitoa.</p>
+</section>
+<section class="card">
+<span class="kicker">03 &nbsp; Tulkinta</span>
+<details open><summary>Milloin tuotteella on näyttöä maksukäytöstä?</summary>
+<p>Kun omalla vuorolla otetaan X heti kulutukseen ja annetaan Y:tä, tulkitsemme Y:n käytön maksamiseksi. Kyse on havaittavasta käyttötavasta, ei tavaran pysyvästä ominaisuudesta. Varastoon vaihdettaessa tämä suunta on epäselvempi. Siksi kummatkin tavaravirrat lasketaan myös täysin symmetrisesti.</p></details>
+<details><summary>Voiko sama suhde näkyä tuhansina maksuina?</summary>
+<p>Kyllä. Erilliset maksuyhteydet laskevat saman maksajan, vastaanottajan ja maksutuotteen vain kerran päivässä. Parimittari yhdistää lisäksi molemmat suunnat ja vaiheet. Kolmen tuotteen sarjoissa katsotaan vain vierekkäisiä hyväksyttyjä varastokauppoja. Tuotteen nimi voi täsmätä, vaikkei sama fyysinen erä kiertäisi.</p></details>
+<details><summary>Onko välityksen alaraja sama kuin rahan määrä?</summary>
+<p>Ei. Kymmenen päivän aikana kullekin toimijalle ja tuotteelle hyvitetään ensin alkuvarasto, oma tuotanto, saman henkilön tai vastikkeen palautukset ja kaikki itse varastoon valitut hankinnat. Jos omiin vaihtotarjouksiin silti tarvittiin lisää, vähintään tämä osa piti saada jonkun toisen kaupan vastikkeena. Tavallinen jakelureitti on päinvastainen rooli. Menetelmä jättää osan kummastakin tunnistamatta eikä paljasta hankintamotiivia.</p></details>
+<details><summary>Mitä uudet pienikulutuksiset tarkoittavat?</summary>
+<p>Jokaisen jakson alussa valitaan edellisen kierroksen toteutuneelta kulutukseltaan 25 pienintä tuotetta. Uusia ovat niistä g0–g24-ryhmän ulkopuoliset. Kyse ei ole uusista tuotteista. Ensimmäiseltä jaksolta tällaista tietoa ei ole, joten se jätetään muuttuvien ryhmien vertailun ulkopuolelle. Luokitusta ei näytetä agenteille.</p></details>
+</section>
+</main><footer id="source"></footer>
+<script>
+'use strict';
+const data=/*DATA*/;
+const $=id=>document.getElementById(id);
+const fmt=(x,n=1)=>x==null?'ei arvoa':x.toLocaleString('fi-FI',{maximumFractionDigits:n,minimumFractionDigits:n});
+const pct=(x,n=1)=>x==null?'ei arvoa':(x>0&&x<0.00001?'<0,001':fmt(x*100,x>0&&x<0.01?3:n))+' %';
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const ratio=(x,y)=>y?x/y:null;
+const index=Array.from({length:100},(_,i)=>i);
+const options=[
+['pay','Maksukerrat','Osuus vastikkeista, jotka aloittaja antoi saadakseen tavaraa suoraan kulutukseen. Kukin hyväksytty kauppa on yksi havainto.'],
+['pay_value','Maksujen arvo','Kuten maksukerrat, mutta painona maksajan bruttoveloitus kertaa hänen oma myyntirajansa ennen vuoroja. Ei käypä yhteinen rahahinta.'],
+['pay_edges','Maksuyhteydet','Yksi havainto maksajaa, vastaanottajaa ja tuotetta kohti samana päivänä. Toistuvat suoritukset eivät moninkertaista suhdetta.'],
+['pay_both','Laaja käyttö','Osuus maksaja-tuotepäivistä, joina samalla tuotteella maksettiin useille kumppaneille useista eri hyödykkeistä.'],
+['prior_value','Aiempi varasto','Tuotteen osuus kulutusmaksujen koko siitä arvosta, joka edellytti avaavaa varastoa, kun aiemmat tuloerät on hyvitetty. Ei näyttöä hankintatarkoituksesta.'],
+['consumed','Kulutus','Osuus kirjatun kulutuksen yksiköistä. Suorassa ostossa alle 0,5 yksikön vaje voidaan kuitata täytetyksi. Määräosuus ei ole arvo-osuus.'],
+['pair_good','Kaikki parit','Kaikki kaupat, molemmat puolet ja vaiheet. Sama henkilöpari ja tuote lasketaan vain kerran päivän aikana.'],
+['both','Tavaravirrat','Kaikki vaihdot. Kummankin osapuolen luovutus lasketaan kerran. Yksi kauppa antaa kaksi havaintoa.'],
+['direct','Ostokohteet','Osuus välittömästi kulutukseen hankituista tuotteista kauppakertoina. Tämä ei ole maksuosuus.'],
+['medium','Maksureitti','Osuus tiukasti tunnistetusta eri henkilöiden ja tuotteiden välisestä maksureitistä. Jakson alun yhteiset aikahinnat. Ei osuus kaikesta vaihdosta.'],
+['medium_private','Yksityisin hinnoin','Osuus samasta maksureitistä välittäjien omilla jakson alun myyntirajoilla. Erot yhteiseen hintaan kertovat arvostuksen merkityksestä.'],
+['medium_net','Kitkan jälkeen','Osuus tunnistetusta maksureitistä, kun ko. luovutusten siirtohävikki on vielä vähennetty. Jakson alun aikahinnat.'],
+['distribution','Jakelureitti','Osuus tunnistetusta jakelusta: itse varastoon ostettua tavaraa on täytynyt luovuttaa toisen aloittamaan kauppaan.'],
+['same_three','Sama kumppani','Kahdessa peräkkäisessä varastokaupassa on kolme eri tuotetta. Välituotetta annettiin heti takaisin samalle kumppanille.'],
+['other_three','Eri kumppani','Kahdessa peräkkäisessä varastokaupassa on kolme eri tuotetta. Välituotetta annettiin heti toiselle kumppanille. Ei erätunnistusta.']
+];
+const macros=[
+['median','Mediaanielintaso','Joustavan korin elintasokerroin, väestön mediaani.',false],
+['ls','Keskielintaso','Joustavan korin elintasokerroin, väestön keskiarvo.',false],
+['fixed','Kiinteä kori','Alkuperäisen korin kerroin suhteellisesti niukimman tuotteen mukaan, väestön mediaani.',false],
+['gini','Elintason Gini','Jakautuminen: 0 tarkoittaa täydellistä tasajakoa. Ei tulojen eikä varallisuuden Gini.',false],
+['missing','Odotuksista jäävät','Osuus henkilöistä, jotka jäivät oman tavoitetasonsa alle.',true],
+['output','Tuotanto / henkilö','Fyysisiä tuoteyksiköitä henkilöä ja kierrosta kohti. Eri tuotteiden summa ei ole rahamääräinen BKT.',false],
+['trades','Kaupat / henkilö','Toteutuneet vaihtosopimukset jaettuna väestöllä. Kukin sopimus lasketaan kerran.',false],
+['friction','Vaihtokitka','Päivittäinen aikahintainen vaihtohävikki suhteessa tuotantoon, päiväosuuksien keskiarvo.',true],
+['focus','Tuotannon keskittyminen','Henkilön suurimman tuotteen osuus hänen fyysisestä tuotannostaan keskimäärin. Ei työajan osuus.',true],
+['index','Vanha kiertoindeksi','Alkuperäisten g0–g24 osuus varastointia, kiertoa ja kitkaa yhdistävästä tunnusluvusta. Ei toteutuneiden maksujen osuus.',true]
+];
+const add=(id,v,title)=>$(id).add(new Option(title,v));
+let metric='pay',good=0;
+const dynamic=()=>['small','new'].includes($('group').value);
+function members(w){
+ switch($('group').value){
+ case 'small':return w.low;
+ case 'new':return w.low.filter(i=>i>=25);
+ case 'last':return index.slice(90);
+ case 'chosen':return [good];
+ default:return index.slice(0,25);
+ }
+}
+function totals(ws,key){
+ const a=Array(100).fill(0);let g=0;
+ for(const w of ws){
+  const v=w.products[key];
+  for(let i=0;i<100;i++)a[i]+=v[i];
+  for(const i of members(w))g+=v[i];
+ }
+ const total=sum(a);
+ return {a,group:ratio(g,total),selected:ratio(a[good],total),total,subtotal:g};
+}
+function table(headers,rows){
+ return '<table><thead><tr>'+headers.map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead><tbody>'+
+ rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function chart(id,labels,sets,format,tip,zero){
+ const target=$(id);$(tip).textContent='';
+ target.onpointermove=target.onkeydown=null;
+ if(labels.length<1){target.innerHTML='<p>Ei havaintoja tältä jaksolta.</p>';return;}
+ const vals=sets.flatMap(s=>s.values).filter(v=>v!=null);
+ if(!vals.length){target.innerHTML='<p>Ei havaintoja tältä jaksolta.</p>';return;}
+ const W=Math.max(269,target.clientWidth),H=W<470?216:250,L=W<400?68:85,B=32,R=15,T=19;
+ const max=Math.max(...vals),min=Math.min(...vals),span=Math.max(1.e-6,max-min);
+ const high=max+(span*.08||.02),low=zero?0:Math.max(0,min-.08*span);
+ const x=i=>L+(W-L-R)*(labels.length===1 ? .5:i/(labels.length-1)),y=v=>T+(H-T-B)*(high-v)/Math.max(high-low,1.e-12);
+ let html='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true">';
+ for(let i=0;i<=4;i++){
+  const v=low+(high-low)*i/4,pos=y(v);
+  html+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+pos+'" y2="'+pos+'" stroke="#d4ddd6"/><text x="'+(L-8)+'" y="'+(pos+4)+'" text-anchor="end">'+format(v)+'</text>';
+ }
+ const last=labels.length-1;
+ const steps=Math.min(last,W<470?3:6);
+ for(let i=0;i<=steps;i++){
+  const idx=steps?Math.round(last*i/steps):0;
+  html+='<text x="'+x(idx)+'" y="'+(H-6)+'" text-anchor="'+(idx===last&&steps?'end':'middle')+'">'+labels[idx]+'</text>';
+ }
+ for(const s of sets){
+  let d='',live=false;
+  s.values.forEach((v,i)=>{if(v==null){live=false;return;}
+   d+=(live?'L':'M')+x(i).toFixed(2)+' '+y(v).toFixed(2);live=true;
+   if(last<22)html+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="3" fill="'+s.color+'"/>';
+  });
+  html+='<path d="'+d+'" stroke="'+s.color+'" stroke-width="2.1" fill="none" stroke-linejoin="round" '+(s.dash?'stroke-dasharray="6 4"':'')+'/>';
+ }
+ target.innerHTML=html+'<line class="mark" y1="'+T+'" y2="'+(H-B)+'" stroke="#71827c" stroke-dasharray="2 3"/></svg>';
+ let cursor=last;
+ function show(i){
+  cursor=Math.min(last,Math.max(0,i));
+  const line=target.querySelector('.mark');
+  line.setAttribute('x1',x(cursor));line.setAttribute('x2',x(cursor));
+  $(tip).textContent='Jakson loppu '+labels[cursor]+'  |  '+sets.map(s=>s.name+': '+format(s.values[cursor])).join('  ·  ');
+ }
+ target.onpointermove=e=>show(Math.round(last*(e.clientX-target.getBoundingClientRect().left-L)/(W-L-R)));
+ target.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(cursor+(e.key==='ArrowRight'?1:-1));}};
+ show(last);
+}
+function range(){
+ const [first,end]=$('range').value.split(':').map(Number);
+ return [first,end];
+}
+function money(windows){
+ if(!data.windows.length){$('money').hidden=true;$('intro').textContent='Tässä ajossa ei käytetty maksujen havaintokirjaa. Näytetään vain mitatut talousluvut.';return;}
+ const ws=windows.filter(w=>!dynamic()||w.low!==null);
+ const view=totals(ws,metric),opt=options.find(k=>k[0]===metric);
+ for(const btn of $('measures').children)btn.setAttribute('aria-pressed',String(btn.dataset.key===metric));
+ $('method').textContent=opt[2]+(dynamic()?' Ryhmä lukitaan erikseen kunkin jakson alussa.':'');
+ $('groupLegend').textContent=$('group').selectedOptions[0].text+' · '+pct(view.group);
+ $('productLegend').textContent='g'+good+' · '+pct(view.selected);
+ $('productLegend').hidden=$('group').value==='chosen';
+ const each=ws.map(w=>totals([w],metric));
+ const sets=[{name:'Valinta',values:each.map(s=>s.group),color:'#00695a'}];
+ if(!$('productLegend').hidden)sets.push({name:'g'+good,values:each.map(s=>s.selected),color:'#335d82'});
+ chart('moneychart',ws.map(w=>w.through),sets,pct,'mtip',true);
+ $('productTitle').textContent='g'+good+' ja ryhmän osuudet';
+ $('roles').innerHTML=table(['Mittari','g'+good,'Ryhmä'],options.map(([k,label])=>{
+  const r=totals(ws,k);return [label,pct(r.selected),pct(r.group)];
+ }));
+ $('roleText').textContent='Nimittäjä on koko talouden vastaava virta. Laskenta kattaa '+ws.length+' jaksoa. Eri rivien prosenttiosuuksia ei lasketa yhteen.';
+ const detail=[
+  ['Maksuja / maksuyhteys','pay','pay_edges'],
+  ['Sama kumppani / keskus','same_three','same_centres'],
+  ['Eri kumppani / keskus','other_three','other_centres'],
+  ['Laajan käytön osuus','pay_both','pay_people',true],
+  ['Aiemman varaston osuus','prior_value','pay_value',true]
+ ];
+ $('repeat').innerHTML=table(['Toisto tai osuus','g'+good,'Ryhmä'],detail.map(([label,top,base,isPct])=>{
+  const a=totals(ws,top),b=totals(ws,base);
+  const part=(x,y)=>isPct?pct(ratio(x,y),2):fmt(ratio(x,y),2);
+  return [label,part(a.a[good],b.a[good]),part(a.subtotal,b.subtotal)];
+ }));
+ const order=index.slice().sort((i,j)=>view.a[j]-view.a[i]||i-j);
+ $('rankTitle').textContent='Kärki · '+opt[1];
+ $('rankDesc').textContent='Osuus koko taloudesta. Valitse nimike.';
+ $('bars').replaceChildren();
+ for(const i of order.slice(0,12)){
+  if(view.a[i]<=0)break;
+  const btn=document.createElement('button');
+  btn.className='bar'+(i<25?' rare':'')+(i===good?' selected':'');
+  btn.innerHTML='<span>g'+i+'</span><div><i style="width:'+100*view.a[i]/view.a[order[0]]+'%"></i></div><b>'+pct(view.a[i]/view.total)+'</b>';
+  btn.onclick=()=>{good=i;$('good').value=String(good);update();};
+  $('bars').append(btn);
+ }
+ if(!$('bars').children.length)$('bars').textContent='Ei tapahtumia.';
+ const flow=(k,d)=>pct(ratio(totals(ws,k).total,totals(ws,d).total),2);
+ $('flows').innerHTML=table(['Koko talous','Osuus'],[['Maksureitti',flow('medium','issued')],['Jakelureitti',flow('distribution','issued')],['Maksureitti, netto',flow('medium_net','issued')]])+
+ '<p class="description">Alarajat kaikista luovutuksista jaksojen alun aikahinnoin. Nettoluvusta on vähennetty myös reitin kitkaa.</p>';
+}
+function update(){
+ const [first,end]=range();
+ const valid=x=>x.start>=first&&x.through<=end;
+ const ws=data.windows.filter(valid), series=data.blocks.filter(valid),ref=new Map(data.reference.map(x=>[x.through,x]));
+ const pairs=series.map(w=>ref.get(w.through)).map((r,i)=>r&&r.start===series[i].start?r:null);
+ const control=data.control.length>0&&$('withControl').checked?data.control.filter(valid):[];
+ const avg=(s,key)=>s.length&&s.every(Boolean)?ratio(sum(s.map(d=>d[key]*(d.through-d.start+1))),sum(s.map(d=>d.through-d.start+1))):null;
+ const heading=fmt(data.n,0);
+ const sel=macros.find(r=>r[0]===$('measure').value);
+ const k=sel[0],format=(v)=>sel[3]?pct(v,2):fmt(v,k==='gini'?3:k==='output'?0:2);
+ const init=ws.length?totalsAll(ws,'pay'):null;
+ const tiles=[['Mediaanielintaso',fmt(avg(series,'median'),2),'Kierrosten keskiarvo'],['Elintason Gini',fmt(avg(series,'gini'),3),'Ei tulonjako']];
+ if(init){
+  tiles.push(['g0–g24 · maksukerrat',pct(init.rare,2),'Kulutusostot'],['g0–g24 · maksureitti',pct(totalsAll(ws,'medium').rare,2),'Osuus tunnistetusta arvosta']);
+ }else{
+  tiles.push(['Kaupat / henkilö',fmt(avg(series,'trades'),1),'Kierrosta kohti'],['Vanha kiertoindeksi',pct(avg(series,'index')),'g0–g24 · ei maksuosuus']);
+ }
+ $('tiles').innerHTML=tiles.map(t=>'<div class="tile"><b>'+t[0]+'</b><strong>'+t[1]+'</strong><span>'+t[2]+'</span></div>').join('');
+ $('population').textContent=heading+' / vertailuajo';
+ $('unit').textContent=sel[2]+' Pisteen päivä on jakson viimeinen kierros. Mukana vain kokonaan valinnan sisään jäävät jaksot (enintään 10 kierrosta).'+(data.seed===2161?'':' Verrokin siemen on 2161, eri kuin tässä ajossa.');
+ const sets=[
+  {name:heading, color:'#00695a',values:series.map(r=>r[k])},
+  {name:'20 000', color:'#ab4a20',values:pairs.map(r=>r?r[k]:null),dash:true}
+ ];
+ const headers=['Jakson keskiarvo',heading,'20 000 / G60'];
+ if(control.length){
+  sets.push({name:'10 000',color:'#335d82',values:control.map(r=>r[k])});
+  headers.push('10 000 / maksukirja');
+ }
+ chart('macrochart',series.map(r=>r.through),sets,format,'tip',false);
+ $('macroTable').innerHTML=table(headers,macros.map(([m,label,unit,isPct])=>{
+  const format=n=>isPct?pct(n,2):fmt(n,m==='gini'?3:m==='output'?0:2);
+  const row=[label,format(avg(series,m)),format(avg(pairs,m))];
+  if(control.length)row.push(format(avg(control,m)));
+  return row;
+ }));
+ money(ws);
+}
+function totalsAll(ws,key){
+ const all=sum(ws.map(w=>sum(w.products[key]))),rare=sum(ws.map(w=>sum(w.products[key].slice(0,25))));
+ return {rare:ratio(rare,all)};
+}
+$('identity').textContent='G60 / GPU    •    siemen '+data.seed+'    •    '+data.start+'–'+data.end;
+$('eyebrow').textContent=fmt(data.n,0)+' henkilöä   /   100 tuotetta   /   100 tuttavapaikkaa';
+$('source').textContent='Paikallinen raportti    •    '+data.status+'    •    aineisto '+data.code+'    •    Ei verkkoyhteyksiä tai vaikutusta päätöksiin.';
+$('switch').hidden=!data.control.length;
+$('withControl').onchange=update;
+if(data.start<=100&&data.end>=110&&data.start%10===1)add('range','101:'+data.end,'Täysi verkko · 101–'+data.end);
+add('range',data.start+':'+data.end,'Koko aineisto · '+data.start+'–'+data.end);
+for(let start=1;start<=data.end;start+=500){
+ const a=Math.max(data.start,start),z=Math.min(data.end,start+499);
+ if(z-a>=9)add('range',a+':'+z,a+'–'+z);
+}
+for(const i of index)add('good',String(i),'g'+i);
+for(const [key,title,txt] of options){
+ const btn=document.createElement('button');btn.textContent=title;btn.dataset.key=key;btn.title=txt;
+ btn.onclick=()=>{metric=key;update();};$('measures').append(btn);
+}
+for(const [key,label] of macros)add('measure',key,label);
+for(const item of ['group','good','range','measure'])$(item).onchange=()=>{good=Number($('good').value);update();};
+let scheduled=0;
+window.onresize=()=>{cancelAnimationFrame(scheduled);scheduled=requestAnimationFrame(update);};
+update();
+</script>
+</body>
+</html>
