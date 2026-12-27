@@ -1,0 +1,84 @@
+# Vuodenvaihteen G60-vertailu | 27.12.2026
+
+[Tornin ohje ja postin kuittaukset](GPU_RELAY.md) |
+[Havaintojen määritelmät](GPU_MONEY.md) |
+[Ensimmäisen verrokin tulokset](GPU_MONEY_10K_RESULTS.md)
+
+## Kysymys ennen lisäajojen valmistumista
+
+Muuttuuko maksuna vastaanotetun ja eri suuntaan uudelleen luovutetun
+tavaran tunnistettu osuus, kun väestöä kasvatetaan mutta kukin voi yhä
+pitää enintään sataa aktiivista tuttavaa? Eroa ei oleteta positiiviseksi.
+Sekä kymmenentuhannen ensimmäinen tulos että aiemmat lyhyet otokset
+tunnettiin ennen tätä ohjelmaa. Tämä on ennalta kirjattu jatkovertailu,
+ei riippumaton ensimmäisen hypoteesin keksimistesti tai julkinen ennakkorekisteröinti.
+
+- Pidä simulaattori 37d3d617c8d542916051b7f9b189f216d7bc0022, G60 Both,
+  100 tuotetta, 100 aktiivista suunnattua tuttavapaikkaa, 8 sivua, leveys
+  512, -Money, tallennusväli 500 ja 3 000 kierrosta alusta. Ei
+  päätösheuristiikan, läpinäkyvyyden, varaston, kaupparajojen tai ytimen
+  muutoksia. Kaverisuhteen ei tarvitse olla vastavuoroinen.
+- Kannettava mittaa 10k ja 20k sekä torni 20k, 50k ja 100k siemenillä
+  2161–2165. Ensimmäisellä siemenellä myös torni 10k. Varaus ei ole
+  lupaus, että kaikki työt valmistuvat. Turvarajojen takia työt voivat
+  keskeytyä. Tavoitteena on 26 täyttä sarjaa, **ei** 26 riippumatonta
+  saman asetuksen toistoa. Aiempi saman ehdon täysi tornimittaus korvaa
+  samannimisen uuden kokeen, ei tule sen lisäksi. Alkuperäinen ilman
+  havainnoijaa on erillinen talousvertailu eikä maksuhavainto.
+- Vain loppuun ajettu, ehjä, yhteensopiva 1–3 000 sarja päävertailuun.
+  Vaiheen 1–100 aikana tuttavat vasta karttuvat. Käytä 101–3 000
+  (290 täyttä kymmenen kierroksen jaksoa). Jos sama mittaus jakautuu
+  osiin, vaadi yhtenäinen havaintohistoria, täsmäävät laite-, ohjelma-
+  ja tilatiivisteet. Älä liitä tuloksia vain siemenen perusteella.
+  Raportoi erikseen keskeneräiset, keskeytyneet ja puuttuvat tulokset.
+  Ensimmäisen 10k:n ennen ohjelmaa keskeytynyt pilotti on kuvattu
+  alkuperäisessä raportissa.
+- Päävertailu on **torni 100k miinus torni 20k** samalla siemenellä.
+  Toissijaisesti torni 50k miinus 20k, torni 100k miinus 50k sekä
+  kannettava 20k miinus 10k. Tarkistuspareissa vertaa tornia kannettavaan
+  samalla väestöllä, samoilla päivillä ja samalla siemenellä. Vain yhden
+  laitteen väestöeroa ei voi suoraan päätellä eri laitteiden eri kokoisista
+  ajoista. Lisäkokeena 2161:llä molempien 10k → 20k -muutosten erotus.
+  Sama siemen ei lukitse GPU:n ajoitusjärjestystä, eikä eri väestöillä
+  ole samoja agenttihistorioita.
+- Yksi pari antaa yhden erotuksen. Esitä kaikki siemenkohtaiset erot,
+  niiden mediaani, vaihteluväli sekä positiivisten ja negatiivisten
+  lukumäärät. Ei merkitsevyysväitteitä 2 900 kierroksen tai miljoonien
+  kauppojen käsittelemisestä riippumattomina havaintoina. Älä päättele
+  syytä tai tehoa pelkästä samanmerkkisyydestä. Epäonnistuminen voi
+  valikoida tulosta, joten näytä onnistuneet parit suhteessa suunniteltuihin.
+
+## Mittarit ja tulkinnan rajat
+
+1. **Ensisijainen:** maksureitin alaraja / kaikkien luovutusten aika-arvo.
+   Summat yli tuotteiden ja päivien, ei prosenttien keskiarvo. Laskenta käyttää
+   kunkin jakson avauksen aikahintoja. Varastosta, omasta tuotannosta ja
+   vaihtoehtoisista lähteistä selitettävissä oleva kierto sekä mahdolliset
+   paluut hyvitetään ensin. Ei oletusta, että jokaisessa vaihtokaupassa olisi
+   maksaja. Pitkään säästössä ollutta välinettä voi jäädä tunnistamatta.
+2. **Tuoterooli:** g0–g24 sekä alkuperäisen ryhmän ulkopuolelta edellisen
+   päivän toteutuneen kulutuksen alimpaan neljännekseen tulleet tuotteet
+   erikseen. Näytä sekä osuus tunnistetusta maksureitistä että kontribuutio
+   kaikista luovutuksista. Seuraa myös osuuksia maksukerroista, maksun
+   yksityisestä arvosta, oman ryhmän luovutuksista ja jakelusta. Ryhmän
+   vaihtuminen voi seurata talouden muutosta. Se ei ole etukäteisominaisuus.
+   Tarkista nettokattavuus (siirtokitka lisäksi vähennetty), vastakkainen
+   jakeluketjun alaraja ja yksityisin hinnoin laskettu maksureitti.
+3. **Vakaus:** varhaisen kypsän vaiheen 101–500 ja myöhäisen 2 501–3 000
+   erot, eniten käytettyjen tuotteiden osuudet, keskittyminen ja vaihtuvuus.
+   Tarkastele elintasoa keskiarvolla, mediaanilla ja kiinteällä korilla.
+   Elintaso- ja varastoarvojen Ginit eivät ole rahatulon Ginejä.
+   Tuotannon pääerikoistuminen on määristä, ei työajasta. TCE ja
+   pilaantuminen ovat eri tappioita. Suhdannelasku on mediaanielintason
+   10 kierroksen keskiarvon pudotus vähintään 20 % paikallishuipusta
+   ja palautuminen vähintään 25 % pohjasta; tarkista herkkyys 5, 10 ja 20
+   kierroksen ikkunoille ja eri alkukohdille. Lukumäärä ei todista periodisuutta.
+4. **Suorituskyky:** kirjaa erikseen päiväkello ilman tallennuskuluja sekä
+   tallennukset sisältävät päivät. Älä tulkitse niitä koneen kokonaiskäyttöajaksi.
+   Älä sekoita aiempaa mittaroimatonta torniajoa samaan nopeusvertailuun.
+5. Jos aineisto poikkeaa ehdoista, merkitse vertailukelvottomaksi. Uutta
+   siementä tai lyhennettyä ikkunaa ei saa valita tuloksen näkemisen jälkeen
+   alkuperäisen korvaajaksi. Mahdolliset poikkeamat kirjataan erillisinä.
+
+Kaikki luvut ovat simulaation sisäisiä. Mittaus ei muuta agentin tietoja
+eikä ratkaise, mikä kauppiaan tarkoitus oli.
