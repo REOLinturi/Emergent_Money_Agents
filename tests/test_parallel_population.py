@@ -657,3 +657,71 @@ def test_private_choice_journal_matches_dense_including_revisits(tmp_path):
     for check,event in zip(expected,panel["clocks"]):
         assert all(check[k]==v for k,v in event["contacts"].items())
     assert sparse.retention.finish()==dense.retention.finish()
+
+
+def test_receipt_diversity_is_invariant_to_who_initiated():
+    from scripts.parallel_lab.directed_receipts import receipt_groups, weighted
+    from scripts.trace_inventory_circulation import TRADE
+
+    r=np.zeros(4,dtype=TRADE)
+    r["actor"]=[0,1,1,0]
+    r["peer"]=[1,0,0,2]
+    r["x"]=[3,70,3,3]
+    r["y"]=[70,3,70,70]
+    original=receipt_groups(r,3)
+    assert original["distinct_bundles"]==3
+    assert original["reverse_present"]==3
+    assert original["pairs"][3]==2 and original["bundles"][3]==3
+    assert original["legs"][3]==4
+    other=r.copy()
+    for x,y in (("actor","peer"),("x","y")):
+        other[x],other[y]=r[y],r[x]
+    assert receipt_groups(other,3)==original
+    pool=weighted([original,original])
+    assert pool["pairs"]["total"]==8 and pool["pairs"]["rare_fraction"]==.5
+    assert pool["rare"]["with_exact_reverse"]==.75
+    other["peer"][1]=other["actor"][1]
+    with pytest.raises(ValueError):
+        receipt_groups(other,3)
+
+
+def test_lots_are_not_new_partners_or_implied_reversals():
+    from scripts.parallel_lab.directed_receipts import chain, receipt_groups
+    from scripts.trace_inventory_circulation import TRADE
+
+    r=np.zeros(23,dtype=TRADE)
+    r["inventory"]=True
+    r["peer"][::2],r["peer"][1::2]=1,2
+    r["x"][::2],r["x"][1::2]=0,77
+    r["y"][::2],r["y"][1::2]=7,0
+    r["x_net"]=2.
+    r["y_gross"]=1.
+    counts=receipt_groups(r,3)
+    assert counts["frequent"]==23 and counts["distinct_bundles"]==2
+    assert counts["reverse_present"]==0 and counts["pairs"][0]==2
+    a=chain(r,3)
+    assert a["count"]==12 and a["alternating"]==11 and a["reverses"]==0
+    assert a["spends_received"]==11 and a["acquired"]==24. and a["passed_on"]==11.
+    assert a["replenishes_given"]==0
+    r["inventory"]=False
+    assert chain(r,3) is None
+
+
+def test_first_changed_actor_requires_a_shared_counter():
+    from scripts.parallel_lab.directed_receipts import compare_first
+
+    g=np.array([0,0,1,1])
+    links=np.array([2,2,1,0])
+    x=np.zeros((2,13))
+    x[:,0]=[0,1]
+    x[:,2]=2
+    y=x[::-1].copy()
+    a=g,links,x,dict(opening="same")
+    assert compare_first(a,(g,links,y,a[-1]))=={"changed_owners":0}
+    y[0,6]=7
+    changed=compare_first(a,(g,links,y,a[-1]))
+    assert changed["first_group"]==0 and changed["owners_in_group"]==2
+    assert changed["first"]["first_actor"]==0 and changed["second"]["first_actor"]==1
+    links[0]=3
+    with pytest.raises(ValueError,match="outside shared"):
+        compare_first(a,(g,links,y,a[-1]))
