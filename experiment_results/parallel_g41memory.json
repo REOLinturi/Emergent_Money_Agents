@@ -1,0 +1,1055 @@
+{
+  "priority": 64,
+  "rows": [
+    {
+      "checkpoint_bytes": 1432605762,
+      "checks": {
+        "friend_purchased": {
+          "changed_fraction": 0.14566333,
+          "default_bits": 0,
+          "default_value": 0.0,
+          "nonzero_bits": 0.14566333,
+          "pages": 31250,
+          "peak_edits_per_page": 1295,
+          "raw": 400000000,
+          "stored": 71015344,
+          "used": 71015344,
+          "values": 14566333,
+          "verified_sha256": "d75d24015a09631204517519bbf686b656fe3161f2d771880cc9151d298e4e42"
+        },
+        "friend_sold": {
+          "changed_fraction": 0.14565611,
+          "default_bits": 0,
+          "default_value": 0.0,
+          "nonzero_bits": 0.14565611,
+          "pages": 31250,
+          "peak_edits_per_page": 2823,
+          "raw": 400000000,
+          "stored": 71012456,
+          "used": 71012456,
+          "values": 14565611,
+          "verified_sha256": "5bf376f3c685bce8bc20f77a2d4c4f8edf309fee14c43afec1803cb75f33a99b"
+        },
+        "transparency": {
+          "changed_fraction": 0.84087124,
+          "default_bits": 1060320051,
+          "default_value": 0.699999988079071,
+          "nonzero_bits": 1.0,
+          "pages": 31250,
+          "peak_edits_per_page": 3200,
+          "raw": 400000000,
+          "stored": 349098508,
+          "used": 349098508,
+          "values": 84087124,
+          "verified_sha256": "60cf0ff4dad138111928c84eb06861144d5288de581d87cfff4132beb2b577b6"
+        }
+      },
+      "graph": {
+        "avg_overlap": 0.6549709570957095,
+        "contact_hhi": 0.0001007326169894405,
+        "directed_arcs": 811293,
+        "max_incoming": 118,
+        "mutual_pairs": 314258,
+        "no_incoming": 0,
+        "one_way": 182777,
+        "out_slots": 100,
+        "overlap_vs_uniform": 0.9950996867557587,
+        "p50_p95_p99_incoming": [
+          80.0,
+          94.0,
+          102.0
+        ],
+        "population": 10000,
+        "top_one_pct_share": 0.013082819647155837,
+        "uniform_overlap": 0.6581963252657201
+      },
+      "market": 5600,
+      "other_per_owner": 23258,
+      "path": "runs\\price_target_fast\\state_50",
+      "per_owner": 143258,
+      "scales": [
+        {
+          "by_table": {
+            "friend_purchased": 71015344,
+            "friend_sold": 71012456,
+            "transparency": 349098508
+          },
+          "compressed": 723711908,
+          "dense": 1432585600,
+          "dense_written_600": 859551360000,
+          "other": 232585600,
+          "population": 10000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 142030676,
+            "friend_sold": 142024900,
+            "transparency": 698197004
+          },
+          "compressed": 1447418180,
+          "dense": 2865165600,
+          "dense_written_600": 1719099360000,
+          "other": 465165600,
+          "population": 20000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 355076672,
+            "friend_sold": 355062232,
+            "transparency": 1745492492
+          },
+          "compressed": 3618536996,
+          "dense": 7162905600,
+          "dense_written_600": 4297743360000,
+          "other": 1162905600,
+          "population": 50000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 710153332,
+            "friend_sold": 710124452,
+            "transparency": 3490984972
+          },
+          "compressed": 7237068356,
+          "dense": 14325805600,
+          "dense_written_600": 8595483360000,
+          "other": 2325805600,
+          "population": 100000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 7101533212,
+            "friend_sold": 7101244412,
+            "transparency": 34909849612
+          },
+          "compressed": 72370632836,
+          "dense": 143258005600,
+          "dense_written_600": 85954803360000,
+          "other": 23258005600,
+          "population": 1000000
+        }
+      ],
+      "source": "86eb16c03211eaa44f06b529b4b5492fce363a358b5cc25661b8764dc9d5cf0e",
+      "tables": 71
+    },
+    {
+      "checkpoint_bytes": 1432605762,
+      "checks": {
+        "friend_purchased": {
+          "changed_fraction": 0.17003281,
+          "default_bits": 0,
+          "default_value": 0.0,
+          "nonzero_bits": 0.17003281,
+          "pages": 31250,
+          "peak_edits_per_page": 1118,
+          "raw": 400000000,
+          "stored": 80763136,
+          "used": 80763136,
+          "values": 17003281,
+          "verified_sha256": "b690744e95077daccd5f4ab7a8b171c4def9ae927849d26daeb247ae7ca5f14f"
+        },
+        "friend_sold": {
+          "changed_fraction": 0.16915509,
+          "default_bits": 0,
+          "default_value": 0.0,
+          "nonzero_bits": 0.16915509,
+          "pages": 31250,
+          "peak_edits_per_page": 2809,
+          "raw": 400000000,
+          "stored": 80412048,
+          "used": 80412048,
+          "values": 16915509,
+          "verified_sha256": "99234b29baa08c683479bcd2b269a26b21e7627ef5ca47069ebb50d162e80ba3"
+        },
+        "transparency": {
+          "changed_fraction": 0.988546,
+          "default_bits": 1060320051,
+          "default_value": 0.699999988079071,
+          "nonzero_bits": 1.0,
+          "pages": 31250,
+          "peak_edits_per_page": 3200,
+          "raw": 400000000,
+          "stored": 408168412,
+          "used": 400000000,
+          "values": 98854600,
+          "verified_sha256": "fd582704dff71ee32423b346ea125fddde02e9500deaf75dbe9be5dea398d817"
+        }
+      },
+      "graph": {
+        "avg_overlap": 1.008485588558856,
+        "contact_hhi": 0.000101838474,
+        "directed_arcs": 1000000,
+        "max_incoming": 210,
+        "mutual_pairs": 462511,
+        "no_incoming": 0,
+        "one_way": 74978,
+        "out_slots": 100,
+        "overlap_vs_uniform": 1.0084855986457293,
+        "p50_p95_p99_incoming": [
+          101.0,
+          122.0,
+          139.0
+        ],
+        "population": 10000,
+        "top_one_pct_share": 0.014967,
+        "uniform_overlap": 0.9999999899979997
+      },
+      "market": 5600,
+      "other_per_owner": 23258,
+      "path": "runs\\price_target_fast\\state_250",
+      "per_owner": 143258,
+      "scales": [
+        {
+          "by_table": {
+            "friend_purchased": 80763136,
+            "friend_sold": 80412048,
+            "transparency": 400000000
+          },
+          "compressed": 793760784,
+          "dense": 1432585600,
+          "dense_written_600": 859551360000,
+          "other": 232585600,
+          "population": 10000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 161526260,
+            "friend_sold": 160824084,
+            "transparency": 800000000
+          },
+          "compressed": 1587515944,
+          "dense": 2865165600,
+          "dense_written_600": 1719099360000,
+          "other": 465165600,
+          "population": 20000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 403815632,
+            "friend_sold": 402060192,
+            "transparency": 2000000000
+          },
+          "compressed": 3968781424,
+          "dense": 7162905600,
+          "dense_written_600": 4297743360000,
+          "other": 1162905600,
+          "population": 50000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 807631252,
+            "friend_sold": 804120372,
+            "transparency": 4000000000
+          },
+          "compressed": 7937557224,
+          "dense": 14325805600,
+          "dense_written_600": 8595483360000,
+          "other": 2325805600,
+          "population": 100000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 8076312412,
+            "friend_sold": 8041203612,
+            "transparency": 40000000000
+          },
+          "compressed": 79375521624,
+          "dense": 143258005600,
+          "dense_written_600": 85954803360000,
+          "other": 23258005600,
+          "population": 1000000
+        }
+      ],
+      "source": "67a53b2606196327af6f42639b6cf52a0af2bfcb1edf9d4f6a32fd221c093c13",
+      "tables": 71
+    },
+    {
+      "checkpoint_bytes": 1432605762,
+      "checks": {
+        "friend_purchased": {
+          "changed_fraction": 0.16003196,
+          "default_bits": 0,
+          "default_value": 0.0,
+          "nonzero_bits": 0.16003196,
+          "pages": 31250,
+          "peak_edits_per_page": 1047,
+          "raw": 400000000,
+          "stored": 76762796,
+          "used": 76762796,
+          "values": 16003196,
+          "verified_sha256": "f91e12f9ad136997c9629e252c2fdeaeea420dbe6a96dffa9c261652d633e65e"
+        },
+        "friend_sold": {
+          "changed_fraction": 0.16235049,
+          "default_bits": 0,
+          "default_value": 0.0,
+          "nonzero_bits": 0.16235049,
+          "pages": 31250,
+          "peak_edits_per_page": 2951,
+          "raw": 400000000,
+          "stored": 77690208,
+          "used": 77690208,
+          "values": 16235049,
+          "verified_sha256": "f0d956e490db13b1b1a64ea29ce35f3bff25827e459ed3f95c6e05466e5ee21c"
+        },
+        "transparency": {
+          "changed_fraction": 0.988244,
+          "default_bits": 1060320051,
+          "default_value": 0.699999988079071,
+          "nonzero_bits": 1.0,
+          "pages": 31250,
+          "peak_edits_per_page": 3200,
+          "raw": 400000000,
+          "stored": 408047612,
+          "used": 400000000,
+          "values": 98824400,
+          "verified_sha256": "0b2bd1b352b005402f534b41f61d08888ad82c6836937e33217919104d313572"
+        }
+      },
+      "graph": {
+        "avg_overlap": 1.0149456145614562,
+        "contact_hhi": 0.000102484412,
+        "directed_arcs": 1000000,
+        "max_incoming": 218,
+        "mutual_pairs": 459214,
+        "no_incoming": 0,
+        "one_way": 81572,
+        "out_slots": 100,
+        "overlap_vs_uniform": 1.0149456247129427,
+        "p50_p95_p99_incoming": [
+          100.0,
+          125.04999999999927,
+          152.01000000000022
+        ],
+        "population": 10000,
+        "top_one_pct_share": 0.017108,
+        "uniform_overlap": 0.9999999899979997
+      },
+      "market": 5600,
+      "other_per_owner": 23258,
+      "path": "runs\\price_target_fast\\state_450",
+      "per_owner": 143258,
+      "scales": [
+        {
+          "by_table": {
+            "friend_purchased": 76762796,
+            "friend_sold": 77690208,
+            "transparency": 400000000
+          },
+          "compressed": 787038604,
+          "dense": 1432585600,
+          "dense_written_600": 859551360000,
+          "other": 232585600,
+          "population": 10000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 153525580,
+            "friend_sold": 155380404,
+            "transparency": 800000000
+          },
+          "compressed": 1574071584,
+          "dense": 2865165600,
+          "dense_written_600": 1719099360000,
+          "other": 465165600,
+          "population": 20000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 383813932,
+            "friend_sold": 388450992,
+            "transparency": 2000000000
+          },
+          "compressed": 3935170524,
+          "dense": 7162905600,
+          "dense_written_600": 4297743360000,
+          "other": 1162905600,
+          "population": 50000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 767627852,
+            "friend_sold": 776901972,
+            "transparency": 4000000000
+          },
+          "compressed": 7870335424,
+          "dense": 14325805600,
+          "dense_written_600": 8595483360000,
+          "other": 2325805600,
+          "population": 100000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 7676278412,
+            "friend_sold": 7769019612,
+            "transparency": 40000000000
+          },
+          "compressed": 78703303624,
+          "dense": 143258005600,
+          "dense_written_600": 85954803360000,
+          "other": 23258005600,
+          "population": 1000000
+        }
+      ],
+      "source": "490fa7ba70265e0f36518a348fe6ff4b2ccfc1042d83da4a9a7e71632a35df5e",
+      "tables": 71
+    },
+    {
+      "checkpoint_bytes": 1432605762,
+      "checks": {
+        "friend_purchased": {
+          "changed_fraction": 0.15442503,
+          "default_bits": 0,
+          "default_value": 0.0,
+          "nonzero_bits": 0.15442503,
+          "pages": 31250,
+          "peak_edits_per_page": 1110,
+          "raw": 400000000,
+          "stored": 74520024,
+          "used": 74520024,
+          "values": 15442503,
+          "verified_sha256": "33c536cb69fc30c11a786b4e3cb3eb580560ae53902a744c6914f7c93441bc41"
+        },
+        "friend_sold": {
+          "changed_fraction": 0.15800568,
+          "default_bits": 0,
+          "default_value": 0.0,
+          "nonzero_bits": 0.15800568,
+          "pages": 31250,
+          "peak_edits_per_page": 2691,
+          "raw": 400000000,
+          "stored": 75952284,
+          "used": 75952284,
+          "values": 15800568,
+          "verified_sha256": "66be6b051c22f64d7aaf5ebe0c45bb812d0661d27fc2852727247374811be1e6"
+        },
+        "transparency": {
+          "changed_fraction": 0.987748,
+          "default_bits": 1060320051,
+          "default_value": 0.699999988079071,
+          "nonzero_bits": 1.0,
+          "pages": 31250,
+          "peak_edits_per_page": 3200,
+          "raw": 400000000,
+          "stored": 407849212,
+          "used": 400000000,
+          "values": 98774800,
+          "verified_sha256": "dc2e045976fade2c1f31e0037358506e1781530188bb46e2643f3d49deb2789e"
+        }
+      },
+      "graph": {
+        "avg_overlap": 1.0203662166216623,
+        "contact_hhi": 0.000103026418,
+        "directed_arcs": 1000000,
+        "max_incoming": 334,
+        "mutual_pairs": 455312,
+        "no_incoming": 0,
+        "one_way": 89376,
+        "out_slots": 100,
+        "overlap_vs_uniform": 1.0203662268273657,
+        "p50_p95_p99_incoming": [
+          100.0,
+          127.0,
+          159.0
+        ],
+        "population": 10000,
+        "top_one_pct_share": 0.018892,
+        "uniform_overlap": 0.9999999899979997
+      },
+      "market": 5600,
+      "other_per_owner": 23258,
+      "path": "runs\\price_target_fast\\state_2000",
+      "per_owner": 143258,
+      "scales": [
+        {
+          "by_table": {
+            "friend_purchased": 74520024,
+            "friend_sold": 75952284,
+            "transparency": 400000000
+          },
+          "compressed": 783057908,
+          "dense": 1432585600,
+          "dense_written_600": 859551360000,
+          "other": 232585600,
+          "population": 10000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 149040036,
+            "friend_sold": 151904556,
+            "transparency": 800000000
+          },
+          "compressed": 1566110192,
+          "dense": 2865165600,
+          "dense_written_600": 1719099360000,
+          "other": 465165600,
+          "population": 20000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 372600072,
+            "friend_sold": 379761372,
+            "transparency": 2000000000
+          },
+          "compressed": 3915267044,
+          "dense": 7162905600,
+          "dense_written_600": 4297743360000,
+          "other": 1162905600,
+          "population": 50000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 745200132,
+            "friend_sold": 759522732,
+            "transparency": 4000000000
+          },
+          "compressed": 7830528464,
+          "dense": 14325805600,
+          "dense_written_600": 8595483360000,
+          "other": 2325805600,
+          "population": 100000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 7452001212,
+            "friend_sold": 7595227212,
+            "transparency": 40000000000
+          },
+          "compressed": 78305234024,
+          "dense": 143258005600,
+          "dense_written_600": 85954803360000,
+          "other": 23258005600,
+          "population": 1000000
+        }
+      ],
+      "source": "0f487e7733314b1978e428182d8d5fac1fb365405d9dd19367a538dde2fd6583",
+      "tables": 71
+    },
+    {
+      "checkpoint_bytes": 1432605762,
+      "checks": {
+        "friend_purchased": {
+          "changed_fraction": 0.19420957,
+          "default_bits": 0,
+          "default_value": 0.0,
+          "nonzero_bits": 0.19420957,
+          "pages": 31250,
+          "peak_edits_per_page": 1339,
+          "raw": 400000000,
+          "stored": 90433840,
+          "used": 90433840,
+          "values": 19420957,
+          "verified_sha256": "5308b26512eb6393d35ea0dc8dc6525659859f3c3fd02ef05b1590533439d49e"
+        },
+        "friend_sold": {
+          "changed_fraction": 0.19401393,
+          "default_bits": 0,
+          "default_value": 0.0,
+          "nonzero_bits": 0.19401393,
+          "pages": 31250,
+          "peak_edits_per_page": 2964,
+          "raw": 400000000,
+          "stored": 90355584,
+          "used": 90355584,
+          "values": 19401393,
+          "verified_sha256": "4af58fc7821a456afa03f22115f1ffa77dc6fdfb7ad7e8c160c70149c6de2983"
+        },
+        "transparency": {
+          "changed_fraction": 0.98951,
+          "default_bits": 1060320051,
+          "default_value": 0.699999988079071,
+          "nonzero_bits": 1.0,
+          "pages": 31250,
+          "peak_edits_per_page": 3200,
+          "raw": 400000000,
+          "stored": 408554012,
+          "used": 400000000,
+          "values": 98951000,
+          "verified_sha256": "28ae0c870244f74b4443bd9b379b6a214d02dc44985fd0d78994c281e1e128dd"
+        }
+      },
+      "graph": {
+        "avg_overlap": 0.9954263626362636,
+        "contact_hhi": 0.000100532682,
+        "directed_arcs": 1000000,
+        "max_incoming": 158,
+        "mutual_pairs": 470476,
+        "no_incoming": 0,
+        "one_way": 59048,
+        "out_slots": 100,
+        "overlap_vs_uniform": 0.9954263725925185,
+        "p50_p95_p99_incoming": [
+          100.0,
+          111.0,
+          119.0
+        ],
+        "population": 10000,
+        "top_one_pct_share": 0.012557,
+        "uniform_overlap": 0.9999999899979997
+      },
+      "market": 5600,
+      "other_per_owner": 23258,
+      "path": "runs\\price_assortment\\2129_buffer-hold\\state_450",
+      "per_owner": 143258,
+      "scales": [
+        {
+          "by_table": {
+            "friend_purchased": 90433840,
+            "friend_sold": 90355584,
+            "transparency": 400000000
+          },
+          "compressed": 813375024,
+          "dense": 1432585600,
+          "dense_written_600": 859551360000,
+          "other": 232585600,
+          "population": 10000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 180867668,
+            "friend_sold": 180711156,
+            "transparency": 800000000
+          },
+          "compressed": 1626744424,
+          "dense": 2865165600,
+          "dense_written_600": 1719099360000,
+          "other": 465165600,
+          "population": 20000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 452169152,
+            "friend_sold": 451777872,
+            "transparency": 2000000000
+          },
+          "compressed": 4066852624,
+          "dense": 7162905600,
+          "dense_written_600": 4297743360000,
+          "other": 1162905600,
+          "population": 50000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 904338292,
+            "friend_sold": 903555732,
+            "transparency": 4000000000
+          },
+          "compressed": 8133699624,
+          "dense": 14325805600,
+          "dense_written_600": 8595483360000,
+          "other": 2325805600,
+          "population": 100000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 9043382812,
+            "friend_sold": 9035557212,
+            "transparency": 40000000000
+          },
+          "compressed": 81336945624,
+          "dense": 143258005600,
+          "dense_written_600": 85954803360000,
+          "other": 23258005600,
+          "population": 1000000
+        }
+      ],
+      "source": "643f12fae67f1c9b7bb035fa0373f702d871cc7448eb067e8a8c20f998cdd73f",
+      "tables": 71
+    },
+    {
+      "checkpoint_bytes": 1432605762,
+      "checks": {
+        "friend_purchased": {
+          "changed_fraction": 0.17829339,
+          "default_bits": 0,
+          "default_value": 0.0,
+          "nonzero_bits": 0.17829339,
+          "pages": 31250,
+          "peak_edits_per_page": 1289,
+          "raw": 400000000,
+          "stored": 84067368,
+          "used": 84067368,
+          "values": 17829339,
+          "verified_sha256": "1c6b36d21eb20d4247d8991305d5eacc629d4a60243ec33980d879cd1326c560"
+        },
+        "friend_sold": {
+          "changed_fraction": 0.18648247,
+          "default_bits": 0,
+          "default_value": 0.0,
+          "nonzero_bits": 0.18648247,
+          "pages": 31250,
+          "peak_edits_per_page": 2012,
+          "raw": 400000000,
+          "stored": 87343000,
+          "used": 87343000,
+          "values": 18648247,
+          "verified_sha256": "93281294ff68fe8c4c7422daa5ebe02c000e3085fe7710b0895dba9398e7ab73"
+        },
+        "transparency": {
+          "changed_fraction": 0.988568,
+          "default_bits": 1060320051,
+          "default_value": 0.699999988079071,
+          "nonzero_bits": 1.0,
+          "pages": 31250,
+          "peak_edits_per_page": 3200,
+          "raw": 400000000,
+          "stored": 408177212,
+          "used": 400000000,
+          "values": 98856800,
+          "verified_sha256": "9020a741a132f303174e50e937891cecea89e0c11609ef261d01130520b84f3c"
+        }
+      },
+      "graph": {
+        "avg_overlap": 1.0427541354135414,
+        "contact_hhi": 0.000105264986,
+        "directed_arcs": 1000000,
+        "max_incoming": 304,
+        "mutual_pairs": 429360,
+        "no_incoming": 0,
+        "one_way": 141280,
+        "out_slots": 100,
+        "overlap_vs_uniform": 1.0427541458431688,
+        "p50_p95_p99_incoming": [
+          98.0,
+          140.0,
+          179.0
+        ],
+        "population": 10000,
+        "top_one_pct_share": 0.020039,
+        "uniform_overlap": 0.9999999899979997
+      },
+      "market": 5600,
+      "other_per_owner": 23258,
+      "path": "runs\\price_assortment\\2131_stocked-hold\\state_450",
+      "per_owner": 143258,
+      "scales": [
+        {
+          "by_table": {
+            "friend_purchased": 84067368,
+            "friend_sold": 87343000,
+            "transparency": 400000000
+          },
+          "compressed": 803995968,
+          "dense": 1432585600,
+          "dense_written_600": 859551360000,
+          "other": 232585600,
+          "population": 10000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 168134724,
+            "friend_sold": 174685988,
+            "transparency": 800000000
+          },
+          "compressed": 1607986312,
+          "dense": 2865165600,
+          "dense_written_600": 1719099360000,
+          "other": 465165600,
+          "population": 20000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 420336792,
+            "friend_sold": 436714952,
+            "transparency": 2000000000
+          },
+          "compressed": 4019957344,
+          "dense": 7162905600,
+          "dense_written_600": 4297743360000,
+          "other": 1162905600,
+          "population": 50000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 840673572,
+            "friend_sold": 873429892,
+            "transparency": 4000000000
+          },
+          "compressed": 8039909064,
+          "dense": 14325805600,
+          "dense_written_600": 8595483360000,
+          "other": 2325805600,
+          "population": 100000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 8406735612,
+            "friend_sold": 8734298812,
+            "transparency": 40000000000
+          },
+          "compressed": 80399040024,
+          "dense": 143258005600,
+          "dense_written_600": 85954803360000,
+          "other": 23258005600,
+          "population": 1000000
+        }
+      ],
+      "source": "cb44a390abbf291edbc19cece88fb759a3bab38952c68308e34a4d73336a126f",
+      "tables": 71
+    },
+    {
+      "checkpoint_bytes": 429799762,
+      "checks": {
+        "friend_purchased": {
+          "changed_fraction": 0.1977277,
+          "default_bits": 0,
+          "default_value": 0.0,
+          "nonzero_bits": 0.1977277,
+          "pages": 9375,
+          "peak_edits_per_page": 1386,
+          "raw": 120000000,
+          "stored": 27552336,
+          "used": 27552336,
+          "values": 5931831,
+          "verified_sha256": "b24d16d8c64a66ab95f0cf30002b200d39f05dda4c2841d2a843a0cc9d4d1f6b"
+        },
+        "friend_sold": {
+          "changed_fraction": 0.19753676666666667,
+          "default_bits": 0,
+          "default_value": 0.0,
+          "nonzero_bits": 0.19753676666666667,
+          "pages": 9375,
+          "peak_edits_per_page": 2982,
+          "raw": 120000000,
+          "stored": 27529424,
+          "used": 27529424,
+          "values": 5926103,
+          "verified_sha256": "899f64fe065c30f3e1282da7f0ed1beb9d586c08b374952cd7bb92a365f62687"
+        },
+        "transparency": {
+          "changed_fraction": 0.9898733333333334,
+          "default_bits": 1060320051,
+          "default_value": 0.699999988079071,
+          "nonzero_bits": 1.0,
+          "pages": 9375,
+          "peak_edits_per_page": 3200,
+          "raw": 120000000,
+          "stored": 122609812,
+          "used": 120000000,
+          "values": 29696200,
+          "verified_sha256": "1f0b7845f03d6b0b574aa6ffa52ad87ae1659309d50b89248ec9c38f964f0593"
+        }
+      },
+      "graph": {
+        "avg_overlap": 3.3182256307658107,
+        "contact_hhi": 0.0003350452888888889,
+        "directed_arcs": 300000,
+        "max_incoming": 147,
+        "mutual_pairs": 141014,
+        "no_incoming": 0,
+        "one_way": 17972,
+        "out_slots": 100,
+        "overlap_vs_uniform": 0.9954677999110517,
+        "p50_p95_p99_incoming": [
+          100.0,
+          111.0,
+          121.0
+        ],
+        "population": 3000,
+        "top_one_pct_share": 0.01266,
+        "uniform_overlap": 3.333332962715926
+      },
+      "market": 5600,
+      "other_per_owner": 23258,
+      "path": "runs\\price_grid\\3000_100\\2129_buffer-hold\\state_450",
+      "per_owner": 143258,
+      "scales": [
+        {
+          "by_table": {
+            "friend_purchased": 91841092,
+            "friend_sold": 91764720,
+            "transparency": 400000000
+          },
+          "compressed": 816191412,
+          "dense": 1432585600,
+          "dense_written_600": 859551360000,
+          "other": 232585600,
+          "population": 10000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 183682172,
+            "friend_sold": 183529424,
+            "transparency": 800000000
+          },
+          "compressed": 1632377196,
+          "dense": 2865165600,
+          "dense_written_600": 1719099360000,
+          "other": 465165600,
+          "population": 20000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 459205412,
+            "friend_sold": 458823544,
+            "transparency": 2000000000
+          },
+          "compressed": 4080934556,
+          "dense": 7162905600,
+          "dense_written_600": 4297743360000,
+          "other": 1162905600,
+          "population": 50000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 918410812,
+            "friend_sold": 917647080,
+            "transparency": 4000000000
+          },
+          "compressed": 8161863492,
+          "dense": 14325805600,
+          "dense_written_600": 8595483360000,
+          "other": 2325805600,
+          "population": 100000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 9184108012,
+            "friend_sold": 9176470680,
+            "transparency": 40000000000
+          },
+          "compressed": 81618584292,
+          "dense": 143258005600,
+          "dense_written_600": 85954803360000,
+          "other": 23258005600,
+          "population": 1000000
+        }
+      ],
+      "source": "33b697bb03cc282f1f47c5742e8adfc829635e53a4161c168e529817230c98b6",
+      "tables": 71
+    },
+    {
+      "checkpoint_bytes": 429799762,
+      "checks": {
+        "friend_purchased": {
+          "changed_fraction": 0.187595,
+          "default_bits": 0,
+          "default_value": 0.0,
+          "nonzero_bits": 0.187595,
+          "pages": 9375,
+          "peak_edits_per_page": 1135,
+          "raw": 120000000,
+          "stored": 26336412,
+          "used": 26336412,
+          "values": 5627850,
+          "verified_sha256": "0284f4a7457c65d1ef0cbfc002a420a2e9bb286053660c68ca99d6d6e8b47471"
+        },
+        "friend_sold": {
+          "changed_fraction": 0.19549903333333332,
+          "default_bits": 0,
+          "default_value": 0.0,
+          "nonzero_bits": 0.19549903333333332,
+          "pages": 9375,
+          "peak_edits_per_page": 2242,
+          "raw": 120000000,
+          "stored": 27284896,
+          "used": 27284896,
+          "values": 5864971,
+          "verified_sha256": "81832a7da7b51dfaa7d0c505c7b759d85d8fb24e138f78ca15367c9b16404026"
+        },
+        "transparency": {
+          "changed_fraction": 0.9891033333333333,
+          "default_bits": 1060320051,
+          "default_value": 0.699999988079071,
+          "nonzero_bits": 1.0,
+          "pages": 9375,
+          "peak_edits_per_page": 3200,
+          "raw": 120000000,
+          "stored": 122517412,
+          "used": 120000000,
+          "values": 29673100,
+          "verified_sha256": "ca4e887b1adb782ca56739ed882702f08250d12c25b4586f3812775cdaae7af5"
+        }
+      },
+      "graph": {
+        "avg_overlap": 3.4760784706013115,
+        "contact_hhi": 0.00035082531111111113,
+        "directed_arcs": 300000,
+        "max_incoming": 256,
+        "mutual_pairs": 130205,
+        "no_incoming": 0,
+        "one_way": 39590,
+        "out_slots": 100,
+        "overlap_vs_uniform": 1.0428236571269736,
+        "p50_p95_p99_incoming": [
+          98.0,
+          140.0,
+          181.00999999999976
+        ],
+        "population": 3000,
+        "top_one_pct_share": 0.020316666666666667,
+        "uniform_overlap": 3.333332962715926
+      },
+      "market": 5600,
+      "other_per_owner": 23258,
+      "path": "runs\\price_grid\\3000_100\\2131_stocked-hold\\state_450",
+      "per_owner": 143258,
+      "scales": [
+        {
+          "by_table": {
+            "friend_purchased": 87788012,
+            "friend_sold": 90949624,
+            "transparency": 400000000
+          },
+          "compressed": 811323236,
+          "dense": 1432585600,
+          "dense_written_600": 859551360000,
+          "other": 232585600,
+          "population": 10000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 175576012,
+            "friend_sold": 181899240,
+            "transparency": 800000000
+          },
+          "compressed": 1622640852,
+          "dense": 2865165600,
+          "dense_written_600": 1719099360000,
+          "other": 465165600,
+          "population": 20000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 438940012,
+            "friend_sold": 454748080,
+            "transparency": 2000000000
+          },
+          "compressed": 4056593692,
+          "dense": 7162905600,
+          "dense_written_600": 4297743360000,
+          "other": 1162905600,
+          "population": 50000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 877880012,
+            "friend_sold": 909496144,
+            "transparency": 4000000000
+          },
+          "compressed": 8113181756,
+          "dense": 14325805600,
+          "dense_written_600": 8595483360000,
+          "other": 2325805600,
+          "population": 100000
+        },
+        {
+          "by_table": {
+            "friend_purchased": 8778800012,
+            "friend_sold": 9094961344,
+            "transparency": 40000000000
+          },
+          "compressed": 81131766956,
+          "dense": 143258005600,
+          "dense_written_600": 85954803360000,
+          "other": 23258005600,
+          "population": 1000000
+        }
+      ],
+      "source": "b0e35726f837da82e52c88aa090807ec8d6d811825966b536c99a7bacbd3d8e1",
+      "tables": 71
+    }
+  ],
+  "scope": "Audit 100x100 graph structure and lossless size of physical checkpoint state.\n\nPack one bit per contact-good cell plus all non-default values, and an\nint64 prefix per 32 contacts for bounded random access. Use a single default\nbit pattern per table. This is a size test; mutation and device storage\nwould also need scratch space and a sparse delta/compaction scheme.\n",
+  "script": "c5423b87faee3d9ad0bb6d386ade11311f76081cc51e45a7c54dbccb4e119ef4"
+}

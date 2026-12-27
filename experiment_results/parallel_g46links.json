@@ -1,0 +1,3862 @@
+{
+  "arm": "deskdaywalk16",
+  "binary": "9a0f77c9d0d29831d6441ba9fdb42f5316407b9429fdbc698a21c45fcd3fe5c3",
+  "iterations": 12,
+  "panels": [
+    {
+      "first": 252,
+      "graph": {
+        "avg_overlap": 1.0084125412541254,
+        "contact_hhi": 0.00010183117,
+        "directed_arcs": 1000000,
+        "max_incoming": 211,
+        "mutual_pairs": 463523,
+        "no_incoming": 0,
+        "one_way": 72954,
+        "out_slots": 100,
+        "overlap_vs_uniform": 1.008412551340268,
+        "p50_p95_p99_incoming": [
+          101.0,
+          122.0,
+          139.0
+        ],
+        "population": 10000,
+        "top_one_pct_share": 0.014985,
+        "uniform_overlap": 0.9999999899979997
+      },
+      "path": "runs\\price_target_fast\\state_250",
+      "population": 10000,
+      "results": [
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9983,
+              "maximum_counter_load": 1.001726054785306,
+              "maximum_link": 215833,
+              "maximum_shopper_load": 1.0050263462760194,
+              "observed": 856288,
+              "remote": 428775,
+              "remote_fraction": 0.500736901603199
+            },
+            {
+              "active_with_remote": 9989,
+              "maximum_counter_load": 1.00624905379124,
+              "maximum_link": 216757,
+              "maximum_shopper_load": 1.0157751924443046,
+              "observed": 858690,
+              "remote": 429424,
+              "remote_fraction": 0.5000920006055736
+            },
+            {
+              "active_with_remote": 9984,
+              "maximum_counter_load": 1.0023866900134648,
+              "maximum_link": 219004,
+              "maximum_shopper_load": 1.0090070098183688,
+              "observed": 865215,
+              "remote": 433079,
+              "remote_fraction": 0.5005449512548904
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.001602,
+            "maximum_link": 250546,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 500291,
+            "remote_fraction": 0.500291
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9983,
+            "maximum_counter_load": 1.0058937824610528,
+            "maximum_link": 209417,
+            "maximum_shopper_load": 1.0082047876644105,
+            "observed": 834269,
+            "remote": 417870,
+            "remote_fraction": 0.5008816101281481
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9968,
+              "maximum_counter_load": 1.0906657573152958,
+              "maximum_link": 182503,
+              "maximum_shopper_load": 1.031979894614896,
+              "observed": 856288,
+              "remote": 312496,
+              "remote_fraction": 0.3649426361224261
+            },
+            {
+              "active_with_remote": 9971,
+              "maximum_counter_load": 1.086657583062572,
+              "maximum_link": 183184,
+              "maximum_shopper_load": 1.034692380253642,
+              "observed": 858690,
+              "remote": 314267,
+              "remote_fraction": 0.36598423179494344
+            },
+            {
+              "active_with_remote": 9975,
+              "maximum_counter_load": 1.0865137566963126,
+              "maximum_link": 184590,
+              "maximum_shopper_load": 1.0331212473200302,
+              "observed": 865215,
+              "remote": 317425,
+              "remote_fraction": 0.36687412955161436
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.020754,
+            "maximum_link": 189473,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 368569,
+            "remote_fraction": 0.368569
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9966,
+            "maximum_counter_load": 1.0836864368686838,
+            "maximum_link": 173811,
+            "maximum_shopper_load": 1.0275870252880066,
+            "observed": 834269,
+            "remote": 301206,
+            "remote_fraction": 0.3610418222419867
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9984,
+              "maximum_counter_load": 1.0215955379498487,
+              "maximum_link": 200510,
+              "maximum_shopper_load": 1.0041504727381443,
+              "observed": 856288,
+              "remote": 389997,
+              "remote_fraction": 0.45545073620090437
+            },
+            {
+              "active_with_remote": 9986,
+              "maximum_counter_load": 1.0230933165636027,
+              "maximum_link": 198878,
+              "maximum_shopper_load": 1.0037941515564406,
+              "observed": 858690,
+              "remote": 389470,
+              "remote_fraction": 0.4535629854778791
+            },
+            {
+              "active_with_remote": 9987,
+              "maximum_counter_load": 1.0245753945551106,
+              "maximum_link": 203815,
+              "maximum_shopper_load": 1.0017879948914432,
+              "observed": 865215,
+              "remote": 396225,
+              "remote_fraction": 0.4579497581525979
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.00477,
+            "maximum_link": 232635,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 462885,
+            "remote_fraction": 0.462885
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9980,
+            "maximum_counter_load": 1.0235211904074106,
+            "maximum_link": 173291,
+            "maximum_shopper_load": 1.0090102832539625,
+            "observed": 834269,
+            "remote": 340529,
+            "remote_fraction": 0.40817649942644396
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9979,
+              "maximum_counter_load": 1.0001074404873127,
+              "maximum_link": 214691,
+              "maximum_shopper_load": 1.003225550282148,
+              "observed": 856288,
+              "remote": 427955,
+              "remote_fraction": 0.4997792798684555
+            },
+            {
+              "active_with_remote": 9987,
+              "maximum_counter_load": 1.0063515354784613,
+              "maximum_link": 216789,
+              "maximum_shopper_load": 1.0112007825874296,
+              "observed": 858690,
+              "remote": 431496,
+              "remote_fraction": 0.5025049785137826
+            },
+            {
+              "active_with_remote": 9988,
+              "maximum_counter_load": 1.0031402599353918,
+              "maximum_link": 218829,
+              "maximum_shopper_load": 1.0087550493230006,
+              "observed": 865215,
+              "remote": 432512,
+              "remote_fraction": 0.4998896228105153
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.00044,
+            "maximum_link": 250330,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 500440,
+            "remote_fraction": 0.50044
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9985,
+            "maximum_counter_load": 1.0044242324717807,
+            "maximum_link": 211803,
+            "maximum_shopper_load": 1.011328480382227,
+            "observed": 834269,
+            "remote": 417035,
+            "remote_fraction": 0.49988073391196364
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9971,
+              "maximum_counter_load": 1.092109196905714,
+              "maximum_link": 179771,
+              "maximum_shopper_load": 1.0293803019544827,
+              "observed": 856288,
+              "remote": 307527,
+              "remote_fraction": 0.35913968197615753
+            },
+            {
+              "active_with_remote": 9965,
+              "maximum_counter_load": 1.087728982519885,
+              "maximum_link": 182163,
+              "maximum_shopper_load": 1.036092186935914,
+              "observed": 858690,
+              "remote": 311164,
+              "remote_fraction": 0.3623705877557675
+            },
+            {
+              "active_with_remote": 9973,
+              "maximum_counter_load": 1.0842715394439533,
+              "maximum_link": 181341,
+              "maximum_shopper_load": 1.0291245528568045,
+              "observed": 865215,
+              "remote": 313626,
+              "remote_fraction": 0.3624833133960923
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.02095,
+            "maximum_link": 187701,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 364927,
+            "remote_fraction": 0.364927
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9970,
+            "maximum_counter_load": 1.0866734830132727,
+            "maximum_link": 172916,
+            "maximum_shopper_load": 1.0297685758430435,
+            "observed": 834269,
+            "remote": 297260,
+            "remote_fraction": 0.35631193296167063
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9979,
+              "maximum_counter_load": 1.0082285399304907,
+              "maximum_link": 197251,
+              "maximum_shopper_load": 1.0057340520946223,
+              "observed": 856288,
+              "remote": 388524,
+              "remote_fraction": 0.45373052057251767
+            },
+            {
+              "active_with_remote": 9986,
+              "maximum_counter_load": 1.0057715822939595,
+              "maximum_link": 197695,
+              "maximum_shopper_load": 1.0171913030313617,
+              "observed": 858690,
+              "remote": 385531,
+              "remote_fraction": 0.4489757654101014
+            },
+            {
+              "active_with_remote": 9986,
+              "maximum_counter_load": 1.005904890691909,
+              "maximum_link": 199562,
+              "maximum_shopper_load": 1.0036626734395497,
+              "observed": 865215,
+              "remote": 394985,
+              "remote_fraction": 0.45651658836243014
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.003924,
+            "maximum_link": 231389,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 460816,
+            "remote_fraction": 0.460816
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9986,
+            "maximum_counter_load": 1.0020341160944493,
+            "maximum_link": 174039,
+            "maximum_shopper_load": 1.0160439858127295,
+            "observed": 834269,
+            "remote": 340537,
+            "remote_fraction": 0.40818608865965295
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9988,
+              "maximum_counter_load": 1.0105945663141374,
+              "maximum_link": 55286,
+              "maximum_shopper_load": 1.0193533016928884,
+              "observed": 856288,
+              "remote": 642116,
+              "remote_fraction": 0.7498832168616166
+            },
+            {
+              "active_with_remote": 9991,
+              "maximum_counter_load": 1.0093048713738368,
+              "maximum_link": 54997,
+              "maximum_shopper_load": 1.0186819457545797,
+              "observed": 858690,
+              "remote": 644505,
+              "remote_fraction": 0.7505677252559131
+            },
+            {
+              "active_with_remote": 9988,
+              "maximum_counter_load": 1.0149199909848996,
+              "maximum_link": 55656,
+              "maximum_shopper_load": 1.0114249059482325,
+              "observed": 865215,
+              "remote": 648746,
+              "remote_fraction": 0.7498090070098183
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.003108,
+            "maximum_link": 62903,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 749453,
+            "remote_fraction": 0.749453
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9988,
+            "maximum_counter_load": 1.006692086125698,
+            "maximum_link": 53289,
+            "maximum_shopper_load": 1.012646999948458,
+            "observed": 834269,
+            "remote": 625511,
+            "remote_fraction": 0.7497713567206741
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9987,
+              "maximum_counter_load": 1.060923427631825,
+              "maximum_link": 53867,
+              "maximum_shopper_load": 1.0310222728801526,
+              "observed": 856288,
+              "remote": 571834,
+              "remote_fraction": 0.6678056915430323
+            },
+            {
+              "active_with_remote": 9991,
+              "maximum_counter_load": 1.0434778558036077,
+              "maximum_link": 53935,
+              "maximum_shopper_load": 1.0282313757001944,
+              "observed": 858690,
+              "remote": 574957,
+              "remote_fraction": 0.6695745845415692
+            },
+            {
+              "active_with_remote": 9991,
+              "maximum_counter_load": 1.0562276428402189,
+              "maximum_link": 54655,
+              "maximum_shopper_load": 1.0258583126737284,
+              "observed": 865215,
+              "remote": 581102,
+              "remote_fraction": 0.6716272833919893
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.01308,
+            "maximum_link": 59968,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 669292,
+            "remote_fraction": 0.669292
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9984,
+            "maximum_counter_load": 1.0477915396592705,
+            "maximum_link": 51558,
+            "maximum_shopper_load": 1.01445936502495,
+            "observed": 834269,
+            "remote": 556828,
+            "remote_fraction": 0.6674441936593593
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9988,
+              "maximum_counter_load": 1.0108608318696513,
+              "maximum_link": 52002,
+              "maximum_shopper_load": 1.016060017190478,
+              "observed": 856288,
+              "remote": 598563,
+              "remote_fraction": 0.6990206566015172
+            },
+            {
+              "active_with_remote": 9991,
+              "maximum_counter_load": 1.017782901862139,
+              "maximum_link": 50827,
+              "maximum_shopper_load": 1.0272624579301028,
+              "observed": 858690,
+              "remote": 596620,
+              "remote_fraction": 0.694802548067405
+            },
+            {
+              "active_with_remote": 9990,
+              "maximum_counter_load": 1.0101119374953047,
+              "maximum_link": 53417,
+              "maximum_shopper_load": 1.0229781037083268,
+              "observed": 865215,
+              "remote": 607519,
+              "remote_fraction": 0.7021595788330068
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.004628,
+            "maximum_link": 60060,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 708330,
+            "remote_fraction": 0.70833
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9988,
+            "maximum_counter_load": 1.0206731881443516,
+            "maximum_link": 46363,
+            "maximum_shopper_load": 1.0236794127553583,
+            "observed": 834269,
+            "remote": 530816,
+            "remote_fraction": 0.6362648018804486
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9988,
+              "maximum_counter_load": 1.0081467917336224,
+              "maximum_link": 55679,
+              "maximum_shopper_load": 1.0200259725699765,
+              "observed": 856288,
+              "remote": 641653,
+              "remote_fraction": 0.7493425109309018
+            },
+            {
+              "active_with_remote": 9990,
+              "maximum_counter_load": 1.0150019215316355,
+              "maximum_link": 55086,
+              "maximum_shopper_load": 1.0154491143486009,
+              "observed": 858690,
+              "remote": 645461,
+              "remote_fraction": 0.7516810490398165
+            },
+            {
+              "active_with_remote": 9990,
+              "maximum_counter_load": 1.0166721566315886,
+              "maximum_link": 55683,
+              "maximum_shopper_load": 1.0117161630346214,
+              "observed": 865215,
+              "remote": 647481,
+              "remote_fraction": 0.7483469426674295
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.001376,
+            "maximum_link": 62799,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 749761,
+            "remote_fraction": 0.749761
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9988,
+            "maximum_counter_load": 1.0115682112124507,
+            "maximum_link": 53504,
+            "maximum_shopper_load": 1.0218718422954707,
+            "observed": 834269,
+            "remote": 624957,
+            "remote_fraction": 0.749107302320954
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9986,
+              "maximum_counter_load": 1.0466571994469152,
+              "maximum_link": 52460,
+              "maximum_shopper_load": 1.0221701109906947,
+              "observed": 856288,
+              "remote": 571313,
+              "remote_fraction": 0.667197251392055
+            },
+            {
+              "active_with_remote": 9989,
+              "maximum_counter_load": 1.0463007604607018,
+              "maximum_link": 51383,
+              "maximum_shopper_load": 1.032931558536841,
+              "observed": 858690,
+              "remote": 574806,
+              "remote_fraction": 0.6693987352828146
+            },
+            {
+              "active_with_remote": 9991,
+              "maximum_counter_load": 1.0441104234207683,
+              "maximum_link": 52278,
+              "maximum_shopper_load": 1.0319839577446068,
+              "observed": 865215,
+              "remote": 579856,
+              "remote_fraction": 0.6701871789092885
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.011892,
+            "maximum_link": 57959,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 669069,
+            "remote_fraction": 0.669069
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9986,
+            "maximum_counter_load": 1.033316592130356,
+            "maximum_link": 49601,
+            "maximum_shopper_load": 1.0278459345846485,
+            "observed": 834269,
+            "remote": 556015,
+            "remote_fraction": 0.6664696878344994
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9988,
+              "maximum_counter_load": 1.010758062707874,
+              "maximum_link": 52225,
+              "maximum_shopper_load": 1.0319098247318659,
+              "observed": 856288,
+              "remote": 596688,
+              "remote_fraction": 0.6968309727568295
+            },
+            {
+              "active_with_remote": 9990,
+              "maximum_counter_load": 1.018388475468446,
+              "maximum_link": 52226,
+              "maximum_shopper_load": 1.0326939873528282,
+              "observed": 858690,
+              "remote": 596019,
+              "remote_fraction": 0.694102644726269
+            },
+            {
+              "active_with_remote": 9990,
+              "maximum_counter_load": 1.0144068237374526,
+              "maximum_link": 51254,
+              "maximum_shopper_load": 1.0090624873586334,
+              "observed": 865215,
+              "remote": 607314,
+              "remote_fraction": 0.7019226435047936
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.001148,
+            "maximum_link": 59371,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 708259,
+            "remote_fraction": 0.708259
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9987,
+            "maximum_counter_load": 1.009075010578123,
+            "maximum_link": 46915,
+            "maximum_shopper_load": 1.0402735808234513,
+            "observed": 834269,
+            "remote": 535003,
+            "remote_fraction": 0.6412835668111844
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9988,
+              "maximum_counter_load": 1.0175548413617848,
+              "maximum_link": 14140,
+              "maximum_shopper_load": 1.023907844089839,
+              "observed": 856288,
+              "remote": 748970,
+              "remote_fraction": 0.874670671549759
+            },
+            {
+              "active_with_remote": 9991,
+              "maximum_counter_load": 1.0212765957446808,
+              "maximum_link": 14497,
+              "maximum_shopper_load": 1.0388568633616322,
+              "observed": 858690,
+              "remote": 751857,
+              "remote_fraction": 0.8755860671487964
+            },
+            {
+              "active_with_remote": 9990,
+              "maximum_counter_load": 1.0214247325809191,
+              "maximum_link": 14151,
+              "maximum_shopper_load": 1.0121877221268702,
+              "observed": 865215,
+              "remote": 756942,
+              "remote_fraction": 0.8748600058944886
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.005488,
+            "maximum_link": 15871,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 874812,
+            "remote_fraction": 0.874812
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9989,
+            "maximum_counter_load": 1.0230273448971494,
+            "maximum_link": 13775,
+            "maximum_shopper_load": 1.0305261252665507,
+            "observed": 834269,
+            "remote": 730619,
+            "remote_fraction": 0.8757594972365028
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9985,
+              "maximum_counter_load": 1.0613531895810755,
+              "maximum_link": 13654,
+              "maximum_shopper_load": 1.0357636682985163,
+              "observed": 856288,
+              "remote": 693292,
+              "remote_fraction": 0.8096481557606786
+            },
+            {
+              "active_with_remote": 9991,
+              "maximum_counter_load": 1.0357824127449953,
+              "maximum_link": 13679,
+              "maximum_shopper_load": 1.0296987271308622,
+              "observed": 858690,
+              "remote": 696919,
+              "remote_fraction": 0.8116072156424321
+            },
+            {
+              "active_with_remote": 9991,
+              "maximum_counter_load": 1.0625798212005109,
+              "maximum_link": 14201,
+              "maximum_shopper_load": 1.0323815467831694,
+              "observed": 865215,
+              "remote": 702586,
+              "remote_fraction": 0.8120363146732316
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.011336,
+            "maximum_link": 15450,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 810472,
+            "remote_fraction": 0.810472
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9986,
+            "maximum_counter_load": 1.0475374249792333,
+            "maximum_link": 13725,
+            "maximum_shopper_load": 1.0179162835967774,
+            "observed": 834269,
+            "remote": 675019,
+            "remote_fraction": 0.8091143264342796
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9987,
+              "maximum_counter_load": 1.0503008333644754,
+              "maximum_link": 13888,
+              "maximum_shopper_load": 1.0326058522366306,
+              "observed": 856288,
+              "remote": 712211,
+              "remote_fraction": 0.8317423577114242
+            },
+            {
+              "active_with_remote": 9991,
+              "maximum_counter_load": 1.0418101992570077,
+              "maximum_link": 13661,
+              "maximum_shopper_load": 1.0475305407073565,
+              "observed": 858690,
+              "remote": 711751,
+              "remote_fraction": 0.8288800381977198
+            },
+            {
+              "active_with_remote": 9991,
+              "maximum_counter_load": 1.0321134053385574,
+              "maximum_link": 14217,
+              "maximum_shopper_load": 1.0328531058754182,
+              "observed": 865215,
+              "remote": 719723,
+              "remote_fraction": 0.8318429523297678
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.00996,
+            "maximum_link": 15598,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 839112,
+            "remote_fraction": 0.839112
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9987,
+            "maximum_counter_load": 1.0575006382833354,
+            "maximum_link": 13241,
+            "maximum_shopper_load": 1.0460894507646814,
+            "observed": 834269,
+            "remote": 652084,
+            "remote_fraction": 0.7816231934783625
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9988,
+              "maximum_counter_load": 1.024244179528383,
+              "maximum_link": 14396,
+              "maximum_shopper_load": 1.0341100190590082,
+              "observed": 856288,
+              "remote": 748415,
+              "remote_fraction": 0.8740225251317314
+            },
+            {
+              "active_with_remote": 9991,
+              "maximum_counter_load": 1.0283850982310263,
+              "maximum_link": 14263,
+              "maximum_shopper_load": 1.0248355052463636,
+              "observed": 858690,
+              "remote": 752392,
+              "remote_fraction": 0.8762091092245164
+            },
+            {
+              "active_with_remote": 9990,
+              "maximum_counter_load": 1.0330472772663442,
+              "maximum_link": 14644,
+              "maximum_shopper_load": 1.0162283363094722,
+              "observed": 865215,
+              "remote": 755889,
+              "remote_fraction": 0.8736429673549349
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.002888,
+            "maximum_link": 15834,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 874911,
+            "remote_fraction": 0.874911
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9989,
+            "maximum_counter_load": 1.0185012268225238,
+            "maximum_link": 13855,
+            "maximum_shopper_load": 1.0466456262908006,
+            "observed": 834269,
+            "remote": 729552,
+            "remote_fraction": 0.8744805332572587
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9988,
+              "maximum_counter_load": 1.0326619081430546,
+              "maximum_link": 13451,
+              "maximum_shopper_load": 1.020535147053328,
+              "observed": 856288,
+              "remote": 695003,
+              "remote_fraction": 0.8116463152584177
+            },
+            {
+              "active_with_remote": 9990,
+              "maximum_counter_load": 1.0330619897751225,
+              "maximum_link": 13517,
+              "maximum_shopper_load": 1.0180064982706216,
+              "observed": 858690,
+              "remote": 698621,
+              "remote_fraction": 0.8135893046384609
+            },
+            {
+              "active_with_remote": 9991,
+              "maximum_counter_load": 1.03409210427466,
+              "maximum_link": 13962,
+              "maximum_shopper_load": 1.035090699999422,
+              "observed": 865215,
+              "remote": 702530,
+              "remote_fraction": 0.8119715908762561
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.005376,
+            "maximum_link": 15130,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 811628,
+            "remote_fraction": 0.811628
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9986,
+            "maximum_counter_load": 1.0458113630016217,
+            "maximum_link": 13856,
+            "maximum_shopper_load": 1.0446318873169205,
+            "observed": 834269,
+            "remote": 675308,
+            "remote_fraction": 0.809460737483953
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9987,
+              "maximum_counter_load": 1.045872416756979,
+              "maximum_link": 13611,
+              "maximum_shopper_load": 1.0209275383982959,
+              "observed": 856288,
+              "remote": 712376,
+              "remote_fraction": 0.8319350498897568
+            },
+            {
+              "active_with_remote": 9990,
+              "maximum_counter_load": 1.0259721203228174,
+              "maximum_link": 13664,
+              "maximum_shopper_load": 1.0209318846149367,
+              "observed": 858690,
+              "remote": 712217,
+              "remote_fraction": 0.8294227253141413
+            },
+            {
+              "active_with_remote": 9991,
+              "maximum_counter_load": 1.031512398652358,
+              "maximum_link": 14041,
+              "maximum_shopper_load": 1.0351831625665298,
+              "observed": 865215,
+              "remote": 720009,
+              "remote_fraction": 0.8321735060071774
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.008128,
+            "maximum_link": 15427,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 839730,
+            "remote_fraction": 0.83973
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9987,
+            "maximum_counter_load": 1.0350426541079676,
+            "maximum_link": 12891,
+            "maximum_shopper_load": 1.0224424016714033,
+            "observed": 834269,
+            "remote": 652553,
+            "remote_fraction": 0.7821853622752374
+          },
+          "seed": 2283
+        }
+      ],
+      "source": "67a53b2606196327af6f42639b6cf52a0af2bfcb1edf9d4f6a32fd221c093c13"
+    },
+    {
+      "first": 2002,
+      "graph": {
+        "avg_overlap": 1.0202084608460846,
+        "contact_hhi": 0.000103010644,
+        "directed_arcs": 1000000,
+        "max_incoming": 334,
+        "mutual_pairs": 456297,
+        "no_incoming": 0,
+        "one_way": 87406,
+        "out_slots": 100,
+        "overlap_vs_uniform": 1.0202084710502102,
+        "p50_p95_p99_incoming": [
+          100.0,
+          126.0,
+          158.01000000000022
+        ],
+        "population": 10000,
+        "top_one_pct_share": 0.018891,
+        "uniform_overlap": 0.9999999899979997
+      },
+      "path": "runs\\price_target_fast\\state_2000",
+      "population": 10000,
+      "results": [
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9994,
+              "maximum_counter_load": 1.0126345101000567,
+              "maximum_link": 213756,
+              "maximum_shopper_load": 1.0039220313384936,
+              "observed": 847520,
+              "remote": 423820,
+              "remote_fraction": 0.5000707947895034
+            },
+            {
+              "active_with_remote": 9984,
+              "maximum_counter_load": 1.0070391947487258,
+              "maximum_link": 217790,
+              "maximum_shopper_load": 1.0039044532659185,
+              "observed": 858763,
+              "remote": 430881,
+              "remote_fraction": 0.5017461162159991
+            },
+            {
+              "active_with_remote": 9990,
+              "maximum_counter_load": 1.0153784225713751,
+              "maximum_link": 213243,
+              "maximum_shopper_load": 1.0008229296055773,
+              "observed": 839683,
+              "remote": 419684,
+              "remote_fraction": 0.49981242921435826
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.004532,
+            "maximum_link": 251420,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 500574,
+            "remote_fraction": 0.500574
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9982,
+            "maximum_counter_load": 1.0140216836092346,
+            "maximum_link": 211743,
+            "maximum_shopper_load": 1.000143885927237,
+            "observed": 833994,
+            "remote": 417699,
+            "remote_fraction": 0.5008417326743357
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9966,
+              "maximum_counter_load": 1.0687393807815744,
+              "maximum_link": 179541,
+              "maximum_shopper_load": 1.0698272607136114,
+              "observed": 847520,
+              "remote": 300363,
+              "remote_fraction": 0.35440225599395886
+            },
+            {
+              "active_with_remote": 9966,
+              "maximum_counter_load": 1.0733927754223225,
+              "maximum_link": 184553,
+              "maximum_shopper_load": 1.0760174809580758,
+              "observed": 858763,
+              "remote": 304952,
+              "remote_fraction": 0.3551061235754219
+            },
+            {
+              "active_with_remote": 9966,
+              "maximum_counter_load": 1.0663786214559543,
+              "maximum_link": 179550,
+              "maximum_shopper_load": 1.0758964990359456,
+              "observed": 839683,
+              "remote": 299367,
+              "remote_fraction": 0.3565238310171815
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.030064,
+            "maximum_link": 192928,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 370824,
+            "remote_fraction": 0.370824
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9945,
+            "maximum_counter_load": 1.069341026434243,
+            "maximum_link": 177363,
+            "maximum_shopper_load": 1.0757031825169006,
+            "observed": 833994,
+            "remote": 294243,
+            "remote_fraction": 0.3528118907330269
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9990,
+              "maximum_counter_load": 1.0024660185010383,
+              "maximum_link": 199680,
+              "maximum_shopper_load": 1.047246082688314,
+              "observed": 847520,
+              "remote": 378294,
+              "remote_fraction": 0.4463540683405701
+            },
+            {
+              "active_with_remote": 9984,
+              "maximum_counter_load": 1.0076447168776483,
+              "maximum_link": 196569,
+              "maximum_shopper_load": 1.0292921329866331,
+              "observed": 858763,
+              "remote": 377278,
+              "remote_fraction": 0.4393272649147669
+            },
+            {
+              "active_with_remote": 9984,
+              "maximum_counter_load": 1.0027712839250051,
+              "maximum_link": 195402,
+              "maximum_shopper_load": 1.0411953082294152,
+              "observed": 839683,
+              "remote": 372345,
+              "remote_fraction": 0.44343520114138313
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.008614,
+            "maximum_link": 229990,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 455673,
+            "remote_fraction": 0.455673
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9973,
+            "maximum_counter_load": 1.0090768039098603,
+            "maximum_link": 164841,
+            "maximum_shopper_load": 1.0088226054384084,
+            "observed": 833994,
+            "remote": 329576,
+            "remote_fraction": 0.3951779029585345
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9994,
+              "maximum_counter_load": 1.0018642627902585,
+              "maximum_link": 214501,
+              "maximum_shopper_load": 1.0127784595053804,
+              "observed": 847520,
+              "remote": 422797,
+              "remote_fraction": 0.49886374362846897
+            },
+            {
+              "active_with_remote": 9986,
+              "maximum_counter_load": 1.0004785953749753,
+              "maximum_link": 215405,
+              "maximum_shopper_load": 1.0058887027037728,
+              "observed": 858763,
+              "remote": 428076,
+              "remote_fraction": 0.4984797901167144
+            },
+            {
+              "active_with_remote": 9995,
+              "maximum_counter_load": 1.0082757421550752,
+              "maximum_link": 212730,
+              "maximum_shopper_load": 1.0054770669407382,
+              "observed": 839683,
+              "remote": 419686,
+              "remote_fraction": 0.49981481106560455
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.001156,
+            "maximum_link": 250178,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 499778,
+            "remote_fraction": 0.499778
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9986,
+            "maximum_counter_load": 1.0037626169972447,
+            "maximum_link": 209949,
+            "maximum_shopper_load": 1.005273419233232,
+            "observed": 833994,
+            "remote": 416130,
+            "remote_fraction": 0.4989604241757135
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9976,
+              "maximum_counter_load": 1.0609826316783084,
+              "maximum_link": 184900,
+              "maximum_shopper_load": 1.0617826127996979,
+              "observed": 847520,
+              "remote": 317777,
+              "remote_fraction": 0.3749492637341892
+            },
+            {
+              "active_with_remote": 9972,
+              "maximum_counter_load": 1.054155803172703,
+              "maximum_link": 189106,
+              "maximum_shopper_load": 1.0786305418375035,
+              "observed": 858763,
+              "remote": 321196,
+              "remote_fraction": 0.37402170331045936
+            },
+            {
+              "active_with_remote": 9972,
+              "maximum_counter_load": 1.050277307031344,
+              "maximum_link": 179171,
+              "maximum_shopper_load": 1.0613838793925803,
+              "observed": 839683,
+              "remote": 311462,
+              "remote_fraction": 0.3709280764288428
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.026008,
+            "maximum_link": 201057,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 389110,
+            "remote_fraction": 0.38911
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9964,
+            "maximum_counter_load": 1.0534632143636524,
+            "maximum_link": 179201,
+            "maximum_shopper_load": 1.06454482885968,
+            "observed": 833994,
+            "remote": 309193,
+            "remote_fraction": 0.37073767916795564
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9986,
+              "maximum_counter_load": 1.004939116481027,
+              "maximum_link": 199590,
+              "maximum_shopper_load": 1.0151028884274118,
+              "observed": 847520,
+              "remote": 390687,
+              "remote_fraction": 0.4609767321125165
+            },
+            {
+              "active_with_remote": 9992,
+              "maximum_counter_load": 1.0061425562116673,
+              "maximum_link": 197337,
+              "maximum_shopper_load": 1.0005787394193741,
+              "observed": 858763,
+              "remote": 392285,
+              "remote_fraction": 0.45680240066234806
+            },
+            {
+              "active_with_remote": 9989,
+              "maximum_counter_load": 1.0100359302260495,
+              "maximum_link": 198409,
+              "maximum_shopper_load": 1.0117389538671142,
+              "observed": 839683,
+              "remote": 387676,
+              "remote_fraction": 0.4616932818694674
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.00257,
+            "maximum_link": 234207,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 467129,
+            "remote_fraction": 0.467129
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9982,
+            "maximum_counter_load": 1.010378971551354,
+            "maximum_link": 171593,
+            "maximum_shopper_load": 1.0053741393822977,
+            "observed": 833994,
+            "remote": 341099,
+            "remote_fraction": 0.4089945491214565
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9999,
+              "maximum_counter_load": 1.0132622239003208,
+              "maximum_link": 54625,
+              "maximum_shopper_load": 1.0049745138757789,
+              "observed": 847520,
+              "remote": 636091,
+              "remote_fraction": 0.7505321408344345
+            },
+            {
+              "active_with_remote": 9993,
+              "maximum_counter_load": 1.0156050039417162,
+              "maximum_link": 55241,
+              "maximum_shopper_load": 1.013970094193625,
+              "observed": 858763,
+              "remote": 644836,
+              "remote_fraction": 0.7508893606268552
+            },
+            {
+              "active_with_remote": 9996,
+              "maximum_counter_load": 1.0268970551982117,
+              "maximum_link": 54130,
+              "maximum_shopper_load": 1.0086092013295493,
+              "observed": 839683,
+              "remote": 630761,
+              "remote_fraction": 0.7511894369660932
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.006796,
+            "maximum_link": 63216,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 750691,
+            "remote_fraction": 0.750691
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9994,
+            "maximum_counter_load": 1.0192591313606574,
+            "maximum_link": 53778,
+            "maximum_shopper_load": 1.0113214243747557,
+            "observed": 833994,
+            "remote": 626292,
+            "remote_fraction": 0.7509550428420348
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9994,
+              "maximum_counter_load": 1.06797243722862,
+              "maximum_link": 56655,
+              "maximum_shopper_load": 1.0832829903719086,
+              "observed": 847520,
+              "remote": 541979,
+              "remote_fraction": 0.6394881536718897
+            },
+            {
+              "active_with_remote": 9996,
+              "maximum_counter_load": 1.0618855260415272,
+              "maximum_link": 58229,
+              "maximum_shopper_load": 1.0870752466047093,
+              "observed": 858763,
+              "remote": 548840,
+              "remote_fraction": 0.6391053177652042
+            },
+            {
+              "active_with_remote": 9995,
+              "maximum_counter_load": 1.063487054043014,
+              "maximum_link": 55264,
+              "maximum_shopper_load": 1.0757011872337536,
+              "observed": 839683,
+              "remote": 537885,
+              "remote_fraction": 0.6405810287930088
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.028112,
+            "maximum_link": 66189,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 649446,
+            "remote_fraction": 0.649446
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9988,
+            "maximum_counter_load": 1.05927860392281,
+            "maximum_link": 58077,
+            "maximum_shopper_load": 1.0878495528744812,
+            "observed": 833994,
+            "remote": 532052,
+            "remote_fraction": 0.6379566279853333
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0246035491787804,
+              "maximum_link": 54468,
+              "maximum_shopper_load": 1.0593401925618275,
+              "observed": 847520,
+              "remote": 585792,
+              "remote_fraction": 0.6911836888804984
+            },
+            {
+              "active_with_remote": 9994,
+              "maximum_counter_load": 1.0282417849860788,
+              "maximum_link": 53978,
+              "maximum_shopper_load": 1.0287634655894584,
+              "observed": 858763,
+              "remote": 590165,
+              "remote_fraction": 0.6872268600300665
+            },
+            {
+              "active_with_remote": 9995,
+              "maximum_counter_load": 1.0323848404695581,
+              "maximum_link": 53336,
+              "maximum_shopper_load": 1.050648875825758,
+              "observed": 839683,
+              "remote": 579696,
+              "remote_fraction": 0.6903748200213652
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.019604,
+            "maximum_link": 62525,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 703695,
+            "remote_fraction": 0.703695
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9995,
+            "maximum_counter_load": 1.0083094122979301,
+            "maximum_link": 49091,
+            "maximum_shopper_load": 1.0296956572829061,
+            "observed": 833994,
+            "remote": 520709,
+            "remote_fraction": 0.6243558107132665
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.0079431753822918,
+              "maximum_link": 55233,
+              "maximum_shopper_load": 1.0219039078723806,
+              "observed": 847520,
+              "remote": 634458,
+              "remote_fraction": 0.7486053426467812
+            },
+            {
+              "active_with_remote": 9996,
+              "maximum_counter_load": 1.0072487985625835,
+              "maximum_link": 55162,
+              "maximum_shopper_load": 1.0149808503626727,
+              "observed": 858763,
+              "remote": 642237,
+              "remote_fraction": 0.7478629144478744
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0093237567034226,
+              "maximum_link": 54080,
+              "maximum_shopper_load": 1.0203803101884878,
+              "observed": 839683,
+              "remote": 628759,
+              "remote_fraction": 0.7488052038686028
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.001288,
+            "maximum_link": 62784,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 748980,
+            "remote_fraction": 0.74898
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9994,
+            "maximum_counter_load": 1.01500490411202,
+            "maximum_link": 53317,
+            "maximum_shopper_load": 1.0086883119063206,
+            "observed": 833994,
+            "remote": 623774,
+            "remote_fraction": 0.7479358364688475
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.0458136681140269,
+              "maximum_link": 52971,
+              "maximum_shopper_load": 1.0690343590711724,
+              "observed": 847520,
+              "remote": 562524,
+              "remote_fraction": 0.663729469511044
+            },
+            {
+              "active_with_remote": 9992,
+              "maximum_counter_load": 1.0467288413683402,
+              "maximum_link": 52969,
+              "maximum_shopper_load": 1.0499148193389793,
+              "observed": 858763,
+              "remote": 570423,
+              "remote_fraction": 0.6642379795123916
+            },
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.05086324243792,
+              "maximum_link": 51656,
+              "maximum_shopper_load": 1.0403116414170586,
+              "observed": 839683,
+              "remote": 557911,
+              "remote_fraction": 0.6644305053216512
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.017476,
+            "maximum_link": 60166,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 667047,
+            "remote_fraction": 0.667047
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9993,
+            "maximum_counter_load": 1.0475135312724073,
+            "maximum_link": 51668,
+            "maximum_shopper_load": 1.051278546368439,
+            "observed": 833994,
+            "remote": 552619,
+            "remote_fraction": 0.6626174768643419
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9999,
+              "maximum_counter_load": 1.023499150462526,
+              "maximum_link": 52373,
+              "maximum_shopper_load": 1.0262790258636965,
+              "observed": 847520,
+              "remote": 591552,
+              "remote_fraction": 0.6979799886728337
+            },
+            {
+              "active_with_remote": 9995,
+              "maximum_counter_load": 1.0287494920018678,
+              "maximum_link": 51618,
+              "maximum_shopper_load": 1.0265137179873842,
+              "observed": 858763,
+              "remote": 595915,
+              "remote_fraction": 0.6939225374171919
+            },
+            {
+              "active_with_remote": 9996,
+              "maximum_counter_load": 1.0244628032245502,
+              "maximum_link": 51306,
+              "maximum_shopper_load": 1.033270889133161,
+              "observed": 839683,
+              "remote": 587109,
+              "remote_fraction": 0.699203151665569
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.009608,
+            "maximum_link": 60043,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 707598,
+            "remote_fraction": 0.707598
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9993,
+            "maximum_counter_load": 1.0234222308553778,
+            "maximum_link": 46038,
+            "maximum_shopper_load": 1.0024676436521125,
+            "observed": 833994,
+            "remote": 528920,
+            "remote_fraction": 0.6342012052844505
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9999,
+              "maximum_counter_load": 1.0224466679252406,
+              "maximum_link": 14276,
+              "maximum_shopper_load": 1.021682084198603,
+              "observed": 847520,
+              "remote": 741309,
+              "remote_fraction": 0.8746802435340759
+            },
+            {
+              "active_with_remote": 9994,
+              "maximum_counter_load": 1.0207426263124983,
+              "maximum_link": 14210,
+              "maximum_shopper_load": 1.021245675465757,
+              "observed": 858763,
+              "remote": 751810,
+              "remote_fraction": 0.8754569072025693
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0505107284534758,
+              "maximum_link": 14216,
+              "maximum_shopper_load": 1.0149449256445586,
+              "observed": 839683,
+              "remote": 734237,
+              "remote_fraction": 0.8744216567442713
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.00828,
+            "maximum_link": 15944,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 874895,
+            "remote_fraction": 0.874895
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9994,
+            "maximum_counter_load": 1.0237579646855972,
+            "maximum_link": 13769,
+            "maximum_shopper_load": 1.029609325726564,
+            "observed": 833994,
+            "remote": 729596,
+            "remote_fraction": 0.8748216414026959
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9999,
+              "maximum_counter_load": 1.0312724183500095,
+              "maximum_link": 13748,
+              "maximum_shopper_load": 1.0431659429865963,
+              "observed": 847520,
+              "remote": 685464,
+              "remote_fraction": 0.8087879932037002
+            },
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.0370265137179875,
+              "maximum_link": 13824,
+              "maximum_shopper_load": 1.0411999585450236,
+              "observed": 858763,
+              "remote": 695475,
+              "remote_fraction": 0.8098567357932281
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0423933794062759,
+              "maximum_link": 13413,
+              "maximum_shopper_load": 1.0248343720189643,
+              "observed": 839683,
+              "remote": 679468,
+              "remote_fraction": 0.8091958512914993
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.016792,
+            "maximum_link": 15440,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 810022,
+            "remote_fraction": 0.810022
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9995,
+            "maximum_counter_load": 1.0341848982126969,
+            "maximum_link": 13247,
+            "maximum_shopper_load": 1.0428947930081032,
+            "observed": 833994,
+            "remote": 673988,
+            "remote_fraction": 0.8081449027211227
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9999,
+              "maximum_counter_load": 1.0169246743439684,
+              "maximum_link": 14723,
+              "maximum_shopper_load": 1.0923919199546914,
+              "observed": 847520,
+              "remote": 703278,
+              "remote_fraction": 0.8298069662072871
+            },
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.0301421928983898,
+              "maximum_link": 14734,
+              "maximum_shopper_load": 1.0558163311647102,
+              "observed": 858763,
+              "remote": 709607,
+              "remote_fraction": 0.8263129641123337
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0279117238291118,
+              "maximum_link": 14684,
+              "maximum_shopper_load": 1.0724618695388617,
+              "observed": 839683,
+              "remote": 695615,
+              "remote_fraction": 0.8284257273280512
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.015472,
+            "maximum_link": 15917,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 838134,
+            "remote_fraction": 0.838134
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9993,
+            "maximum_counter_load": 1.0224150293647196,
+            "maximum_link": 13752,
+            "maximum_shopper_load": 1.0558253416691248,
+            "observed": 833994,
+            "remote": 649770,
+            "remote_fraction": 0.7791063245059316
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0219275061355484,
+              "maximum_link": 14130,
+              "maximum_shopper_load": 1.0297243722861997,
+              "observed": 847520,
+              "remote": 740975,
+              "remote_fraction": 0.8742861525391731
+            },
+            {
+              "active_with_remote": 9996,
+              "maximum_counter_load": 1.027068003628475,
+              "maximum_link": 14360,
+              "maximum_shopper_load": 1.0294155663436828,
+              "observed": 858763,
+              "remote": 749558,
+              "remote_fraction": 0.8728345305980812
+            },
+            {
+              "active_with_remote": 9999,
+              "maximum_counter_load": 1.028616751798,
+              "maximum_link": 14248,
+              "maximum_shopper_load": 1.0502630159238666,
+              "observed": 839683,
+              "remote": 733417,
+              "remote_fraction": 0.8734450977333112
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.008664,
+            "maximum_link": 15877,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 874304,
+            "remote_fraction": 0.874304
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9995,
+            "maximum_counter_load": 1.0442760979095773,
+            "maximum_link": 13862,
+            "maximum_shopper_load": 1.026482204907949,
+            "observed": 833994,
+            "remote": 728413,
+            "remote_fraction": 0.873403165970019
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0190296394185387,
+              "maximum_link": 13870,
+              "maximum_shopper_load": 1.0562676986973758,
+              "observed": 847520,
+              "remote": 686008,
+              "remote_fraction": 0.8094298659618652
+            },
+            {
+              "active_with_remote": 9995,
+              "maximum_counter_load": 1.0390200788809019,
+              "maximum_link": 13605,
+              "maximum_shopper_load": 1.058434049906668,
+              "observed": 858763,
+              "remote": 695982,
+              "remote_fraction": 0.8104471198689277
+            },
+            {
+              "active_with_remote": 9999,
+              "maximum_counter_load": 1.041574022577568,
+              "maximum_link": 13877,
+              "maximum_shopper_load": 1.0596475098340683,
+              "observed": 839683,
+              "remote": 680203,
+              "remote_fraction": 0.810071181624494
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.020696,
+            "maximum_link": 15828,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 809963,
+            "remote_fraction": 0.809963
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9994,
+            "maximum_counter_load": 1.038530253215251,
+            "maximum_link": 13311,
+            "maximum_shopper_load": 1.0513648779247813,
+            "observed": 833994,
+            "remote": 673789,
+            "remote_fraction": 0.8079062918917882
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9999,
+              "maximum_counter_load": 1.0342646781196905,
+              "maximum_link": 14682,
+              "maximum_shopper_load": 1.0999150462525957,
+              "observed": 847520,
+              "remote": 701708,
+              "remote_fraction": 0.8279545025486125
+            },
+            {
+              "active_with_remote": 9995,
+              "maximum_counter_load": 1.0382375579758327,
+              "maximum_link": 14564,
+              "maximum_shopper_load": 1.0933028088075523,
+              "observed": 858763,
+              "remote": 709203,
+              "remote_fraction": 0.825842519996786
+            },
+            {
+              "active_with_remote": 9999,
+              "maximum_counter_load": 1.0312177333588985,
+              "maximum_link": 14681,
+              "maximum_shopper_load": 1.0790357789784955,
+              "observed": 839683,
+              "remote": 695989,
+              "remote_fraction": 0.8288711335110989
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.009752,
+            "maximum_link": 15905,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 839000,
+            "remote_fraction": 0.839
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9995,
+            "maximum_counter_load": 1.0253119326997557,
+            "maximum_link": 13925,
+            "maximum_shopper_load": 1.0583289568030465,
+            "observed": 833994,
+            "remote": 647603,
+            "remote_fraction": 0.7765079844699122
+          },
+          "seed": 2283
+        }
+      ],
+      "source": "0f487e7733314b1978e428182d8d5fac1fb365405d9dd19367a538dde2fd6583"
+    },
+    {
+      "first": 452,
+      "graph": {
+        "avg_overlap": 0.9948712871287129,
+        "contact_hhi": 0.00010047718,
+        "directed_arcs": 1000000,
+        "max_incoming": 159,
+        "mutual_pairs": 473821,
+        "no_incoming": 0,
+        "one_way": 52358,
+        "out_slots": 100,
+        "overlap_vs_uniform": 0.9948712970794159,
+        "p50_p95_p99_incoming": [
+          100.0,
+          110.0,
+          118.0
+        ],
+        "population": 10000,
+        "top_one_pct_share": 0.012446,
+        "uniform_overlap": 0.9999999899979997
+      },
+      "path": "runs\\price_assortment\\2129_buffer-hold\\state_450",
+      "population": 10000,
+      "results": [
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.000819820285065,
+              "maximum_link": 233385,
+              "maximum_shopper_load": 1.0026466639124147,
+              "observed": 929472,
+              "remote": 465159,
+              "remote_fraction": 0.5004550970873787
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0008075415703985,
+              "maximum_link": 237511,
+              "maximum_shopper_load": 1.0038048649352327,
+              "observed": 944843,
+              "remote": 472843,
+              "remote_fraction": 0.5004461058609737
+            },
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.0037633923444191,
+              "maximum_link": 245080,
+              "maximum_shopper_load": 1.0021124218609,
+              "observed": 975184,
+              "remote": 489355,
+              "remote_fraction": 0.5018078639518285
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.00061,
+            "maximum_link": 250060,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 499815,
+            "remote_fraction": 0.499815
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9996,
+            "maximum_counter_load": 1.0051072865444792,
+            "maximum_link": 223891,
+            "maximum_shopper_load": 1.0061198033080019,
+            "observed": 894800,
+            "remote": 447329,
+            "remote_fraction": 0.4999206526598122
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9995,
+              "maximum_counter_load": 1.0179650382152448,
+              "maximum_link": 197064,
+              "maximum_shopper_load": 1.0122908489981408,
+              "observed": 929472,
+              "remote": 380067,
+              "remote_fraction": 0.40890634682916754
+            },
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.020808748120058,
+              "maximum_link": 200264,
+              "maximum_shopper_load": 1.0072636406260087,
+              "observed": 944843,
+              "remote": 387266,
+              "remote_fraction": 0.40987338637212745
+            },
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.0285566621273523,
+              "maximum_link": 206129,
+              "maximum_shopper_load": 1.0032199051666146,
+              "observed": 975184,
+              "remote": 399904,
+              "remote_fraction": 0.4100805591560157
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.002612,
+            "maximum_link": 206080,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 410854,
+            "remote_fraction": 0.410854
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9996,
+            "maximum_counter_load": 1.0355029056772462,
+            "maximum_link": 196793,
+            "maximum_shopper_load": 1.0208940545373268,
+            "observed": 894800,
+            "remote": 368354,
+            "remote_fraction": 0.4116607063030845
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9996,
+              "maximum_counter_load": 1.009325724712525,
+              "maximum_link": 216684,
+              "maximum_shopper_load": 1.0095086242511877,
+              "observed": 929472,
+              "remote": 433283,
+              "remote_fraction": 0.4661603577084624
+            },
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.015749706565006,
+              "maximum_link": 218734,
+              "maximum_shopper_load": 1.0040609921436683,
+              "observed": 944843,
+              "remote": 431946,
+              "remote_fraction": 0.45716166601223696
+            },
+            {
+              "active_with_remote": 9996,
+              "maximum_counter_load": 1.011753679305649,
+              "maximum_link": 229353,
+              "maximum_shopper_load": 1.0000430687952222,
+              "observed": 975184,
+              "remote": 452954,
+              "remote_fraction": 0.4644805493117196
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.000206,
+            "maximum_link": 233373,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 466643,
+            "remote_fraction": 0.466643
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9997,
+            "maximum_counter_load": 1.0090612427358068,
+            "maximum_link": 175956,
+            "maximum_shopper_load": 1.0129772016092982,
+            "observed": 894800,
+            "remote": 350160,
+            "remote_fraction": 0.39132767098793025
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.001299662604145,
+              "maximum_link": 233663,
+              "maximum_shopper_load": 1.0092073779522137,
+              "observed": 929472,
+              "remote": 462443,
+              "remote_fraction": 0.49753300798733047
+            },
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.0046981350340745,
+              "maximum_link": 236209,
+              "maximum_shopper_load": 1.0052802423259737,
+              "observed": 944843,
+              "remote": 472143,
+              "remote_fraction": 0.49970524203492006
+            },
+            {
+              "active_with_remote": 9996,
+              "maximum_counter_load": 1.0021883049762916,
+              "maximum_link": 244525,
+              "maximum_shopper_load": 1.0011136359907464,
+              "observed": 975184,
+              "remote": 487440,
+              "remote_fraction": 0.4998441319791957
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.001578,
+            "maximum_link": 250228,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 499667,
+            "remote_fraction": 0.499667
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9996,
+            "maximum_counter_load": 1.007208314707197,
+            "maximum_link": 225248,
+            "maximum_shopper_load": 1.0004336164506036,
+            "observed": 894800,
+            "remote": 447465,
+            "remote_fraction": 0.5000726419311577
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.009209529711492,
+              "maximum_link": 200999,
+              "maximum_shopper_load": 1.0067436135784618,
+              "observed": 929472,
+              "remote": 394584,
+              "remote_fraction": 0.4245248915513324
+            },
+            {
+              "active_with_remote": 9996,
+              "maximum_counter_load": 1.0224344150297986,
+              "maximum_link": 203140,
+              "maximum_shopper_load": 1.0058877506633377,
+              "observed": 944843,
+              "remote": 398463,
+              "remote_fraction": 0.4217240324583026
+            },
+            {
+              "active_with_remote": 9994,
+              "maximum_counter_load": 1.0325497547129567,
+              "maximum_link": 211202,
+              "maximum_shopper_load": 1.015193030238396,
+              "observed": 975184,
+              "remote": 413941,
+              "remote_fraction": 0.4244747657877898
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.000776,
+            "maximum_link": 212152,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 423916,
+            "remote_fraction": 0.423916
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9994,
+            "maximum_counter_load": 1.0192691104157354,
+            "maximum_link": 188074,
+            "maximum_shopper_load": 1.0193786320965579,
+            "observed": 894800,
+            "remote": 376099,
+            "remote_fraction": 0.42031627179257935
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.0098227811058322,
+              "maximum_link": 219289,
+              "maximum_shopper_load": 1.0034019314191283,
+              "observed": 929472,
+              "remote": 432432,
+              "remote_fraction": 0.4652447841355092
+            },
+            {
+              "active_with_remote": 9996,
+              "maximum_counter_load": 1.0087178504788625,
+              "maximum_link": 218620,
+              "maximum_shopper_load": 1.0045795968219058,
+              "observed": 944843,
+              "remote": 435285,
+              "remote_fraction": 0.4606955864625128
+            },
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.0024098016374345,
+              "maximum_link": 229274,
+              "maximum_shopper_load": 1.0067679535349225,
+              "observed": 975184,
+              "remote": 454073,
+              "remote_fraction": 0.4656280250701406
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.000438,
+            "maximum_link": 234065,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 467911,
+            "remote_fraction": 0.467911
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9996,
+            "maximum_counter_load": 1.0171814930710774,
+            "maximum_link": 180209,
+            "maximum_shopper_load": 1.000055878408583,
+            "observed": 894800,
+            "remote": 352706,
+            "remote_fraction": 0.39417299955297275
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.0104704606486263,
+              "maximum_link": 60052,
+              "maximum_shopper_load": 1.0097818976795427,
+              "observed": 929472,
+              "remote": 698368,
+              "remote_fraction": 0.7513599118639399
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.008400337410554,
+              "maximum_link": 60449,
+              "maximum_shopper_load": 1.0124645046849052,
+              "observed": 944843,
+              "remote": 709513,
+              "remote_fraction": 0.7509321654497096
+            },
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.0105416003543946,
+              "maximum_link": 61719,
+              "maximum_shopper_load": 1.0051846625867529,
+              "observed": 975184,
+              "remote": 733797,
+              "remote_fraction": 0.7524703030402468
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.001612,
+            "maximum_link": 62841,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 750771,
+            "remote_fraction": 0.750771
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9997,
+            "maximum_counter_load": 1.0056057219490389,
+            "maximum_link": 56827,
+            "maximum_shopper_load": 1.0088556101922217,
+            "observed": 894800,
+            "remote": 669778,
+            "remote_fraction": 0.7485225748770675
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0119207464022586,
+              "maximum_link": 54252,
+              "maximum_shopper_load": 1.0220770501962404,
+              "observed": 929472,
+              "remote": 628623,
+              "remote_fraction": 0.6763226864284239
+            },
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.0131460994048747,
+              "maximum_link": 55235,
+              "maximum_shopper_load": 1.0068508736372075,
+              "observed": 944843,
+              "remote": 638772,
+              "remote_fraction": 0.676061525565623
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0180109599829366,
+              "maximum_link": 56606,
+              "maximum_shopper_load": 1.0130395904772842,
+              "observed": 975184,
+              "remote": 659179,
+              "remote_fraction": 0.6759534610904199
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.001128,
+            "maximum_link": 57187,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 675555,
+            "remote_fraction": 0.675555
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9997,
+            "maximum_counter_load": 1.008082253017434,
+            "maximum_link": 52638,
+            "maximum_shopper_load": 1.0365981224854717,
+            "observed": 894800,
+            "remote": 601779,
+            "remote_fraction": 0.6725290567724631
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.0193443159126903,
+              "maximum_link": 56557,
+              "maximum_shopper_load": 1.0151354747641672,
+              "observed": 929472,
+              "remote": 655794,
+              "remote_fraction": 0.705555412104937
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0247924787504379,
+              "maximum_link": 56446,
+              "maximum_shopper_load": 1.0092597394487761,
+              "observed": 944843,
+              "remote": 660705,
+              "remote_fraction": 0.6992749059896723
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0161241365732006,
+              "maximum_link": 60059,
+              "maximum_shopper_load": 1.01052519319431,
+              "observed": 975184,
+              "remote": 689998,
+              "remote_fraction": 0.7075567277559928
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.00088,
+            "maximum_link": 59962,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 711317,
+            "remote_fraction": 0.711317
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9997,
+            "maximum_counter_load": 1.0248189539561914,
+            "maximum_link": 48251,
+            "maximum_shopper_load": 1.0153285650424675,
+            "observed": 894800,
+            "remote": 550546,
+            "remote_fraction": 0.6152726866338847
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0042733939268746,
+              "maximum_link": 59552,
+              "maximum_shopper_load": 1.013573297528059,
+              "observed": 929472,
+              "remote": 695724,
+              "remote_fraction": 0.7485152860979136
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0086077792818489,
+              "maximum_link": 60196,
+              "maximum_shopper_load": 1.0142298773447016,
+              "observed": 944843,
+              "remote": 707588,
+              "remote_fraction": 0.7488947899280621
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0094423206287224,
+              "maximum_link": 61939,
+              "maximum_shopper_load": 1.0050493035160544,
+              "observed": 975184,
+              "remote": 729723,
+              "remote_fraction": 0.7482926299036899
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.001776,
+            "maximum_link": 62739,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 749764,
+            "remote_fraction": 0.749764
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9997,
+            "maximum_counter_load": 1.0118015198927135,
+            "maximum_link": 57367,
+            "maximum_shopper_load": 1.0042601698703622,
+            "observed": 894800,
+            "remote": 670355,
+            "remote_fraction": 0.7491674117121144
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.013289265303312,
+              "maximum_link": 53816,
+              "maximum_shopper_load": 1.019159264614749,
+              "observed": 929472,
+              "remote": 626664,
+              "remote_fraction": 0.6742150382152448
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.023323451621063,
+              "maximum_link": 54796,
+              "maximum_shopper_load": 1.005724760621606,
+              "observed": 944843,
+              "remote": 638148,
+              "remote_fraction": 0.675401098383541
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0311859095309193,
+              "maximum_link": 57711,
+              "maximum_shopper_load": 1.0113537547785854,
+              "observed": 975184,
+              "remote": 659141,
+              "remote_fraction": 0.6759144940852188
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.004376,
+            "maximum_link": 56989,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 674954,
+            "remote_fraction": 0.674954
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9997,
+            "maximum_counter_load": 1.008413053196245,
+            "maximum_link": 51418,
+            "maximum_shopper_load": 1.0141797049620027,
+            "observed": 894800,
+            "remote": 602616,
+            "remote_fraction": 0.6734644613321412
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0186772705363905,
+              "maximum_link": 56813,
+              "maximum_shopper_load": 1.015346347173449,
+              "observed": 929472,
+              "remote": 659289,
+              "remote_fraction": 0.7093156114439165
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.015965615451456,
+              "maximum_link": 58472,
+              "maximum_shopper_load": 1.03654046227786,
+              "observed": 944843,
+              "remote": 663211,
+              "remote_fraction": 0.7019271984869444
+            },
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.0184375461451378,
+              "maximum_link": 59855,
+              "maximum_shopper_load": 1.0203407767149584,
+              "observed": 975184,
+              "remote": 691600,
+              "remote_fraction": 0.7091994946594694
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.001664,
+            "maximum_link": 59598,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 712482,
+            "remote_fraction": 0.712482
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9997,
+            "maximum_counter_load": 1.0076620473848905,
+            "maximum_link": 48654,
+            "maximum_shopper_load": 1.0439740724184174,
+            "observed": 894800,
+            "remote": 550848,
+            "remote_fraction": 0.6156101922217255
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0233853198374991,
+              "maximum_link": 15432,
+              "maximum_shopper_load": 1.019047373132273,
+              "observed": 929472,
+              "remote": 813776,
+              "remote_fraction": 0.8755250292639262
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0231033092270356,
+              "maximum_link": 15782,
+              "maximum_shopper_load": 1.0391398359304138,
+              "observed": 944843,
+              "remote": 827056,
+              "remote_fraction": 0.8753369607437426
+            },
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.01221513068303,
+              "maximum_link": 16344,
+              "maximum_shopper_load": 1.032642044988433,
+              "observed": 975184,
+              "remote": 854923,
+              "remote_fraction": 0.8766786575661619
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.002832,
+            "maximum_link": 15901,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 875377,
+            "remote_fraction": 0.875377
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9997,
+            "maximum_counter_load": 1.0099240053643272,
+            "maximum_link": 15018,
+            "maximum_shopper_load": 1.0165042467590524,
+            "observed": 894800,
+            "remote": 783320,
+            "remote_fraction": 0.8754135002235136
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.0250378709632997,
+              "maximum_link": 14673,
+              "maximum_shopper_load": 1.038301315155271,
+              "observed": 929472,
+              "remote": 756305,
+              "remote_fraction": 0.813693150519865
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0215199773930694,
+              "maximum_link": 14643,
+              "maximum_shopper_load": 1.0285221989261708,
+              "observed": 944843,
+              "remote": 767418,
+              "remote_fraction": 0.8122174795177611
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0183596121347356,
+              "maximum_link": 15167,
+              "maximum_shopper_load": 1.0176459006710528,
+              "observed": 975184,
+              "remote": 792398,
+              "remote_fraction": 0.8125625522978228
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.001616,
+            "maximum_link": 14930,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 812442,
+            "remote_fraction": 0.812442
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9997,
+            "maximum_counter_load": 1.0277335717478766,
+            "maximum_link": 13960,
+            "maximum_shopper_load": 1.0315958873491282,
+            "observed": 894800,
+            "remote": 724065,
+            "remote_fraction": 0.8091919982118909
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0383873855264063,
+              "maximum_link": 15115,
+              "maximum_shopper_load": 1.0542243338153274,
+              "observed": 929472,
+              "remote": 782128,
+              "remote_fraction": 0.841475590442746
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0333314635341533,
+              "maximum_link": 15225,
+              "maximum_shopper_load": 1.046827885691062,
+              "observed": 944843,
+              "remote": 787543,
+              "remote_fraction": 0.8335173145168033
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0255705589919442,
+              "maximum_link": 15836,
+              "maximum_shopper_load": 1.0388603586605194,
+              "observed": 975184,
+              "remote": 818326,
+              "remote_fraction": 0.8391503552150158
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.003128,
+            "maximum_link": 15365,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 842676,
+            "remote_fraction": 0.842676
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9997,
+            "maximum_counter_load": 1.0460348681269558,
+            "maximum_link": 13848,
+            "maximum_shopper_load": 1.0314796602592757,
+            "observed": 894800,
+            "remote": 682476,
+            "remote_fraction": 0.7627134555207867
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0253305102251602,
+              "maximum_link": 15694,
+              "maximum_shopper_load": 1.036657371066584,
+              "observed": 929472,
+              "remote": 813510,
+              "remote_fraction": 0.8752388452799008
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.030181733896531,
+              "maximum_link": 15889,
+              "maximum_shopper_load": 1.0205208696047914,
+              "observed": 944843,
+              "remote": 825999,
+              "remote_fraction": 0.8742182563664016
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.022018408833615,
+              "maximum_link": 15988,
+              "maximum_shopper_load": 1.0203202677648526,
+              "observed": 975184,
+              "remote": 853049,
+              "remote_fraction": 0.874756968941246
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.002896,
+            "maximum_link": 15825,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 874841,
+            "remote_fraction": 0.874841
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9997,
+            "maximum_counter_load": 1.017630755476084,
+            "maximum_link": 14716,
+            "maximum_shopper_load": 1.0185605721949038,
+            "observed": 894800,
+            "remote": 781767,
+            "remote_fraction": 0.8736779168529281
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0177735316394685,
+              "maximum_link": 15020,
+              "maximum_shopper_load": 1.0459873992976658,
+              "observed": 929472,
+              "remote": 754858,
+              "remote_fraction": 0.8121363526819527
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0377597124601654,
+              "maximum_link": 14768,
+              "maximum_shopper_load": 1.0358461670351582,
+              "observed": 944843,
+              "remote": 767527,
+              "remote_fraction": 0.8123328425992467
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.0334541994126236,
+              "maximum_link": 15561,
+              "maximum_shopper_load": 1.0134866855895912,
+              "observed": 975184,
+              "remote": 792350,
+              "remote_fraction": 0.8125133308175688
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.003304,
+            "maximum_link": 15026,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 811948,
+            "remote_fraction": 0.811948
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9997,
+            "maximum_counter_load": 1.0191864103710326,
+            "maximum_link": 14322,
+            "maximum_shopper_load": 1.0474653553866786,
+            "observed": 894800,
+            "remote": 725705,
+            "remote_fraction": 0.8110248100134109
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.0265354954210562,
+              "maximum_link": 15158,
+              "maximum_shopper_load": 1.0452730152172416,
+              "observed": 929472,
+              "remote": 781543,
+              "remote_fraction": 0.8408462008538181
+            },
+            {
+              "active_with_remote": 9997,
+              "maximum_counter_load": 1.022722293545065,
+              "maximum_link": 15007,
+              "maximum_shopper_load": 1.0207833470745933,
+              "observed": 944843,
+              "remote": 788660,
+              "remote_fraction": 0.834699521507806
+            },
+            {
+              "active_with_remote": 9998,
+              "maximum_counter_load": 1.021772301432345,
+              "maximum_link": 15577,
+              "maximum_shopper_load": 1.0255295410917324,
+              "observed": 975184,
+              "remote": 818526,
+              "remote_fraction": 0.839355444716074
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.00324,
+            "maximum_link": 15300,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 843063,
+            "remote_fraction": 0.843063
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9997,
+            "maximum_counter_load": 1.0261868573983013,
+            "maximum_link": 14033,
+            "maximum_shopper_load": 1.0407152436298615,
+            "observed": 894800,
+            "remote": 680564,
+            "remote_fraction": 0.7605766651765757
+          },
+          "seed": 2283
+        }
+      ],
+      "source": "643f12fae67f1c9b7bb035fa0373f702d871cc7448eb067e8a8c20f998cdd73f"
+    },
+    {
+      "first": 452,
+      "graph": {
+        "avg_overlap": 1.0421911591159116,
+        "contact_hhi": 0.000105208694,
+        "directed_arcs": 1000000,
+        "max_incoming": 305,
+        "mutual_pairs": 431560,
+        "no_incoming": 0,
+        "one_way": 136880,
+        "out_slots": 100,
+        "overlap_vs_uniform": 1.042191169539908,
+        "p50_p95_p99_incoming": [
+          98.0,
+          139.0,
+          179.0
+        ],
+        "population": 10000,
+        "top_one_pct_share": 0.020042,
+        "uniform_overlap": 0.9999999899979997
+      },
+      "path": "runs\\price_assortment\\2131_stocked-hold\\state_450",
+      "population": 10000,
+      "results": [
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9905,
+              "maximum_counter_load": 1.0049209068313323,
+              "maximum_link": 200602,
+              "maximum_shopper_load": 1.003749620648747,
+              "observed": 797414,
+              "remote": 397747,
+              "remote_fraction": 0.4987961084204692
+            },
+            {
+              "active_with_remote": 9908,
+              "maximum_counter_load": 1.0020405795346772,
+              "maximum_link": 197822,
+              "maximum_shopper_load": 1.0021086829307666,
+              "observed": 792912,
+              "remote": 395617,
+              "remote_fraction": 0.4989418750126117
+            },
+            {
+              "active_with_remote": 9910,
+              "maximum_counter_load": 1.0033167663550457,
+              "maximum_link": 198073,
+              "maximum_shopper_load": 1.0039361320234803,
+              "observed": 791132,
+              "remote": 395901,
+              "remote_fraction": 0.5004234438753583
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.001028,
+            "maximum_link": 249999,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 499484,
+            "remote_fraction": 0.499484
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9903,
+            "maximum_counter_load": 1.013488240437932,
+            "maximum_link": 200746,
+            "maximum_shopper_load": 1.0030403509924737,
+            "observed": 791356,
+            "remote": 394952,
+            "remote_fraction": 0.4990825873563857
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9899,
+              "maximum_counter_load": 1.0011311564632674,
+              "maximum_link": 173306,
+              "maximum_shopper_load": 1.0010584213470042,
+              "observed": 797414,
+              "remote": 346583,
+              "remote_fraction": 0.43463370344639046
+            },
+            {
+              "active_with_remote": 9906,
+              "maximum_counter_load": 1.0005019472526586,
+              "maximum_link": 173514,
+              "maximum_shopper_load": 1.0055592549992938,
+              "observed": 792912,
+              "remote": 344625,
+              "remote_fraction": 0.4346320903202373
+            },
+            {
+              "active_with_remote": 9904,
+              "maximum_counter_load": 1.0009505366993119,
+              "maximum_link": 172840,
+              "maximum_shopper_load": 1.0006623420617546,
+              "observed": 791132,
+              "remote": 345566,
+              "remote_fraction": 0.43679942158830637
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.00354,
+            "maximum_link": 219132,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 436494,
+            "remote_fraction": 0.436494
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9898,
+            "maximum_counter_load": 1.0046401366767927,
+            "maximum_link": 172230,
+            "maximum_shopper_load": 1.0010083957157083,
+            "observed": 791356,
+            "remote": 343023,
+            "remote_fraction": 0.4334623102623851
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9901,
+              "maximum_counter_load": 1.0061298146257778,
+              "maximum_link": 176813,
+              "maximum_shopper_load": 1.0072258575846424,
+              "observed": 797414,
+              "remote": 353189,
+              "remote_fraction": 0.442917982378037
+            },
+            {
+              "active_with_remote": 9905,
+              "maximum_counter_load": 1.0051329781867344,
+              "maximum_link": 175640,
+              "maximum_shopper_load": 1.0055895231753333,
+              "observed": 792912,
+              "remote": 351099,
+              "remote_fraction": 0.4427969308069496
+            },
+            {
+              "active_with_remote": 9912,
+              "maximum_counter_load": 1.0048740286071098,
+              "maximum_link": 176741,
+              "maximum_shopper_load": 1.0094649186229352,
+              "observed": 791132,
+              "remote": 351666,
+              "remote_fraction": 0.444509892154533
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.00263,
+            "maximum_link": 232655,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 463995,
+            "remote_fraction": 0.463995
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9899,
+            "maximum_counter_load": 1.003381537512826,
+            "maximum_link": 162300,
+            "maximum_shopper_load": 1.0136348242763056,
+            "observed": 791356,
+            "remote": 320543,
+            "remote_fraction": 0.4050553733085994
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9907,
+              "maximum_counter_load": 1.014820406965516,
+              "maximum_link": 202636,
+              "maximum_shopper_load": 1.00082516735347,
+              "observed": 797414,
+              "remote": 399034,
+              "remote_fraction": 0.5004100755692776
+            },
+            {
+              "active_with_remote": 9912,
+              "maximum_counter_load": 1.0144959339750186,
+              "maximum_link": 201761,
+              "maximum_shopper_load": 1.0036069576447324,
+              "observed": 792912,
+              "remote": 396345,
+              "remote_fraction": 0.49986000968581634
+            },
+            {
+              "active_with_remote": 9908,
+              "maximum_counter_load": 1.0104179833453837,
+              "maximum_link": 199734,
+              "maximum_shopper_load": 1.0015067017893349,
+              "observed": 791132,
+              "remote": 394751,
+              "remote_fraction": 0.4989698305718894
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.00123,
+            "maximum_link": 250404,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 500193,
+            "remote_fraction": 0.500193
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9901,
+            "maximum_counter_load": 1.014815076905969,
+            "maximum_link": 201761,
+            "maximum_shopper_load": 1.0049408862762146,
+            "observed": 791356,
+            "remote": 395705,
+            "remote_fraction": 0.5000341186520353
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9902,
+              "maximum_counter_load": 1.0103158459721049,
+              "maximum_link": 176219,
+              "maximum_shopper_load": 1.0037997827978942,
+              "observed": 797414,
+              "remote": 349840,
+              "remote_fraction": 0.43871815644069456
+            },
+            {
+              "active_with_remote": 9910,
+              "maximum_counter_load": 1.008464999899106,
+              "maximum_link": 174925,
+              "maximum_shopper_load": 1.0019295962225316,
+              "observed": 792912,
+              "remote": 347259,
+              "remote_fraction": 0.4379540226405957
+            },
+            {
+              "active_with_remote": 9905,
+              "maximum_counter_load": 1.0104280954379294,
+              "maximum_link": 175281,
+              "maximum_shopper_load": 1.004118149689306,
+              "observed": 791132,
+              "remote": 348066,
+              "remote_fraction": 0.43995945050889107
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.004268,
+            "maximum_link": 220130,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 438126,
+            "remote_fraction": 0.438126
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9897,
+            "maximum_counter_load": 1.013703061580376,
+            "maximum_link": 173948,
+            "maximum_shopper_load": 1.0063612331239038,
+            "observed": 791356,
+            "remote": 344991,
+            "remote_fraction": 0.4359491808996204
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 9903,
+              "maximum_counter_load": 1.00260843175565,
+              "maximum_link": 177326,
+              "maximum_shopper_load": 1.0003360863992856,
+              "observed": 797414,
+              "remote": 353746,
+              "remote_fraction": 0.4436164903049106
+            },
+            {
+              "active_with_remote": 9907,
+              "maximum_counter_load": 1.0101020037532538,
+              "maximum_link": 175984,
+              "maximum_shopper_load": 1.004509958229917,
+              "observed": 792912,
+              "remote": 349751,
+              "remote_fraction": 0.4410968682527191
+            },
+            {
+              "active_with_remote": 9906,
+              "maximum_counter_load": 1.0036706895941512,
+              "maximum_link": 176828,
+              "maximum_shopper_load": 1.0004525161414277,
+              "observed": 791132,
+              "remote": 352383,
+              "remote_fraction": 0.4454161884489567
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.000812,
+            "maximum_link": 231434,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 462462,
+            "remote_fraction": 0.462462
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9900,
+            "maximum_counter_load": 1.0074833576797295,
+            "maximum_link": 161379,
+            "maximum_shopper_load": 1.003032769069799,
+            "observed": 791356,
+            "remote": 320997,
+            "remote_fraction": 0.4056290721243031
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9908,
+              "maximum_counter_load": 1.0125079318898338,
+              "maximum_link": 51026,
+              "maximum_shopper_load": 1.005650766101423,
+              "observed": 797414,
+              "remote": 598556,
+              "remote_fraction": 0.7506213836225599
+            },
+            {
+              "active_with_remote": 9917,
+              "maximum_counter_load": 1.0114060576709647,
+              "maximum_link": 50679,
+              "maximum_shopper_load": 1.0030369069959844,
+              "observed": 792912,
+              "remote": 595250,
+              "remote_fraction": 0.7507138244849365
+            },
+            {
+              "active_with_remote": 9917,
+              "maximum_counter_load": 1.0094750307154812,
+              "maximum_link": 51188,
+              "maximum_shopper_load": 1.010824995070355,
+              "observed": 791132,
+              "remote": 594025,
+              "remote_fraction": 0.7508544718201261
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.00266,
+            "maximum_link": 62907,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 750176,
+            "remote_fraction": 0.750176
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9905,
+            "maximum_counter_load": 1.0211181819560349,
+            "maximum_link": 51078,
+            "maximum_shopper_load": 1.0090932525942813,
+            "observed": 791356,
+            "remote": 594194,
+            "remote_fraction": 0.7508554936084392
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9909,
+              "maximum_counter_load": 1.0321815267853336,
+              "maximum_link": 47083,
+              "maximum_shopper_load": 1.0161145904135116,
+              "observed": 797414,
+              "remote": 541291,
+              "remote_fraction": 0.6788079968498171
+            },
+            {
+              "active_with_remote": 9915,
+              "maximum_counter_load": 1.026918497891317,
+              "maximum_link": 46533,
+              "maximum_shopper_load": 1.0116229795992493,
+              "observed": 792912,
+              "remote": 538070,
+              "remote_fraction": 0.678599895070323
+            },
+            {
+              "active_with_remote": 9917,
+              "maximum_counter_load": 1.0341333683885874,
+              "maximum_link": 46857,
+              "maximum_shopper_load": 1.0201736246290125,
+              "observed": 791132,
+              "remote": 537281,
+              "remote_fraction": 0.6791293993922632
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.008372,
+            "maximum_link": 57430,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 678291,
+            "remote_fraction": 0.678291
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9905,
+            "maximum_counter_load": 1.0217045173095294,
+            "maximum_link": 46595,
+            "maximum_shopper_load": 1.017281729082739,
+            "observed": 791356,
+            "remote": 535835,
+            "remote_fraction": 0.6771099227149349
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9911,
+              "maximum_counter_load": 1.0554015856255345,
+              "maximum_link": 48944,
+              "maximum_shopper_load": 1.0415167027416123,
+              "observed": 797414,
+              "remote": 543727,
+              "remote_fraction": 0.6818628717328765
+            },
+            {
+              "active_with_remote": 9914,
+              "maximum_counter_load": 1.0566216679782876,
+              "maximum_link": 48916,
+              "maximum_shopper_load": 1.0395806848679299,
+              "observed": 792912,
+              "remote": 540316,
+              "remote_fraction": 0.6814324918780394
+            },
+            {
+              "active_with_remote": 9918,
+              "maximum_counter_load": 1.0569513052183455,
+              "maximum_link": 48644,
+              "maximum_shopper_load": 1.0348361588205255,
+              "observed": 791132,
+              "remote": 542161,
+              "remote_fraction": 0.6852977758452445
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.014508,
+            "maximum_link": 59981,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 706896,
+            "remote_fraction": 0.706896
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9904,
+            "maximum_counter_load": 1.0515823472621677,
+            "maximum_link": 45463,
+            "maximum_shopper_load": 1.0490651489342344,
+            "observed": 791356,
+            "remote": 500488,
+            "remote_fraction": 0.6324435525856884
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9911,
+              "maximum_counter_load": 1.0162550444311236,
+              "maximum_link": 51366,
+              "maximum_shopper_load": 1.002114334586551,
+              "observed": 797414,
+              "remote": 598532,
+              "remote_fraction": 0.7505912863330717
+            },
+            {
+              "active_with_remote": 9918,
+              "maximum_counter_load": 1.0173638436547814,
+              "maximum_link": 50866,
+              "maximum_shopper_load": 1.010437476037694,
+              "observed": 792912,
+              "remote": 594158,
+              "remote_fraction": 0.7493366224751297
+            },
+            {
+              "active_with_remote": 9917,
+              "maximum_counter_load": 1.0141822097955842,
+              "maximum_link": 50453,
+              "maximum_shopper_load": 1.0050914385968461,
+              "observed": 791132,
+              "remote": 593592,
+              "remote_fraction": 0.7503071548110808
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.002932,
+            "maximum_link": 62786,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 749831,
+            "remote_fraction": 0.749831
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9907,
+            "maximum_counter_load": 1.0168015406466875,
+            "maximum_link": 51051,
+            "maximum_shopper_load": 1.006287941204717,
+            "observed": 791356,
+            "remote": 593358,
+            "remote_fraction": 0.7497990790491258
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9908,
+              "maximum_counter_load": 1.0229416589124345,
+              "maximum_link": 46150,
+              "maximum_shopper_load": 1.0205037784638844,
+              "observed": 797414,
+              "remote": 540391,
+              "remote_fraction": 0.6776793484940069
+            },
+            {
+              "active_with_remote": 9915,
+              "maximum_counter_load": 1.0137013943539763,
+              "maximum_link": 45625,
+              "maximum_shopper_load": 1.0167282119579475,
+              "observed": 792912,
+              "remote": 537644,
+              "remote_fraction": 0.6780626349456181
+            },
+            {
+              "active_with_remote": 9914,
+              "maximum_counter_load": 1.0220291936111798,
+              "maximum_link": 45806,
+              "maximum_shopper_load": 1.0112648710961003,
+              "observed": 791132,
+              "remote": 537733,
+              "remote_fraction": 0.679700732621105
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.003944,
+            "maximum_link": 56997,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 678651,
+            "remote_fraction": 0.678651
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9904,
+            "maximum_counter_load": 1.0152295553455082,
+            "maximum_link": 45566,
+            "maximum_shopper_load": 1.0252478025060783,
+            "observed": 791356,
+            "remote": 534507,
+            "remote_fraction": 0.6754317904963126
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 9909,
+              "maximum_counter_load": 1.0232827615266349,
+              "maximum_link": 47539,
+              "maximum_shopper_load": 1.02806823055527,
+              "observed": 797414,
+              "remote": 542892,
+              "remote_fraction": 0.6808157368694304
+            },
+            {
+              "active_with_remote": 9917,
+              "maximum_counter_load": 1.0215509413402748,
+              "maximum_link": 46670,
+              "maximum_shopper_load": 1.0211574550517586,
+              "observed": 792912,
+              "remote": 538492,
+              "remote_fraction": 0.6791321104990213
+            },
+            {
+              "active_with_remote": 9916,
+              "maximum_counter_load": 1.0205123797292992,
+              "maximum_link": 46636,
+              "maximum_shopper_load": 1.0194809462896204,
+              "observed": 791132,
+              "remote": 541003,
+              "remote_fraction": 0.6838340504492297
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.00742,
+            "maximum_link": 59633,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 706532,
+            "remote_fraction": 0.706532
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9905,
+            "maximum_counter_load": 1.0172160190862267,
+            "maximum_link": 44089,
+            "maximum_shopper_load": 1.0326831413422024,
+            "observed": 791356,
+            "remote": 500726,
+            "remote_fraction": 0.6327443021851101
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9912,
+              "maximum_counter_load": 1.0345642288698218,
+              "maximum_link": 13228,
+              "maximum_shopper_load": 1.0189738329148974,
+              "observed": 797414,
+              "remote": 697959,
+              "remote_fraction": 0.8752780864143344
+            },
+            {
+              "active_with_remote": 9917,
+              "maximum_counter_load": 1.0343039328450068,
+              "maximum_link": 13136,
+              "maximum_shopper_load": 1.0169299997982122,
+              "observed": 792912,
+              "remote": 692997,
+              "remote_fraction": 0.8739897996246746
+            },
+            {
+              "active_with_remote": 9918,
+              "maximum_counter_load": 1.036368140841225,
+              "maximum_link": 13015,
+              "maximum_shopper_load": 1.0230302907732212,
+              "observed": 791132,
+              "remote": 692143,
+              "remote_fraction": 0.8748767588720971
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.00704,
+            "maximum_link": 15894,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 874990,
+            "remote_fraction": 0.87499
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9906,
+            "maximum_counter_load": 1.0493583166109817,
+            "maximum_link": 13262,
+            "maximum_shopper_load": 1.0243885179363017,
+            "observed": 791356,
+            "remote": 692464,
+            "remote_fraction": 0.8750347504789248
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9912,
+              "maximum_counter_load": 1.0295480139551099,
+              "maximum_link": 12396,
+              "maximum_shopper_load": 1.014158266596774,
+              "observed": 797414,
+              "remote": 648712,
+              "remote_fraction": 0.8135197024381312
+            },
+            {
+              "active_with_remote": 9917,
+              "maximum_counter_load": 1.0227717577738766,
+              "maximum_link": 12287,
+              "maximum_shopper_load": 1.0098775147809593,
+              "observed": 792912,
+              "remote": 645735,
+              "remote_fraction": 0.8143841939584721
+            },
+            {
+              "active_with_remote": 9916,
+              "maximum_counter_load": 1.0271863608095742,
+              "maximum_link": 12318,
+              "maximum_shopper_load": 1.0190966867728772,
+              "observed": 791132,
+              "remote": 643886,
+              "remote_fraction": 0.8138793526238353
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.009464,
+            "maximum_link": 15098,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 814241,
+            "remote_fraction": 0.814241
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9908,
+            "maximum_counter_load": 1.0329308174829028,
+            "maximum_link": 12467,
+            "maximum_shopper_load": 1.0140366661780538,
+            "observed": 791356,
+            "remote": 643633,
+            "remote_fraction": 0.8133292727925232
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9913,
+              "maximum_counter_load": 1.0390587574334034,
+              "maximum_link": 12736,
+              "maximum_shopper_load": 1.0354872124141288,
+              "observed": 797414,
+              "remote": 650971,
+              "remote_fraction": 0.8163526098112147
+            },
+            {
+              "active_with_remote": 9917,
+              "maximum_counter_load": 1.0349799221098936,
+              "maximum_link": 12400,
+              "maximum_shopper_load": 1.0239925742074782,
+              "observed": 792912,
+              "remote": 645710,
+              "remote_fraction": 0.8143526646084307
+            },
+            {
+              "active_with_remote": 9919,
+              "maximum_counter_load": 1.0303918941466153,
+              "maximum_link": 12459,
+              "maximum_shopper_load": 1.030088531370239,
+              "observed": 791132,
+              "remote": 647181,
+              "remote_fraction": 0.8180442707411658
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.008536,
+            "maximum_link": 15439,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 838631,
+            "remote_fraction": 0.838631
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9907,
+            "maximum_counter_load": 1.0445159953295355,
+            "maximum_link": 12112,
+            "maximum_shopper_load": 1.0425244769737008,
+            "observed": 791356,
+            "remote": 612004,
+            "remote_fraction": 0.7733611674139073
+          },
+          "seed": 2282
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9912,
+              "maximum_counter_load": 1.0681929336580496,
+              "maximum_link": 13842,
+              "maximum_shopper_load": 1.0102857486826167,
+              "observed": 797414,
+              "remote": 698003,
+              "remote_fraction": 0.8753332647783961
+            },
+            {
+              "active_with_remote": 9918,
+              "maximum_counter_load": 1.0677099098008354,
+              "maximum_link": 13707,
+              "maximum_shopper_load": 1.0119256613596466,
+              "observed": 792912,
+              "remote": 693956,
+              "remote_fraction": 0.8751992654922615
+            },
+            {
+              "active_with_remote": 9919,
+              "maximum_counter_load": 1.060586602488586,
+              "maximum_link": 13400,
+              "maximum_shopper_load": 1.0104710718312493,
+              "observed": 791132,
+              "remote": 692015,
+              "remote_fraction": 0.8747149653913633
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.011232,
+            "maximum_link": 15963,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 875260,
+            "remote_fraction": 0.87526
+          },
+          "mode": "shuffle",
+          "previous": {
+            "active_with_remote": 9907,
+            "maximum_counter_load": 1.0675144941088461,
+            "maximum_link": 13493,
+            "maximum_shopper_load": 1.01364240619898,
+            "observed": 791356,
+            "remote": 692724,
+            "remote_fraction": 0.8753633004614864
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9912,
+              "maximum_counter_load": 1.0335609858868793,
+              "maximum_link": 12202,
+              "maximum_shopper_load": 1.0157634553694819,
+              "observed": 797414,
+              "remote": 647698,
+              "remote_fraction": 0.8122480919572518
+            },
+            {
+              "active_with_remote": 9915,
+              "maximum_counter_load": 1.0339810723005831,
+              "maximum_link": 12245,
+              "maximum_shopper_load": 1.023478015214803,
+              "observed": 792912,
+              "remote": 644359,
+              "remote_fraction": 0.8126488185321953
+            },
+            {
+              "active_with_remote": 9915,
+              "maximum_counter_load": 1.033617651668748,
+              "maximum_link": 12425,
+              "maximum_shopper_load": 1.022008969426088,
+              "observed": 791132,
+              "remote": 643134,
+              "remote_fraction": 0.8129288159245234
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.004984,
+            "maximum_link": 14965,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 813446,
+            "remote_fraction": 0.813446
+          },
+          "mode": "links",
+          "previous": {
+            "active_with_remote": 9908,
+            "maximum_counter_load": 1.0278762023665708,
+            "maximum_link": 12349,
+            "maximum_shopper_load": 1.0229833349339614,
+            "observed": 791356,
+            "remote": 642013,
+            "remote_fraction": 0.8112821536704088
+          },
+          "seed": 2283
+        },
+        {
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 9912,
+              "maximum_counter_load": 1.0279929873315492,
+              "maximum_link": 12290,
+              "maximum_shopper_load": 1.0182414655373495,
+              "observed": 797414,
+              "remote": 649455,
+              "remote_fraction": 0.814451464358539
+            },
+            {
+              "active_with_remote": 9918,
+              "maximum_counter_load": 1.0323566801864519,
+              "maximum_link": 12250,
+              "maximum_shopper_load": 1.0153156970760941,
+              "observed": 792912,
+              "remote": 645963,
+              "remote_fraction": 0.8146717416308493
+            },
+            {
+              "active_with_remote": 9916,
+              "maximum_counter_load": 1.0311604131801013,
+              "maximum_link": 12382,
+              "maximum_shopper_load": 1.0182371589064783,
+              "observed": 791132,
+              "remote": 647486,
+              "remote_fraction": 0.8184297942694772
+            }
+          ],
+          "links": {
+            "active_with_remote": 10000,
+            "maximum_counter_load": 1.009712,
+            "maximum_link": 15540,
+            "maximum_shopper_load": 1.0,
+            "observed": 1000000,
+            "remote": 838485,
+            "remote_fraction": 0.838485
+          },
+          "mode": "previous",
+          "previous": {
+            "active_with_remote": 9908,
+            "maximum_counter_load": 1.0334868251456992,
+            "maximum_link": 11876,
+            "maximum_shopper_load": 1.0299587037944995,
+            "observed": 791356,
+            "remote": 612538,
+            "remote_fraction": 0.7740359585319376
+          },
+          "seed": 2283
+        }
+      ],
+      "source": "cb44a390abbf291edbc19cece88fb759a3bab38952c68308e34a4d73336a126f"
+    }
+  ],
+  "priority": 64,
+  "scope": "Offline: would sharding one economy across GPUs preserve locality?\n\nEqual capacity partitions chosen from outgoing links only. The optional\nweighted partition receives *past* trade counts. A later period of activity\nis never part of fitting. Neither labels nor rankings are given to a person.\n",
+  "script": "39b287e3156ed453846aa9477b0053b4951acc0cf2bbafa1a8565274358c9215"
+}

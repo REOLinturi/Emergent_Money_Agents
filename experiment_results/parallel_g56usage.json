@@ -1,0 +1,4610 @@
+{
+  "cap": 7,
+  "complete": true,
+  "daily": [
+    {
+      "accepted": 0,
+      "day": 1,
+      "pages": 0
+    },
+    {
+      "accepted": 165575,
+      "day": 2,
+      "pages": 15497
+    },
+    {
+      "accepted": 256791,
+      "day": 3,
+      "pages": 36946
+    },
+    {
+      "accepted": 328260,
+      "day": 4,
+      "pages": 60169
+    },
+    {
+      "accepted": 406791,
+      "day": 5,
+      "pages": 87420
+    },
+    {
+      "accepted": 207272,
+      "day": 6,
+      "pages": 101583
+    },
+    {
+      "accepted": 369811,
+      "day": 7,
+      "pages": 128826
+    },
+    {
+      "accepted": 701731,
+      "day": 8,
+      "pages": 173103
+    },
+    {
+      "accepted": 812483,
+      "day": 9,
+      "pages": 217887
+    },
+    {
+      "accepted": 947819,
+      "day": 10,
+      "pages": 265360
+    },
+    {
+      "accepted": 1127335,
+      "day": 11,
+      "pages": 318053
+    },
+    {
+      "accepted": 1329263,
+      "day": 12,
+      "pages": 375708
+    },
+    {
+      "accepted": 1471661,
+      "day": 13,
+      "pages": 435283
+    },
+    {
+      "accepted": 1625193,
+      "day": 14,
+      "pages": 499356
+    },
+    {
+      "accepted": 1646054,
+      "day": 15,
+      "pages": 563227
+    },
+    {
+      "accepted": 1642565,
+      "day": 16,
+      "pages": 626626
+    },
+    {
+      "accepted": 1625338,
+      "day": 17,
+      "pages": 688645
+    },
+    {
+      "accepted": 1600277,
+      "day": 18,
+      "pages": 750087
+    },
+    {
+      "accepted": 1608069,
+      "day": 19,
+      "pages": 811043
+    },
+    {
+      "accepted": 1567871,
+      "day": 20,
+      "pages": 871081
+    },
+    {
+      "accepted": 1598727,
+      "day": 21,
+      "pages": 932332
+    },
+    {
+      "accepted": 1550951,
+      "day": 22,
+      "pages": 992502
+    },
+    {
+      "accepted": 1560272,
+      "day": 23,
+      "pages": 1053322
+    },
+    {
+      "accepted": 1547336,
+      "day": 24,
+      "pages": 1114237
+    },
+    {
+      "accepted": 1517830,
+      "day": 25,
+      "pages": 1175105
+    },
+    {
+      "accepted": 1506319,
+      "day": 26,
+      "pages": 1235507
+    },
+    {
+      "accepted": 1477287,
+      "day": 27,
+      "pages": 1295034
+    },
+    {
+      "accepted": 1491108,
+      "day": 28,
+      "pages": 1356286
+    },
+    {
+      "accepted": 1447921,
+      "day": 29,
+      "pages": 1415729
+    },
+    {
+      "accepted": 1458643,
+      "day": 30,
+      "pages": 1475598
+    },
+    {
+      "accepted": 1442701,
+      "day": 31,
+      "pages": 1535622
+    },
+    {
+      "accepted": 1394346,
+      "day": 32,
+      "pages": 1593693
+    },
+    {
+      "accepted": 1417590,
+      "day": 33,
+      "pages": 1653115
+    },
+    {
+      "accepted": 1385192,
+      "day": 34,
+      "pages": 1711815
+    },
+    {
+      "accepted": 1369134,
+      "day": 35,
+      "pages": 1770201
+    },
+    {
+      "accepted": 1357640,
+      "day": 36,
+      "pages": 1827754
+    },
+    {
+      "accepted": 1346556,
+      "day": 37,
+      "pages": 1885449
+    },
+    {
+      "accepted": 1316409,
+      "day": 38,
+      "pages": 1942029
+    },
+    {
+      "accepted": 1298070,
+      "day": 39,
+      "pages": 1998435
+    },
+    {
+      "accepted": 1295889,
+      "day": 40,
+      "pages": 2054333
+    },
+    {
+      "accepted": 1292935,
+      "day": 41,
+      "pages": 2110404
+    },
+    {
+      "accepted": 1268285,
+      "day": 42,
+      "pages": 2165481
+    },
+    {
+      "accepted": 1273179,
+      "day": 43,
+      "pages": 2221132
+    },
+    {
+      "accepted": 1237790,
+      "day": 44,
+      "pages": 2275528
+    },
+    {
+      "accepted": 1226071,
+      "day": 45,
+      "pages": 2329174
+    },
+    {
+      "accepted": 1217799,
+      "day": 46,
+      "pages": 2383011
+    },
+    {
+      "accepted": 1210299,
+      "day": 47,
+      "pages": 2436324
+    },
+    {
+      "accepted": 1212919,
+      "day": 48,
+      "pages": 2489660
+    },
+    {
+      "accepted": 1189224,
+      "day": 49,
+      "pages": 2542708
+    },
+    {
+      "accepted": 1184324,
+      "day": 50,
+      "pages": 2595102
+    },
+    {
+      "accepted": 1179884,
+      "day": 51,
+      "pages": 2646999
+    },
+    {
+      "accepted": 1167546,
+      "day": 52,
+      "pages": 2698515
+    },
+    {
+      "accepted": 1160363,
+      "day": 53,
+      "pages": 2750073
+    },
+    {
+      "accepted": 1144312,
+      "day": 54,
+      "pages": 2800640
+    },
+    {
+      "accepted": 1138254,
+      "day": 55,
+      "pages": 2851012
+    },
+    {
+      "accepted": 1134252,
+      "day": 56,
+      "pages": 2901385
+    },
+    {
+      "accepted": 1116104,
+      "day": 57,
+      "pages": 2950297
+    },
+    {
+      "accepted": 1099617,
+      "day": 58,
+      "pages": 2998646
+    },
+    {
+      "accepted": 1076853,
+      "day": 59,
+      "pages": 3046286
+    },
+    {
+      "accepted": 1054812,
+      "day": 60,
+      "pages": 3092815
+    },
+    {
+      "accepted": 1025011,
+      "day": 61,
+      "pages": 3137655
+    },
+    {
+      "accepted": 992775,
+      "day": 62,
+      "pages": 3180534
+    },
+    {
+      "accepted": 967192,
+      "day": 63,
+      "pages": 3221984
+    },
+    {
+      "accepted": 930152,
+      "day": 64,
+      "pages": 3261543
+    },
+    {
+      "accepted": 901392,
+      "day": 65,
+      "pages": 3299421
+    },
+    {
+      "accepted": 875873,
+      "day": 66,
+      "pages": 3335334
+    },
+    {
+      "accepted": 858821,
+      "day": 67,
+      "pages": 3369494
+    },
+    {
+      "accepted": 856388,
+      "day": 68,
+      "pages": 3402377
+    },
+    {
+      "accepted": 852991,
+      "day": 69,
+      "pages": 3434327
+    },
+    {
+      "accepted": 857294,
+      "day": 70,
+      "pages": 3465557
+    },
+    {
+      "accepted": 872354,
+      "day": 71,
+      "pages": 3496314
+    },
+    {
+      "accepted": 875061,
+      "day": 72,
+      "pages": 3526894
+    },
+    {
+      "accepted": 885019,
+      "day": 73,
+      "pages": 3556898
+    },
+    {
+      "accepted": 878612,
+      "day": 74,
+      "pages": 3586518
+    },
+    {
+      "accepted": 881537,
+      "day": 75,
+      "pages": 3615912
+    },
+    {
+      "accepted": 888865,
+      "day": 76,
+      "pages": 3645677
+    },
+    {
+      "accepted": 882125,
+      "day": 77,
+      "pages": 3674929
+    },
+    {
+      "accepted": 890912,
+      "day": 78,
+      "pages": 3704242
+    },
+    {
+      "accepted": 881674,
+      "day": 79,
+      "pages": 3732612
+    },
+    {
+      "accepted": 878566,
+      "day": 80,
+      "pages": 3760640
+    },
+    {
+      "accepted": 870282,
+      "day": 81,
+      "pages": 3788050
+    },
+    {
+      "accepted": 876521,
+      "day": 82,
+      "pages": 3816566
+    },
+    {
+      "accepted": 882297,
+      "day": 83,
+      "pages": 3844835
+    },
+    {
+      "accepted": 879354,
+      "day": 84,
+      "pages": 3873416
+    },
+    {
+      "accepted": 886294,
+      "day": 85,
+      "pages": 3902925
+    },
+    {
+      "accepted": 879914,
+      "day": 86,
+      "pages": 3932306
+    },
+    {
+      "accepted": 862952,
+      "day": 87,
+      "pages": 3961165
+    },
+    {
+      "accepted": 849638,
+      "day": 88,
+      "pages": 3990066
+    },
+    {
+      "accepted": 845253,
+      "day": 89,
+      "pages": 4018803
+    },
+    {
+      "accepted": 864188,
+      "day": 90,
+      "pages": 4048588
+    },
+    {
+      "accepted": 864683,
+      "day": 91,
+      "pages": 4078187
+    },
+    {
+      "accepted": 858722,
+      "day": 92,
+      "pages": 4106641
+    },
+    {
+      "accepted": 852018,
+      "day": 93,
+      "pages": 4134061
+    },
+    {
+      "accepted": 856533,
+      "day": 94,
+      "pages": 4161711
+    },
+    {
+      "accepted": 841851,
+      "day": 95,
+      "pages": 4188416
+    },
+    {
+      "accepted": 836707,
+      "day": 96,
+      "pages": 4215000
+    },
+    {
+      "accepted": 835716,
+      "day": 97,
+      "pages": 4241219
+    },
+    {
+      "accepted": 856262,
+      "day": 98,
+      "pages": 4268120
+    },
+    {
+      "accepted": 870674,
+      "day": 99,
+      "pages": 4295928
+    },
+    {
+      "accepted": 874705,
+      "day": 100,
+      "pages": 4323583
+    },
+    {
+      "accepted": 875894,
+      "day": 101,
+      "pages": 4349462
+    },
+    {
+      "accepted": 892466,
+      "day": 102,
+      "pages": 4371950
+    },
+    {
+      "accepted": 897388,
+      "day": 103,
+      "pages": 4389958
+    },
+    {
+      "accepted": 891427,
+      "day": 104,
+      "pages": 4404098
+    },
+    {
+      "accepted": 887898,
+      "day": 105,
+      "pages": 4414747
+    },
+    {
+      "accepted": 892846,
+      "day": 106,
+      "pages": 4424043
+    },
+    {
+      "accepted": 890377,
+      "day": 107,
+      "pages": 4432486
+    },
+    {
+      "accepted": 900683,
+      "day": 108,
+      "pages": 4440358
+    },
+    {
+      "accepted": 910945,
+      "day": 109,
+      "pages": 4447597
+    },
+    {
+      "accepted": 901730,
+      "day": 110,
+      "pages": 4454333
+    },
+    {
+      "accepted": 916426,
+      "day": 111,
+      "pages": 4462951
+    },
+    {
+      "accepted": 920143,
+      "day": 112,
+      "pages": 4471661
+    },
+    {
+      "accepted": 908757,
+      "day": 113,
+      "pages": 4481388
+    },
+    {
+      "accepted": 899353,
+      "day": 114,
+      "pages": 4492759
+    },
+    {
+      "accepted": 884990,
+      "day": 115,
+      "pages": 4505581
+    },
+    {
+      "accepted": 872688,
+      "day": 116,
+      "pages": 4520092
+    },
+    {
+      "accepted": 831672,
+      "day": 117,
+      "pages": 4531817
+    },
+    {
+      "accepted": 788997,
+      "day": 118,
+      "pages": 4540412
+    },
+    {
+      "accepted": 753983,
+      "day": 119,
+      "pages": 4546637
+    },
+    {
+      "accepted": 745115,
+      "day": 120,
+      "pages": 4552112
+    },
+    {
+      "accepted": 744411,
+      "day": 121,
+      "pages": 4556825
+    },
+    {
+      "accepted": 754725,
+      "day": 122,
+      "pages": 4560845
+    },
+    {
+      "accepted": 752397,
+      "day": 123,
+      "pages": 4563677
+    },
+    {
+      "accepted": 762594,
+      "day": 124,
+      "pages": 4566668
+    },
+    {
+      "accepted": 780666,
+      "day": 125,
+      "pages": 4568920
+    },
+    {
+      "accepted": 779718,
+      "day": 126,
+      "pages": 4570406
+    },
+    {
+      "accepted": 802058,
+      "day": 127,
+      "pages": 4571982
+    },
+    {
+      "accepted": 806756,
+      "day": 128,
+      "pages": 4573704
+    },
+    {
+      "accepted": 835733,
+      "day": 129,
+      "pages": 4576194
+    },
+    {
+      "accepted": 836813,
+      "day": 130,
+      "pages": 4577848
+    },
+    {
+      "accepted": 850115,
+      "day": 131,
+      "pages": 4579762
+    },
+    {
+      "accepted": 869252,
+      "day": 132,
+      "pages": 4582544
+    },
+    {
+      "accepted": 885083,
+      "day": 133,
+      "pages": 4585091
+    },
+    {
+      "accepted": 877243,
+      "day": 134,
+      "pages": 4587299
+    },
+    {
+      "accepted": 883214,
+      "day": 135,
+      "pages": 4589367
+    },
+    {
+      "accepted": 887705,
+      "day": 136,
+      "pages": 4591125
+    },
+    {
+      "accepted": 892774,
+      "day": 137,
+      "pages": 4593086
+    },
+    {
+      "accepted": 893333,
+      "day": 138,
+      "pages": 4594455
+    },
+    {
+      "accepted": 888978,
+      "day": 139,
+      "pages": 4596340
+    },
+    {
+      "accepted": 893012,
+      "day": 140,
+      "pages": 4597665
+    },
+    {
+      "accepted": 895128,
+      "day": 141,
+      "pages": 4599468
+    },
+    {
+      "accepted": 894637,
+      "day": 142,
+      "pages": 4601445
+    },
+    {
+      "accepted": 896290,
+      "day": 143,
+      "pages": 4603041
+    },
+    {
+      "accepted": 902122,
+      "day": 144,
+      "pages": 4604640
+    },
+    {
+      "accepted": 890543,
+      "day": 145,
+      "pages": 4606443
+    },
+    {
+      "accepted": 886679,
+      "day": 146,
+      "pages": 4607461
+    },
+    {
+      "accepted": 878934,
+      "day": 147,
+      "pages": 4608878
+    },
+    {
+      "accepted": 891876,
+      "day": 148,
+      "pages": 4610295
+    },
+    {
+      "accepted": 893195,
+      "day": 149,
+      "pages": 4611662
+    },
+    {
+      "accepted": 892592,
+      "day": 150,
+      "pages": 4613382
+    },
+    {
+      "accepted": 891223,
+      "day": 151,
+      "pages": 4615041
+    },
+    {
+      "accepted": 897820,
+      "day": 152,
+      "pages": 4616204
+    },
+    {
+      "accepted": 897784,
+      "day": 153,
+      "pages": 4617742
+    },
+    {
+      "accepted": 894648,
+      "day": 154,
+      "pages": 4618642
+    },
+    {
+      "accepted": 900313,
+      "day": 155,
+      "pages": 4620701
+    },
+    {
+      "accepted": 898354,
+      "day": 156,
+      "pages": 4622528
+    },
+    {
+      "accepted": 890863,
+      "day": 157,
+      "pages": 4624085
+    },
+    {
+      "accepted": 886107,
+      "day": 158,
+      "pages": 4625579
+    },
+    {
+      "accepted": 886222,
+      "day": 159,
+      "pages": 4627175
+    },
+    {
+      "accepted": 877553,
+      "day": 160,
+      "pages": 4629422
+    },
+    {
+      "accepted": 881126,
+      "day": 161,
+      "pages": 4631986
+    },
+    {
+      "accepted": 874525,
+      "day": 162,
+      "pages": 4634054
+    },
+    {
+      "accepted": 872268,
+      "day": 163,
+      "pages": 4636856
+    },
+    {
+      "accepted": 868715,
+      "day": 164,
+      "pages": 4638891
+    },
+    {
+      "accepted": 872499,
+      "day": 165,
+      "pages": 4641061
+    },
+    {
+      "accepted": 875147,
+      "day": 166,
+      "pages": 4643212
+    },
+    {
+      "accepted": 867141,
+      "day": 167,
+      "pages": 4646463
+    },
+    {
+      "accepted": 872914,
+      "day": 168,
+      "pages": 4649139
+    },
+    {
+      "accepted": 871201,
+      "day": 169,
+      "pages": 4652662
+    },
+    {
+      "accepted": 872265,
+      "day": 170,
+      "pages": 4656358
+    },
+    {
+      "accepted": 860462,
+      "day": 171,
+      "pages": 4660158
+    },
+    {
+      "accepted": 853749,
+      "day": 172,
+      "pages": 4663834
+    },
+    {
+      "accepted": 849124,
+      "day": 173,
+      "pages": 4667773
+    },
+    {
+      "accepted": 843321,
+      "day": 174,
+      "pages": 4671489
+    },
+    {
+      "accepted": 837582,
+      "day": 175,
+      "pages": 4675628
+    },
+    {
+      "accepted": 835644,
+      "day": 176,
+      "pages": 4679247
+    },
+    {
+      "accepted": 825688,
+      "day": 177,
+      "pages": 4682412
+    },
+    {
+      "accepted": 826310,
+      "day": 178,
+      "pages": 4686419
+    },
+    {
+      "accepted": 819482,
+      "day": 179,
+      "pages": 4691175
+    },
+    {
+      "accepted": 815791,
+      "day": 180,
+      "pages": 4695612
+    },
+    {
+      "accepted": 800140,
+      "day": 181,
+      "pages": 4699931
+    },
+    {
+      "accepted": 789845,
+      "day": 182,
+      "pages": 4704631
+    },
+    {
+      "accepted": 780698,
+      "day": 183,
+      "pages": 4708841
+    },
+    {
+      "accepted": 774097,
+      "day": 184,
+      "pages": 4713165
+    },
+    {
+      "accepted": 777374,
+      "day": 185,
+      "pages": 4718582
+    },
+    {
+      "accepted": 772671,
+      "day": 186,
+      "pages": 4724484
+    },
+    {
+      "accepted": 765515,
+      "day": 187,
+      "pages": 4729913
+    },
+    {
+      "accepted": 761672,
+      "day": 188,
+      "pages": 4734242
+    },
+    {
+      "accepted": 754699,
+      "day": 189,
+      "pages": 4738120
+    },
+    {
+      "accepted": 749928,
+      "day": 190,
+      "pages": 4740931
+    },
+    {
+      "accepted": 755569,
+      "day": 191,
+      "pages": 4744183
+    },
+    {
+      "accepted": 749169,
+      "day": 192,
+      "pages": 4746323
+    },
+    {
+      "accepted": 762942,
+      "day": 193,
+      "pages": 4747891
+    },
+    {
+      "accepted": 759737,
+      "day": 194,
+      "pages": 4749392
+    },
+    {
+      "accepted": 761651,
+      "day": 195,
+      "pages": 4749931
+    },
+    {
+      "accepted": 767851,
+      "day": 196,
+      "pages": 4750910
+    },
+    {
+      "accepted": 776527,
+      "day": 197,
+      "pages": 4751087
+    },
+    {
+      "accepted": 773891,
+      "day": 198,
+      "pages": 4751439
+    },
+    {
+      "accepted": 781677,
+      "day": 199,
+      "pages": 4751267
+    },
+    {
+      "accepted": 775741,
+      "day": 200,
+      "pages": 4750520
+    },
+    {
+      "accepted": 787630,
+      "day": 201,
+      "pages": 4750349
+    },
+    {
+      "accepted": 784079,
+      "day": 202,
+      "pages": 4749953
+    },
+    {
+      "accepted": 794282,
+      "day": 203,
+      "pages": 4749511
+    },
+    {
+      "accepted": 786613,
+      "day": 204,
+      "pages": 4748966
+    },
+    {
+      "accepted": 784706,
+      "day": 205,
+      "pages": 4747857
+    },
+    {
+      "accepted": 779486,
+      "day": 206,
+      "pages": 4747385
+    },
+    {
+      "accepted": 778852,
+      "day": 207,
+      "pages": 4746834
+    },
+    {
+      "accepted": 775121,
+      "day": 208,
+      "pages": 4745579
+    },
+    {
+      "accepted": 771045,
+      "day": 209,
+      "pages": 4744262
+    },
+    {
+      "accepted": 775972,
+      "day": 210,
+      "pages": 4743162
+    },
+    {
+      "accepted": 777264,
+      "day": 211,
+      "pages": 4741727
+    },
+    {
+      "accepted": 787897,
+      "day": 212,
+      "pages": 4740267
+    },
+    {
+      "accepted": 789712,
+      "day": 213,
+      "pages": 4739460
+    },
+    {
+      "accepted": 805335,
+      "day": 214,
+      "pages": 4738970
+    },
+    {
+      "accepted": 807055,
+      "day": 215,
+      "pages": 4737964
+    },
+    {
+      "accepted": 812180,
+      "day": 216,
+      "pages": 4736662
+    },
+    {
+      "accepted": 817784,
+      "day": 217,
+      "pages": 4736120
+    },
+    {
+      "accepted": 821802,
+      "day": 218,
+      "pages": 4736023
+    },
+    {
+      "accepted": 825847,
+      "day": 219,
+      "pages": 4736389
+    },
+    {
+      "accepted": 822086,
+      "day": 220,
+      "pages": 4736571
+    },
+    {
+      "accepted": 819946,
+      "day": 221,
+      "pages": 4736972
+    },
+    {
+      "accepted": 816665,
+      "day": 222,
+      "pages": 4738044
+    },
+    {
+      "accepted": 820567,
+      "day": 223,
+      "pages": 4739482
+    },
+    {
+      "accepted": 816311,
+      "day": 224,
+      "pages": 4741277
+    },
+    {
+      "accepted": 810805,
+      "day": 225,
+      "pages": 4742467
+    },
+    {
+      "accepted": 794893,
+      "day": 226,
+      "pages": 4743313
+    },
+    {
+      "accepted": 792721,
+      "day": 227,
+      "pages": 4745103
+    },
+    {
+      "accepted": 791393,
+      "day": 228,
+      "pages": 4746284
+    },
+    {
+      "accepted": 784169,
+      "day": 229,
+      "pages": 4747458
+    },
+    {
+      "accepted": 783024,
+      "day": 230,
+      "pages": 4749065
+    },
+    {
+      "accepted": 781493,
+      "day": 231,
+      "pages": 4750954
+    },
+    {
+      "accepted": 769026,
+      "day": 232,
+      "pages": 4754031
+    },
+    {
+      "accepted": 759736,
+      "day": 233,
+      "pages": 4756181
+    },
+    {
+      "accepted": 744232,
+      "day": 234,
+      "pages": 4757497
+    },
+    {
+      "accepted": 724373,
+      "day": 235,
+      "pages": 4757553
+    },
+    {
+      "accepted": 716306,
+      "day": 236,
+      "pages": 4756487
+    },
+    {
+      "accepted": 712692,
+      "day": 237,
+      "pages": 4755277
+    },
+    {
+      "accepted": 714866,
+      "day": 238,
+      "pages": 4753650
+    },
+    {
+      "accepted": 723991,
+      "day": 239,
+      "pages": 4751576
+    },
+    {
+      "accepted": 727632,
+      "day": 240,
+      "pages": 4749471
+    },
+    {
+      "accepted": 727047,
+      "day": 241,
+      "pages": 4747490
+    },
+    {
+      "accepted": 743622,
+      "day": 242,
+      "pages": 4744857
+    },
+    {
+      "accepted": 750629,
+      "day": 243,
+      "pages": 4742310
+    },
+    {
+      "accepted": 761421,
+      "day": 244,
+      "pages": 4739838
+    },
+    {
+      "accepted": 773378,
+      "day": 245,
+      "pages": 4737345
+    },
+    {
+      "accepted": 769899,
+      "day": 246,
+      "pages": 4734640
+    },
+    {
+      "accepted": 777207,
+      "day": 247,
+      "pages": 4732134
+    },
+    {
+      "accepted": 781131,
+      "day": 248,
+      "pages": 4729705
+    },
+    {
+      "accepted": 784789,
+      "day": 249,
+      "pages": 4727867
+    },
+    {
+      "accepted": 791038,
+      "day": 250,
+      "pages": 4726039
+    },
+    {
+      "accepted": 801396,
+      "day": 251,
+      "pages": 4724056
+    },
+    {
+      "accepted": 806488,
+      "day": 252,
+      "pages": 4722303
+    },
+    {
+      "accepted": 809774,
+      "day": 253,
+      "pages": 4720577
+    },
+    {
+      "accepted": 814892,
+      "day": 254,
+      "pages": 4718763
+    },
+    {
+      "accepted": 822411,
+      "day": 255,
+      "pages": 4717786
+    },
+    {
+      "accepted": 826523,
+      "day": 256,
+      "pages": 4716827
+    },
+    {
+      "accepted": 842743,
+      "day": 257,
+      "pages": 4715690
+    },
+    {
+      "accepted": 838849,
+      "day": 258,
+      "pages": 4715177
+    },
+    {
+      "accepted": 848581,
+      "day": 259,
+      "pages": 4715484
+    },
+    {
+      "accepted": 842622,
+      "day": 260,
+      "pages": 4715503
+    },
+    {
+      "accepted": 846195,
+      "day": 261,
+      "pages": 4715740
+    },
+    {
+      "accepted": 849110,
+      "day": 262,
+      "pages": 4716504
+    },
+    {
+      "accepted": 854064,
+      "day": 263,
+      "pages": 4717130
+    },
+    {
+      "accepted": 855768,
+      "day": 264,
+      "pages": 4718210
+    },
+    {
+      "accepted": 854967,
+      "day": 265,
+      "pages": 4718889
+    },
+    {
+      "accepted": 857949,
+      "day": 266,
+      "pages": 4720004
+    },
+    {
+      "accepted": 857974,
+      "day": 267,
+      "pages": 4721508
+    },
+    {
+      "accepted": 861868,
+      "day": 268,
+      "pages": 4723387
+    },
+    {
+      "accepted": 867306,
+      "day": 269,
+      "pages": 4725667
+    },
+    {
+      "accepted": 855770,
+      "day": 270,
+      "pages": 4727197
+    },
+    {
+      "accepted": 857259,
+      "day": 271,
+      "pages": 4729011
+    },
+    {
+      "accepted": 847123,
+      "day": 272,
+      "pages": 4731099
+    },
+    {
+      "accepted": 837021,
+      "day": 273,
+      "pages": 4733204
+    },
+    {
+      "accepted": 823209,
+      "day": 274,
+      "pages": 4734819
+    },
+    {
+      "accepted": 823985,
+      "day": 275,
+      "pages": 4736577
+    },
+    {
+      "accepted": 826513,
+      "day": 276,
+      "pages": 4738137
+    },
+    {
+      "accepted": 815788,
+      "day": 277,
+      "pages": 4739688
+    },
+    {
+      "accepted": 822037,
+      "day": 278,
+      "pages": 4741458
+    },
+    {
+      "accepted": 825661,
+      "day": 279,
+      "pages": 4742890
+    },
+    {
+      "accepted": 822535,
+      "day": 280,
+      "pages": 4744968
+    },
+    {
+      "accepted": 826806,
+      "day": 281,
+      "pages": 4747385
+    },
+    {
+      "accepted": 826348,
+      "day": 282,
+      "pages": 4749449
+    },
+    {
+      "accepted": 827940,
+      "day": 283,
+      "pages": 4751041
+    },
+    {
+      "accepted": 840154,
+      "day": 284,
+      "pages": 4754127
+    },
+    {
+      "accepted": 831226,
+      "day": 285,
+      "pages": 4756766
+    },
+    {
+      "accepted": 837641,
+      "day": 286,
+      "pages": 4760054
+    },
+    {
+      "accepted": 832894,
+      "day": 287,
+      "pages": 4763431
+    },
+    {
+      "accepted": 824889,
+      "day": 288,
+      "pages": 4766427
+    },
+    {
+      "accepted": 818318,
+      "day": 289,
+      "pages": 4770329
+    },
+    {
+      "accepted": 801848,
+      "day": 290,
+      "pages": 4774283
+    },
+    {
+      "accepted": 784050,
+      "day": 291,
+      "pages": 4777591
+    },
+    {
+      "accepted": 764867,
+      "day": 292,
+      "pages": 4780690
+    },
+    {
+      "accepted": 747643,
+      "day": 293,
+      "pages": 4782929
+    },
+    {
+      "accepted": 732879,
+      "day": 294,
+      "pages": 4784070
+    },
+    {
+      "accepted": 727988,
+      "day": 295,
+      "pages": 4784034
+    },
+    {
+      "accepted": 727391,
+      "day": 296,
+      "pages": 4784243
+    },
+    {
+      "accepted": 729586,
+      "day": 297,
+      "pages": 4783561
+    },
+    {
+      "accepted": 730339,
+      "day": 298,
+      "pages": 4782518
+    },
+    {
+      "accepted": 742496,
+      "day": 299,
+      "pages": 4781928
+    },
+    {
+      "accepted": 745303,
+      "day": 300,
+      "pages": 4781097
+    },
+    {
+      "accepted": 755774,
+      "day": 301,
+      "pages": 4780499
+    },
+    {
+      "accepted": 766788,
+      "day": 302,
+      "pages": 4780060
+    },
+    {
+      "accepted": 773870,
+      "day": 303,
+      "pages": 4779262
+    },
+    {
+      "accepted": 775686,
+      "day": 304,
+      "pages": 4778421
+    },
+    {
+      "accepted": 771102,
+      "day": 305,
+      "pages": 4777487
+    },
+    {
+      "accepted": 765562,
+      "day": 306,
+      "pages": 4776625
+    },
+    {
+      "accepted": 770827,
+      "day": 307,
+      "pages": 4775784
+    },
+    {
+      "accepted": 774063,
+      "day": 308,
+      "pages": 4774912
+    },
+    {
+      "accepted": 773574,
+      "day": 309,
+      "pages": 4773696
+    },
+    {
+      "accepted": 762267,
+      "day": 310,
+      "pages": 4772691
+    },
+    {
+      "accepted": 767583,
+      "day": 311,
+      "pages": 4770840
+    },
+    {
+      "accepted": 762445,
+      "day": 312,
+      "pages": 4768952
+    },
+    {
+      "accepted": 767763,
+      "day": 313,
+      "pages": 4767439
+    },
+    {
+      "accepted": 769380,
+      "day": 314,
+      "pages": 4765843
+    },
+    {
+      "accepted": 774110,
+      "day": 315,
+      "pages": 4764559
+    },
+    {
+      "accepted": 779035,
+      "day": 316,
+      "pages": 4762599
+    },
+    {
+      "accepted": 785441,
+      "day": 317,
+      "pages": 4760860
+    },
+    {
+      "accepted": 797966,
+      "day": 318,
+      "pages": 4759714
+    },
+    {
+      "accepted": 806190,
+      "day": 319,
+      "pages": 4758148
+    },
+    {
+      "accepted": 810234,
+      "day": 320,
+      "pages": 4757115
+    },
+    {
+      "accepted": 814748,
+      "day": 321,
+      "pages": 4755893
+    },
+    {
+      "accepted": 815556,
+      "day": 322,
+      "pages": 4754695
+    },
+    {
+      "accepted": 819964,
+      "day": 323,
+      "pages": 4754162
+    },
+    {
+      "accepted": 829762,
+      "day": 324,
+      "pages": 4754290
+    },
+    {
+      "accepted": 827811,
+      "day": 325,
+      "pages": 4753814
+    },
+    {
+      "accepted": 828279,
+      "day": 326,
+      "pages": 4754401
+    },
+    {
+      "accepted": 824037,
+      "day": 327,
+      "pages": 4755472
+    },
+    {
+      "accepted": 808952,
+      "day": 328,
+      "pages": 4756006
+    },
+    {
+      "accepted": 796823,
+      "day": 329,
+      "pages": 4757211
+    },
+    {
+      "accepted": 781060,
+      "day": 330,
+      "pages": 4759559
+    },
+    {
+      "accepted": 762459,
+      "day": 331,
+      "pages": 4760735
+    },
+    {
+      "accepted": 735767,
+      "day": 332,
+      "pages": 4760846
+    },
+    {
+      "accepted": 729222,
+      "day": 333,
+      "pages": 4760413
+    },
+    {
+      "accepted": 727398,
+      "day": 334,
+      "pages": 4759284
+    },
+    {
+      "accepted": 734008,
+      "day": 335,
+      "pages": 4758011
+    },
+    {
+      "accepted": 740215,
+      "day": 336,
+      "pages": 4756733
+    },
+    {
+      "accepted": 750887,
+      "day": 337,
+      "pages": 4755401
+    },
+    {
+      "accepted": 759251,
+      "day": 338,
+      "pages": 4753813
+    },
+    {
+      "accepted": 765686,
+      "day": 339,
+      "pages": 4751869
+    },
+    {
+      "accepted": 771408,
+      "day": 340,
+      "pages": 4750393
+    },
+    {
+      "accepted": 782677,
+      "day": 341,
+      "pages": 4749529
+    },
+    {
+      "accepted": 786889,
+      "day": 342,
+      "pages": 4748012
+    },
+    {
+      "accepted": 798125,
+      "day": 343,
+      "pages": 4746536
+    },
+    {
+      "accepted": 801592,
+      "day": 344,
+      "pages": 4745190
+    },
+    {
+      "accepted": 804280,
+      "day": 345,
+      "pages": 4744363
+    },
+    {
+      "accepted": 814386,
+      "day": 346,
+      "pages": 4743782
+    },
+    {
+      "accepted": 818054,
+      "day": 347,
+      "pages": 4743357
+    },
+    {
+      "accepted": 831090,
+      "day": 348,
+      "pages": 4742944
+    },
+    {
+      "accepted": 827635,
+      "day": 349,
+      "pages": 4742487
+    },
+    {
+      "accepted": 838211,
+      "day": 350,
+      "pages": 4742734
+    },
+    {
+      "accepted": 849868,
+      "day": 351,
+      "pages": 4743878
+    },
+    {
+      "accepted": 844987,
+      "day": 352,
+      "pages": 4745691
+    },
+    {
+      "accepted": 848611,
+      "day": 353,
+      "pages": 4748716
+    },
+    {
+      "accepted": 827289,
+      "day": 354,
+      "pages": 4753154
+    },
+    {
+      "accepted": 780364,
+      "day": 355,
+      "pages": 4755961
+    },
+    {
+      "accepted": 727400,
+      "day": 356,
+      "pages": 4756183
+    },
+    {
+      "accepted": 702990,
+      "day": 357,
+      "pages": 4755328
+    },
+    {
+      "accepted": 704781,
+      "day": 358,
+      "pages": 4754848
+    },
+    {
+      "accepted": 723354,
+      "day": 359,
+      "pages": 4754650
+    },
+    {
+      "accepted": 728705,
+      "day": 360,
+      "pages": 4753715
+    },
+    {
+      "accepted": 729553,
+      "day": 361,
+      "pages": 4753058
+    },
+    {
+      "accepted": 730282,
+      "day": 362,
+      "pages": 4751816
+    },
+    {
+      "accepted": 725708,
+      "day": 363,
+      "pages": 4749920
+    },
+    {
+      "accepted": 728658,
+      "day": 364,
+      "pages": 4748605
+    },
+    {
+      "accepted": 726077,
+      "day": 365,
+      "pages": 4746270
+    },
+    {
+      "accepted": 733746,
+      "day": 366,
+      "pages": 4743880
+    },
+    {
+      "accepted": 746740,
+      "day": 367,
+      "pages": 4741626
+    },
+    {
+      "accepted": 743182,
+      "day": 368,
+      "pages": 4739029
+    },
+    {
+      "accepted": 747750,
+      "day": 369,
+      "pages": 4735611
+    },
+    {
+      "accepted": 755990,
+      "day": 370,
+      "pages": 4732316
+    },
+    {
+      "accepted": 767949,
+      "day": 371,
+      "pages": 4729355
+    },
+    {
+      "accepted": 767533,
+      "day": 372,
+      "pages": 4726260
+    },
+    {
+      "accepted": 768889,
+      "day": 373,
+      "pages": 4722581
+    },
+    {
+      "accepted": 771579,
+      "day": 374,
+      "pages": 4718485
+    },
+    {
+      "accepted": 780394,
+      "day": 375,
+      "pages": 4715160
+    },
+    {
+      "accepted": 786438,
+      "day": 376,
+      "pages": 4711486
+    },
+    {
+      "accepted": 786514,
+      "day": 377,
+      "pages": 4708199
+    },
+    {
+      "accepted": 795813,
+      "day": 378,
+      "pages": 4705315
+    },
+    {
+      "accepted": 812139,
+      "day": 379,
+      "pages": 4702905
+    },
+    {
+      "accepted": 807703,
+      "day": 380,
+      "pages": 4700767
+    },
+    {
+      "accepted": 812435,
+      "day": 381,
+      "pages": 4698257
+    },
+    {
+      "accepted": 815957,
+      "day": 382,
+      "pages": 4695665
+    },
+    {
+      "accepted": 819851,
+      "day": 383,
+      "pages": 4693000
+    },
+    {
+      "accepted": 817248,
+      "day": 384,
+      "pages": 4691074
+    },
+    {
+      "accepted": 815904,
+      "day": 385,
+      "pages": 4689050
+    },
+    {
+      "accepted": 824434,
+      "day": 386,
+      "pages": 4687463
+    },
+    {
+      "accepted": 820981,
+      "day": 387,
+      "pages": 4685892
+    },
+    {
+      "accepted": 824308,
+      "day": 388,
+      "pages": 4684320
+    },
+    {
+      "accepted": 825865,
+      "day": 389,
+      "pages": 4682665
+    },
+    {
+      "accepted": 828993,
+      "day": 390,
+      "pages": 4681536
+    },
+    {
+      "accepted": 833991,
+      "day": 391,
+      "pages": 4680159
+    },
+    {
+      "accepted": 828429,
+      "day": 392,
+      "pages": 4679216
+    },
+    {
+      "accepted": 823101,
+      "day": 393,
+      "pages": 4677632
+    },
+    {
+      "accepted": 829116,
+      "day": 394,
+      "pages": 4676637
+    },
+    {
+      "accepted": 847214,
+      "day": 395,
+      "pages": 4675945
+    },
+    {
+      "accepted": 832563,
+      "day": 396,
+      "pages": 4674970
+    },
+    {
+      "accepted": 836305,
+      "day": 397,
+      "pages": 4674617
+    },
+    {
+      "accepted": 836216,
+      "day": 398,
+      "pages": 4674496
+    },
+    {
+      "accepted": 840721,
+      "day": 399,
+      "pages": 4674152
+    },
+    {
+      "accepted": 829883,
+      "day": 400,
+      "pages": 4673694
+    },
+    {
+      "accepted": 824995,
+      "day": 401,
+      "pages": 4673207
+    },
+    {
+      "accepted": 822618,
+      "day": 402,
+      "pages": 4673265
+    },
+    {
+      "accepted": 816277,
+      "day": 403,
+      "pages": 4672850
+    },
+    {
+      "accepted": 813891,
+      "day": 404,
+      "pages": 4672456
+    },
+    {
+      "accepted": 810272,
+      "day": 405,
+      "pages": 4672250
+    },
+    {
+      "accepted": 811913,
+      "day": 406,
+      "pages": 4671807
+    },
+    {
+      "accepted": 812488,
+      "day": 407,
+      "pages": 4671298
+    },
+    {
+      "accepted": 810682,
+      "day": 408,
+      "pages": 4671044
+    },
+    {
+      "accepted": 813300,
+      "day": 409,
+      "pages": 4671031
+    },
+    {
+      "accepted": 809845,
+      "day": 410,
+      "pages": 4670863
+    },
+    {
+      "accepted": 803477,
+      "day": 411,
+      "pages": 4670356
+    },
+    {
+      "accepted": 815827,
+      "day": 412,
+      "pages": 4669720
+    },
+    {
+      "accepted": 804335,
+      "day": 413,
+      "pages": 4669244
+    },
+    {
+      "accepted": 807159,
+      "day": 414,
+      "pages": 4668699
+    },
+    {
+      "accepted": 814667,
+      "day": 415,
+      "pages": 4668271
+    },
+    {
+      "accepted": 823078,
+      "day": 416,
+      "pages": 4668698
+    },
+    {
+      "accepted": 822412,
+      "day": 417,
+      "pages": 4669015
+    },
+    {
+      "accepted": 824023,
+      "day": 418,
+      "pages": 4669063
+    },
+    {
+      "accepted": 824684,
+      "day": 419,
+      "pages": 4669960
+    },
+    {
+      "accepted": 823053,
+      "day": 420,
+      "pages": 4670904
+    },
+    {
+      "accepted": 823933,
+      "day": 421,
+      "pages": 4671639
+    },
+    {
+      "accepted": 829685,
+      "day": 422,
+      "pages": 4672917
+    },
+    {
+      "accepted": 830910,
+      "day": 423,
+      "pages": 4673971
+    },
+    {
+      "accepted": 840701,
+      "day": 424,
+      "pages": 4675718
+    },
+    {
+      "accepted": 836651,
+      "day": 425,
+      "pages": 4678107
+    },
+    {
+      "accepted": 834599,
+      "day": 426,
+      "pages": 4679893
+    },
+    {
+      "accepted": 821191,
+      "day": 427,
+      "pages": 4680968
+    },
+    {
+      "accepted": 814913,
+      "day": 428,
+      "pages": 4682536
+    },
+    {
+      "accepted": 823266,
+      "day": 429,
+      "pages": 4684797
+    },
+    {
+      "accepted": 809925,
+      "day": 430,
+      "pages": 4687301
+    },
+    {
+      "accepted": 804624,
+      "day": 431,
+      "pages": 4690660
+    },
+    {
+      "accepted": 795241,
+      "day": 432,
+      "pages": 4694480
+    },
+    {
+      "accepted": 780434,
+      "day": 433,
+      "pages": 4699049
+    },
+    {
+      "accepted": 762603,
+      "day": 434,
+      "pages": 4702576
+    },
+    {
+      "accepted": 735174,
+      "day": 435,
+      "pages": 4704445
+    },
+    {
+      "accepted": 723083,
+      "day": 436,
+      "pages": 4705880
+    },
+    {
+      "accepted": 713964,
+      "day": 437,
+      "pages": 4705993
+    },
+    {
+      "accepted": 703147,
+      "day": 438,
+      "pages": 4705051
+    },
+    {
+      "accepted": 708987,
+      "day": 439,
+      "pages": 4704175
+    },
+    {
+      "accepted": 711422,
+      "day": 440,
+      "pages": 4703037
+    },
+    {
+      "accepted": 723859,
+      "day": 441,
+      "pages": 4701468
+    },
+    {
+      "accepted": 721741,
+      "day": 442,
+      "pages": 4699968
+    },
+    {
+      "accepted": 728994,
+      "day": 443,
+      "pages": 4697981
+    },
+    {
+      "accepted": 742616,
+      "day": 444,
+      "pages": 4696258
+    },
+    {
+      "accepted": 755649,
+      "day": 445,
+      "pages": 4694810
+    },
+    {
+      "accepted": 766374,
+      "day": 446,
+      "pages": 4694037
+    },
+    {
+      "accepted": 781849,
+      "day": 447,
+      "pages": 4693265
+    },
+    {
+      "accepted": 785150,
+      "day": 448,
+      "pages": 4692459
+    },
+    {
+      "accepted": 789459,
+      "day": 449,
+      "pages": 4691736
+    },
+    {
+      "accepted": 796277,
+      "day": 450,
+      "pages": 4691290
+    }
+  ],
+  "flags": [
+    "--std=c++14",
+    "--fmad=false",
+    "--ftz=false",
+    "--prec-div=true",
+    "--gpu-architecture=sm_89"
+  ],
+  "kernel": "8aaa78dde08aa053249911ee6e86d01bdf287f5032f232a55b5ef9dd6cecd30d",
+  "population": 10000,
+  "runtime": "37c3b4376c9a7cc04aff270c838eb1cd31a8210f513dc58fe780c2167fcff483",
+  "samples": [
+    {
+      "active": 12527440,
+      "arcs": 1000000,
+      "buy": {
+        "cells": 100000000,
+        "digest": "166c2f3ecaf5017a5ddb0a8a6e8e8bad36196d43019882a55d12120d9c73887d",
+        "distinct": 1171530,
+        "encoded_bytes": 17515984,
+        "escapes": 1207120,
+        "nonzero": 6212682,
+        "table": 65535
+      },
+      "day": 20,
+      "engaged": 11214932,
+      "hist": [
+        814486,
+        0,
+        1353,
+        836,
+        798,
+        743,
+        728,
+        744,
+        667,
+        720,
+        725,
+        697,
+        710,
+        699,
+        722,
+        744,
+        742,
+        773,
+        792,
+        810,
+        763,
+        768,
+        835,
+        829,
+        867,
+        946,
+        894,
+        959,
+        1005,
+        995,
+        958,
+        991,
+        1053,
+        1068,
+        1123,
+        1139,
+        1114,
+        1197,
+        1178,
+        1231,
+        1282,
+        1271,
+        1302,
+        1347,
+        1321,
+        1440,
+        1500,
+        1456,
+        1489,
+        1521,
+        1520,
+        1569,
+        1703,
+        1789,
+        1710,
+        1728,
+        1757,
+        1828,
+        1883,
+        1845,
+        2022,
+        1950,
+        2085,
+        2038,
+        2058,
+        2210,
+        2157,
+        2233,
+        2386,
+        2328,
+        2432,
+        2455,
+        2502,
+        2616,
+        2530,
+        2661,
+        2601,
+        2620,
+        2724,
+        2646,
+        2677,
+        2753,
+        2783,
+        2764,
+        2769,
+        2920,
+        2774,
+        2711,
+        2592,
+        2853,
+        2661,
+        2627,
+        2646,
+        2529,
+        2477,
+        2367,
+        2229,
+        2210,
+        2260,
+        2066,
+        2029,
+        1895,
+        1723,
+        1675,
+        1444,
+        1365,
+        1300,
+        1208,
+        1046,
+        1056,
+        931,
+        811,
+        771,
+        615,
+        541,
+        477,
+        473,
+        391,
+        308,
+        222,
+        220,
+        152,
+        130,
+        120,
+        102,
+        101,
+        79,
+        50,
+        40,
+        25,
+        32,
+        37,
+        19,
+        10,
+        3,
+        2,
+        2,
+        2,
+        4,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pages": 871081,
+      "pages_per_arc": 0.871081,
+      "projected_daily_both_bytes": 35356696,
+      "sell": {
+        "cells": 100000000,
+        "digest": "3249cb9e4a9b916ac0dae2435db6c80c83f19e43bb4628c559785e716b8f8783",
+        "distinct": 1200499,
+        "encoded_bytes": 17840712,
+        "escapes": 1237264,
+        "nonzero": 6314758,
+        "table": 65535
+      },
+      "union": [
+        814486,
+        0,
+        1353,
+        836,
+        798,
+        744,
+        728,
+        745,
+        666,
+        720,
+        728,
+        696,
+        710,
+        700,
+        736,
+        739,
+        752,
+        784,
+        787,
+        815,
+        767,
+        787,
+        823,
+        854,
+        875,
+        984,
+        897,
+        982,
+        1010,
+        1013,
+        1008,
+        1042,
+        1083,
+        1108,
+        1150,
+        1220,
+        1202,
+        1247,
+        1246,
+        1325,
+        1387,
+        1398,
+        1397,
+        1473,
+        1587,
+        1656,
+        1644,
+        1652,
+        1677,
+        1808,
+        1896,
+        1999,
+        2018,
+        2043,
+        2165,
+        2212,
+        2287,
+        2440,
+        2540,
+        2623,
+        2719,
+        2692,
+        2844,
+        3013,
+        3124,
+        3301,
+        3438,
+        3501,
+        3535,
+        3655,
+        3874,
+        4005,
+        4037,
+        4188,
+        4219,
+        4338,
+        4227,
+        4455,
+        4267,
+        4359,
+        4226,
+        4048,
+        4060,
+        3753,
+        3552,
+        3290,
+        3138,
+        2699,
+        2382,
+        1966,
+        1750,
+        1348,
+        994,
+        753,
+        564,
+        322,
+        180,
+        81,
+        37,
+        16,
+        2
+      ],
+      "used": 200000
+    },
+    {
+      "active": 45173549,
+      "arcs": 1000000,
+      "buy": {
+        "cells": 100000000,
+        "digest": "4c95981013a519be379ff9ff5bf89ad4d8481bfaf95d214853750bdff2dfb2c3",
+        "distinct": 5440319,
+        "encoded_bytes": 71798258,
+        "escapes": 6708712,
+        "nonzero": 22350635,
+        "table": 65535
+      },
+      "day": 60,
+      "engaged": 35684255,
+      "hist": [
+        433595,
+        0,
+        6061,
+        3472,
+        3779,
+        3600,
+        3366,
+        3373,
+        3312,
+        3267,
+        3303,
+        3183,
+        3218,
+        3166,
+        3101,
+        3214,
+        3213,
+        3211,
+        3169,
+        3235,
+        3233,
+        3185,
+        3245,
+        3265,
+        3293,
+        3395,
+        3323,
+        3437,
+        3396,
+        3342,
+        3437,
+        3339,
+        3370,
+        3385,
+        3379,
+        3485,
+        3324,
+        3389,
+        3369,
+        3481,
+        3499,
+        3486,
+        3488,
+        3390,
+        3369,
+        3421,
+        3463,
+        3431,
+        3465,
+        3593,
+        3442,
+        3365,
+        3543,
+        3423,
+        3457,
+        3577,
+        3593,
+        3527,
+        3642,
+        3495,
+        3384,
+        3551,
+        3481,
+        3534,
+        3492,
+        3564,
+        3537,
+        3438,
+        3627,
+        3585,
+        3575,
+        3544,
+        3609,
+        3600,
+        3608,
+        3613,
+        3683,
+        3671,
+        3658,
+        3703,
+        3648,
+        3637,
+        3640,
+        3779,
+        3684,
+        3664,
+        3586,
+        3789,
+        3801,
+        3668,
+        3782,
+        3822,
+        3823,
+        3867,
+        4005,
+        3918,
+        3926,
+        3977,
+        3833,
+        3986,
+        3983,
+        4076,
+        4169,
+        4072,
+        4202,
+        4295,
+        4201,
+        4455,
+        4563,
+        4264,
+        4479,
+        4646,
+        4637,
+        4609,
+        4539,
+        4676,
+        4744,
+        4712,
+        4875,
+        4815,
+        4821,
+        5009,
+        4954,
+        5059,
+        5019,
+        4973,
+        4967,
+        5102,
+        5003,
+        5040,
+        4968,
+        4960,
+        4584,
+        4691,
+        4611,
+        4401,
+        4378,
+        4287,
+        4003,
+        3783,
+        3760,
+        3388,
+        3134,
+        3078,
+        2796,
+        2643,
+        2378,
+        2143,
+        1887,
+        1784,
+        1505,
+        1315,
+        1192,
+        1011,
+        876,
+        698,
+        632,
+        507,
+        421,
+        336,
+        234,
+        201,
+        137,
+        114,
+        92,
+        69,
+        54,
+        27,
+        25,
+        11,
+        30,
+        7,
+        5,
+        6,
+        4,
+        2,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pages": 3092815,
+      "pages_per_arc": 3.092815,
+      "projected_daily_both_bytes": 144749606,
+      "sell": {
+        "cells": 100000000,
+        "digest": "2eb0e9aebfe05d5b568b0850999f5ce5269520db8e96f2b25988f133be6d2a3c",
+        "distinct": 5475664,
+        "encoded_bytes": 72951348,
+        "escapes": 6760845,
+        "nonzero": 22822914,
+        "table": 65535
+      },
+      "union": [
+        433595,
+        0,
+        6061,
+        3522,
+        3846,
+        3642,
+        3518,
+        3464,
+        3469,
+        3414,
+        3430,
+        3316,
+        3414,
+        3312,
+        3352,
+        3496,
+        3353,
+        3527,
+        3523,
+        3485,
+        3514,
+        3577,
+        3549,
+        3745,
+        3654,
+        3735,
+        3869,
+        3810,
+        3765,
+        3924,
+        3751,
+        3855,
+        3833,
+        3890,
+        3918,
+        3935,
+        4164,
+        3988,
+        4010,
+        4113,
+        4079,
+        4042,
+        4077,
+        4095,
+        4244,
+        4171,
+        4306,
+        4310,
+        4250,
+        4252,
+        4327,
+        4408,
+        4456,
+        4410,
+        4488,
+        4434,
+        4480,
+        4523,
+        4653,
+        4678,
+        4612,
+        4799,
+        4899,
+        4892,
+        4912,
+        4948,
+        5120,
+        5018,
+        5149,
+        5294,
+        5241,
+        5416,
+        5572,
+        5639,
+        5686,
+        5852,
+        6110,
+        6080,
+        6417,
+        6779,
+        6965,
+        7164,
+        7721,
+        7749,
+        8342,
+        8712,
+        9279,
+        9982,
+        10811,
+        11482,
+        12363,
+        13435,
+        14791,
+        15307,
+        16218,
+        16409,
+        16293,
+        14918,
+        11622,
+        7169,
+        2812
+      ],
+      "used": 600000
+    },
+    {
+      "active": 61848366,
+      "arcs": 1000000,
+      "buy": {
+        "cells": 100000000,
+        "digest": "8ffbb4cc7db2648271060b28238c49e171e807463ea54ee8f9259ea6e341405b",
+        "distinct": 8508416,
+        "encoded_bytes": 105085732,
+        "escapes": 10900462,
+        "nonzero": 30610872,
+        "table": 65535
+      },
+      "day": 100,
+      "engaged": 47686896,
+      "hist": [
+        43631,
+        0,
+        16708,
+        9189,
+        11317,
+        11191,
+        12054,
+        12483,
+        13034,
+        12906,
+        13002,
+        12587,
+        12375,
+        12154,
+        11812,
+        11449,
+        11224,
+        11062,
+        10769,
+        10594,
+        10475,
+        10082,
+        9589,
+        9536,
+        9361,
+        9097,
+        8862,
+        8735,
+        8635,
+        8442,
+        8276,
+        8032,
+        7857,
+        7480,
+        7436,
+        7197,
+        7011,
+        7028,
+        6872,
+        6732,
+        6485,
+        6581,
+        6479,
+        6337,
+        6500,
+        6312,
+        6116,
+        5981,
+        5905,
+        5856,
+        5824,
+        5669,
+        5694,
+        5491,
+        5484,
+        5454,
+        5598,
+        5353,
+        5376,
+        5265,
+        5304,
+        5173,
+        5201,
+        5076,
+        5175,
+        5042,
+        5147,
+        5071,
+        4846,
+        4567,
+        4636,
+        4772,
+        4643,
+        4591,
+        4668,
+        4546,
+        4566,
+        4684,
+        4608,
+        4622,
+        4596,
+        4523,
+        4522,
+        4511,
+        4336,
+        4504,
+        4534,
+        4478,
+        4480,
+        4375,
+        4385,
+        4441,
+        4437,
+        4423,
+        4521,
+        4427,
+        4347,
+        4497,
+        4508,
+        4485,
+        4493,
+        4653,
+        4529,
+        4444,
+        4427,
+        4677,
+        4573,
+        4512,
+        4666,
+        4719,
+        4772,
+        4720,
+        4772,
+        4811,
+        4919,
+        4879,
+        4977,
+        4983,
+        5093,
+        5052,
+        5298,
+        5192,
+        5213,
+        5185,
+        5340,
+        5382,
+        5440,
+        5447,
+        5358,
+        5496,
+        5577,
+        5335,
+        5490,
+        5481,
+        5429,
+        5225,
+        5315,
+        5034,
+        5226,
+        5128,
+        5030,
+        4757,
+        4768,
+        4644,
+        4278,
+        4262,
+        4157,
+        3799,
+        3417,
+        3205,
+        3014,
+        2825,
+        2654,
+        2462,
+        2169,
+        1971,
+        1837,
+        1513,
+        1343,
+        1128,
+        929,
+        830,
+        647,
+        534,
+        510,
+        355,
+        317,
+        264,
+        201,
+        143,
+        126,
+        107,
+        71,
+        55,
+        29,
+        31,
+        19,
+        8,
+        8,
+        3,
+        6,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pages": 4323583,
+      "pages_per_arc": 4.323583,
+      "projected_daily_both_bytes": 211673996,
+      "sell": {
+        "cells": 100000000,
+        "digest": "72fa6616ecdca87533b8d011d89de3a03da49c3d5e989ed81fb7518ec1a89639",
+        "distinct": 8543485,
+        "encoded_bytes": 106588264,
+        "escapes": 10962784,
+        "nonzero": 31237494,
+        "table": 65535
+      },
+      "union": [
+        43631,
+        0,
+        16713,
+        11151,
+        13303,
+        13218,
+        13888,
+        14056,
+        14285,
+        14117,
+        14080,
+        13658,
+        13462,
+        13334,
+        12936,
+        12488,
+        12395,
+        12127,
+        11824,
+        11747,
+        11578,
+        10853,
+        10987,
+        10622,
+        10373,
+        10040,
+        10001,
+        9699,
+        9337,
+        9220,
+        9209,
+        8806,
+        8677,
+        8373,
+        8157,
+        8052,
+        7995,
+        7761,
+        7586,
+        7722,
+        7552,
+        7470,
+        7249,
+        7117,
+        7117,
+        7001,
+        7077,
+        6876,
+        7000,
+        6905,
+        6812,
+        6880,
+        6780,
+        6754,
+        6667,
+        6585,
+        6472,
+        6362,
+        6484,
+        6396,
+        6321,
+        6401,
+        6389,
+        6320,
+        6539,
+        6353,
+        6473,
+        6414,
+        6540,
+        6609,
+        6507,
+        6621,
+        6575,
+        6836,
+        6775,
+        7006,
+        7132,
+        7367,
+        7209,
+        7548,
+        7672,
+        7914,
+        8351,
+        8624,
+        9024,
+        9460,
+        10062,
+        10293,
+        11325,
+        12294,
+        12814,
+        13910,
+        15288,
+        16819,
+        17776,
+        18769,
+        19311,
+        18566,
+        16267,
+        11388,
+        5121
+      ],
+      "used": 1000000
+    },
+    {
+      "active": 66338772,
+      "arcs": 1000000,
+      "buy": {
+        "cells": 100000000,
+        "digest": "545bdb04178dd0900c1a463a363329e4cf0550d2a74acdddb3221424c917461e",
+        "distinct": 9076572,
+        "encoded_bytes": 111953196,
+        "escapes": 11524283,
+        "nonzero": 32796962,
+        "table": 65535
+      },
+      "day": 150,
+      "engaged": 50492556,
+      "hist": [
+        13311,
+        0,
+        6794,
+        4603,
+        6252,
+        6673,
+        7463,
+        7782,
+        8337,
+        8142,
+        8003,
+        7952,
+        7927,
+        7925,
+        8060,
+        8233,
+        8403,
+        8636,
+        8716,
+        9277,
+        9315,
+        9738,
+        10088,
+        10277,
+        10343,
+        10397,
+        10580,
+        10689,
+        10500,
+        10818,
+        10510,
+        10655,
+        10704,
+        10378,
+        10321,
+        10374,
+        10055,
+        9973,
+        9893,
+        9851,
+        9748,
+        9350,
+        9164,
+        9071,
+        9036,
+        8754,
+        8707,
+        8457,
+        8407,
+        8412,
+        8065,
+        8067,
+        7978,
+        7719,
+        7678,
+        7441,
+        7349,
+        7491,
+        7148,
+        7016,
+        6907,
+        6952,
+        6684,
+        6665,
+        6529,
+        6534,
+        6394,
+        6368,
+        6050,
+        6018,
+        5932,
+        6000,
+        5827,
+        5708,
+        5741,
+        5579,
+        5382,
+        5338,
+        5307,
+        5281,
+        5094,
+        5024,
+        5028,
+        4818,
+        4942,
+        4884,
+        4692,
+        4806,
+        4611,
+        4672,
+        4570,
+        4661,
+        4735,
+        4545,
+        4505,
+        4383,
+        4363,
+        4380,
+        4314,
+        4337,
+        4199,
+        4324,
+        4334,
+        4267,
+        4333,
+        4295,
+        4188,
+        4206,
+        4252,
+        4235,
+        4165,
+        4362,
+        4283,
+        4246,
+        4384,
+        4396,
+        4390,
+        4468,
+        4448,
+        4398,
+        4404,
+        4477,
+        4552,
+        4522,
+        4707,
+        4690,
+        4713,
+        4678,
+        4851,
+        4867,
+        4816,
+        4706,
+        4862,
+        4904,
+        5042,
+        4965,
+        4794,
+        4823,
+        4813,
+        4807,
+        4633,
+        4658,
+        4627,
+        4719,
+        4417,
+        4367,
+        4292,
+        4043,
+        4080,
+        3849,
+        3431,
+        3313,
+        3356,
+        3051,
+        2866,
+        2666,
+        2493,
+        2187,
+        1930,
+        1828,
+        1597,
+        1421,
+        1248,
+        1051,
+        947,
+        754,
+        696,
+        549,
+        520,
+        405,
+        257,
+        247,
+        217,
+        144,
+        119,
+        100,
+        55,
+        30,
+        31,
+        27,
+        9,
+        15,
+        13,
+        0,
+        4,
+        2,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pages": 4613382,
+      "pages_per_arc": 4.613382,
+      "projected_daily_both_bytes": 225632676,
+      "sell": {
+        "cells": 100000000,
+        "digest": "fe3eb8fd6484f83a46bbbaccbd0d1450bbd783af50301bc8c24d4dc495e0df17",
+        "distinct": 9088573,
+        "encoded_bytes": 113679480,
+        "escapes": 11583430,
+        "nonzero": 33541810,
+        "table": 65535
+      },
+      "union": [
+        13311,
+        0,
+        6795,
+        6248,
+        7929,
+        8266,
+        8790,
+        9392,
+        9090,
+        9135,
+        8980,
+        9086,
+        9349,
+        9786,
+        10052,
+        9939,
+        10740,
+        11265,
+        11519,
+        11757,
+        12307,
+        12563,
+        12874,
+        12742,
+        12829,
+        13108,
+        12855,
+        12917,
+        12737,
+        12537,
+        12612,
+        12557,
+        12270,
+        11924,
+        11764,
+        11745,
+        11596,
+        11295,
+        10902,
+        10776,
+        10597,
+        10379,
+        10148,
+        9926,
+        9762,
+        9784,
+        9535,
+        9325,
+        9339,
+        9117,
+        9025,
+        8875,
+        9017,
+        8446,
+        8387,
+        8518,
+        8127,
+        8224,
+        8128,
+        8180,
+        7896,
+        7703,
+        7606,
+        7583,
+        7434,
+        7436,
+        7430,
+        7324,
+        7235,
+        7386,
+        6945,
+        7235,
+        7162,
+        7135,
+        7161,
+        7031,
+        7187,
+        7304,
+        7282,
+        7361,
+        7607,
+        7682,
+        7943,
+        8091,
+        8119,
+        8564,
+        8947,
+        9312,
+        9890,
+        10781,
+        11271,
+        12378,
+        13532,
+        14616,
+        15723,
+        17118,
+        17940,
+        18125,
+        16853,
+        12983,
+        6511
+      ],
+      "used": 1000000
+    },
+    {
+      "active": 68540569,
+      "arcs": 1000000,
+      "buy": {
+        "cells": 100000000,
+        "digest": "ccd0fb7231c02680049bd38d2b3d3a1163b79234081641e29494512375b8d3f3",
+        "distinct": 8726949,
+        "encoded_bytes": 112188020,
+        "escapes": 11089304,
+        "nonzero": 33784332,
+        "table": 65535
+      },
+      "day": 200,
+      "engaged": 51466490,
+      "hist": [
+        13140,
+        0,
+        6285,
+        4078,
+        5557,
+        5866,
+        6359,
+        6613,
+        6726,
+        6954,
+        6937,
+        6995,
+        7155,
+        6924,
+        6933,
+        7241,
+        7079,
+        7281,
+        7265,
+        7455,
+        7528,
+        7543,
+        7706,
+        7914,
+        8196,
+        8237,
+        8382,
+        8548,
+        8569,
+        8914,
+        9111,
+        9119,
+        9229,
+        9477,
+        9456,
+        9884,
+        9569,
+        9767,
+        9758,
+        9892,
+        9773,
+        9807,
+        9666,
+        9736,
+        9759,
+        9654,
+        9643,
+        9633,
+        9322,
+        9204,
+        9163,
+        9125,
+        8947,
+        8891,
+        8712,
+        8695,
+        8434,
+        8565,
+        8319,
+        8328,
+        8026,
+        8079,
+        7910,
+        7951,
+        7867,
+        7609,
+        7660,
+        7506,
+        7355,
+        7298,
+        7174,
+        7090,
+        6900,
+        6918,
+        6790,
+        6817,
+        6637,
+        6402,
+        6244,
+        6180,
+        6242,
+        6143,
+        5926,
+        5930,
+        5743,
+        5606,
+        5604,
+        5536,
+        5328,
+        5293,
+        5225,
+        4902,
+        5142,
+        4932,
+        4957,
+        4843,
+        4779,
+        4687,
+        4699,
+        4545,
+        4612,
+        4537,
+        4494,
+        4421,
+        4248,
+        4330,
+        4250,
+        4057,
+        4320,
+        4145,
+        4172,
+        4148,
+        4006,
+        4050,
+        3969,
+        3962,
+        3932,
+        4058,
+        4044,
+        4122,
+        3942,
+        4058,
+        4050,
+        4025,
+        4041,
+        4087,
+        4111,
+        4114,
+        4170,
+        4355,
+        4237,
+        4129,
+        4345,
+        4255,
+        4324,
+        4299,
+        4293,
+        4209,
+        4338,
+        4165,
+        4301,
+        4294,
+        4293,
+        4359,
+        4207,
+        4286,
+        4159,
+        4027,
+        4047,
+        3936,
+        3821,
+        3675,
+        3603,
+        3250,
+        3225,
+        2933,
+        2882,
+        2655,
+        2456,
+        2239,
+        2226,
+        1996,
+        1704,
+        1516,
+        1345,
+        1202,
+        1127,
+        926,
+        807,
+        725,
+        550,
+        526,
+        403,
+        376,
+        225,
+        212,
+        144,
+        113,
+        100,
+        67,
+        50,
+        25,
+        28,
+        14,
+        10,
+        6,
+        8,
+        2,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pages": 4750520,
+      "pages_per_arc": 4.75052,
+      "projected_daily_both_bytes": 226661446,
+      "sell": {
+        "cells": 100000000,
+        "digest": "8998caf3f3a9426308287d671bc0d41deaf1e4b26d576a9063ef2537877c76ff",
+        "distinct": 8735325,
+        "encoded_bytes": 114473426,
+        "escapes": 11174703,
+        "nonzero": 34756237,
+        "table": 65535
+      },
+      "union": [
+        13140,
+        0,
+        6285,
+        5157,
+        6782,
+        7263,
+        7764,
+        8125,
+        8360,
+        8438,
+        8589,
+        8407,
+        8541,
+        8662,
+        8561,
+        8863,
+        8950,
+        9116,
+        9203,
+        9470,
+        9736,
+        10028,
+        10442,
+        10544,
+        10776,
+        10970,
+        11633,
+        11835,
+        11893,
+        12023,
+        12320,
+        12435,
+        12404,
+        12669,
+        12566,
+        12650,
+        12407,
+        12188,
+        12097,
+        11940,
+        11798,
+        11650,
+        11636,
+        11216,
+        11221,
+        11160,
+        10841,
+        10818,
+        10652,
+        10465,
+        10470,
+        10347,
+        10189,
+        10155,
+        10015,
+        9736,
+        9705,
+        9621,
+        9381,
+        9234,
+        9283,
+        9312,
+        8841,
+        8882,
+        8887,
+        8714,
+        8542,
+        8532,
+        8361,
+        8297,
+        8265,
+        8009,
+        8001,
+        7877,
+        7731,
+        7998,
+        7690,
+        7800,
+        7733,
+        7456,
+        7769,
+        7633,
+        7821,
+        7870,
+        7988,
+        8157,
+        8324,
+        8806,
+        8898,
+        9738,
+        10046,
+        10844,
+        11964,
+        12891,
+        14126,
+        15208,
+        16311,
+        17064,
+        16765,
+        14149,
+        7875
+      ],
+      "used": 1000000
+    },
+    {
+      "active": 69032561,
+      "arcs": 1000000,
+      "buy": {
+        "cells": 100000000,
+        "digest": "8684f3e53fadffd45e2619d3c1c8ae63fa147cebce24cbeb138a46cd703d9990",
+        "distinct": 8667144,
+        "encoded_bytes": 110955168,
+        "escapes": 10798215,
+        "nonzero": 33750084,
+        "table": 65535
+      },
+      "day": 300,
+      "engaged": 51170508,
+      "hist": [
+        13348,
+        0,
+        6504,
+        4426,
+        6029,
+        6171,
+        6729,
+        7039,
+        7285,
+        7355,
+        7509,
+        7713,
+        7671,
+        8024,
+        7888,
+        7949,
+        8213,
+        8043,
+        8052,
+        8178,
+        8120,
+        8218,
+        7979,
+        8131,
+        8096,
+        8144,
+        7952,
+        8004,
+        8036,
+        7973,
+        7952,
+        7855,
+        7949,
+        7828,
+        7719,
+        7880,
+        7863,
+        7674,
+        7953,
+        7829,
+        7855,
+        8011,
+        8049,
+        7980,
+        8072,
+        8088,
+        8226,
+        8185,
+        8191,
+        8291,
+        8355,
+        8137,
+        8146,
+        8170,
+        8478,
+        8393,
+        8264,
+        8401,
+        8345,
+        8258,
+        8111,
+        8197,
+        8183,
+        8069,
+        8163,
+        8011,
+        8011,
+        8053,
+        8180,
+        7858,
+        7850,
+        7806,
+        7563,
+        7650,
+        7627,
+        7480,
+        7498,
+        7269,
+        7130,
+        7206,
+        7131,
+        7135,
+        7010,
+        6777,
+        6850,
+        6766,
+        6591,
+        6606,
+        6636,
+        6422,
+        6207,
+        6343,
+        6092,
+        6024,
+        5966,
+        5991,
+        5723,
+        5837,
+        5430,
+        5541,
+        5294,
+        5241,
+        5144,
+        5202,
+        5128,
+        4914,
+        4755,
+        4827,
+        4534,
+        4515,
+        4451,
+        4272,
+        4218,
+        4251,
+        4078,
+        4104,
+        4012,
+        4020,
+        3870,
+        3749,
+        3867,
+        3860,
+        3539,
+        3417,
+        3611,
+        3685,
+        3486,
+        3481,
+        3476,
+        3291,
+        3444,
+        3454,
+        3621,
+        3454,
+        3490,
+        3399,
+        3396,
+        3396,
+        3489,
+        3408,
+        3393,
+        3362,
+        3341,
+        3384,
+        3452,
+        3277,
+        3509,
+        3394,
+        3301,
+        3327,
+        3224,
+        3283,
+        3314,
+        3229,
+        3076,
+        3074,
+        2925,
+        2754,
+        2740,
+        2534,
+        2556,
+        2394,
+        2231,
+        2073,
+        1805,
+        1727,
+        1634,
+        1385,
+        1401,
+        1223,
+        1067,
+        961,
+        839,
+        733,
+        592,
+        536,
+        446,
+        344,
+        293,
+        196,
+        168,
+        146,
+        97,
+        87,
+        57,
+        29,
+        16,
+        28,
+        17,
+        7,
+        4,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pages": 4781097,
+      "pages_per_arc": 4.781097,
+      "projected_daily_both_bytes": 225761146,
+      "sell": {
+        "cells": 100000000,
+        "digest": "ebab917bd59ecf21019e20af188c0bf1455598d924c23d834484bc62f6076cf4",
+        "distinct": 8749234,
+        "encoded_bytes": 114805978,
+        "escapes": 10994721,
+        "nonzero": 35282477,
+        "table": 65535
+      },
+      "union": [
+        13348,
+        0,
+        6505,
+        5602,
+        7125,
+        7860,
+        8341,
+        8918,
+        9291,
+        9315,
+        9469,
+        9678,
+        9595,
+        9589,
+        9588,
+        9692,
+        9833,
+        9693,
+        9796,
+        9949,
+        9688,
+        9934,
+        9798,
+        9889,
+        10069,
+        9885,
+        10168,
+        10147,
+        9972,
+        10223,
+        10275,
+        10509,
+        10273,
+        10751,
+        10670,
+        10734,
+        10756,
+        10938,
+        11003,
+        11113,
+        10811,
+        10937,
+        11265,
+        11236,
+        10978,
+        11279,
+        11050,
+        10765,
+        10748,
+        11007,
+        11107,
+        10993,
+        10922,
+        10870,
+        10558,
+        10608,
+        10552,
+        10635,
+        10670,
+        10470,
+        10450,
+        10340,
+        10234,
+        9999,
+        9995,
+        9861,
+        9886,
+        9671,
+        9755,
+        9781,
+        9324,
+        9320,
+        9458,
+        9262,
+        8988,
+        9105,
+        8938,
+        8627,
+        8640,
+        8755,
+        8401,
+        8364,
+        8477,
+        8130,
+        8294,
+        8248,
+        8180,
+        8346,
+        8379,
+        8764,
+        8762,
+        9085,
+        9793,
+        10340,
+        11267,
+        12096,
+        13680,
+        14434,
+        15179,
+        14163,
+        9786
+      ],
+      "used": 1000000
+    },
+    {
+      "active": 67572316,
+      "arcs": 1000000,
+      "buy": {
+        "cells": 100000000,
+        "digest": "ac85149bdd4b9b5317a5743a6d48429ac1f455fb88844f047f6121e15de23e0f",
+        "distinct": 8334555,
+        "encoded_bytes": 106855112,
+        "escapes": 10283299,
+        "nonzero": 32729888,
+        "table": 65535
+      },
+      "day": 450,
+      "engaged": 49951856,
+      "hist": [
+        13967,
+        0,
+        7378,
+        5179,
+        7036,
+        7336,
+        7583,
+        7818,
+        7658,
+        7838,
+        7624,
+        7514,
+        7573,
+        7549,
+        7624,
+        7874,
+        8158,
+        8160,
+        8246,
+        8472,
+        8493,
+        8641,
+        8475,
+        8522,
+        8447,
+        8791,
+        8705,
+        8712,
+        8602,
+        8622,
+        8683,
+        8599,
+        8810,
+        8574,
+        8667,
+        8458,
+        8385,
+        8538,
+        8283,
+        8457,
+        8315,
+        8311,
+        8292,
+        8231,
+        8249,
+        8228,
+        8190,
+        8120,
+        7988,
+        7955,
+        7951,
+        7970,
+        8007,
+        7978,
+        8001,
+        7854,
+        7901,
+        7759,
+        7658,
+        7559,
+        7635,
+        7479,
+        7471,
+        7862,
+        7414,
+        7434,
+        7480,
+        7385,
+        7441,
+        7456,
+        7288,
+        7088,
+        7223,
+        6964,
+        7164,
+        7103,
+        7094,
+        7007,
+        6983,
+        6900,
+        6840,
+        6628,
+        6996,
+        6735,
+        6495,
+        6714,
+        6547,
+        6520,
+        6561,
+        6489,
+        6342,
+        6296,
+        6070,
+        6104,
+        6146,
+        6084,
+        6069,
+        5967,
+        5783,
+        5833,
+        5648,
+        5755,
+        5679,
+        5538,
+        5279,
+        5376,
+        5220,
+        5161,
+        5050,
+        5052,
+        4906,
+        4823,
+        4813,
+        4754,
+        4667,
+        4473,
+        4409,
+        4256,
+        4181,
+        4195,
+        4142,
+        4047,
+        3962,
+        3613,
+        3618,
+        3585,
+        3473,
+        3474,
+        3382,
+        3233,
+        3299,
+        3038,
+        3062,
+        3017,
+        2986,
+        2880,
+        2964,
+        2896,
+        2765,
+        2765,
+        2797,
+        2708,
+        2602,
+        2690,
+        2646,
+        2586,
+        2578,
+        2552,
+        2509,
+        2466,
+        2564,
+        2470,
+        2426,
+        2398,
+        2520,
+        2373,
+        2279,
+        2379,
+        2241,
+        2256,
+        2157,
+        2121,
+        1945,
+        2101,
+        1882,
+        1789,
+        1749,
+        1647,
+        1567,
+        1431,
+        1297,
+        1199,
+        1168,
+        1035,
+        897,
+        795,
+        709,
+        624,
+        536,
+        438,
+        416,
+        319,
+        270,
+        197,
+        163,
+        125,
+        90,
+        77,
+        31,
+        32,
+        27,
+        13,
+        8,
+        8,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pages": 4691290,
+      "pages_per_arc": 4.69129,
+      "projected_daily_both_bytes": 219103104,
+      "sell": {
+        "cells": 100000000,
+        "digest": "9006e2107a192d2db361c775621f468d5f6953c647f5d19ea87e5bea3695f8f4",
+        "distinct": 8452741,
+        "encoded_bytes": 112247992,
+        "escapes": 10575249,
+        "nonzero": 34842428,
+        "table": 65535
+      },
+      "union": [
+        13967,
+        0,
+        7378,
+        6505,
+        8575,
+        9098,
+        9351,
+        9255,
+        9384,
+        9372,
+        9211,
+        9552,
+        9654,
+        9647,
+        9885,
+        10055,
+        10091,
+        10066,
+        10337,
+        10280,
+        10543,
+        10424,
+        10402,
+        10437,
+        10705,
+        10790,
+        10869,
+        10766,
+        10904,
+        10795,
+        10976,
+        10857,
+        11123,
+        11257,
+        11064,
+        11110,
+        11152,
+        10958,
+        11029,
+        11154,
+        11039,
+        11077,
+        10601,
+        11062,
+        10799,
+        10596,
+        10702,
+        10697,
+        10572,
+        10580,
+        10676,
+        10452,
+        10414,
+        10506,
+        10449,
+        10150,
+        10309,
+        10120,
+        10154,
+        10184,
+        9877,
+        10008,
+        9865,
+        9657,
+        10019,
+        9782,
+        9998,
+        9924,
+        9524,
+        9653,
+        9583,
+        9731,
+        9516,
+        9439,
+        9448,
+        9253,
+        9067,
+        9000,
+        9326,
+        9035,
+        8812,
+        8789,
+        8787,
+        8720,
+        8530,
+        8427,
+        8397,
+        8511,
+        8490,
+        8376,
+        8402,
+        8576,
+        8653,
+        9052,
+        9474,
+        9782,
+        10858,
+        11585,
+        12497,
+        12874,
+        10586
+      ],
+      "used": 1000000
+    }
+  ],
+  "scope": "Audit streaming storage of repeated *exact* nonzero directed-history values.\n\nFor each sampled day count distinct nonzero f32 patterns and sizes needed\nfor a daily 16-bit codebook plus exact escapes. No quantization or\nchange to agent memory. The reference histories are updated on the actual\ndevice and then read back; an observation is not a new simulation run.\n",
+  "script": "ab0b34069131a1e9b74b63a9b042adfd9ea78d3327e072b0e7618402828473d0",
+  "seed": 2161,
+  "width": 512
+}

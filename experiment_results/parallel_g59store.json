@@ -1,0 +1,62 @@
+{
+  "bytes_tx": 25174800,
+  "complete": true,
+  "dated": {
+    "comparisons": 6,
+    "concurrent_exceptions": 32,
+    "digest": "b33c3212f7d6c8a841db14b5e54610b9db621682091661287cba07f988f9d5ed",
+    "increments": [
+      1,
+      222,
+      223,
+      224,
+      255,
+      256,
+      4097
+    ],
+    "kernel": "5c2184051d280ff0c174f4248de810052ec1484e24909949926fbd31fd2dc29f",
+    "rejected_next": true,
+    "test_kernel": "916ce3b4d150758afd3b00c1f1db88643034a045c616ebd6d2fe60d565c885e4"
+  },
+  "digest": "6fac0633841681cecf72c5b8b32dc9d91f709eb19dc0e0ccb73685fb4260b56f",
+  "flags": [
+    "--std=c++14",
+    "--fmad=false",
+    "--ftz=false",
+    "--prec-div=true",
+    "--gpu-architecture=sm_89"
+  ],
+  "half": {
+    "comparisons": 8,
+    "concurrent_exceptions": 128,
+    "digest": "763bf3c6a1764da8f862d742ec0b9048a25e8463b615289f793f1c382ce2038a",
+    "increments": [
+      1,
+      14,
+      15,
+      16,
+      255,
+      256,
+      4097
+    ],
+    "kernel": "e6941aee54c2660ae8ff5eb2c3105a02f296338a003a7f469813d9e767dcc58d",
+    "rejected_next": true,
+    "test_kernel": "266480213613b044ee744c96b11859f7f340229b45a012b0c17ebd05f6ea6f00"
+  },
+  "kernel": "0232245a94fe2b54c24ec2d5acf698b20cdea383194edec0e2df74516cceec9f",
+  "link_count": 4599,
+  "page_counts": [
+    4599,
+    23209,
+    59787,
+    39858,
+    45989,
+    59787
+  ],
+  "patterns": 8388609,
+  "rejected_invalid": 4,
+  "rejected_overflow": true,
+  "roundtrip": true,
+  "script": "9620bb44d692529dc873c3dd3621816c8a613d7ba437345611fea3e34aa9515c",
+  "test_kernel": "9a291d6f85ffb353bf4e8c2a7bed30c8ca4a4e791105f505a23a9ba8c7e90a76"
+}

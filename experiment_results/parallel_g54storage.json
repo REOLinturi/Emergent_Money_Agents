@@ -1,0 +1,28 @@
+{
+  "bytes_tx": 25174800,
+  "complete": true,
+  "digest": "6fac0633841681cecf72c5b8b32dc9d91f709eb19dc0e0ccb73685fb4260b56f",
+  "flags": [
+    "--std=c++14",
+    "--fmad=false",
+    "--ftz=false",
+    "--prec-div=true",
+    "--gpu-architecture=sm_89"
+  ],
+  "kernel": "8aaa78dde08aa053249911ee6e86d01bdf287f5032f232a55b5ef9dd6cecd30d",
+  "link_count": 4599,
+  "page_counts": [
+    4599,
+    23209,
+    59787,
+    39858,
+    45989,
+    59787
+  ],
+  "patterns": 8388609,
+  "rejected_invalid": 4,
+  "rejected_overflow": true,
+  "roundtrip": true,
+  "script": "ffebd0e909558995880c351a71195dce6c71901c342889b00f1272d7325d31ea",
+  "test_kernel": "c092c83bb88c8d1c07e6b0c65c5b901e3a07faedf9b242cc36d0baa99424bab5"
+}
