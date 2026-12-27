@@ -1,6 +1,6 @@
 # Maksaminen ja välitys GPU-ajossa
 
-[Ajokoneiden yhteistyö](GPU_EXCHANGE.md) | [GPU-koneen valmistelu](GPU_TOWER_START.md)
+[10 000 henkilön tulokset](GPU_MONEY_10K_RESULTS.md) | [Ajokoneiden yhteistyö](GPU_EXCHANGE.md) | [GPU-koneen valmistelu](GPU_TOWER_START.md)
 
 Aiemmat G60-ajot mittasivat etenkin kauppiaan roolia ja kiertoa. G67 tarkasteli
 maksamista ja G71 ainevirtoja lyhyissä tallenteista tehdyissä uusinta-ajoissa.

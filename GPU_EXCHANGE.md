@@ -1,5 +1,8 @@
 # Kahden laskentakoneen käytäntö
 
+[Kannettavan varmennettu verrokki](GPU_MONEY_10K_RESULTS.md) |
+[Yhteinen tuloshaara](https://github.com/REOLinturi/Emergent_Money_Agents/tree/gpu-lab-exchange)
+
 **Tämänhetkinen pyyntö tornille: vain lue ja palauta.** Älä käynnistä, lopeta, vaihda
 versiota tai siirrä nykyistä 100 000 yksilön ajoa tämän viestin perusteella.
 Raportointiin ei tarvita CUDA:a, Rustia eikä ohjelmistopäivitystä laskentakansioon.
