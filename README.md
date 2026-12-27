@@ -1,5 +1,10 @@
 # Emergent Money Agents
 
+**GPU payment observer:** [Two-machine handoff without interrupting an active run](GPU_EXCHANGE.md)
+and [payments, contact breadth, and conservative flow bounds](GPU_MONEY.md).
+This branch does not change the economic rules. Only aggregate experiment data
+belong in the separate [exchange branch](https://github.com/REOLinturi/Emergent_Money_Agents/tree/gpu-lab-exchange).
+
 **Experimental GPU branch:** [RTX PRO 6000 workstation setup, verification
 and continuation (Finnish)](GPU_TOWER_START.md) and [20,000 to one million
 people: measurements vs estimates](GPU_POPULATION_SCALING.md). Use the

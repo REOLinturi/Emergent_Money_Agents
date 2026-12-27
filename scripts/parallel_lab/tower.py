@@ -26,7 +26,7 @@ from emergent_money.power_guard import AwakeGuard
 from scripts.acceptance_history import digest
 from scripts.benchmark_price_search import priority
 from scripts.measure_price_cycles import scaled_config
-from scripts.parallel_lab import budget, day, network, private_nvrtc, resident
+from scripts.parallel_lab import budget, day, money_flow, money_journal, network, private_nvrtc, resident
 from scripts.parallel_lab.phenomena import describe, observe
 from scripts.parallel_lab.ensembles import memory_windows
 
@@ -165,7 +165,7 @@ def cross_compile(cp):
                 target="sm_120",flags=flags,environment=environment(cp),modules=records,complete=True)
 
 
-def requirements(n,days,save_every,pages=8,width=512,begin=0):
+def requirements(n,days,save_every,pages=8,width=512,begin=0,money=False):
     if not (102<n<=MAX and 0<=begin<days<=3000 and 1<=save_every<=3000 and 6<=pages<=13):
         raise ValueError("Use 103..100000 people, 6..13 pages and an absolute target up to 3000")
     amounts=budget.projected(n,pages,width=width)
@@ -173,12 +173,14 @@ def requirements(n,days,save_every,pages=8,width=512,begin=0):
     # Reserve one more generation for an explicit day-end stop. Actual
     # compact snapshots use only live cells, never the capacity of the pool.
     peak=26000*n+28*n*100+132*pages*n*100+24_000_000
+    extra=money_flow.extra_bytes(n,width) if money else 0
     return dict(population=n,active=100,goods=100,from_day=begin,target=days,
                 pages=pages,width=width,device_bytes=amounts["total"],
-                free_device_needed=amounts["preflight_min_free"],
+                money=money,money_device_bytes=extra,
+                free_device_needed=amounts["preflight_min_free"]+(11*extra+9)//10,
                 base_host_tables=23258*n+5600,free_host_needed=3_000_000_000+47500*n,
                 save_every=save_every,generations=generations,
-                free_disk_needed=(generations+1)*peak+2_000_000_000)
+                free_disk_needed=(generations+1)*peak+2_000_000_000+(days-begin)*100_000*int(money))
 
 
 def preflight(cp,plan):
@@ -269,7 +271,7 @@ def seal(cp,work):
     tests=ElementTree.parse(work/"unit.xml").findall(".//testcase")
     if len(tests)<60 or any(t.find(tag) is not None for t in tests for tag in ("error","failure","skipped")):
         raise ValueError("Incomplete laboratory regression suite")
-    proofs={k:read(work/(k+".json")) for k in ("bank","serial","resume")}
+    proofs={k:read(work/(k+".json")) for k in ("bank","serial","resume","money")}
     if not all(q["complete"] for q in proofs.values()):
         raise ValueError("Incomplete laboratory probes")
     test=proofs["bank"]
@@ -288,6 +290,13 @@ def seal(cp,work):
         raise ValueError("Missing continuation control")
     env=environment(cp)
     serial=proofs["serial"]
+    observed=proofs["money"]
+    observer=sha256(money_flow.SOURCE.read_text(encoding="utf-8").encode()).hexdigest()
+    if not (observed["fixture"] and observed["observer"]==observer and
+            observed["fields"]==len(money_flow.DAILY)+1 and observed["routes"]==2*len(money_flow.ROUTE)
+            and {(q["width"],q["days"],q["restart"],q.get("arrays")) for q in observed["trials"]}
+            =={(1,20,13,71),(32,20,13,None)}):
+        raise ValueError("Missing daily payment, route or continuation evidence")
     if (serial["binary"]!=env["native"] or
             any(t["flags"]!=env["flags"] for t in proofs.values()) or
             any(t["gpu"]!=env["gpu"] for t in (serial, proofs["resume"])) or
@@ -301,6 +310,7 @@ def seal(cp,work):
 
 def plan_run(args):
     folder,meta=None,None
+    money=getattr(args,"money",False)
     if args.resume:
         folder,meta=latest(restricted(args.resume),args.from_day)
         config=meta["config"]
@@ -308,12 +318,12 @@ def plan_run(args):
                 (args.seed is not None and args.seed!=config["seed"])):
             raise ValueError("A continuation cannot change population or seed")
         seed=config["seed"]
-        plan=requirements(config["population"],args.target,args.save,meta["pages"],meta["width"],meta["cycle"])
+        plan=requirements(config["population"],args.target,args.save,meta["pages"],meta["width"],meta["cycle"],money)
     else:
         if args.from_day is not None:
             raise ValueError("Specify a source run for a continuation")
         seed=2161 if args.seed is None else args.seed
-        plan=requirements(100000 if args.population is None else args.population,args.target,args.save)
+        plan=requirements(100000 if args.population is None else args.population,args.target,args.save,money=money)
     if not 0<=seed<=2**31-1:
         raise ValueError("Unsupported seed")
     return seed,plan,folder,meta
@@ -338,7 +348,7 @@ def reference_window(data):
 def compare(control, trial):
     base = reference_window(control)
     plan = trial["plan"]
-    if (trial["schema"]!=1 or trial["status"]!="complete" or
+    if (trial["schema"]!=1 or trial["status"]!="complete" or plan.get("money") or
             trial["start"]!=1 or trial["through"]<210 or trial["from_body"] is not None or
             plan["from_day"]!=0 or plan["population"]!=20_000 or
             plan["active"]!=100 or plan["goods"]!=100 or
@@ -406,7 +416,10 @@ def compact_result(report, rows, clocks, networks):
 def execute(cp,args,env):
     if not VERIFY.is_file():
         raise RuntimeError("Run Verify before starting a simulation")
-    guard_verified(env,read(VERIFY))
+    proof=read(VERIFY)
+    guard_verified(env,proof)
+    if args.money and not proof.get("money"):
+        raise RuntimeError("Run Verify for the money observer first")
     root=restricted(args.run)
     if root.exists():
         raise FileExistsError("Use a new run id. Existing files are never overwritten.")
@@ -432,11 +445,14 @@ def execute(cp,args,env):
     log=root/"metrics.jsonl"
     if folder:
         preserve_prefix(folder.parent/log.name,log,first,meta["history"])
+    ledger=money_journal.Journal(dev,root) if args.money else None
     info=dict(started=now(),status="running",plan=plan,run=args.run,seed=seed,config=asdict(e.config),
               from_run=args.resume,from_body=meta["sha256"] if meta else None,
               environment=env,allocation=dev.allocated,preflight=check,
               kernel=kernels.sha256,archive=codec.digest,readout=dev.readout.sha256,
               startup=perf_counter()-start)
+    if ledger:
+        info.update(observer=ledger.book.sha,money_verification=proof["money"])
     save(root/"parameters.json",info)
     snaps=[]
     report=dict(info,last_completed=first,latest_saved=None,archives=snaps,complete=False)
@@ -448,17 +464,21 @@ def execute(cp,args,env):
         with log.open("a" if folder else "x",encoding="utf-8") as file, (root/"days.jsonl").open("x",encoding="utf-8") as events:
             for i in range(first+1,args.target+1):
                 begin=perf_counter()
+                if ledger:
+                    ledger.book.begin(e)
                 snap,stat=dev.step(e,full=False)
                 if (e.cycle!=i or stat["start"]+1!=i or
                         stat["layout"]["mean_friends"]!=min(100,i-1)):
                     raise ValueError("Wrong day or contact coverage")
                 record=dev.readout.record(e,snap)
+                stop=(root/"stop.request").is_file()
+                if ledger:
+                    report["money_last"]=ledger.record(e,record,stat,stop or i==args.target)
                 file.write(json.dumps(record,allow_nan=False)+"\n")
                 file.flush()
                 elapsed=perf_counter()-begin
                 if not np.isfinite(e.state.stock).all() or e.state.stock.min()<0.:
                     raise ValueError("Invalid stock")
-                stop=(root/"stop.request").is_file()
                 save_time=0.
                 if i%args.save==0 or i==args.target or stop:
                     t=perf_counter()
@@ -492,12 +512,22 @@ def execute(cp,args,env):
                     break
     except BaseException as ex:
         report.update(status="interrupted",error=type(ex).__name__,updated=now())
+        if isinstance(ex,ValueError) and ex.args and ex.args[0]=="Incomplete or unsafe settlement":
+            failed=np.argwhere(dev.counts[:,:,0]<0)
+            report["settlement_rejection"]=dict(day=i,count=len(failed),
+                reasons={"-1":"attempt limit","-2":"unbookable","-3":"lock timeout","-10":"not executed"},
+                first=[dict(stage=int(stage),actor=int(actor),status=dev.counts[stage,actor].tolist())
+                       for stage,actor in failed[:10]])
+            say(report["settlement_rejection"])
         save(root/"progress.json",report)
         raise
     reached=e.cycle==args.target
     report.update(status="complete" if reached else "paused",complete=reached,updated=now())
     try:
-        save(root/"result.json", compact_result(report, rows, clocks, networks))
+        packet=compact_result(report, rows, clocks, networks)
+        if ledger:
+            packet["money"]=ledger.packet(e.cycle)
+        save(root/"result.json",packet)
     except BaseException as ex:
         report.update(status="summary_failed",complete=False,error=type(ex).__name__,updated=now())
         save(root/"progress.json",report)
@@ -518,6 +548,7 @@ def main():
     parser.add_argument("--from-day",type=int)
     parser.add_argument("--target",type=int,default=225)
     parser.add_argument("--save",type=int,default=100)
+    parser.add_argument("--money",action="store_true",help="Measure payment legs and 10-day routes")
     args=parser.parse_args()
     if ROOT!=Path.cwd():
         parser.error("Start in the repository root")
@@ -535,7 +566,7 @@ def main():
         record=read(root/"progress.json")
         if args.action=="status":
             say({k:record.get(k) for k in ("run","updated","status","last_completed","latest_saved",
-                 "last_seconds","recent_seconds","accepted","living_standard_mean","living_standard_gini")})
+                 "last_seconds","recent_seconds","accepted","living_standard_mean","living_standard_gini","money_last")})
         elif record["status"]=="running":
             (root/"stop.request").touch(exist_ok=True)
             print("Requested save and stop at the next completed day.")

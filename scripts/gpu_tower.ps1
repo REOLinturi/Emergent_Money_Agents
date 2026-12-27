@@ -13,7 +13,8 @@ param(
     [ValidateRange(103,100000)][int]$Population,
     [ValidateRange(0,2147483647)][int]$Seed,
     [ValidateRange(1,3000)][int]$Target = 225,
-    [ValidateRange(1,3000)][int]$SaveEvery = 100
+    [ValidateRange(1,3000)][int]$SaveEvery = 100,
+    [switch]$Money
 )
 $ErrorActionPreference = 'Stop'
 $root = (Get-Item -LiteralPath $PSScriptRoot).Parent.FullName
@@ -103,6 +104,7 @@ try {
     }
     if (!(Test-Path -LiteralPath $dll -PathType Leaf)) { throw 'Run Setup in a fresh checkout first.' }
     $options = @('--target',$Target,'--save',$SaveEvery)
+    if ($Money) { $options += '--money' }
     if ($PSBoundParameters.ContainsKey('Population')) { $options += @('--population',$Population) }
     if ($PSBoundParameters.ContainsKey('Seed')) { $options += @('--seed',$Seed) }
     if ($Resume) { $options += @('--resume',$Resume) }
@@ -123,7 +125,7 @@ try {
             $env:EM_NATIVE_BASKET_SEARCH = 'auto'
             Call-Python -m pytest -q -p no:cacheprovider --tb=short -o "pythonpath=tmp/$($NativeName)_native src" `
                 --junitxml "$work/unit.xml" --basetemp "$work/pytest" `
-                tests/test_parallel_lab.py tests/test_parallel_population.py tests/test_gpu_tower.py
+                tests/test_parallel_lab.py tests/test_parallel_population.py tests/test_gpu_tower.py tests/test_gpu_money.py
             $env:EM_NATIVE_BASKET_SEARCH = 'optimized'
             Call-Python -m scripts.parallel_lab.audit_bank --out "$work/bank.json"
             Call-Python -m scripts.parallel_lab.day_trial --out "$work/serial.json" --sizes 128 `
@@ -131,6 +133,7 @@ try {
                 --trace 2048 --check-history --fast-schedule
             Call-Python -m scripts.parallel_lab.resident_trial --out "$work/resume.json" --sizes 128 `
                 --days 16 --save 11 --width 32 --audit --pages 6
+            Call-Python -m scripts.parallel_lab.money_check --out "$work/money.json"
             Call-Python -m $module seal --work $work
             Write-Host "Verified. Diagnostic files: $work"
         }

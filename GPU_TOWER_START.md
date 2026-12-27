@@ -1,5 +1,9 @@
 # Tornikoneen GPU-koe: RTX PRO 6000 Blackwell Max-Q
 
+Jo käynnissä oleva työ: [tilanteen ja tulosten palautus](GPU_EXCHANGE.md) erillisestä
+hakemistosta. Uusi valinnainen mittaus: [maksut ja välitysreitit](GPU_MONEY.md).
+Älä vaihda ajossa olevaa ohjelmistoa tai lataa ajohakemistoa GitHubiin.
+
 Tämä on **erillinen tutkimushaara**, ei tuotannon tarkka sarjallinen
 malli eikä komento `python -m emergent_money`. Yksi prosessi käyttää yhtä
 GPU:ta. Varaa tornikoneelta yksi näytönohjain. Kannettavan ja tornikoneen
