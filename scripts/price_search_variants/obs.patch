@@ -1,0 +1,160 @@
+--- a/native/legacy_search/src/lib.rs
++++ b/native/legacy_search/src/lib.rs
+@@ -1351,1 +1351,2 @@
+-                    transparency,
++                    transparency,
++                    None,
+@@ -1557,1 +1558,2 @@
+-            transparency,
++            transparency,
++            None,
+@@ -1782,1 +1784,2 @@
+-            transparency,
++            transparency,
++            None,
+@@ -4763,1 +4766,2 @@
+-    transparency: ArrayView3<'_, f32>,
++    transparency: ArrayView3<'_, f32>,
++    observations: Option<&mut Observations>,
+@@ -4793,1 +4797,2 @@
+-        transparency,
++        transparency,
++        observations,
+@@ -4878,1 +4883,2 @@
+-    transparency: ArrayView3<'_, f32>,
++    transparency: ArrayView3<'_, f32>,
++    observations: Option<&mut Observations>,
+@@ -4895,1 +4901,2 @@
+-        transparency,
++        transparency,
++        observations,
+@@ -5144,1 +5151,2 @@
+-    transparency: ArrayView3<'_, f32>,
++    transparency: ArrayView3<'_, f32>,
++    observations: Option<&mut Observations>,
+@@ -5149,17 +5157,32 @@
+-    let mut known_count = 0usize;
+-    let mut accepting_count = 0usize;
+-    let mut observed_acceptance = 0.0_f64;
+-    let mut transparency_sum = 0.0_f64;
+-
+-    for friend_slot in 0..friend_id.ncols() {
+-        if friend_id[[agent_id, friend_slot]] < 0 {
+-            continue;
+-        }
+-        known_count += 1;
+-        let sold_count = friend_sold[[agent_id, friend_slot, good_id]] as f64;
+-        observed_acceptance += sold_count;
+-        if sold_count > 0.0 {
+-            accepting_count += 1;
+-            transparency_sum += transparency[[agent_id, friend_slot, good_id]] as f64;
+-        }
+-    }
++    let (known_count, accepting_count, observed_acceptance, transparency_sum) =
++        if let Some(obs) = observations {
++            let item = &mut obs.goods[good_id];
++            if item.dirty {
++                *item = Acceptance::default();
++                for slot in 0..friend_id.ncols() {
++                    if friend_id[[agent_id,slot]] >= 0 {
++                        item.include(friend_sold[[agent_id,slot,good_id]],transparency[[agent_id,slot,good_id]]);
++                    }
++                }
++            }
++            (obs.known,item.sellers,item.observed,item.clarity)
++        } else {
++            let mut known_count = 0usize;
++            let mut accepting_count = 0usize;
++            let mut observed_acceptance = 0.0_f64;
++            let mut transparency_sum = 0.0_f64;
++
++            for friend_slot in 0..friend_id.ncols() {
++                if friend_id[[agent_id, friend_slot]] < 0 {
++                    continue;
++                }
++                known_count += 1;
++                let sold_count = friend_sold[[agent_id, friend_slot, good_id]] as f64;
++                observed_acceptance += sold_count;
++                if sold_count > 0.0 {
++                    accepting_count += 1;
++                    transparency_sum += transparency[[agent_id, friend_slot, good_id]] as f64;
++                }
++            }
++            (known_count,accepting_count,observed_acceptance,transparency_sum)
++        };
+@@ -5489,1 +5512,2 @@
+-        transparency,
++        transparency,
++        None,
+@@ -5612,1 +5636,2 @@
+-        transparency,
++        transparency,
++        None,
+@@ -7422,1 +7447,2 @@
+-                    transparency.view(),
++                    transparency.view(),
++                    None,
+@@ -9133,1 +9159,4 @@
+-    let mut need_target_cache = options.target_cache.then(|| BasketNeedCache::new(goods));
++    let mut need_target_cache = options.target_cache.then(|| BasketNeedCache::new(goods));
++    let mut observed = (options.target_cache && deal_type == SURPLUS_DEAL && goods >= 64
++                        && local_liquidity_stock_bias > EPSILON as f64)
++        .then(|| Observations::capture(agent_id,goods,friend_id.view(),friend_sold.view(),transparency.view()));
+@@ -9171,1 +9200,2 @@
+-                    transparency.view(),
++                    transparency.view(),
++                    observed.as_mut(),
+@@ -9951,1 +9981,2 @@
+-                            friend_id.view(), sold, transparency.view(),
++                            friend_id.view(), sold, transparency.view(),
++                            None,
+@@ -10091,1 +10122,2 @@
+-            friend_sold[[agent_id, friend_slot, offer_good]] += 1.0;
++            friend_sold[[agent_id, friend_slot, offer_good]] += 1.0;
++            if let Some(obs) = observed.as_mut() { obs.goods[offer_good].dirty = true; }
+@@ -11039,1 +11071,2 @@
+-                    transparency.view(),
++                    transparency.view(),
++                    None,
+@@ -11345,1 +11378,40 @@
+-struct BasketNeedCache {
++#[derive(Clone, Copy, Default)]
++struct Acceptance {
++    sellers: usize,
++    observed: f64,
++    clarity: f64,
++    dirty: bool,
++}
++
++impl Acceptance {
++    fn include(&mut self, n: f32, transparency: f32) {
++        self.observed += n as f64;
++        if n>0. {
++            self.sellers += 1;
++            self.clarity += transparency as f64;
++        }
++    }
++}
++
++struct Observations {
++    known: usize,
++    goods: Vec<Acceptance>,
++}
++
++impl Observations {
++    fn capture(agent: usize, n: usize, contacts: ArrayView2<'_,i32>, sold: ArrayView3<'_,f32>,
++               transparency: ArrayView3<'_,f32>) -> Self {
++        let mut rows = Self { known: 0, goods: vec![Acceptance::default();n] };
++        // One contiguous pass, still the same summation order for every good.
++        for slot in 0..contacts.ncols() {
++            if contacts[[agent,slot]]<0 { continue; }
++            rows.known += 1;
++            for (g, item) in rows.goods.iter_mut().enumerate() {
++                item.include(sold[[agent,slot,g]], transparency[[agent,slot,g]]);
++            }
++        }
++        rows
++    }
++}
++
++struct BasketNeedCache {

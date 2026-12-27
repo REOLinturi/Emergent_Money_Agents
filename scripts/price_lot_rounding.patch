@@ -1,0 +1,185 @@
+--- a/scripts/price_chain_ledger.rs
++++ b/scripts/price_chain_ledger.rs
+@@ -117,1 +117,3 @@
+-    queues: Vec<VecDeque<Lot>>,
++    queues: Vec<VecDeque<Lot>>,
++    balances: Vec<Balance>,
++    roundoff: Roundoff,
+@@ -135,1 +137,3 @@
+-            queues: vec![VecDeque::new(); n * goods],
++            queues: vec![VecDeque::new(); n * goods],
++            balances: vec![Balance::default(); n * goods],
++            roundoff: Roundoff::default(),
+@@ -162,1 +166,2 @@
+-            self.queues[src].push_back(Lot::new(from, gross, tick, kind == 0));
++            self.balances[src].credit(gross, 0.);
++            self.queues[src].push_back(Lot::new(from, gross, tick, kind == 0));
+@@ -181,1 +186,3 @@
+-        let mut left = gross;
++        self.balances[src].debit(gross, tick, src);
++        let mut split_error = 0.;
++        let mut left = gross;
+@@ -193,1 +200,2 @@
+-                    x.amount -= left;
++                    self.balances[src].bound += 4. * f64::EPSILON * x.amount;
++                    x.amount -= left;
+@@ -204,1 +212,1 @@
+-                        left <= 1.0e-6 + 1.0e-9 * gross,
++                        left <= self.balances[src].bound && left <= 1.0e-6 + 1.0e-9 * gross,
+@@ -211,1 +219,3 @@
+-            left -= part.amount;
++            self.balances[src].bound += 4. * f64::EPSILON * left;
++            split_error += 4. * f64::EPSILON * (left + part.amount);
++            left -= part.amount;
+@@ -244,1 +254,5 @@
+-        Ok(())
++        self.balances[src].cleared(&mut self.queues[src], &mut self.roundoff, tick, src);
++        if matches!(kind, 4 | 6) {
++            self.balances[dst].credit(net, split_error);
++        }
++        Ok(())
+@@ -249,2 +263,3 @@
+-        for (i, (q, c)) in self.queues.iter().zip(stocks.chunks_exact(8)).enumerate() {
+-            let want = f64::from_le_bytes(c.try_into().unwrap());
++        for (i, (q, c)) in self.queues.iter_mut().zip(stocks.chunks_exact(8)).enumerate() {
++            let want = f64::from_le_bytes(c.try_into().unwrap());
++            self.balances[i].reconcile(q, &mut self.roundoff, want, tick, i, self.goods);
+@@ -278,2 +293,3 @@
+-            "{{\"lifo\":{},\"max_err\":{:?},\"by_good\":{:?}}}",
+-            self.lifo, self.max_err, self.totals
++            r#"{{"lifo":{},"max_err":{:?},"by_good":{:?},"adjustments":{},"depleted":{},"added":{:?},"discarded":{:?},"largest":{:?}}}"#,
++            self.lifo, self.max_err, self.totals, self.roundoff.adjustments, self.roundoff.depleted,
++            self.roundoff.added, self.roundoff.discarded, self.roundoff.largest
+@@ -283,1 +299,91 @@
+-}
++}
++
++// Scalar shelf and parcel attribution have different floating-point summation orders.
++// Track both independently. Never infer a new source from a rounding adjustment.
++#[derive(Clone, Copy, Default)]
++struct Balance {
++    stock: f64,
++    bound: f64,
++}
++
++impl Balance {
++    fn credit(&mut self, amount: f64, split_error: f64) {
++        self.stock += amount;
++        self.bound += split_error + 4. * f64::EPSILON * self.stock;
++        assert!(self.stock.is_finite() && self.bound.is_finite());
++    }
++
++    fn debit(&mut self, amount: f64, tick: u32, i: usize) {
++        assert!(amount <= self.stock,
++            "Overdraw: tick {tick}, cell {i}, have {}, debit {amount}", self.stock);
++        self.bound += 4. * f64::EPSILON * self.stock;
++        self.stock -= amount;
++    }
++
++    fn cleared(&mut self, q: &mut VecDeque<Lot>, audit: &mut Roundoff, tick: u32, i: usize) {
++        if self.stock != 0. {
++            return;
++        }
++        let left: f64 = q.iter().map(|lot| lot.amount).sum();
++        assert!(left <= self.bound + 4. * f64::EPSILON * left * q.len() as f64,
++                "Non-rounding units after depletion at {tick}/{i}: {left} vs {}", self.bound);
++        if left > 0. {
++            audit.discarded += left;
++            audit.depleted += 1;
++            audit.largest = audit.largest.max(left);
++            q.clear();
++        }
++        self.bound = 0.;
++    }
++
++    fn reconcile(&mut self, q: &mut VecDeque<Lot>, audit: &mut Roundoff, want: f64,
++                 tick: u32, i: usize, goods: usize) {
++        assert!(want >= 0. && self.stock == want,
++                "Wrong scalar stock at {tick}, cell {i}: {} vs {want}", self.stock);
++        // Kahan summation of nonnegative lots. Include the conservative
++        // linear summation error in the bound, not in the stock itself.
++        let mut got = 0.;
++        let mut carry = 0.;
++        for x in q.iter() {
++            let term = x.amount - carry;
++            let next = got + term;
++            carry = (next - got) - term;
++            got = next;
++        }
++        let delta: f64 = want - got;
++        let bound = self.bound + 4. * f64::EPSILON * got * (q.len() + 1) as f64;
++        assert!(delta.abs() <= bound,
++                "Unexplained lot difference at {tick}, cell {i}: {delta}, bound {bound}");
++        if delta.abs() > 4. * f64::EPSILON * want {
++            audit.adjustments += 1;
++            audit.largest = audit.largest.max(delta.abs());
++            if delta < 0. {
++                // Remove the minimum dust needed; do not turn it into consumption.
++                audit.discarded -= delta;
++                let mut dust = -delta;
++                while dust > 0. {
++                    let Some(last) = q.back_mut() else { break };
++                    if last.amount > dust {
++                        last.amount -= dust;
++                        break;
++                    }
++                    dust -= q.pop_back().unwrap().amount;
++                }
++            } else {
++                // Never assign a spurious manufacturer to unattributed units.
++                audit.added += delta;
++                q.push_back(Lot::new(i / goods, delta, tick, true));
++            }
++        }
++        self.bound = 8. * f64::EPSILON * want * (q.len() + 1) as f64;
++    }
++}
++
++#[derive(Default)]
++struct Roundoff {
++    adjustments: usize,
++    depleted: usize,
++    discarded: f64,
++    added: f64,
++    largest: f64,
++}
+@@ -489,1 +595,38 @@
+-}
++
++    #[test]
++    fn exact_depletion_cannot_supply_a_later_consumer() {
++        for last in [true, false] {
++            let mut b = Ledger::new(1, 1, last, 1, vec![]);
++            let mut s = 300_000_000.;
++            emit(&mut b, event(0, 0, 0, s, s));
++            for _ in 0..800 {
++                emit(&mut b, event(0, 0, 1, 0.9, 0.9));
++                s += 0.9;
++            }
++            emit(&mut b, event(0, 0, 2, s, s));
++            assert!(b.queues[0].is_empty());
++            assert_eq!(b.roundoff.discarded > 1e-6, !last);
++            b.check(1, &[0; 8], false);
++            emit(&mut b, event(0, 0, 1, 2., 2.));
++            assert_eq!(b.queues[0].len(), 1);
++            b.check(1, &2_f64.to_le_bytes(), true);
++        }
++    }
++
++    #[test]
++    #[should_panic(expected = "Wrong scalar stock")]
++    fn detect_even_one_ulp_of_external_tampering() {
++        let mut b = Ledger::new(1, 1, false, 1, vec![]);
++        emit(&mut b, event(0, 0, 0, 1., 1.));
++        b.check(1, &(1. + f64::EPSILON).to_le_bytes(), true);
++    }
++
++    #[test]
++    #[should_panic(expected = "Unexplained lot difference")]
++    fn detect_even_small_missing_units_outside_arithmetic_bound() {
++        let mut b = Ledger::new(1, 1, true, 1, vec![]);
++        emit(&mut b, event(0, 0, 0, 1., 1.));
++        b.queues[0][0].amount -= 1e-10;
++        b.check(1, &1_f64.to_le_bytes(), true);
++    }
++}

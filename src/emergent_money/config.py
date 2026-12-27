@@ -17,6 +17,11 @@ STANDARDIZATION_MODES = frozenset(
 )
 
 STORAGE_CLASS_MODES = frozenset({"none", "mod3", "rare-good"})
+BUFFER_RULES = ("cover", "buffer", "pause", "staged", "stocked")
+PROPOSAL_RULES = ("modest", "split", "prudent", "steady", "self-funded", "turnover", *BUFFER_RULES)
+BUDGET_RULES = ("ready", "working", "gradual", "gradual-working", *PROPOSAL_RULES)
+SURPLUS_RULES = ("legacy", "clamp", "passive", "bounded", "uses", *BUDGET_RULES)
+CONSUMPTION_RULES = ("proportional", "residual", "baseline")
 TRANSPARENCY_LEARNING_MODES = frozenset({"legacy-volume", "recent-count"})
 
 
@@ -109,8 +114,99 @@ class SimulationConfig:
     experimental_agent_basket_planning: bool = False
     legacy_extra_demand_round: bool = False
     use_exact_legacy_mechanics: bool = True
+    experimental_stock_f64: bool = False
+    experimental_no_roundtrip: bool = False
+    tce_f64: bool = False
+    experimental_trade_memory: bool = False
+    experimental_inventory_bid_limit: bool = False
+    experimental_personal_prices: bool = False
+    experimental_retail_price_window: int = 1
+    experimental_retail_replacement_floor: bool = False
+    experimental_retail_floor_in_scarcity: bool = False
+    experimental_retail_step: bool = False
+    experimental_price_gross_outflow: bool = False
+    experimental_producer_deliveries: bool = False
+    experimental_liquidity_single_inflow: bool = False
+    experimental_complete_price_observations: bool = False
+    experimental_surplus_rule: str = "legacy"
+    experimental_consumption_rule: str = "proportional"
+    experimental_retail_hold_bid: bool = False
+
+    @property
+    def price_memory_width(self) -> int:
+        # Current flows, preceding sales (sum/count), optional landed value and volume.
+        return (2 * (self.experimental_retail_price_window + int(self.experimental_retail_replacement_floor))
+                + int(self.experimental_producer_deliveries)
+                + int(self.experimental_surplus_rule in ("passive", "bounded")))
+
+    @property
+    def requires_stock_basket(self) -> bool:
+        return (self.experimental_stock_f64 or self.experimental_no_roundtrip
+                or self.experimental_trade_memory or self.experimental_inventory_bid_limit or self.tce_f64)
 
     def __post_init__(self) -> None:
+        if self.experimental_retail_hold_bid and (not self.experimental_price_gross_outflow
+                or not self.experimental_complete_price_observations
+                or self.experimental_retail_replacement_floor or self.legacy_price_floor is not None):
+            raise ValueError("Bid hold requires complete gross observations and the ordinary use-value floor")
+        if self.experimental_consumption_rule not in CONSUMPTION_RULES:
+            raise ValueError("Invalid experimental consumption rule")
+        if self.experimental_consumption_rule != "proportional" and (
+                not self.experimental_complete_price_observations or not self.basic_round_elastic):
+            raise ValueError("Consumption trial requires complete price observations and elastic demand")
+        if self.experimental_surplus_rule not in SURPLUS_RULES:
+            raise ValueError("Invalid experimental surplus rule")
+        if self.experimental_surplus_rule != "legacy" and not self.experimental_complete_price_observations:
+            raise ValueError("Surplus experiments require complete price observations")
+        if self.experimental_surplus_rule in ("passive", "bounded") and not self.experimental_price_gross_outflow:
+            raise ValueError("Passive sales history requires gross outflow")
+        if self.experimental_surplus_rule in ("passive", "bounded") and self.experimental_retail_replacement_floor:
+            raise ValueError("Run passive and replacement floor diagnostics separately")
+        if self.experimental_surplus_rule in PROPOSAL_RULES and self.experimental_consumption_rule != "baseline":
+            raise ValueError("A small-basket proposal requires baseline-first consumption")
+        if (self.experimental_surplus_rule in BUFFER_RULES and
+                self.lifestyle_promotion_threshold > self.max_needs_increase):
+            raise ValueError("The large increase must cover the promotion threshold")
+        if (self.experimental_surplus_rule in ("uses", "working", "gradual-working", *PROPOSAL_RULES)
+                and not 0 <= self.activity_discount < 1):
+            raise ValueError("Turnover estimate requires a discount in [0,1)")
+        if self.experimental_liquidity_single_inflow and (
+                not self.experimental_personal_prices or self.experimental_local_liquidity_stock_bias <= 0
+                or self.experimental_exchange_media_reserve_bias != 0):
+            raise ValueError("Single inflow requires personal prices and only the local liquidity buffer")
+        if self.experimental_retail_price_window not in (1, 4):
+            raise ValueError("Retail price window must be 1 or 4")
+        if self.experimental_price_gross_outflow and not self.experimental_personal_prices:
+            raise ValueError("Own gross outflow requires personal prices")
+        if self.experimental_complete_price_observations and not self.experimental_personal_prices:
+            raise ValueError("Complete price observations require personal prices")
+        if self.experimental_producer_deliveries and not self.experimental_price_gross_outflow:
+            raise ValueError("Producer delivery test requires gross outflow for retailers")
+        if self.experimental_retail_price_window != 1 and not self.experimental_personal_prices:
+            raise ValueError("Retail price averaging requires personal prices")
+        if self.experimental_retail_replacement_floor and not self.experimental_personal_prices:
+            raise ValueError("Retail replacement floor requires personal prices")
+        if self.experimental_retail_floor_in_scarcity and not self.experimental_retail_replacement_floor:
+            raise ValueError("Scarcity test requires the retail replacement floor")
+        if self.experimental_retail_step and (not self.experimental_personal_prices
+                                              or self.experimental_retail_price_window != 1):
+            raise ValueError("Retail step requires a single personal observation period")
+        if self.experimental_personal_prices and not self.experimental_inventory_bid_limit:
+            raise ValueError("Personal prices require the inventory bid limit")
+        if self.experimental_inventory_bid_limit and (
+                not self.experimental_stock_f64 or self.experimental_no_roundtrip or self.experimental_trade_memory):
+            raise ValueError("Inventory bid limit requires float64 stock without either round-trip guard")
+        if self.experimental_trade_memory and (not self.experimental_stock_f64 or self.experimental_no_roundtrip):
+            raise ValueError("Trade memory requires float64 stock and replaces the no-roundtrip guard")
+        if self.requires_stock_basket:
+            if not (self.use_exact_legacy_mechanics and self.experimental_native_stage_math
+                    and self.experimental_agent_basket_planning and self.experimental_session_replan_after_trade
+                    and self.experimental_session_candidate_depth == 1 and self.experimental_session_replan_passes == 1
+                    and not any((self.experimental_session_disable_replan_cache, self.legacy_extra_demand_round,
+                                 self.experimental_disable_native_cycle_bridge, self.experimental_hybrid_consumption_stage,
+                                 self.experimental_hybrid_surplus_stage, self.experimental_parallel_phenomenon_exchange,
+                                 self.experimental_session_clearing_phenomenon_exchange))):
+                raise ValueError("Stock experiments require the single-pass native after-trade basket")
         if self.population <= 0:
             raise ValueError("population must be positive")
         if self.goods <= 0:

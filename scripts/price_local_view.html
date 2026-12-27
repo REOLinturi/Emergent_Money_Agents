@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maksuvälineet laskusuhdanteissa · Emergent Money</title>
+<style>
+:root{--ink:#172e29;--paper:#fbf9f2;--line:#c9d4ca;--green:#006451;--rust:#a34419;--ocean:#305b8a;--muted:#48635a;--plaque:#f1eee0;--shade:#e0eae4}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:linear-gradient(115deg,#e6e9d8 0,transparent 380px),var(--paper);font:16px/1.49 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1176px,94%);margin:auto;padding:32px 0 52px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.07;letter-spacing:-.03em}
+h1{font-size:clamp(39px,5.1vw,69px);font-weight:500;max-width:24ch;margin:12px 0 17px}
+h2{font-size:clamp(28px,3.8vw,40px);margin:7px 0 14px}
+h3{font-size:23px;margin:18px 0 10px}
+p,li{max-width:88ch}p{margin:9px 0 15px}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+nav,.nav{display:flex;gap:12px 22px;flex-wrap:wrap;font-weight:600;margin:22px 0}
+.eyebrow{letter-spacing:.13em;text-transform:uppercase;font-size:12px;font-weight:700;color:var(--green)}
+section{padding:25px 0 32px;border-top:1px solid var(--ink);scroll-margin-top:6px}
+header{margin-bottom:24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
+.stats>div{border-top:3px solid var(--green);padding:10px 12px;background:linear-gradient(#eeefe5,transparent)}
+.stats span,.stats small{display:block;color:var(--muted)}
+.stats b{font:36px Georgia,serif;letter-spacing:-.03em}
+.control{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:18px 0 12px}
+label{display:grid;gap:5px;font-weight:600;font-size:14px;color:var(--muted);max-width:100%}
+select,button{background:#fffef9;color:var(--ink);padding:9px 12px;border:1px solid #718a80;font:16px "Segoe UI",sans-serif;border-radius:4px;max-width:100%;min-width:0}
+button,summary{cursor:pointer}summary{font-weight:600;color:var(--green)}
+button:hover{background:#e2ebe5}:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.plot{position:relative;background:linear-gradient(#fcfbf7,#fff);padding:8px 4px 0;margin-top:8px;border-block-start:1px solid var(--ink)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font:13px "Segoe UI",sans-serif;fill:var(--ink)}
+svg line,svg polyline{vector-effect:non-scaling-stroke}
+svg .mark{stroke:var(--ink);stroke-dasharray:3 3}
+#trace{touch-action:pan-y;cursor:crosshair}
+.hint,.tiny{color:var(--muted);font-size:14px}
+.bar{border-left:3px solid var(--rust);padding:4px 12px;color:#693219;margin:18px 0}
+#cursor{display:block;width:100%;accent-color:var(--green);margin:4px 0}
+.strip{display:flex;align-items:center;gap:12px}
+.strip b{flex:1}
+#reading{display:flex;flex-wrap:wrap;gap:4px 21px;min-height:44px;background:var(--plaque);font-size:16px;padding:8px 10px;margin:9px 0 16px}
+#reading span{white-space:nowrap}
+.scroll{overflow:auto;max-width:100%;padding-bottom:7px}
+table{width:100%;border-collapse:collapse;line-height:1.35;font-size:15px}
+td,th{padding:9px 11px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted)}td:first-child,th:first-child{text-align:left}
+tbody tr:hover,.highlight{background:var(--shade)}
+td button{padding:3px 8px;font-size:14px;white-space:nowrap}td:first-child,th:first-child{position:sticky;left:0;background:var(--paper)}
+.highlight td:first-child{background:var(--shade)}
+.pos{color:var(--green)}.neg{color:var(--rust)}
+output{display:block}
+#titleInfo{font-size:18px;max-width:77ch}
+details{margin:18px 0}details[open]{border-left:2px solid var(--green);padding-left:14px}
+.extra{color:var(--ocean);font-weight:600}
+@media(max-width:720px){.stats{grid-template-columns:1fr 1fr}.stats b{font-size:30px}
+main{width:92%}h1{font-size:39px}.control label{flex:1 1 270px}table{font-size:14px}
+td,th{padding:9px 7px}td:first-child,th:first-child{max-width:41vw;white-space:normal}
+.stats span{font-size:14px}.stats>div{padding:8px 6px}.nav,nav{gap:9px 15px}.strip{gap:7px}
+.strip button{padding:6px 9px}#titleInfo{font-size:16px}}
+@media print{body{background:white}.strip,.control,#cursor,nav{display:none}.scroll{overflow:visible}
+td,th{padding:4px;font-size:10px}section{break-before:page}tr{break-inside:avoid}a{color:inherit}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Emergent Money &nbsp; / &nbsp; R 2039 &nbsp; / &nbsp; 10 000 × 100 × 100</div>
+<h1>Millä maksettiin, kun talous supistui?</h1>
+<p id="titleInfo">Kierrokset 101–3 000. Yksi talous, 16 paikallista laskua. Vertaa maksukertojen osuutta ja määrää samoissa käännekohdissa. Valitse myös jokin muu mittari tai rajaa tavararyhmää.</p>
+<nav><a href="#path">Aikajana</a><a href="#phases">Kolme vaihetta</a><a href="#compare">Kaikki laskut</a><a href="#basis">Menetelmä ja nopeus</a></nav>
+<noscript>Tämä näkymä tarvitsee JavaScriptin. <a href="price_local_money_blocks.csv">Avaa luvut CSV-tiedostona</a>.</noscript>
+</header>
+<section id="path">
+<div class="eyebrow">01 &nbsp; / &nbsp; Osuus ja määrä</div>
+<h2>Elintaso ja vastikkeet</h2>
+<div class="control">
+<label>Tuotteet<select id="band"><option value="rare">g0–24 · pienin perustarve</option><option value="common">g25–99 · muut tuotteet</option><option value="first4">g0–3 · neljä pienintä</option><option value="g0">g0 · pienin perustarve</option></select></label>
+<label>Mittari<select id="metric">
+<option value="pay">Maksukerrat kulutusostoissa</option>
+<option value="pay_value">Maksut omalla myyntirajalla</option>
+<option value="pay_both">Useita kumppaneita ja hankintoja</option>
+<option value="active">Omat varastohankinnat</option>
+<option value="chosen_retail">Varastohankinnat välittäjänä</option>
+<option value="pay_retail">Maksut välittäjän omalla tuotteella</option>
+<option value="direct">Suoraan kulutukseen hankitut</option>
+<option value="base_paid">Maksut perustarpeina</option>
+<option value="base_received">Vastaanotot perustarpeina</option>
+<option value="base_loss">Kitka perustarpeina</option>
+<option value="base_pay_loss">Maksujen kitka perustarpeina</option>
+<option value="exchange_media_score">Kiertopisteet</option>
+<option value="no_friction_weight">Kiertopisteet ilman kitkapainoa</option>
+<option value="monetary_score">Välittäjien määräpisteet</option>
+<option value="value_weighted_monetary_score">Välittäjien arvopisteet</option>
+</select></label>
+<label>Aikaväli<select id="span"><option value="full">Kaikki 290 jaksoa</option><option value="local">Valitun laskun ympäristö</option></select></label>
+</div>
+<p id="hint" class="bar"></p>
+<div id="stats" class="stats" aria-live="polite"></div>
+<p id="meaning"></p>
+<div class="plot">
+<svg id="trace" role="img" aria-label="Elintaso, osuus ja taso kymmenen kierroksen jaksoissa"></svg>
+</div>
+<label for="cursor" class="hint">Valitse jakso osoittimella tai siirry nuolinäppäimillä. Varjostus ulottuu valitusta huipusta pohjaan.</label>
+<input id="cursor" type="range" min="0" max="289" step="1" value="0">
+<div class="strip"><button type="button" id="prev" aria-label="Edellinen jakso">←</button><b id="date"></b><button type="button" id="next" aria-label="Seuraava jakso">→</button></div>
+<output id="reading" for="cursor"></output>
+<p class="tiny">Pisteet: päiväosuuksien keskiarvo. Tapahtumat ja arvot: jakson summien suhde. Taso on valitun ryhmän keskimäärä kierroksessa. Kuvaajilla on omat asteikot alkaen nollasta.</p>
+</section>
+<section id="phases">
+<div class="eyebrow">02 &nbsp; / &nbsp; Yksi lasku</div>
+<h2>Huippu, pohja ja vahvistunut nousu</h2>
+<div class="control">
+<label>Paikallinen lasku<select id="event"></select></label>
+<button type="button" id="earlier">Edellinen lasku</button><button type="button" id="later">Seuraava lasku</button>
+</div>
+<p id="summary" class="extra"></p>
+<div id="detail" class="scroll" tabindex="0"></div>
+<p class="hint">Vanhan varaston ja omien hankintojen osuudet painotetaan maksajan omalla myyntirajalla. Alaraja kertoo, kuinka paljon vähintään tarvittiin. Maksujen alkuperä ei kerro, miksi tavara aikanaan hankittiin.</p>
+<details><summary>Miten hankintojen rajat laskettiin?</summary>
+<p>Omalla vuorolla toimija käyttää varastoa ennen kulutusostoja. Vasta niiden jälkeen hän valmistaa ja ostaa lisää tavaraa varastoon. Ennen vuoroa saatu maksu voi rahoittaa tämän päivän kulutusoston. Myöhemmin saatu ei voi.</p>
+<p>Vanhan varaston alarajaa varten kaikki ennen vuoroa saadut vastikkeet annetaan maksujen käyttöön. Jäljelle jäävä osa vaati tavaraa jo edellisenä päivänä. Tämä voi olla itse valmistettua tavaraa.</p>
+<p>Oma aiempi hankinta tarkoittaa tässä vain saman kymmenen kierroksen aikana aloitteellisesti hankittua varastoa. Alussa kaikki muu on tuntematonta. Alarajassa annetaan muiden poistumien viedä hankitut tavarat ensin; ylärajassa niitä säästetään maksuun. Nämä ovat päiväkohtaisia rajoja, eivät kahden määrätyn varastokäytännön tuloksia. Rajojen ei tarvitse toteutua samanaikaisesti.</p></details>
+<h3>Mistä harvinaisten maksujen arvo-osuuden muutos tuli?</h3>
+<p id="effectNote"></p>
+<div class="scroll" id="effects" tabindex="0"></div>
+<p class="hint">Aina g0–24:n osuus kulutusmaksujen yksityisestä bruttoarvosta huipusta pohjaan, yläosan valinnoista riippumatta. Sarakkeet näyttävät kummankin tuoteryhmän muutoksen vaikutuksen tähän osuuteen. Positiivinen vaikutus oikealla voi siis tarkoittaa, että muiden tuotteiden arvo väheni.</p>
+<details><summary>Miten eräkoko erotetaan arvostuksesta?</summary>
+<p>Ryhmässä maksujen arvo saadaan kertomalla maksukertojen määrä tuotteiden osuuksilla ja kunkin tuotteen keskimääräisellä bruttomäärällä sekä luovutetuilla määrillä painotetulla omalla myyntirajalla. Summataan tuotteittain. Sama toistetaan toiselle ryhmälle. Osuuteen vaikuttavat siten neljä tekijää kummaltakin puolelta.</p>
+<p>Laskelma vaihtaa tekijät huipulta pohjan tasolle kaikissa järjestyksissä ja keskiarvoistaa vaikutukset. Yhteissumma erottaa samanaikaiset muutokset aritmeettisesti, ei kausaalisesti. Myös maksajajoukon vaihtuminen voi muuttaa havaittua arvostusta.</p></details>
+</section>
+<section id="compare">
+<div class="eyebrow">03 &nbsp; / &nbsp; Kaikki laskut</div>
+<h2>Kasvoiko osuus vai käyttö?</h2>
+<p id="columns"></p>
+<div class="scroll" id="changes" tabindex="0"></div>
+<p class="hint">Valitse taulukosta lasku nähdäksesi sen kolme vaihetta. Plus ja miinus kertovat muutoksen suunnan, eivät taloudellista hyvyyttä.</p>
+</section>
+<section id="basis">
+<div class="eyebrow">04 &nbsp; / &nbsp; Mittaustapa</div>
+<h2>Mitä voidaan päätellä?</h2>
+<p>Mittaus koskee yhtä 3 000 kierroksen taloutta. Ensimmäiset sata kierrosta jätettiin pois verkoston muodostumisen vuoksi. Jäljellä on <span id="trades"></span> sitovaa vaihtoa. Kummassakin suunnassa siirtyy tavaraa. Osapuolille ei oleteta yleistä ostajan tai myyjän roolia.</p>
+<p>Paikallinen lasku edellyttää elintason mediaanilta vähintään 20 % pudotusta ja sitä seuraavaa vähintään 25 % nousua pohjasta. Edellisen huipun saavuttamista ei vaadita. Kierrosnumerot kertovat kymmenen kierroksen jakson viimeisen kierroksen. Osassa jaksoista vahvistunut nousu on myös seuraava huippu.</p>
+<p>Toteutunut maksutapa, tavanomainen jakelu ja maksuvälineen ennakoiva hankkiminen ovat eri asioita. Korkeakaan osuus ei osoita korvaamattomuutta. Pisteiden painoihin vaikuttavat myös muiden tuotteiden tiedot. Pienin perustarve ei tarkoita pienintä tuotantokykyä.</p>
+<h3>Kierrosaika samalla koneella</h3>
+<p>Koko pitkän ajon keskiarvo oli 5,16 s/kierros raportointeineen ja tallennuksineen. Taulukon uudempi nopeusvertailu koskee vain samoja 50 kierrosta (451–500) kummallakin haulla. Vertaa aikoja rivin sisällä. Taloussääntö ja siemen vaihtuvat riveittäin.</p>
+<div class="scroll" id="times" tabindex="0"></div>
+<p class="tiny">Rust CPU, 8 Rayon-työntekijää. Tavallinen raportti ja tallennus viiden kierroksen välein. Erillinen tilojen ja kaikkien päätösten jälkitarkistus ei sisälly aikoihin.</p>
+<nav><a href="price_timeline_3000.html">Koko aikajana</a><a href="price_local_money_blocks.csv">290 jaksoa · CSV</a><a href="price_local_money_events.csv">Muutokset · CSV</a><a href="price_local_money_goods.csv">Tuotteet · CSV</a><a href="price_payment_factors.csv">Arvon osatekijät · CSV</a><a href="price_local_money.json">Tarkistusluvut · JSON</a></nav>
+</section>
+</main>
+<script type="application/json" id="payRows">__PRICE_EVIDENCE__</script>
+<script>
+"use strict";
+const $=s=>document.getElementById(s);
+const data=JSON.parse($("payRows").textContent);
+const names={
+pay:["Maksukerrat","Kulutushankinnan aloittajan antama vastike, yksi havainto per vaihto. Ei kaikkien varastosiirtojen tai tuotteiden määrä."],
+pay_value:["Maksujen arvo","Aloittajan luovuttama bruttomäärä kerrottuna hänen omalla myyntirajallaan. Ei yhdenmukainen kansantuotteen hinta."],
+pay_both:["Monikäyttö","Henkilö käytti samaa tavaraa samana päivänä vähintään kahdelle kumppanille ja vähintään kahden eri tuotteen saamiseen. Yksi havainto henkilöä ja maksutuotetta kohden."],
+active:["Varastohankinnat","Aloittaja hankki tavaran varastoon, ei välittömään kulutukseen. Ei sisällä maksuna saatuja hyödykkeitä."],
+chosen_retail:["Välittäjän varasto-ostot","Aloittaja oli hankkimansa tuotteen välittäjä omalla vuorollaan. Välitys ei vielä tarkoita maksuvälinekysyntää."],
+pay_retail:["Välittäjän maksut","Aloittaja luovutti omaa kulutustaan varten tavaraa, jonka välittäjä hän oli vuoronsa alussa."],
+direct:["Suorat kulutusostot","Omaan välittömään kulutukseen vastaanotettu tuote, yksi havainto per vaihto. Tämä on maksutapahtuman toinen puoli."],
+base_paid:["Maksut perustarpeina","Kulutusoston vastikkeen bruttomäärä jaettuna sen alkuperäisellä yhden hengen perustarpeella. Ei rahamäärä eikä huutokauppahinta."],
+base_received:["Saadut perustarpeet","Kummankin osapuolen käteen jääneet määrät alkuperäisinä perustarpeina, myös varastokaupat. Sama tuote voi siirtyä useasti."],
+base_loss:["Transaktiohävikki","Kummankin osapuolen luovuttaman ja vastaanotetun määrän erotus tuotekohtaisina perustarpeina. Ei varaston pilaantumista."],
+base_pay_loss:["Maksujen hävikki","Vain välittömän kulutushankinnan vastikkeesta kadonnut osuus tuotekohtaisina perustarpeina."],
+exchange_media_score:["Kiertopisteet","Dashboardin mittari painottaa suhteellista kitkaa, kiertoa, verkostoa, varastoa ja vaihtojen tasapainoa. Se ei laske suoraan maksuja."],
+no_friction_weight:["Kierto ilman kitkapainoa","Samat toteutuneet kaupat. Kiertopisteistä poistetaan vain hävikin paino. Tämä ei ole kitkaton talous eikä uusi simulointi."],
+monetary_score:["Määräpisteet","Välittäjien varastovirta, yleisyys ja tulojen ja lähtöjen tasapaino. Mukana toimijoiden lähihistoria. Ei osuus tavarayksiköistä."],
+value_weighted_monetary_score:["Arvopisteet","Vastaavat välittäjäpisteet yksityisin arvoin painotetuista virroista. Ei maksukertojen eikä varallisuuden osuus."]
+};
+function num(v,d=1){
+    if(v===null) return "ei tietoa";
+    return Number(v).toLocaleString("fi-FI",{minimumFractionDigits:d,maximumFractionDigits:d});
+}
+function pct(v,d=1){return v===null?"ei tietoa":num(100*v,d)+" %"}
+function signed(v,d){return (v>0?"+":"")+num(v,d)}
+function qty(x){
+    const v=Math.abs(x);
+    if(v>=1e9) return num(x/1e9,2)+" mrd";
+    if(v>=1e6) return num(x/1e6,2)+" milj.";
+    if(v>=1e5) return num(x/1e3,1)+" t.";
+    if(v>0&&v<.001) return x.toExponential(2).replace(".",",");
+    return num(x,v>=1e3?0:v>=1?2:4);
+}
+const byLast=d=>data.blocks[d/10-11];
+const band=()=>$("band").value;
+const metric=()=>$("metric").value;
+function current(){return data.events[Number($("event").value)]}
+function values(day,key=metric()){
+    const item=byLast(day), group=item.bands[band()];
+    return {ratio:group.shares[key],total:group.totals[key],level:item.ls,gini:item.gini,rates:group.rates};
+}
+function table(id,head,rows,marked=-1){
+    $(id).innerHTML="<table><thead><tr>"+head.map(v=>'<th scope="col">'+v+"</th>").join("")+
+        "</tr></thead><tbody>"+rows.map((row,i)=>'<tr'+(i===marked?' class="highlight"':'')+'><th scope="row">'+
+        row[0]+"</th>"+row.slice(1).map(v=>"<td>"+v+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+}
+function sign(x,fmt){
+    return '<span class="'+(x>0?"pos":x<0?"neg":"")+'">'+(x>0?"+":"")+fmt(x)+"</span>";
+}
+function profile(){
+    const items=data.events.map(([h,l,r],i)=>{
+        const a=values(h),b=values(l),c=values(r);
+        return {i,h,l,r,share:b.ratio-a.ratio,units:b.total-a.total,ls:b.level/a.level-1,
+                restored:c.total-a.total,pay:values(l,"pay").total-values(h,"pay").total};
+    });
+    const up=items.filter(v=>v.share>0), growing=items.filter(v=>v.units>0);
+    const both=up.filter(v=>v.units>0), other=up.filter(v=>v.units<=0);
+    const pair=items.filter(v=>v.restored>=0);
+    const score=metric().includes("score")||metric()==="no_friction_weight";
+    const label=score?"Pisteet kasvoivat":"Taso kasvoi";
+    const stats=[["Osuus kasvoi",up.length,"huipusta pohjaan"],[label,growing.length,"huipusta pohjaan"],
+        ["Vain osuus kasvoi",other.length,"taso ei noussut"],["Taso palautui",pair.length,"nousun vahvistuessa"]];
+    $("stats").innerHTML=stats.map(([txt,n,tail])=>"<div><span>"+txt+"</span><b>"+n+" / "+items.length+"</b><small>"+tail+"</small></div>").join("");
+    $("hint").textContent=names[metric()][1];
+    $("columns").textContent=names[metric()][0]+": muutos on pohjan ja huipun erotus. Viimeinen sarake vertaa erikseen kulutusostojen vastikkeiden lukumäärää.";
+    $("meaning").textContent="Osuus ja taso nousivat yhdessä "+both.length+" laskussa. "+
+        (score?"Pisteiden määrään vaikuttaa myös vertailu muihin tuotteisiin.":"Osuuden nousu voi johtua myös muiden tuotteiden käytön laskusta.");
+    const cells=items.map(o=>['<button type="button" data-choice="'+o.i+'">'+(o.i+1)+". &nbsp;"+o.h+" → "+o.l+"</button>",
+        pct(o.ls),sign(100*o.share,x=>num(x,2)),sign(o.units,qty),sign(o.restored,qty),sign(o.pay,x=>num(x,1))]);
+    table("changes",["Huippu → pohja","Elintaso","Osuus, %-yks.","Taso","Nousu vs. huippu","Maksukertoja"],cells,Number($("event").value));
+    return {up:up.length,increase:growing.length,other:other.length,back:pair.length};
+}
+function detail(){
+    const days=current(),points=days.map(v=>values(v));
+    const a=points[0],b=points[1],c=points[2];
+    $("summary").textContent=names[metric()][0]+" · "+$("band").value.replace("rare","g0–24").replace("common","g25–99").replace("first4","g0–3")+
+        ". Osuus muuttui "+signed(100*(b.ratio-a.ratio),2)+" prosenttiyksikköä. "+
+        "Taso muuttui "+qty(a.total)+" → "+qty(b.total)+" → "+qty(c.total)+".";
+    const rows=[
+        ["Mediaanielintaso",...points.map(v=>num(v.level,2))],
+        ["Elintason Gini",...points.map(v=>num(v.gini,3))],
+        ["Valitun mittarin osuus",...points.map(v=>pct(v.ratio,2))],
+        ["Valitun mittarin taso",...points.map(v=>qty(v.total))],
+        ["Maksukertoja / kierros",...days.map(v=>num(values(v,"pay").total,1))],
+        ["Välittäjän varasto-ostoja",...days.map(v=>num(values(v,"chosen_retail").total,1))],
+        ["Monikäyttöä maksaja–tuotepareista",...points.map(v=>pct(v.rates.both))],
+        ["Vanhaa varastoa vähintään",...points.map(v=>pct(v.rates.spend_prior))],
+        ["Omista hankinnoista vähintään",...points.map(v=>pct(v.rates.spend_low))],
+        ["Omista hankinnoista enintään",...points.map(v=>pct(v.rates.spend_high))],
+        ["Maksujen kitka / annettu",...points.map(v=>pct(v.rates.friction))],
+        ["Yleisin maksutavara, kaikki",...days.map(v=>"g"+byLast(v).top+" · "+pct(byLast(v).top_share))]];
+    table("detail",["Mittari","Huippu "+days[0],"Pohja "+days[1],"Nousu "+days[2]],rows);
+    const v=data.effects[Number($("event").value)];
+    $("effectNote").textContent="Kierrokset "+days[0]+" → "+days[1]+" · g0–24: "+pct(v.old,2)+" → "+pct(v.new,2)+
+        " ("+signed((v.new-v.old)*100,2)+" %-yks.). Kaikki vaikutukset prosenttiyksikköinä.";
+    const tex=["Maksukerrat","Maksutuotteiden jakauma","Eräkoko tuotetta kohden","Maksajien arvostukset","Muutos yhteensä"];
+    const by=key=>[...v[key],v[key].reduce((a,b)=>a+b,0)];
+    const left=by("rare"),right=by("common");
+    table("effects",["Osatekijä","g0–24:n muutos","g25–99:n muutos","Vaikutus"],tex.map((label,j)=>
+        [label,...[left[j],right[j],left[j]+right[j]].map(t=>sign(100*t,u=>num(u,3)))]),4);
+}
+let view;
+function choose(index){
+    const i=Math.max(view.lo,Math.min(view.hi,Math.round(index))), row=data.blocks[i],v=values(row.last);
+    $("cursor").value=String(i);
+    const x=view.x(i);
+    const marker=$("mark");
+    marker.setAttribute("x1",x);marker.setAttribute("x2",x);
+    $("date").textContent="Kierrokset "+(row.last-9)+"–"+row.last;
+    $("reading").innerHTML=["Elintaso <b>"+num(row.ls,2)+"</b>","Osuus <b>"+pct(v.ratio,2)+"</b>",
+        "Taso <b>"+qty(v.total)+"</b>","Yleisin maksu <b>g"+row.top+" · "+pct(row.top_share)+"</b>"].map(t=>"<span>"+t+"</span>").join("");
+    return i;
+}
+function plot(last){
+    const [high,bottom,rise]=current();
+    const local=$("span").value==="local", node=$("trace");
+    const width=Math.max(270,Math.round(node.getBoundingClientRect().width)), left=65,right=width-15;
+    const lo=local?Math.max(0,high/10-14):0,hi=local?Math.min(data.blocks.length-1,rise/10-8):data.blocks.length-1;
+    const x=i=>left+(i-lo)*(right-left)/(hi-lo);
+    const start=x(high/10-11),end=x(bottom/10-11);
+    view={lo,hi,x,left,right};
+    node.setAttribute("viewBox","0 0 "+width+" 445");
+    let g='<rect x="'+start+'" y="12" width="'+(end-start)+'" height="388" fill="#eadfca" opacity=".65"/>';
+    const charts=[["level","Mediaanielintaso","#172e29"],["ratio","Osuus kaikista tuotteista","#006451"],["total","Ryhmän taso kierroksessa","#a34419"]];
+    for(const [j,[k,title,color]] of charts.entries()){
+        const top=30+j*140,base=top+89;
+        const series=data.blocks.slice(lo,hi+1).map(r=>values(r.last)[k]);
+        const maximum=Math.max(...series)||1;
+        g+='<text x="4" y="'+(top-11)+'">'+title+'</text>';
+        for(const y of [base,base-44.5,top]){
+            g+='<line x1="'+left+'" x2="'+right+'" y1="'+y+'" y2="'+y+'" stroke="#bdcfc7"/>';
+        }
+        let ceiling=k==="ratio"?pct(maximum,1):qty(maximum);
+        const span=ceiling.length>7?' textLength="55" lengthAdjust="spacingAndGlyphs"':"";
+        g+='<text text-anchor="end" x="'+(left-6)+'" y="'+(top+6)+'"'+span+'>'+ceiling+'</text>'+
+            '<text text-anchor="end" x="'+(left-6)+'" y="'+base+'">0</text>';
+        g+='<polyline stroke="'+color+'" stroke-width="2.1" fill="none" stroke-linejoin="round" points="'+
+            series.map((value,i)=>x(i+lo).toFixed(2)+","+(base-89*value/maximum).toFixed(2)).join(" ")+'"/>';
+        for(const day of current()){
+            const i=day/10-11;
+            g+='<circle cx="'+x(i)+'" cy="'+(base-89*series[i-lo]/maximum)+'" r="3.6" stroke="#fff" fill="'+color+'"/>';
+        }
+    }
+    const ticks=Math.min(10,hi-lo,Math.floor((right-left)/52));
+    for(let j=0;j<=ticks;j++){
+        const i=Math.round(lo+j*(hi-lo)/ticks);
+        g+='<text text-anchor="middle" x="'+x(i)+'" y="426">'+data.blocks[i].last+'</text>';
+    }
+    node.innerHTML=g+'<line class="mark" id="mark" x1="0" x2="0" y1="27" y2="400"/>';
+    $("cursor").min=String(lo);$("cursor").max=String(hi);
+    choose(last===undefined?bottom/10-11:last);
+}
+function pick(event){
+    const p=$("trace").getBoundingClientRect();
+    choose(view.lo+(event.clientX-p.left-view.left)*(view.hi-view.lo)/(view.right-view.left));
+}
+function redraw(i,keep=false){
+    const index=Math.max(0,Math.min(data.events.length-1,i));
+    $("event").value=String(index);
+    const previous=Number($("cursor").value);
+    detail();profile();plot(keep?previous:undefined);
+}
+$("event").innerHTML=data.events.map(([h,l,r],i)=>'<option value="'+i+'">'+(i+1)+". &nbsp;"+h+" → "+l+" → "+r+"</option>").join("");
+$("trades").textContent=num(data.counts.settled,0);
+table("times",["Sääntö","Aiempi","Uusi","Aikasäästö"],[["retail","R · 2039"],["buffer-hold","A · 2129"],["stocked-hold","V · 2131"]].map(([key,title])=>{
+    const v=data.rates[key];
+    return [title,num(v.buffer,3)+" s",num(v.combo,3)+" s",pct(1-v.combo/v.buffer,2)];
+}));
+for(const k of ["band","metric","event","span"]){
+    $(k).addEventListener("change",()=>redraw(Number($("event").value),k==="band"||k==="metric"));
+}
+$("earlier").addEventListener("click",()=>redraw(Number($("event").value)-1));
+$("later").addEventListener("click",()=>redraw(Number($("event").value)+1));
+$("changes").addEventListener("click",event=>{
+    const id=event.target.dataset.choice;
+    if(id===undefined)return;
+    redraw(Number(id));$("phases").scrollIntoView();$("event").focus({preventScroll:true});
+});
+$("cursor").addEventListener("input",()=>choose(Number($("cursor").value)));
+$("prev").addEventListener("click",()=>choose(Number($("cursor").value)-1));
+$("next").addEventListener("click",()=>choose(Number($("cursor").value)+1));
+$("trace").addEventListener("pointerdown",pick);
+$("trace").addEventListener("pointermove",e=>{if(e.pointerType==="mouse")pick(e);});
+window.addEventListener("resize",()=>plot(Number($("cursor").value)));
+redraw(0);
+</script>
+</body>
+</html>

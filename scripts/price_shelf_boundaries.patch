@@ -1,0 +1,431 @@
+--- a/native/legacy_search/src/lib.rs
++++ b/native/legacy_search/src/lib.rs
+@@ -9358,2 +9358,173 @@
+-    let mut attempts = 0usize;
+-    while attempts < max_attempts {
++    let mut attempts = 0usize;
++    macro_rules! audit_supplier {
++        ($initial:expr) => {{
++            // Take matching snapshots before and after the very same basket.
++            // No shadow quantity is offered to a later actor or booked in the state.
++            if probe_stats.shelf.is_some() {
++                let residual = |need_good:usize| {
++                    basket_stage_max_need(
++                        agent_id,
++                        need_good,
++                        deal_type,
++                        terms.single_inflow,
++                        history,
++                        local_liquidity_stock_bias,
++                        local_liquidity_min_sales,
++                        aspirational_stock_target,
++                        exchange_media_reserve_bias,
++                        exchange_media_reserve_min_acceptance,
++                        exchange_media_reserve_bootstrap_floor,
++                        elastic_need,
++                        base_need,
++                        stock.view(),
++                        stock_limit,
++                        purchase_price,
++                        sales_price,
++                        needs_level,
++                        need.view(),
++                        recent_sales.view(),
++                        recent_purchases.view(),
++                        recent_inventory_inflow.view(),
++                        recent_production,
++                        friend_id.view(),
++                        friend_sold.view(),
++                        transparency.view(),
++                    )
++                };
++                let data = probe_stats.shelf.as_mut().unwrap();
++                let me = agent_id;
++                let floor = |i, g| effective_need_value(base_need,elastic_need,needs_level,i,g);
++                for (slot, &id) in agent_friend_ids.iter().enumerate() {
++                    if id < 0 || id as usize >= me { continue; }
++                    let peer = id as usize;
++                    if !data.visited[peer] { continue; }
++                    let back = find_friend_slot_scan_internal(friend_id.view(),peer,me as i32);
++                    for &x in &data.products[peer] {
++                        let idx = peer*goods+x;
++                        let upper = data.spare[idx];
++                        let liquid = data.idle[idx];
++                        let live_stock = stock[[peer,x]].wide();
++                        let gate = (floor(peer,x)+1.) as f64;
++                        let out = live_stock <= gate;
++                        let target = residual(x);
++                        let wants = target > min_trade_quantity
++                            && ((target-trade_rounding_buffer) as f32 as f64) >= min_trade_quantity;
++                        let mut pay = false;
++                        let mut joint = false;
++                        let mut margin = false;
++                        let mut feasible = 0.;
++                        let mut spare_only = 0.;
++                        let mut existing = 0.;
++                        let mut blocked = 0.;
++                        let mut free = 0.;
++                        // Limit case: remove loss on the incoming, outgoing or both legs.
++                        // Keep the original refusal list, amounts on hand and private prices.
++                        let mut experiment = [false; 6];
++                        let mut paths = [0u32; 5]; // own, joint, price, feasible, Y exemption
++                        if wants {
++                            let tx = terms.quote(transparency[[me,slot,x]],me,peer,x);
++                            for y in 0..goods {
++                                if x == y || stock[[me,y]].wide() <= (floor(me,y)+1.) as f64 { continue; }
++                                pay = true;
++                                paths[0] |= 1 << y;
++                                let ceiling = if role[[peer,y]]==ROLE_RETAILER {
++                                    stock_limit[[peer,y]]
++                                } else { floor(peer,y) };
++                                if stock[[peer,y]].wide() >= (ceiling-1.) as f64 { continue; }
++                                joint = true;
++                                paths[1] |= 1 << y;
++                                let raw = if back < 0 { initial_transparency_for_execution as f32 }
++                                          else { transparency[[peer,back as usize,y]] };
++                                let ty = terms.quote(raw,peer,me,y);
++                                let bid_x = purchase_price[[me,x]];
++                                let ask_y = sales_price[[me,y]];
++                                let bid_y = purchase_price[[peer,y]];
++                                let ask_x = sales_price[[peer,x]];
++                                let mut score = bid_y / ask_x.max(EPSILON) * tx
++                                    - ask_y / (bid_x * ty).max(EPSILON);
++                                score *= role[[me,y]] as f32;
++                                score *= role[[peer,x]] as f32;
++                                if role[[me,x]]==ROLE_PRODUCER { score /= 2.; }
++                                let actual = score>0.;
++                                margin |= actual;
++                                if out && !actual { continue; }
++                                let candidate = BasketCandidate {
++                                    need_good:x as i32, offer_good:y as i32, friend_slot:slot as i32,
++                                    friend_id:id, order:basket_candidate_order(x,slot,y,goods,acquaintances), score,
++                                };
++                                let valid = |extra:f64,gains:Option<(f64,f64)>| -> f64 {
++                                    let available = live_stock+extra;
++                                    if available <= gate { return 0.; }
++                                    let Some(p) = price_shelf_exchange(
++                                        me, x, initial_transparency_for_execution, terms, target,
++                                        min_trade_quantity, trade_rounding_buffer, elastic_need, base_need,
++                                        stock.view(), role, stock_limit, purchase_price, sales_price, needs_level,
++                                        transparency.view(), friend_id.view(), candidate, Some(available), gains,
++                                    ) else { return 0.; };
++                                    if p.reason_code != PLAN_OK { return 0.; }
++                                    let q = p.max_exchange;
++                                    let gift = q*p.switch_average;
++                                    let gross = q / p.need_transparency.max(EPSILON as f64);
++                                    let paid = gift / p.receiving_transparency.max(EPSILON as f64);
++                                    let debit = |v:f64, change:f64| v>=change && v-change<v;
++                                    let credit = |v:f64, change:f64| v+change>v && (v+change).is_finite();
++                                    if !debit(available,gross) || !debit(stock[[me,y]].wide(),paid)
++                                        || !credit(stock[[peer,y]].wide(),gift)
++                                        || (deal_type==SURPLUS_DEAL && !credit(stock[[me,x]].wide(),q))
++                                        || !(bid_x as f64*q > ask_y as f64*paid
++                                            && bid_y as f64*gift > ask_x as f64*gross) { return 0.; }
++                                    q
++                                };
++                                let barred = forbidden_offer_by_need[x*goods+y] || unbookable.contains(&(x,slot,y));
++                                if !out {
++                                    let price_space = bid_x as f64 * bid_y as f64 > ask_y as f64 * ask_x as f64;
++                                    let open = !barred && attempts < max_attempts;
++                                    if price_space { paths[2] |= 1 << y; }
++                                    experiment[0] |= price_space;
++                                    experiment[1] |= price_space && open;
++                                    if price_space && open {
++                                        for (i,(a,b)) in [(1.,ty),(tx,1.),(1.,1.)].into_iter().enumerate() {
++                                            if i != 1 && experiment[i+2] { continue; }
++                                            let room = bid_y / ask_x.max(EPSILON)*a
++                                                - ask_y / (bid_x*b).max(EPSILON);
++                                            if room>0. && valid(0.,Some((a as f64,b as f64)))>0. {
++                                                experiment[i+2]=true;
++                                                if i == 1 { paths[4] |= 1 << y; }
++                                            }
++                                        }
++                                        experiment[5] |= actual;
++                                    }
++                                    if !actual { continue; }
++                                    let q = valid(0.,None);
++                                    if !barred && q > 0. && attempts < max_attempts {
++                                        paths[3] |= 1 << y;
++                                    }
++                                    if barred { blocked = f64::max(blocked,q); }
++                                    else { existing = f64::max(existing,q); }
++                                    continue;
++                                }
++                                if upper<=0. { continue; }
++                                let q = valid(upper,None);
++                                free = f64::max(free,q);
++                                if !barred && attempts < max_attempts {
++                                    feasible = f64::max(feasible,q);
++                                    spare_only = f64::max(spare_only,valid(liquid,None));
++                                }
++                            }
++                        }
++                        let (rows, costs, payments) = if $initial {
++                            (&mut data.opening, &mut data.costs, &mut data.first)
++                        } else { (&mut data.rows, &mut data.friction, &mut data.last) };
++                        payments.extend(paths);
++                        rows.extend([me as f64,peer as f64,x as f64,deal_type as f64,target,live_stock,gate,
++                            wants as u8 as f64,out as u8 as f64,pay as u8 as f64,joint as u8 as f64,
++                            margin as u8 as f64,upper,liquid,feasible,spare_only,existing,blocked,free,
++                            attempts as f64,max_attempts as f64]);
++                        costs.extend(experiment.map(|x| x as u8 as f64));
++                    }
++                }
++            }
++        }};
++    }
++    audit_supplier!(true);
++    while attempts < max_attempts {
+@@ -10457,157 +10628,3 @@
+-    // Audit only. Look for an additional *single* exchange after this basket.
+-    // No shadow quantity is offered to a later actor or booked in the state.
+-    if probe_stats.shelf.is_some() {
+-        let residual = |need_good:usize| {
+-            basket_stage_max_need(
+-                agent_id,
+-                need_good,
+-                deal_type,
+-                terms.single_inflow,
+-                history,
+-                local_liquidity_stock_bias,
+-                local_liquidity_min_sales,
+-                aspirational_stock_target,
+-                exchange_media_reserve_bias,
+-                exchange_media_reserve_min_acceptance,
+-                exchange_media_reserve_bootstrap_floor,
+-                elastic_need,
+-                base_need,
+-                stock.view(),
+-                stock_limit,
+-                purchase_price,
+-                sales_price,
+-                needs_level,
+-                need.view(),
+-                recent_sales.view(),
+-                recent_purchases.view(),
+-                recent_inventory_inflow.view(),
+-                recent_production,
+-                friend_id.view(),
+-                friend_sold.view(),
+-                transparency.view(),
+-            )
+-        };
+-        let data = probe_stats.shelf.as_mut().unwrap();
+-        let me = agent_id;
+-        let floor = |i, g| effective_need_value(base_need,elastic_need,needs_level,i,g);
+-        for (slot, &id) in agent_friend_ids.iter().enumerate() {
+-            if id < 0 || id as usize >= me { continue; }
+-            let peer = id as usize;
+-            if !data.visited[peer] { continue; }
+-            let back = find_friend_slot_scan_internal(friend_id.view(),peer,me as i32);
+-            for &x in &data.products[peer] {
+-                let idx = peer*goods+x;
+-                let upper = data.spare[idx];
+-                let liquid = data.idle[idx];
+-                let live_stock = stock[[peer,x]].wide();
+-                let gate = (floor(peer,x)+1.) as f64;
+-                let out = live_stock <= gate;
+-                let target = residual(x);
+-                let wants = target > min_trade_quantity
+-                    && ((target-trade_rounding_buffer) as f32 as f64) >= min_trade_quantity;
+-                let mut pay = false;
+-                let mut joint = false;
+-                let mut margin = false;
+-                let mut feasible = 0.;
+-                let mut spare_only = 0.;
+-                let mut existing = 0.;
+-                let mut blocked = 0.;
+-                let mut free = 0.;
+-                // Limit case: remove loss on the incoming, outgoing or both legs.
+-                // Keep the original refusal list, amounts on hand and private prices.
+-                let mut experiment = [false; 6];
+-                if wants {
+-                    let tx = terms.quote(transparency[[me,slot,x]],me,peer,x);
+-                    for y in 0..goods {
+-                        if x == y || stock[[me,y]].wide() <= (floor(me,y)+1.) as f64 { continue; }
+-                        pay = true;
+-                        let ceiling = if role[[peer,y]]==ROLE_RETAILER {
+-                            stock_limit[[peer,y]]
+-                        } else { floor(peer,y) };
+-                        if stock[[peer,y]].wide() >= (ceiling-1.) as f64 { continue; }
+-                        joint = true;
+-                        let raw = if back < 0 { initial_transparency_for_execution as f32 }
+-                                  else { transparency[[peer,back as usize,y]] };
+-                        let ty = terms.quote(raw,peer,me,y);
+-                        let bid_x = purchase_price[[me,x]];
+-                        let ask_y = sales_price[[me,y]];
+-                        let bid_y = purchase_price[[peer,y]];
+-                        let ask_x = sales_price[[peer,x]];
+-                        let mut score = bid_y / ask_x.max(EPSILON) * tx
+-                            - ask_y / (bid_x * ty).max(EPSILON);
+-                        score *= role[[me,y]] as f32;
+-                        score *= role[[peer,x]] as f32;
+-                        if role[[me,x]]==ROLE_PRODUCER { score /= 2.; }
+-                        let actual = score>0.;
+-                        margin |= actual;
+-                        if out && !actual { continue; }
+-                        let candidate = BasketCandidate {
+-                            need_good:x as i32, offer_good:y as i32, friend_slot:slot as i32,
+-                            friend_id:id, order:basket_candidate_order(x,slot,y,goods,acquaintances), score,
+-                        };
+-                        let valid = |extra:f64,gains:Option<(f64,f64)>| -> f64 {
+-                            let available = live_stock+extra;
+-                            if available <= gate { return 0.; }
+-                            let Some(p) = price_shelf_exchange(
+-                                me, x, initial_transparency_for_execution, terms, target,
+-                                min_trade_quantity, trade_rounding_buffer, elastic_need, base_need,
+-                                stock.view(), role, stock_limit, purchase_price, sales_price, needs_level,
+-                                transparency.view(), friend_id.view(), candidate, Some(available), gains,
+-                            ) else { return 0.; };
+-                            if p.reason_code != PLAN_OK { return 0.; }
+-                            let q = p.max_exchange;
+-                            let gift = q*p.switch_average;
+-                            let gross = q / p.need_transparency.max(EPSILON as f64);
+-                            let paid = gift / p.receiving_transparency.max(EPSILON as f64);
+-                            let debit = |v:f64, change:f64| v>=change && v-change<v;
+-                            let credit = |v:f64, change:f64| v+change>v && (v+change).is_finite();
+-                            if !debit(available,gross) || !debit(stock[[me,y]].wide(),paid)
+-                                || !credit(stock[[peer,y]].wide(),gift)
+-                                || (deal_type==SURPLUS_DEAL && !credit(stock[[me,x]].wide(),q))
+-                                || !(bid_x as f64*q > ask_y as f64*paid
+-                                    && bid_y as f64*gift > ask_x as f64*gross) { return 0.; }
+-                            q
+-                        };
+-                        let barred = forbidden_offer_by_need[x*goods+y] || unbookable.contains(&(x,slot,y));
+-                        if !out {
+-                            let price_space = bid_x as f64 * bid_y as f64 > ask_y as f64 * ask_x as f64;
+-                            let open = !barred && attempts < max_attempts;
+-                            experiment[0] |= price_space;
+-                            experiment[1] |= price_space && open;
+-                            if price_space && open {
+-                                for (i,(a,b)) in [(1.,ty),(tx,1.),(1.,1.)].into_iter().enumerate() {
+-                                    if experiment[i+2] { continue; }
+-                                    let room = bid_y / ask_x.max(EPSILON)*a
+-                                        - ask_y / (bid_x*b).max(EPSILON);
+-                                    if room>0. && valid(0.,Some((a as f64,b as f64)))>0. {
+-                                        experiment[i+2]=true;
+-                                    }
+-                                }
+-                                experiment[5] |= actual;
+-                            }
+-                            if !actual { continue; }
+-                            let q = valid(0.,None);
+-                            if barred { blocked = f64::max(blocked,q); }
+-                            else { existing = f64::max(existing,q); }
+-                            continue;
+-                        }
+-                        if upper<=0. { continue; }
+-                        let q = valid(upper,None);
+-                        free = f64::max(free,q);
+-                        if !barred && attempts < max_attempts {
+-                            feasible = f64::max(feasible,q);
+-                            spare_only = f64::max(spare_only,valid(liquid,None));
+-                        }
+-                    }
+-                }
+-                data.rows.extend([me as f64,peer as f64,x as f64,deal_type as f64,target,live_stock,gate,
+-                    wants as u8 as f64,out as u8 as f64,pay as u8 as f64,joint as u8 as f64,
+-                    margin as u8 as f64,upper,liquid,feasible,spare_only,existing,blocked,free,
+-                    attempts as f64,max_attempts as f64]);
+-                data.friction.extend(experiment.map(|x| x as u8 as f64));
+-            }
+-        }
+-    }
+-
+-    if deal_type == CONSUMPTION_DEAL {
+-        if let Some(market) = live {
++    audit_supplier!(false);
++    if deal_type == CONSUMPTION_DEAL {
++        if let Some(market) = live {
+@@ -11510,14 +11527,18 @@
+-#[derive(Default)]
+-struct ShelfCheck {
+-    contacts: Vec<i32>,
+-    products: Vec<Vec<usize>>,
+-    visited: Vec<bool>,
+-    spare: Vec<f64>,
+-    idle: Vec<f64>,
+-    rows: Vec<f64>,
+-    friction: Vec<f64>,
+-}
+-
+-#[derive(Default)]
+-struct SearchProbeStats {
+-    shelf: Option<ShelfCheck>,
++#[derive(Default)]
++struct ShelfCheck {
++    contacts: Vec<i32>,
++    products: Vec<Vec<usize>>,
++    visited: Vec<bool>,
++    spare: Vec<f64>,
++    idle: Vec<f64>,
++    rows: Vec<f64>,
++    friction: Vec<f64>,
++    opening: Vec<f64>,
++    costs: Vec<f64>,
++    first: Vec<u32>,
++    last: Vec<u32>,
++}
++
++#[derive(Default)]
++struct SearchProbeStats {
++    shelf: Option<ShelfCheck>,
+@@ -11871,17 +11892,18 @@
+-        search_probe_stats.session_counts = Some(Vec::new());
+-    }
+-    if engine.hasattr("_shelf_selection")? {
+-        let picks: PyReadonlyArray2<'_, bool> = engine.getattr("_shelf_selection")?.extract()?;
+-        if picks.as_array().dim() != (population,goods) || events.is_some() || !S::WIDE
+-            || no_roundtrip || trade_memory || !session_replan_after_trade
+-            || !engine.hasattr("_inventory_choice_stride")?
+-            || search_probe_stats.attempts.is_none() || !inventory_bid_limit
+-        {
+-            return Err(PyValueError::new_err("Requires the ordinary complete price replay"));
+-        }
+-        let products: Vec<Vec<usize>> = picks.as_array().rows().into_iter()
+-            .map(|r| r.iter().enumerate().filter_map(|(g,&ok)| ok.then_some(g)).collect()).collect();
+-        let visited = products.iter().map(|r| !r.is_empty()).collect();
+-        search_probe_stats.shelf = Some(ShelfCheck{ contacts:Vec::new(), products, visited, spare:vec![0.;population*goods],
+-            idle:vec![0.;population*goods], rows:Vec::new(), friction:Vec::new() });
+-    }
++        search_probe_stats.session_counts = Some(Vec::new());
++    }
++    if engine.hasattr("_shelf_selection")? {
++        let picks: PyReadonlyArray2<'_, bool> = engine.getattr("_shelf_selection")?.extract()?;
++        if picks.as_array().dim() != (population,goods) || goods != 30 || events.is_some() || !S::WIDE
++            || no_roundtrip || trade_memory || !session_replan_after_trade
++            || !engine.hasattr("_inventory_choice_stride")?
++            || search_probe_stats.attempts.is_none() || !inventory_bid_limit
++        {
++            return Err(PyValueError::new_err("Requires the ordinary complete price replay"));
++        }
++        let products: Vec<Vec<usize>> = picks.as_array().rows().into_iter()
++            .map(|r| r.iter().enumerate().filter_map(|(g,&ok)| ok.then_some(g)).collect()).collect();
++        let visited = products.iter().map(|r| !r.is_empty()).collect();
++        search_probe_stats.shelf = Some(ShelfCheck{ contacts:Vec::new(), products, visited, spare:vec![0.;population*goods],
++            idle:vec![0.;population*goods], rows:Vec::new(), friction:Vec::new(),
++            ..Default::default() });
++    }
+@@ -12711,9 +12733,13 @@
+-    if let Some(data) = search_probe_stats.shelf {
+-        engine.setattr("_shelf_friends", data.contacts.into_pyarray_bound(engine.py()))?;
+-        engine.setattr("_shelf_rows", data.rows.into_pyarray_bound(engine.py()))?;
+-        engine.setattr("_shelf_friction", data.friction.into_pyarray_bound(engine.py()))?;
+-        engine.setattr("_shelf_spare", data.spare.into_pyarray_bound(engine.py()))?;
+-        engine.setattr("_shelf_idle", data.idle.into_pyarray_bound(engine.py()))?;
+-    }
+-    if let Some(log) = search_probe_stats.attempts {
+-        engine.setattr("_price_attempts", log.into_pyarray_bound(engine.py()))?;
++    if let Some(data) = search_probe_stats.shelf {
++        engine.setattr("_shelf_friends", data.contacts.into_pyarray_bound(engine.py()))?;
++        engine.setattr("_shelf_opening", data.opening.into_pyarray_bound(engine.py()))?;
++        engine.setattr("_shelf_costs", data.costs.into_pyarray_bound(engine.py()))?;
++        engine.setattr("_shelf_first", data.first.into_pyarray_bound(engine.py()))?;
++        engine.setattr("_shelf_last", data.last.into_pyarray_bound(engine.py()))?;
++        engine.setattr("_shelf_rows", data.rows.into_pyarray_bound(engine.py()))?;
++        engine.setattr("_shelf_friction", data.friction.into_pyarray_bound(engine.py()))?;
++        engine.setattr("_shelf_spare", data.spare.into_pyarray_bound(engine.py()))?;
++        engine.setattr("_shelf_idle", data.idle.into_pyarray_bound(engine.py()))?;
++    }
++    if let Some(log) = search_probe_stats.attempts {
++        engine.setattr("_price_attempts", log.into_pyarray_bound(engine.py()))?;

@@ -1,0 +1,40 @@
+--- a/native/legacy_search/src/live_basket.rs
++++ b/native/legacy_search/src/live_basket.rs
+@@ -33,10 +33,15 @@
+-    fn push(&mut self, slot: usize, offer: usize, score: f32) {
+-        if score > 0. {
+-            let code = ((slot << 8) | offer) as u32;
+-            let key = ((score.to_bits() as u64) << 32) | (!code as u64);
+-            if let Some(heap) = self.heap.as_mut() {
+-                heap.push(key);
+-            } else {
+-                self.leader = self.leader.max(key);
+-                self.candidates.push(key);
+-            }
++    // A reopening that loses to the current best is still kept as a runner-up.
++    // Every invalidation of the old best dirties the row independently.
++    fn push(&mut self, slot: usize, offer: usize, score: f32) -> bool {
++        if !(score > 0.) { return false; }
++        let code = ((slot << 8) | offer) as u32;
++        let key = ((score.to_bits() as u64) << 32) | (!code as u64);
++        if let Some(heap) = self.heap.as_mut() {
++            let leads = key > heap.peek().copied().unwrap_or(0);
++            heap.push(key);
++            leads
++        } else {
++            let leads = key > self.leader;
++            self.leader = self.leader.max(key);
++            self.candidates.push(key);
++            leads
+@@ -212,1 +217,1 @@
+-    fn add(&mut self, need: usize, slot: usize, offer: usize) {
++    fn add(&mut self, need: usize, slot: usize, offer: usize) -> bool {
+@@ -223,1 +228,1 @@
+-        self.rows[need].push(slot,offer,score);
++        self.rows[need].push(slot,offer,score)
+@@ -299,3 +304,2 @@
+-                if self.rows[x].filled {
+-                    self.finalists.invalidate(x);
+-                    self.add(x,s,g);
++                if self.rows[x].filled && self.add(x,s,g) {
++                    self.finalists.invalidate(x);

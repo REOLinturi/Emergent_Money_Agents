@@ -30,7 +30,7 @@ package-dir = {"" = "src"}
 where = ["src"]
 
 [tool.setuptools.package-data]
-"emergent_money" = ["dashboard_page.html"]
+"emergent_money" = ["dashboard_page.html", "backend/*.cu"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

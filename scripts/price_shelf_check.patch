@@ -1,0 +1,291 @@
+--- a/native/legacy_search/src/lib.rs
++++ b/native/legacy_search/src/lib.rs
+@@ -3032,4 +3032,5 @@
+-    mut recent_production: ArrayViewMut2<'_, f32>,
+-    mut produced_this_period: ArrayViewMut2<'_, f32>,
+-) -> f64 {
+-    let base_need_floor = base_need[[agent_id, 0]];
++    mut recent_production: ArrayViewMut2<'_, f32>,
++    mut produced_this_period: ArrayViewMut2<'_, f32>,
++    mut check: Option<&mut ShelfCheck>,
++) -> f64 {
++    let base_need_floor = base_need[[agent_id, 0]];
+@@ -3074,4 +3075,10 @@
+-        stock[[agent_id, selected_good]] += S::from(produced);
+-        produced_this_period[[agent_id, selected_good]] += produced;
+-        recent_production[[agent_id, selected_good]] += produced;
+-        produced_total += produced as f64;
++        stock[[agent_id, selected_good]] += S::from(produced);
++        produced_this_period[[agent_id, selected_good]] += produced;
++        if let Some(data) = check.as_mut() {
++            if data.products[agent_id].contains(&selected_good) {
++                let key = agent_id*goods+selected_good;
++                data.spare[key] = (max_production as f64-produced as f64).max(0.);
++            }
++        }
++        recent_production[[agent_id, selected_good]] += produced;
++        produced_total += produced as f64;
+@@ -5213,2 +5220,29 @@
+-    candidate: BasketCandidate,
+-) -> Option<PlannedExchangeInternal> {
++    candidate: BasketCandidate,
++) -> Option<PlannedExchangeInternal> {
++    price_shelf_exchange(agent_id, need_good, initial_transparency_for_execution, terms, max_need,
++        min_trade_quantity, trade_rounding_buffer, elastic_need, base_need, stock, role, stock_limit,
++        purchase_price, sales_price, needs_level, transparency, friend_ids, candidate, None)
++}
++
++#[allow(clippy::too_many_arguments)]
++fn price_shelf_exchange<S: Stock>(
++    agent_id: usize,
++    need_good: usize,
++    initial_transparency_for_execution: f64,
++    terms: TradeTerms<'_>,
++    max_need: f64,
++    min_trade_quantity: f64,
++    trade_rounding_buffer: f64,
++    elastic_need: ArrayView1<'_, f32>,
++    base_need: ArrayView2<'_, f32>,
++    stock: ArrayView2<'_, S>,
++    role: ArrayView2<'_, i32>,
++    stock_limit: ArrayView2<'_, f32>,
++    purchase_price: ArrayView2<'_, f32>,
++    sales_price: ArrayView2<'_, f32>,
++    needs_level: ArrayView1<'_, f32>,
++    transparency: ArrayView3<'_, f32>,
++    friend_ids: ArrayView2<'_, i32>,
++    candidate: BasketCandidate,
++    supplied: Option<f64>,
++) -> Option<PlannedExchangeInternal> {
+@@ -5271,1 +5305,1 @@
+-            ((stock[[fid, need_good]].wide()) - friend_need_scale) * need_transparency;
++            (supplied.unwrap_or_else(|| stock[[fid, need_good]].wide()) - friend_need_scale) * need_transparency;
+@@ -10421,2 +10455,136 @@
+-    if deal_type == CONSUMPTION_DEAL {
+-        if let Some(market) = live {
++    // Audit only. Look for an additional *single* exchange after this basket.
++    // No shadow quantity is offered to a later actor or booked in the state.
++    if probe_stats.shelf.is_some() {
++        let residual = |need_good:usize| {
++            basket_stage_max_need(
++                agent_id,
++                need_good,
++                deal_type,
++                terms.single_inflow,
++                history,
++                local_liquidity_stock_bias,
++                local_liquidity_min_sales,
++                aspirational_stock_target,
++                exchange_media_reserve_bias,
++                exchange_media_reserve_min_acceptance,
++                exchange_media_reserve_bootstrap_floor,
++                elastic_need,
++                base_need,
++                stock.view(),
++                stock_limit,
++                purchase_price,
++                sales_price,
++                needs_level,
++                need.view(),
++                recent_sales.view(),
++                recent_purchases.view(),
++                recent_inventory_inflow.view(),
++                recent_production,
++                friend_id.view(),
++                friend_sold.view(),
++                transparency.view(),
++            )
++        };
++        let data = probe_stats.shelf.as_mut().unwrap();
++        let me = agent_id;
++        let floor = |i, g| effective_need_value(base_need,elastic_need,needs_level,i,g);
++        for (slot, &id) in agent_friend_ids.iter().enumerate() {
++            if id < 0 || id as usize >= me { continue; }
++            let peer = id as usize;
++            if !data.visited[peer] { continue; }
++            let back = find_friend_slot_scan_internal(friend_id.view(),peer,me as i32);
++            for &x in &data.products[peer] {
++                let idx = peer*goods+x;
++                let upper = data.spare[idx];
++                let liquid = data.idle[idx];
++                let live_stock = stock[[peer,x]].wide();
++                let gate = (floor(peer,x)+1.) as f64;
++                let out = live_stock <= gate;
++                let target = residual(x);
++                let wants = target > min_trade_quantity
++                    && ((target-trade_rounding_buffer) as f32 as f64) >= min_trade_quantity;
++                let mut pay = false;
++                let mut joint = false;
++                let mut margin = false;
++                let mut feasible = 0.;
++                let mut spare_only = 0.;
++                let mut existing = 0.;
++                let mut blocked = 0.;
++                let mut free = 0.;
++                if wants {
++                    let tx = terms.quote(transparency[[me,slot,x]],me,peer,x);
++                    for y in 0..goods {
++                        if x == y || stock[[me,y]].wide() <= (floor(me,y)+1.) as f64 { continue; }
++                        pay = true;
++                        let ceiling = if role[[peer,y]]==ROLE_RETAILER {
++                            stock_limit[[peer,y]]
++                        } else { floor(peer,y) };
++                        if stock[[peer,y]].wide() >= (ceiling-1.) as f64 { continue; }
++                        joint = true;
++                        let raw = if back < 0 { initial_transparency_for_execution as f32 }
++                                  else { transparency[[peer,back as usize,y]] };
++                        let ty = terms.quote(raw,peer,me,y);
++                        let bid_x = purchase_price[[me,x]];
++                        let ask_y = sales_price[[me,y]];
++                        let bid_y = purchase_price[[peer,y]];
++                        let ask_x = sales_price[[peer,x]];
++                        let mut score = bid_y / ask_x.max(EPSILON) * tx
++                            - ask_y / (bid_x * ty).max(EPSILON);
++                        score *= role[[me,y]] as f32;
++                        score *= role[[peer,x]] as f32;
++                        if role[[me,x]]==ROLE_PRODUCER { score /= 2.; }
++                        if !(score>0.) { continue; }
++                        margin = true;
++                        let candidate = BasketCandidate {
++                            need_good:x as i32, offer_good:y as i32, friend_slot:slot as i32,
++                            friend_id:id, order:basket_candidate_order(x,slot,y,goods,acquaintances), score,
++                        };
++                        let valid = |extra:f64| -> f64 {
++                            let available = live_stock+extra;
++                            if available <= gate { return 0.; }
++                            let Some(p) = price_shelf_exchange(
++                                me, x, initial_transparency_for_execution, terms, target,
++                                min_trade_quantity, trade_rounding_buffer, elastic_need, base_need,
++                                stock.view(), role, stock_limit, purchase_price, sales_price, needs_level,
++                                transparency.view(), friend_id.view(), candidate, Some(available),
++                            ) else { return 0.; };
++                            if p.reason_code != PLAN_OK { return 0.; }
++                            let q = p.max_exchange;
++                            let gift = q*p.switch_average;
++                            let gross = q / p.need_transparency.max(EPSILON as f64);
++                            let paid = gift / p.receiving_transparency.max(EPSILON as f64);
++                            let debit = |v:f64, change:f64| v>=change && v-change<v;
++                            let credit = |v:f64, change:f64| v+change>v && (v+change).is_finite();
++                            if !debit(available,gross) || !debit(stock[[me,y]].wide(),paid)
++                                || !credit(stock[[peer,y]].wide(),gift)
++                                || (deal_type==SURPLUS_DEAL && !credit(stock[[me,x]].wide(),q))
++                                || !(bid_x as f64*q > ask_y as f64*paid
++                                    && bid_y as f64*gift > ask_x as f64*gross) { return 0.; }
++                            q
++                        };
++                        let barred = forbidden_offer_by_need[x*goods+y] || unbookable.contains(&(x,slot,y));
++                        if !out {
++                            let q = valid(0.);
++                            if barred { blocked = f64::max(blocked,q); }
++                            else { existing = f64::max(existing,q); }
++                            continue;
++                        }
++                        if upper<=0. { continue; }
++                        let q = valid(upper);
++                        free = f64::max(free,q);
++                        if !barred && attempts < max_attempts {
++                            feasible = f64::max(feasible,q);
++                            spare_only = f64::max(spare_only,valid(liquid));
++                        }
++                    }
++                }
++                data.rows.extend([me as f64,peer as f64,x as f64,deal_type as f64,target,live_stock,gate,
++                    wants as u8 as f64,out as u8 as f64,pay as u8 as f64,joint as u8 as f64,
++                    margin as u8 as f64,upper,liquid,feasible,spare_only,existing,blocked,free,
++                    attempts as f64,max_attempts as f64]);
++            }
++        }
++    }
++
++    if deal_type == CONSUMPTION_DEAL {
++        if let Some(market) = live {
+@@ -11319,2 +11487,13 @@
+-#[derive(Default)]
+-struct SearchProbeStats {
++#[derive(Default)]
++struct ShelfCheck {
++    contacts: Vec<i32>,
++    products: Vec<Vec<usize>>,
++    visited: Vec<bool>,
++    spare: Vec<f64>,
++    idle: Vec<f64>,
++    rows: Vec<f64>,
++}
++
++#[derive(Default)]
++struct SearchProbeStats {
++    shelf: Option<ShelfCheck>,
+@@ -11668,2 +11847,17 @@
+-        search_probe_stats.session_counts = Some(Vec::new());
+-    }
++        search_probe_stats.session_counts = Some(Vec::new());
++    }
++    if engine.hasattr("_shelf_selection")? {
++        let picks: PyReadonlyArray2<'_, bool> = engine.getattr("_shelf_selection")?.extract()?;
++        if picks.as_array().dim() != (population,goods) || events.is_some() || !S::WIDE
++            || no_roundtrip || trade_memory || !session_replan_after_trade
++            || !engine.hasattr("_inventory_choice_stride")?
++            || search_probe_stats.attempts.is_none() || !inventory_bid_limit
++        {
++            return Err(PyValueError::new_err("Requires the ordinary complete price replay"));
++        }
++        let products: Vec<Vec<usize>> = picks.as_array().rows().into_iter()
++            .map(|r| r.iter().enumerate().filter_map(|(g,&ok)| ok.then_some(g)).collect()).collect();
++        let visited = products.iter().map(|r| !r.is_empty()).collect();
++        search_probe_stats.shelf = Some(ShelfCheck{ contacts:Vec::new(), products, visited, spare:vec![0.;population*goods],
++            idle:vec![0.;population*goods], rows:Vec::new() });
++    }
+@@ -12073,2 +12267,5 @@
+-        if phase == 1 {
+-            if order_actors.as_ref().is_some_and(|ids| ids.contains(&agent_id)) {
++        if phase == 1 {
++            if let Some(data) = search_probe_stats.shelf.as_mut() {
++                data.contacts.extend(friend_id.row(agent_id).iter().copied());
++            }
++            if order_actors.as_ref().is_some_and(|ids| ids.contains(&agent_id)) {
+@@ -12243,4 +12440,13 @@
+-                recent_production.view_mut(),
+-                produced_this_period.view_mut(),
+-            );
+-            totals.production_total += produced_surplus_total;
++                recent_production.view_mut(),
++                produced_this_period.view_mut(),
++                search_probe_stats.shelf.as_mut(),
++            );
++            if let Some(data) = search_probe_stats.shelf.as_mut() {
++                for &g in &data.products[agent_id] {
++                    let key = agent_id*goods+g;
++                    let extra = (time_remaining[agent_id].max(0.)*efficiency[[agent_id,g]]) as f64;
++                    let headroom = stock_limit[[agent_id,g]] as f64 * 0.1;
++                    data.idle[key] = extra.min(data.spare[key]).min(headroom);
++                }
++            }
++            totals.production_total += produced_surplus_total;
+@@ -12420,2 +12626,14 @@
+-            if search_probe_stats.live {
+-                search_probe_stats.availability[agent_id] = availability::row(
++            if let Some(data) = search_probe_stats.shelf.as_mut() {
++                for &g in &data.products[agent_id] {
++                    let i = agent_id*goods+g;
++                    let level = stock_limit[[agent_id,g]] as f64;
++                    let safe = (stock_spoil_threshold*level-stock[[agent_id,g]].wide()).max(0.);
++                    if spoilage[[agent_id,g]] > 0. {
++                        data.idle[i]=0.;
++                    } else {
++                        data.idle[i]=data.idle[i].min(safe);
++                    }
++                }
++            }
++            if search_probe_stats.live {
++                search_probe_stats.availability[agent_id] = availability::row(
+@@ -12469,2 +12687,8 @@
+-    if let Some(log) = search_probe_stats.attempts {
+-        engine.setattr("_price_attempts", log.into_pyarray_bound(engine.py()))?;
++    if let Some(data) = search_probe_stats.shelf {
++        engine.setattr("_shelf_friends", data.contacts.into_pyarray_bound(engine.py()))?;
++        engine.setattr("_shelf_rows", data.rows.into_pyarray_bound(engine.py()))?;
++        engine.setattr("_shelf_spare", data.spare.into_pyarray_bound(engine.py()))?;
++        engine.setattr("_shelf_idle", data.idle.into_pyarray_bound(engine.py()))?;
++    }
++    if let Some(log) = search_probe_stats.attempts {
++        engine.setattr("_price_attempts", log.into_pyarray_bound(engine.py()))?;

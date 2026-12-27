@@ -1,0 +1,9 @@
+# The isolated Rust build applies unified diffs to a fresh copy.
+/native/legacy_search/src/*.rs text eol=lf
+/scripts/price_search_variants/*.patch text eol=lf
+/scripts/parallel_lab/** text eol=lf
+/scripts/gpu_tower.ps1 text eol=lf
+/scripts/build_parallel_lab.ps1 text eol=lf
+/src/emergent_money/backend/*.cu text eol=lf
+# Keep the raw artifact digests stable across clones.
+/experiment_results/parallel_g*.json -text whitespace=cr-at-eol linguist-generated=true

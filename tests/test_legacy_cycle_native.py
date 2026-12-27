@@ -20,6 +20,32 @@ class _FakeNativeCycleModule:
         self.last_engine = engine
 
 
+def test_native_runner_releases_lookup_tables_without_cyclic_gc(monkeypatch: pytest.MonkeyPatch) -> None:
+    from weakref import ref
+
+    engine = SimulationEngine.create(
+        config=SimulationConfig(population=4, goods=2, acquaintances=2, active_acquaintances=2,
+                                demand_candidates=1, supply_candidates=1),
+        backend_name="numpy",
+    )
+    monkeypatch.setattr(legacy_cycle_native, "_load_native_search_module", _FakeNativeCycleModule)
+    runner = LegacyCycleRunner(engine)
+    assert runner._native_cycle is not None
+    assert "_friend_slot_maps" not in vars(runner)
+    runner.state.friend_id[0, :] = [2, 2]
+    runner._sync_friend_slot_maps([0])
+    assert "_friend_slot_maps" not in vars(runner)
+    assert runner._find_friend_slot(0, 2) == 0
+    runner.state.friend_id[0, :] = [1, 2]
+    runner._sync_friend_slot_maps([0, -1, 4])
+    assert runner._find_friend_slot(0, 1) == 0
+    assert runner._find_friend_slot(0, 2) == 1
+    assert runner._find_friend_slot(0, 3) == -1
+    pointer = ref(runner)
+    del runner
+    assert pointer() is None
+
+
 def test_run_legacy_cycle_keeps_native_bridge_disabled_by_default(monkeypatch: pytest.MonkeyPatch) -> None:
     fake_module = _FakeNativeCycleModule()
     engine = SimulationEngine.create(

@@ -1,0 +1,108 @@
+--- a/native/legacy_search/src/lib.rs
++++ b/native/legacy_search/src/lib.rs
+@@ -154,2 +154,8 @@
+-    let extra_level = (needs_level[agent_id] - 1.0).max(0.0);
+-    base_need[[agent_id, good_id]] + (extra_level * elastic_need[good_id])
++    // Only the isolated adoption trial supplies a current vector followed
++    // by each contact's last adopted vector. Direct own needs use the prefix.
++    let m = base_need.ncols();
++    let at = if elastic_need.len() == m*(base_need.nrows()+1) {
++        (agent_id+1)*m + good_id
++    } else { good_id };
++    let extra_level = (needs_level[agent_id] - 1.0).max(0.0);
++    base_need[[agent_id, good_id]] + (extra_level * elastic_need[at])
+@@ -11751,1 +11757,13 @@
+-    let ordinary_turns = events.is_none();
++    let ordinary_turns = events.is_none();
++    // Isolated clock-boundary experiment. Shift full turns, never state rows.
++    let clock_test = engine.hasattr("_price_clock_start")?;
++    let clock_start = if clock_test {
++        engine.getattr("_price_clock_start")?.extract::<usize>()?
++    } else { 0 };
++    if clock_test && (!ordinary_turns || clock_start >= population
++        || search_probe_stats.choices.is_none() || search_probe_stats.attempts.is_none()
++        || personal.is_none() || search_probe_stats.access.is_some()
++        || search_probe_stats.quotes.is_some() || order_actors.is_some()
++        || engine.hasattr("_audit_reverse_turns")?) {
++        return Err(PyValueError::new_err("Requires the ordinary isolated price trace and valid starting agent"));
++    }
+@@ -11756,2 +11774,3 @@
+-            default_events = (0..population)
+-                .flat_map(|agent_id| (0..5u8).map(move |phase| (agent_id, phase)))
++            default_events = (0..population)
++                .map(|index| (index + clock_start) % population)
++                .flat_map(|agent_id| (0..5u8).map(move |phase| (agent_id, phase)))
+@@ -11788,1 +11807,10 @@
+-    let mut signals = if search_probe_stats.live && goods >= 64 && endogenous_standardization_strength > 0.0 {
++    if clock_test {
++        if (!search_probe_stats.live && score_lookahead != 0) || events.len() != 5 * population
++            || events.iter().enumerate().any(|(i,&(agent,phase))|
++                (agent+population-clock_start)%population != i/5 || phase as usize != i%5)
++        {
++            return Err(PyValueError::new_err("Wrong serial order or missing stage"));
++        }
++        engine.setattr("_price_clock_cycle", (cycle+1, clock_start, events.len()))?;
++    }
++    let mut signals = if search_probe_stats.live && goods >= 64 && endogenous_standardization_strength > 0.0 {
+@@ -11797,5 +11825,24 @@
+-    if search_probe_stats.live {
+-        search_probe_stats.availability = availability::initialize(
+-            base_need,elastic_need,needs_level.view(),stock.view(),stock_limit.view(),role.view(),
+-        );
+-    }
++    let delayed = engine.hasattr("_price_clock_adopt")? &&
++        engine.getattr("_price_clock_adopt")?.extract::<bool>()?;
++    let mut adopted = if delayed {
++        if !clock_test || !basic_round_elastic || exchange_media_reserve_bias != 0.
++            || !session_replan_after_trade || personal.is_none() || !S::WIDE
++            || elastic_need.len() != goods || base_need.dim() != (population,goods) {
++            return Err(PyValueError::new_err("Requires the verified serial personal-price experiment"));
++        }
++        let prior: PyReadonlyArray1<'_,f32> = market.getattr("previous_elastic_need")?.extract()?;
++        let old = prior.as_array();
++        if old.len()!=goods || old.iter().any(|v| !v.is_finite() || *v <= 0.) {
++            return Err(PyValueError::new_err("Missing previous supplementary basket"));
++        }
++        let mut book = Vec::with_capacity((population+1)*goods);
++        book.extend(elastic_need.iter().copied());
++        for _ in 0..population { book.extend(old.iter().copied()); }
++        Some(book)
++    } else { None };
++    if search_probe_stats.live {
++        let local = adopted.as_deref().map_or_else(|| elastic_need.view(), |v| ArrayView1::from(v));
++        search_probe_stats.availability = availability::initialize(
++            base_need,local,needs_level.view(),stock.view(),stock_limit.view(),role.view(),
++        );
++    }
+@@ -12032,2 +12079,6 @@
+-        if phase == 0 {
+-            let (cycle_need_total, stock_consumed_total) = prepare_agent_for_consumption_internal(
++        if phase == 0 {
++            if let Some(book) = adopted.as_mut() {
++                let first = (agent_id+1)*goods;
++                book.copy_within(..goods,first);
++            }
++            let (cycle_need_total, stock_consumed_total) = prepare_agent_for_consumption_internal(
+@@ -12118,3 +12169,3 @@
+-                initial_transactions,
+-                elastic_need,
+-                base_need,
++                initial_transactions,
++                adopted.as_deref().map_or_else(|| elastic_need.view(), |v| ArrayView1::from(v)),
++                base_need,
+@@ -12274,3 +12325,3 @@
+-                initial_transactions,
+-                elastic_need,
+-                base_need,
++                initial_transactions,
++                adopted.as_deref().map_or_else(|| elastic_need.view(), |v| ArrayView1::from(v)),
++                base_need,
+@@ -12459,1 +12510,7 @@
+-    add_trade_stage_metrics(
++    if let Some(book) = adopted {
++        if !book.chunks_exact(goods).all(|row| row == &book[..goods]) {
++            return Err(PyValueError::new_err("Incomplete local adoption"));
++        }
++        engine.setattr("_price_clock_adopted", (cycle+1,population,goods))?;
++    }
++    add_trade_stage_metrics(

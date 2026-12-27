@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kierrosaika ja vaihdanta · Emergent Money</title>
+<style>
+:root{--ink:#172e29;--paper:#fbf9f2;--line:#c9d4ca;--green:#006451;--rust:#a34419;--ocean:#305b8a;--muted:#48635a;--plaque:#f1eee0}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:linear-gradient(115deg,#ebe9da 0,transparent 380px),var(--paper);font:16px/1.49 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1176px,94%);margin:auto;padding:32px 0 52px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.07;letter-spacing:-.03em}
+h1{font-size:clamp(39px,5.1vw,69px);font-weight:500;max-width:22ch;margin:12px 0 17px}
+h2{font-size:clamp(28px,3.8vw,40px);margin:7px 0 14px}
+h3{font-size:23px;margin:18px 0 10px}
+p,li{max-width:88ch}p{margin:9px 0 15px}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+nav{display:flex;gap:12px 22px;flex-wrap:wrap;font-weight:600;margin:22px 0}
+.eyebrow{letter-spacing:.13em;text-transform:uppercase;font-size:12px;font-weight:700;color:var(--green)}
+section{padding:25px 0 32px;border-top:1px solid var(--ink);scroll-margin-top:6px}
+header{margin-bottom:24px}
+#note{border-left:3px solid var(--rust);padding:4px 12px;color:#693219;margin:18px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
+.stats>div{border-top:3px solid var(--green);padding:8px 10px;background:linear-gradient(#eeefe5,transparent)}
+.stats span,.stats small{display:block;color:var(--muted)}
+.stats b{font:36px Georgia,serif;letter-spacing:-.04em}
+.controls{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;margin:18px 0 12px}
+label{display:grid;gap:5px;font-weight:600;font-size:14px;color:var(--muted)}
+select,button{background:#fffef9;color:var(--ink);padding:9px 12px;border:1px solid #718a80;font:16px "Segoe UI",sans-serif;border-radius:4px}
+button{cursor:pointer}
+button:hover{background:#e2ebe5}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.plot{position:relative;background:linear-gradient(#fcfbf7,#fff);padding:8px 4px 0;margin-top:8px;border-block-start:1px solid var(--ink)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font:13px "Segoe UI",sans-serif;fill:var(--ink)}
+svg line,svg polyline{vector-effect:non-scaling-stroke}
+svg .mark{stroke:var(--ink);stroke-dasharray:3 3}
+#trace{touch-action:pan-y;cursor:crosshair}
+.hint,.tiny{color:var(--muted);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin:5px 0}
+.legend span:before{content:"";display:inline-block;width:25px;margin-right:6px;vertical-align:middle;border-top:3px solid var(--key)}
+.legend .k1:before{border-top-style:dashed}.legend .k2:before{border-top-style:dotted}
+#cursor{display:block;width:100%;accent-color:var(--green);margin:4px 0}
+.strip{display:flex;align-items:center;gap:12px}
+.strip b{flex:1}
+#reading{display:flex;flex-wrap:wrap;gap:4px 21px;min-height:44px;background:var(--plaque);font-size:16px;padding:8px 10px;margin:9px 0 16px}
+#reading span{white-space:nowrap}#reading strong{color:var(--green)}
+.frame{overflow-x:auto;border-top:1px solid var(--ink);margin:16px 0}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+th,td{text-align:right;padding:8px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child{text-align:left;position:sticky;left:0;background:var(--paper);border-right:1px solid var(--line)}
+thead th{font-size:13px;color:var(--muted);vertical-align:bottom;white-space:normal}
+tbody tr:hover,tbody tr:hover th{background:#e9efe9}
+details{border-inline-start:2px solid #9fa997;padding-inline:14px;max-width:98ch}
+summary{cursor:pointer;font-weight:600;color:var(--green);padding:6px 0}
+#eventList{max-height:430px}#eventList thead th{position:sticky;top:0;background:var(--paper)}
+#eventList thead th:first-child{z-index:1}
+@media(max-width:780px){
+ main{max-width:640px;padding-top:20px}
+ .stats{grid-template-columns:1fr 1fr}.stats b{font-size:28px}
+ th,td{font-size:13px;padding:8px 5px}
+ .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .wide{grid-column:1/-1}label,select{min-width:0;width:100%}
+ select{font-size:15px}#reading{font-size:14px}
+}
+@media(max-width:430px){
+ .stats{gap:7px}.stats>div{padding-inline:6px}
+ .stats span{font-size:14px}.stats small{font-size:12px}
+ .strip button{padding:8px;font-size:15px}
+}
+@media print{body{background:white}nav,.controls,button,#cursor{display:none}.frame{overflow:visible}table{font-size:10px}section{break-before:page}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Emergent Money / 10 000 henkilöä / 100 tuotetta / 100 tuttavapaikkaa</div>
+<h1>Kierrosaika ja vaihdanta</h1>
+<p id="intro"></p>
+<div class="stats" id="stats"></div>
+<p id="note">Kyse on nopeuskokeesta. Sama toimija saattaa loppuun oman vuoronsa ennen seuraavaa. Kaikki tuotteet ja tuttavapaikat ovat käytössä. Vanhempi suhteellinen kulutussääntö ei takaa kunkin lajin perustarvetta. Tätä ajoa ei pidä tulkita uuden kulutussäännön tulokseksi.</p>
+<nav><a href="#history">Aikajana</a><a href="#work">Kuormitus</a><a href="#quality">Oikeellisuus</a><a href="#waves">Laskut ja palautumiset</a><a href="price_grid.html">Mittakaava ja työnjako</a></nav>
+</header>
+<section id="history">
+<div class="eyebrow">01 / Koko historia, ei liukuvaa katkaisua</div>
+<h2>Mitä kierrosten aikana tapahtui?</h2>
+<div class="controls">
+<label class="wide">Kuvaaja<select id="view"><option value="speed">Koko kierrosaika ja laskenta</option>
+<option value="cost">Raportointi ja tallennus</option><option value="tries">Vaihdot ja hylkäykset</option>
+<option value="welfare">Elintaso ja jakauma</option><option value="typical">Mediaani ja kiinteä kori</option>
+<option value="gini">Elintason ja varastoarvon Gini</option><option value="production">Tuotanto ja kauppa</option>
+<option value="friction">Kitka ja pilaantuminen</option><option value="money">Harvinaisten rooli</option></select></label>
+<label>Ajanjakso<select id="phase"><option value="0">Alusta</option><option value="100">Kierroksesta 101</option><option value="-100">Viimeiset 100</option></select></label>
+<label>Kierroksia / piste<select id="width"><option>10</option><option>1</option><option>5</option><option>20</option><option>50</option><option>100</option></select></label>
+</div>
+<div class="legend" id="legend"></div>
+<div class="plot" id="trace"></div>
+<input id="cursor" type="range" min="0" max="1" value="0" aria-label="Valitse jakso aikajanalta">
+<div class="strip"><button type="button" id="prev" aria-label="Edellinen jakso">Edellinen</button><b id="when"></b><button type="button" id="next" aria-label="Seuraava jakso">Seuraava</button></div>
+<div id="reading" aria-live="polite"></div>
+<p id="advice"></p>
+<p class="tiny">Vedä osoitinta tai kosketa kuvaajaa. Piste on erillisen jakson keskiarvo, vaakasuunnassa sen viimeinen kierros. Lopussa voi olla lyhyempi jakso. Siirry kierroskohtaisiin tietoihin valitsemalla yksi kierros pisteeseen.</p>
+<div class="frame" id="phaseSummary"></div>
+<details><summary>Miten näitä mittareita tulkitaan?</summary>
+<p>Elintaso on lokin kirjaama määrä jaettuna alkuperäisen käyttötarpeen määrällä. Kiinteä kori kysyy, kuinka monta kokonaista alkuperäistä koria voidaan muodostaa tuotekohtaisista määristä myös murto-osat lukien. Rahamääräinen tulo, varaston arvo ja käytetty määrä eivät ole keskenään sama asia. Erillinen tavaratarkistus alempana.</p>
+<p>Kitka ja pilaantuminen: kyseiseen menetykseen sisältyvän arvioidun tuotantoajan osuus koko tuotannon aika-arvosta, jakson summista. Tuotannossa ja kaupassa näytetään lokin määrät, ei kansantuotetta.</p>
+<p>Harvinaiset ovat tässä g0–g24. Niiden osuus välittäjien varastohankintoja, vastapuolten laajuutta ja vaihtoa yhdistävistä pisteistä sekä kitkaa ja kiertoa painottavista pisteistä. Mittarit eivät laske suoraan maksuja, niiden arvoa tai yksittäistä aikomusta.</p></details>
+</section>
+<section id="work">
+<div class="eyebrow">02 / Ajankäyttö</div>
+<h2>Paljonko aikaa eri vaiheet veivät?</h2>
+<p id="totalTime"></p>
+<div class="frame" id="durations"></div>
+<p class="hint">Aika sekunteina kierrosta kohti. Laskenta on koko simulaatioaskel. Raportti sisältää tulosrivin muodostamisen ja kirjoittamisen. Tallennus viiden kierroksen välein, sarakkeessa keskiarvo kaikille jakson kierroksille. P90 on raja, jonka enintään joka kymmenes kierros ylittää.</p>
+<h3>Täysi verkko: entä kun vaihtoyrityksiä oli paljon?</h3>
+<div class="frame" id="workload"></div>
+<p class="hint">Kierrokset 101:stä alkaen jaettu viiteen mahdollisimman yhtä suureen ryhmään vaihtoyritysten määrän mukaan. Ajallinen järjestys, vaikeat valintatilanteet, tallennus ja koneen kuormitus voivat kaikki vaikuttaa. Ei eristetty koe yritysten määrän muuttamisesta.</p>
+<div id="outside"></div>
+<details><summary>Mihin kokonaisaika on rajattu?</summary><p>Koko kierroksen kello sisältää myös kahdeksalla työntekijällä ajetun Rust-korihaun ja normaalit tallennukset. Alustus, lataus, tarkistuksia varten tehdyt lisäkopiot, yhteenveto ja itse ajanoton loki eivät sisälly. Jatkojen erillinen odotusaika sisältää näistä jatkokomennossa tehdyt tehtävät, muttei Pythonin avaamista, taukoja tai erillisiä varmennusajoja. Ulkopuolista kellonaikaa ensimmäisistä 250 kierroksesta ei ole mitattu vastaavasti.</p></details>
+</section>
+<section id="quality">
+<div class="eyebrow">03 / Haku ja aineellinen tarkistus</div>
+<h2>Valitsiko nopeampi haku samat kaupat?</h2>
+<p id="proof"></p>
+<div id="proofTable" class="frame"></div>
+<h3>Oliko jokaiseen perustarpeeseen tavaraa?</h3>
+<div id="material" class="frame"></div>
+<p class="hint">Puutteessa henkilöltä jäi ainakin yhdessä lajissa saamatta yli 1 % perustarpeesta. Oman ajan sarake: pelkkä perustarve olisi ollut katettavissa, ei lupaus koko tavoitteen toteutumisesta. Tavoitevaje kertoo erikseen, moneltako puuttui yli 1 % koko tavoitemäärästä. Lukumäärät eivät ole yhteenlaskettavia.</p>
+<details><summary>Miksi kiinteän korin mediaaneja on kolme?</summary><p>Nopeusajo käyttää aiempaa raportointia. Lokissa kori voidaan jo laskea seuraavan kierroksen painoilla. Kirjattu kori käyttää juuri päättyneen kierroksen tarpeita. Toteumassa lasketaan varastosta otetut, suorassa vaihdossa saadut ja itse tehdyt erät erikseen. Pieni varmistamatta jäänyt jäännös voi erota kirjatusta. Tarkistus ei muuta alkuperäistä aineistoa.</p></details>
+</section>
+<section id="waves">
+<div class="eyebrow">04 / Kierroksesta 101 alkaen</div>
+<h2>Laskut ja palautumiset</h2>
+<div class="controls"><label class="wide">Seurataan<select id="signal"><option value="living_standard_median">Elintason mediaani</option><option value="living_standard_mean">Elintason keskiarvo</option><option value="production_total">Tuotanto</option></select></label>
+<label>Lasku vähintään<select id="cut"><option>10</option><option>5</option><option>20</option></select></label></div>
+<p id="waveNote"></p>
+<div class="frame" id="eventList"></div>
+<h3>Kuinka herkkä tulos on jakson valinnalle?</h3>
+<div class="frame" id="sensitivity"></div>
+<p class="hint">Kymmenen kierroksen erilliset jaksot. Huipusta pohjaan ennen kuin aiempi huippu saavutetaan uudelleen. Päättymätön lasku voi sisältää lyhyempiä nousuja ja laskuja; niitä ei lueta uusiksi tapahtumiksi. Herkkyysvertailussa myös kaikki mahdolliset aloitussiirrot kullekin ikkunalle. Lasku ja palautuminen eivät yksin osoita jaksollisuutta tai talouskriisin syytä.</p>
+</section>
+<nav><a href="#history">Alkuun</a><a id="raw">Kierrokset CSV</a><a id="info">Mittaus ja lähteet JSON</a><a id="confirm">Tarkistus JSON</a></nav>
+<noscript>Aikajana edellyttää JavaScriptiä.</noscript>
+</main>
+<script type="application/json" id="historyRows">__PRICE_EVIDENCE__</script>
+<script>
+"use strict";
+const el=k=>document.getElementById(k),val=k=>el(k).value;
+const d=JSON.parse(el("historyRows").textContent);
+const formatter=new Map();
+function fmt(x,places=2){
+    if(!Number.isFinite(x))throw new Error("Missing observation");
+    if(!formatter.has(places))formatter.set(places,new Intl.NumberFormat("fi-FI",{minimumFractionDigits:places,maximumFractionDigits:places}));
+    return formatter.get(places).format(x);
+}
+const num=x=>fmt(x,0),pct=x=>fmt(x*100)+" %",range=(i,j)=>i===j?String(i):i+"–"+j;
+function table(id,head,rows){
+    const headers=head.map(label=>'<th scope="col">'+label+'</th>').join("");
+    const cells=rows.map(([t,...v])=>{
+        if(v.length!==head.length-1)throw new Error("Wrong width");
+        return '<tr><th scope="row">'+t+'</th>'+v.map(c=>"<td>"+c+"</td>").join("")+"</tr>";
+    }).join("");
+    el(id).innerHTML="<table><thead><tr>"+headers+"</tr></thead><tbody>"+cells+"</tbody></table>";
+}
+const views={
+    speed:["s",1,2,"Kierroksen kaikki vaiheet ja pelkkä laskenta. Katkoviiva ruosteenpunaisena: 10 sekunnin tavoite.",
+        ["Koko kierros","total"],["Laskenta","step"]],
+    cost:["s",1,3,"Tallennus on nolla, jos tallennusta ei tällä kierroksella tehty. Jakson luku on keskiarvo kaikille sen kierroksille.",
+        ["Raportti","report"],["Tallennus","write"]],
+    tries:["tuhatta",.001,1,"Kahdenväliset yritykset, sekä toteutuneet että hylätyt. Kauppoja ei lasketa tavaraerien määrän mukaan.",
+        ["Yrityksiä","proposed"],["Kauppoja","trades"],["Hylättyjä","rejected"]],
+    welfare:["×",1,2,"Kulutus suhteessa perustasoon. Jakauman kohdat voivat koskea eri ihmisiä eri päivinä.",
+        ["Mediaani","living_standard_median"],["P10","living_standard_p10"],["P90","living_standard_p90"]],
+    typical:["×",1,2,"Pienin tuotekohtainen kattavuus voi jäädä matalaksi, vaikka tavaramäärän summa on suuri. Molemmat luvut ovat lokista.",
+        ["Mediaani","living_standard_median"],["Kiinteä kori","fixed_basket_living_standard_median"],["Keskiarvo","living_standard_mean"]],
+    gini:["",1,3,"Pienempi luku tarkoittaa tasaisempaa jakautumista. Nämä eivät mittaa palkkaa eivätkä tulojen liikkuvuutta.",
+        ["Elintaso","living_standard_gini"],["Varasto","stock_value_gini"]],
+    production:["mrd.",1e-9,2,"Erilaiset tuotteet lasketaan tässä yhteen määrinä. Sama tavara voi vaihtaa omistajaa useasti.",
+        ["Tuotanto","production_total"],["Vaihto","accepted_trade_volume"]],
+    friction:["%",100,2,"Kummankin menetyksen aika-arvo suhteessa tuotannon aika-arvoon. Ei kulutetun tavaramäärän osuus.",
+        ["Vaihtokitka","tce"],["Pilaantuminen","spoil"]],
+    money:["%",100,2,"Harvinaisten tuotteiden osuus kunkin välitysmittarin kokonaispisteistä. Ei osuus kaikista kaupoista.",
+        ["Kierto ja kitka","rare_goods_exchange_media_share"],["Määräpisteet","rare_goods_monetary_share"],
+        ["Arvopisteet","value_weighted_rare_goods_monetary_share"]]
+};
+const colors=["#006451","#305b8a","#9b6313"];
+const positions=Object.fromEntries(d.fields.map((k,i)=>[k,i]));
+function intervals(phase,width,view){
+    const start=phase<0?d.last+phase:phase;
+    const spec=views[view];
+    const groups=[];
+    for(let i=start;i<d.last;i+=width){
+        const j=Math.min(i+width,d.last);
+        function sum(field){
+            let t=0,k=positions[field];
+            for(let a=i;a<j;a++)t+=Number(d.values[a][k]);
+            return t;
+        }
+        const values=spec.slice(4).map(([,k])=>{
+            if(k==="tce"||k==="spoil")return spec[1]*sum(k==="tce"?"tce_cost_in_time_total":"spoilage_cost_in_time_total")/sum("production_time_value");
+            const v=k==="rejected"?sum("proposed")-sum("trades"):sum(k);
+            return spec[1]*v/(j-i);
+        });
+        groups.push({a:i+1,b:j,values,known:sum("known")/(j-i),saves:sum("saved")});
+    }
+    return groups;
+}
+let blocks=[],coords=[],chartWidth=0,selected=0;
+function choose(i){
+    selected=Math.max(0,Math.min(blocks.length-1,i));
+    const b=blocks[selected],spec=views[val("view")];
+    el("when").textContent=(b.a===b.b?"Kierros ":"Kierrokset ")+range(b.a,b.b);
+    el("reading").innerHTML=spec.slice(4).map(([label],j)=>"<span>"+label+" <strong>"+fmt(b.values[j],spec[2])+" "+spec[0]+"</strong></span>").join("")+
+        "<span>Tuttavia "+fmt(b.known,1)+"</span><span>Tallennuksia "+num(b.saves)+"</span>";
+    el("prev").disabled=selected===0;el("next").disabled=selected===blocks.length-1;
+    el("cursor").value=String(selected);
+    const line=el("trace").querySelector("line.mark");
+    line.setAttribute("x1",coords[selected]);
+    line.setAttribute("x2",coords[selected]);
+}
+function plot(keep=false){
+    const phase=Number(val("phase")),width=Number(val("width")),view=val("view"),spec=views[view];
+    const previous=blocks[selected]?.b;
+    blocks=intervals(phase,width,view);
+    el("advice").textContent=spec[3];
+    el("legend").innerHTML=spec.slice(4).map(([label],i)=>'<span class="k'+i+'" style="--key:'+colors[i]+'">'+label+'</span>').join("");
+    el("cursor").max=String(blocks.length-1);
+    el("cursor").disabled=blocks.length===1;
+    const small=window.innerWidth<780,W=small?360:1100,H=small?236:296;
+    chartWidth=W;
+    const left=small?61:84,right=W-19,top=18,bottom=H-35;
+    const peak=Math.max(0.001,...blocks.flatMap(b=>b.values),view==="speed"?10.4:0);
+    const unit=Math.pow(10,Math.floor(Math.log10(peak)));
+    const bound=Math.ceil(peak*5/unit)*unit/5;
+    const x=day=>blocks.length===1?(left+right)/2:left+(right-left)*(day-blocks[0].b)/(blocks.at(-1).b-blocks[0].b);
+    const y=v=>bottom-(bottom-top)*v/bound;
+    const scale=bound<.1?3:bound<1?2:bound<10?2:bound<100?1:0;
+    coords=blocks.map(b=>x(b.b));
+    let g='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+spec.slice(4).map(k=>k[0]).join(", ")+'. Arvot valittavissa liukusäätimellä.">';
+    for(const f of [0,.25,.5,.75,1]){
+        const v=bound*f,pos=y(v);
+        g+='<line x1="'+left+'" x2="'+right+'" y1="'+pos+'" y2="'+pos+'" stroke="#ccd7cf"/>'+
+            '<text x="'+(left-6)+'" y="'+(pos+4)+'" text-anchor="end">'+fmt(v,scale)+'</text>';
+    }
+    const ticks=Math.min(blocks.length,small?4:9);
+    for(let i=0;i<ticks;i++){
+        const j=Math.round(i*(blocks.length-1)/Math.max(ticks-1,1));
+        g+='<text x="'+coords[j]+'" y="'+(H-9)+'" text-anchor="middle">'+blocks[j].b+'</text>';
+    }
+    if(view==="speed")g+='<line x1="'+left+'" x2="'+right+'" y1="'+y(10)+'" y2="'+y(10)+'" stroke="#a34419" stroke-width="1.7" stroke-dasharray="9 3"/>';
+    const lineWidth=blocks.length>500?1.05:2.2;
+    for(let k=0;k<spec.length-4;k++){
+        if(blocks.length===1){
+            g+='<circle cx="'+coords[0]+'" cy="'+y(blocks[0].values[k])+'" r="'+(6-k)+'" fill="'+colors[k]+'"/>';
+        }else{
+            g+='<polyline fill="none" stroke="'+colors[k]+'" stroke-width="'+lineWidth+'" stroke-linejoin="round" stroke-dasharray="'+["none","7 3","2 2"][k]+'" points="'+
+              blocks.map((r,j)=>coords[j].toFixed(2)+","+y(r.values[k]).toFixed(2)).join(" ")+'"/>';
+        }
+    }
+    g+='<line class="mark" y1="'+top+'" y2="'+bottom+'"/>';
+    el("trace").innerHTML=g+"</svg>";
+    const anchor=keep && previous?blocks.findIndex(r=>r.b>=previous):-1;
+    choose(anchor>=0?anchor:blocks.length-1);
+    const summary=spec.slice(4).map(([label],i)=>{
+        const list=blocks.map(r=>r.values[i]),lo=Math.min(...list),hi=Math.max(...list);
+        const point=x=>{const b=blocks[list.indexOf(x)];return fmt(x,spec[2])+" · "+range(b.a,b.b);};
+        return [label,point(lo),point(hi),fmt(list.at(-1),spec[2])];
+    });
+    table("phaseSummary",["Sarja "+spec[0],"Pienin · kierrokset","Suurin · kierrokset","Lopussa"],summary);
+}
+function pick(event){
+    const box=el("trace").querySelector("svg").getBoundingClientRect();
+    const x=(event.clientX-box.left)*chartWidth/box.width;
+    let a=0,b=coords.length-1;
+    while(a<b){
+        const q=Math.floor((a+b)/2);
+        if(x>(coords[q]+coords[q+1])/2)a=q+1;
+        else b=q;
+    }
+    choose(a);
+}
+function summary(){
+    const a=d.core,n=d.last,full=d.full.total,seconds=a.mean*n;
+    el("intro").textContent=num(n)+" kierrosta · yksi talous · siemen 2039 · Rust, 8 työntekijää · pilottiversio retail";
+    const stats=[
+        ["Keskiaika",fmt(a.mean)+" s","Kaikki kierrokset"],
+        ["Täysi verkko",fmt(full.mean)+" s","Kierrokset 101–"+n],
+        ["Yli 10 sekuntia",num(a.over_10),"Pisin "+fmt(a.maximum)+" s"],
+        ["Kierrosten summa",fmt(seconds/3600)+" h","Sisältää tallennukset"]];
+    el("stats").innerHTML=stats.map(([label,score,note])=>"<div><span>"+label+"</span><b>"+score+"</b><small>"+note+"</small></div>").join("");
+    el("totalTime").textContent="Täydellä verkolla "+num(full.n)+" kierrosta. Ilman tallennusta keskimäärin "+fmt(d.full.plain.mean,3)+" s, tallennettaessa "+fmt(d.full.saved.mean,3)+" s. "+
+        "Laskennan osuus koko mitatusta ajasta "+pct(a.step/a.mean)+".";
+    const headings=["Kierrokset","Koko aika","Laskenta","Raportti","Tallennus","P90","Pisin","Yli 10 s"];
+    table("durations",headings,d.stages.map(p=>[range(p.first,p.last),...[p.mean,p.stages.step,p.stages.report,p.stages.write,p.p90,p.maximum].map(x=>fmt(x,3)),num(p.excess)]));
+    table("workload",["Yrityksiä","Kierroksia","Kauppoja/kierr.","Laskenta, s","Koko aika, s","Tallennusosuus","Yli 10 s"],
+        d.bins.map(p=>[num(p.start)+"–"+num(p.end),num(p.n),num(p.average.trades),fmt(p.average.step,3),fmt(p.average.total,3),pct(p.average.saved),num(p.excess)]));
+    if(d.later){
+        el("outside").textContent="Kierrosten 251–"+n+" jatkokomennot yhteensä "+fmt(d.later.seconds/3600)+
+        " tuntia. Erikseen ajastettujen kierrosten ulkopuolista työtä "+fmt(d.later.outside)+" s. Kokonaisaika "+fmt(d.later.per_period,3)+" s/kierros tällä osuudella.";
+    }
+    const checks=d.audited;
+    el("proof").textContent="Ensimmäiset 50 raporttia ja kuusi tilaa vastasivat aiempaa ajoa. Lisäksi "+d.audits.length+
+        " erillisellä kierroksella kaikki "+num(checks.attempts)+" vaihtoyritystä, myös "+num(checks.attempts-checks.accepted)+
+        " hylkäystä, vastasivat täyttä hakua. 71 tilataulukkoa, 78 mittaria ja 9 laskuria samat. Muita kierroksia ei ole ajettu kokonaan uudestaan täydellä haulla.";
+    table("proofTable",["Kierros","Yritykset","Vaihdot","Hylättiin","Sama kierros aikalokissa"],
+        d.audits.map(p=>[p.step,num(p.attempts),num(p.accepted),num(p.attempts-p.accepted),p.timed?"Kyllä":"Ei, erillinen askel"]));
+    table("material",["Kierros","Kiinteä, loki","Kirjattu","Toteutunut","Puutteessa","Oma aika riittäisi","Tavoitevaje"],
+        d.audits.map(p=>[p.step,fmt(p.published.fixed,5),fmt(p.recorded.fixed,5),fmt(p.delivered.fixed,5),
+            num(p.delivered.missing),num(p.balance.under_with_time),num(p.delivered.target)]));
+    el("raw").setAttribute("href",d.csv);el("info").setAttribute("href",d.proof);
+    el("confirm").setAttribute("href","price_verified_"+n+".json");
+}
+function losses(){
+    const k=val("signal"),pctcut=val("cut"),q=d.economy.series[k];
+    const records=q.events.filter(x=>x.drop+1e-12>=Number(pctcut)/100);
+    const known=q.counts[pctcut];
+    if(records.length!==known.count)throw new Error("Missing episodes");
+    el("waveNote").textContent="Laskuja "+known.count+", aiempi huippu saavutettiin uudestaan "+known.recovered+" kertaa. Avoimia "+(known.count-known.recovered)+".";
+    const scale=k==="production_total"?1e-9:1;
+    const label=v=>range(v.first,v.last);
+    const head=["Huippu","Taso","Pohja","Taso","Lasku","Paluu"];
+    if(scale!==1)head[1]=head[3]="Mrd.";
+    table("eventList",head,records.map(v=>[label(v.peak),fmt(v.peak[k]*scale),
+        label(v.low),fmt(v.low[k]*scale),pct(v.drop),v.back?label(v.back):"Avoin"]));
+    const spread=u=>range(Math.min(...u),Math.max(...u));
+    table("sensitivity",["Ikkuna","Aloituskohtia","Laskuja","Palautumisia"],[5,10,20].map(width=>{
+        const values=d.sensitivity.filter(s=>s.width===width).map(s=>s.counts[k][pctcut]);
+        if(values.length!==width)throw new Error("Incomplete start offsets");
+        return [width,num(values.length),spread(values.map(r=>r.count)),spread(values.map(r=>r.recovered))];
+    }));
+}
+el("cursor").addEventListener("input",()=>choose(Number(val("cursor"))));
+el("prev").addEventListener("click",()=>choose(selected-1));
+el("next").addEventListener("click",()=>choose(selected+1));
+el("trace").addEventListener("pointerdown",pick);
+el("trace").addEventListener("pointermove",e=>{if(e.pointerType==="mouse")pick(e);});
+for(const k of ["signal","cut"])el(k).addEventListener("change",losses);
+for(const k of ["view","phase","width"])el(k).addEventListener("change",()=>plot(k!=="phase"));
+window.addEventListener("resize",()=>plot(true));
+summary();losses();plot();
+</script>
+</body></html>

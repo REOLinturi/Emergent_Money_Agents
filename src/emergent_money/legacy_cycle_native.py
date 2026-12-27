@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import os
 
 import numpy as np
 
@@ -76,7 +77,7 @@ class NativeLegacyCycleBackend:
         return hasattr(self._native_module, 'end_agent_period')
 
     def run_exact_cycle(self, engine) -> None:
-        self._native_module.run_exact_cycle(engine)
+        _run_native_cycle(self._native_module, engine)
 
     def prepare_agent_for_consumption(self, *, agent_id: int) -> tuple[float, float]:
         state = self._state
@@ -411,6 +412,7 @@ class NativeLegacyCycleBackend:
         proposer_ids: tuple[int, ...],
         max_attempts: int,
     ) -> tuple[int, int, float, float, int]:
+        _check_inventory_policy(self._native_module, self._config)
         result = self._native_module.run_phenomenon_session_stage(
             runner=self._runner,
             deal_type=int(deal_type),
@@ -466,6 +468,8 @@ class NativeLegacyCycleBackend:
         state = self._state
         market = self._market
         config = self._config
+        if config.experimental_personal_prices:
+            raise RuntimeError("Personal prices require the native cycle or native agent event driver")
         self._native_module.end_agent_period(
             agent_id=agent_id,
             cycle=cycle,
@@ -582,5 +586,80 @@ def run_native_legacy_cycle(engine) -> bool:
     native_module = _load_native_search_module()
     if native_module is None or not hasattr(native_module, 'run_exact_cycle'):
         return False
-    native_module.run_exact_cycle(engine)
+    _run_native_cycle(native_module, engine)
     return True
+
+
+def _check_inventory_policy(native_module, config) -> None:
+    from .config import BUDGET_RULES, BUFFER_RULES, PROPOSAL_RULES
+    if config.experimental_surplus_rule in BUFFER_RULES and getattr(native_module, 'BUFFER_ABI', 0) != 1:
+        raise RuntimeError("Private basket buffer requires the matching native build")
+    if config.experimental_surplus_rule in PROPOSAL_RULES and getattr(native_module, 'PROPOSAL_ABI', 0) != 1:
+        raise RuntimeError("Private basket proposal requires the matching native build")
+    if config.experimental_retail_hold_bid and getattr(native_module, 'HOLD_BID_ABI', 0) != 1:
+        raise RuntimeError("Bid hold requires the matching native build")
+    if (config.experimental_consumption_rule != "proportional" or config.experimental_surplus_rule in BUDGET_RULES
+        ) and getattr(native_module, 'CONSUMPTION_RULE_ABI', 0) != 1:
+        raise RuntimeError("Consumption trial requires the matching native build")
+    if config.experimental_surplus_rule != "legacy" and getattr(native_module, 'SURPLUS_RULE_ABI', 0) != 1:
+        raise RuntimeError("Surplus valuation requires the matching native build")
+    if config.experimental_complete_price_observations and getattr(native_module, 'COMPLETE_PRICE_ABI', 0) != 1:
+        raise RuntimeError("Complete price observations require the matching native build")
+    if config.experimental_producer_deliveries and getattr(native_module, 'PRODUCER_DELIVERY_ABI', 0) != 1:
+        raise RuntimeError("Producer delivery test requires the matching native build")
+    if config.experimental_liquidity_single_inflow and getattr(native_module, 'SINGLE_INFLOW_ABI', 0) != 1:
+        raise RuntimeError("Single inflow requires the matching native build")
+    if config.experimental_retail_floor_in_scarcity and getattr(native_module, 'RETAIL_SCARCITY_ABI', 0) != 1:
+        raise RuntimeError("Retail floor in scarcity requires the matching native build")
+    if config.experimental_price_gross_outflow and getattr(native_module, 'PRICE_OUTFLOW_ABI', 0) != 1:
+        raise RuntimeError("Gross price outflow requires the matching native build")
+    if config.experimental_retail_step and getattr(native_module, 'RETAIL_STEP_ABI', 0) != 1:
+        raise RuntimeError("Retail step requires the matching native build")
+    if config.experimental_retail_replacement_floor and getattr(native_module, 'RETAIL_FLOOR_ABI', 0) != 1:
+        raise RuntimeError("Retail replacement floor requires the matching native build")
+    if config.experimental_retail_price_window != 1 and getattr(native_module, 'RETAIL_WINDOW_ABI', 0) != 1:
+        raise RuntimeError('Retail price averaging requires the isolated price-window build')
+    if config.experimental_personal_prices and getattr(native_module, 'PERSONAL_PRICES_ABI', 0) != 1:
+        raise RuntimeError('Personal prices require the isolated personal-price basket build')
+    if config.experimental_inventory_bid_limit and getattr(native_module, 'BASKET_INVENTORY_BID_ABI', 0) != 1:
+        raise RuntimeError('Inventory bid limit requires the isolated inventory-bid basket build')
+    if config.experimental_trade_memory and getattr(native_module, 'BASKET_TRADE_MEMORY_ABI', 0) != 1:
+        raise RuntimeError('Trade memory requires the isolated trade-memory basket build')
+
+
+def _run_native_cycle(native_module, engine) -> None:
+    requested = os.environ.get('EM_NATIVE_BASKET_SEARCH', 'auto')
+    if requested not in ('auto', 'reference', 'optimized'):
+        raise ValueError('EM_NATIVE_BASKET_SEARCH must be auto, reference or optimized')
+    config = engine.config
+    _check_inventory_policy(native_module, config)
+    if config.tce_f64:
+        if getattr(native_module, 'BASKET_TCE_ABI', 0) != 1:
+            raise RuntimeError('Float64 TCE reporting requires the isolated TCE basket build')
+        market = engine.state.market
+        if market.periodic_tce_cost.dtype != np.float64 or market.cost_of_tce_in_time.dtype != np.float64:
+            raise ValueError('Float64 TCE reporting requires both TCE arrays in float64')
+    if (config.experimental_stock_f64 or config.experimental_no_roundtrip) and not getattr(
+            native_module, 'BASKET_STOCK_ABI', 0):
+        raise RuntimeError('Stock experiments require the new isolated Rust basket build')
+    qualified = (
+        config.experimental_agent_basket_planning
+        and config.experimental_native_stage_math
+        and config.experimental_session_replan_after_trade
+        and not config.experimental_session_disable_replan_cache
+        and config.experimental_session_candidate_depth == 1
+        and not config.legacy_extra_demand_round
+        and not config.experimental_hybrid_consumption_stage
+        and not config.experimental_hybrid_surplus_stage
+        and not config.experimental_parallel_phenomenon_exchange
+        and not config.experimental_session_clearing_phenomenon_exchange
+    )
+    if getattr(native_module, 'BASKET_SEARCH_ABI', 0) >= 1:
+        native_module.run_exact_cycle(engine, basket_search=requested)
+    else:
+        if requested == 'optimized' or (requested == 'auto' and qualified):
+            raise RuntimeError(
+                'Optimized basket search requires rebuilding the Rust extension; '
+                'EM_NATIVE_BASKET_SEARCH=reference explicitly restores the old cycle.'
+            )
+        native_module.run_exact_cycle(engine)

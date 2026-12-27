@@ -1,0 +1,35 @@
+--- a/native/legacy_search/src/lib.rs
++++ b/native/legacy_search/src/lib.rs
+@@ -11751,1 +11751,13 @@
+-    let ordinary_turns = events.is_none();
++    let ordinary_turns = events.is_none();
++    // Isolated clock-boundary experiment. Shift full turns, never state rows.
++    let clock_test = engine.hasattr("_price_clock_start")?;
++    let clock_start = if clock_test {
++        engine.getattr("_price_clock_start")?.extract::<usize>()?
++    } else { 0 };
++    if clock_test && (!ordinary_turns || clock_start >= population
++        || search_probe_stats.choices.is_none() || search_probe_stats.attempts.is_none()
++        || personal.is_none() || search_probe_stats.access.is_some()
++        || search_probe_stats.quotes.is_some() || order_actors.is_some()
++        || engine.hasattr("_audit_reverse_turns")?) {
++        return Err(PyValueError::new_err("Requires the ordinary isolated price trace and valid starting agent"));
++    }
+@@ -11756,2 +11768,3 @@
+-            default_events = (0..population)
+-                .flat_map(|agent_id| (0..5u8).map(move |phase| (agent_id, phase)))
++            default_events = (0..population)
++                .map(|index| (index + clock_start) % population)
++                .flat_map(|agent_id| (0..5u8).map(move |phase| (agent_id, phase)))
+@@ -11788,1 +11801,10 @@
+-    let mut signals = if search_probe_stats.live && goods >= 64 && endogenous_standardization_strength > 0.0 {
++    if clock_test {
++        if (!search_probe_stats.live && score_lookahead != 0) || events.len() != 5 * population
++            || events.iter().enumerate().any(|(i,&(agent,phase))|
++                (agent+population-clock_start)%population != i/5 || phase as usize != i%5)
++        {
++            return Err(PyValueError::new_err("Wrong serial order or missing stage"));
++        }
++        engine.setattr("_price_clock_cycle", (cycle+1, clock_start, events.len()))?;
++    }
++    let mut signals = if search_probe_stats.live && goods >= 64 && endogenous_standardization_strength > 0.0 {

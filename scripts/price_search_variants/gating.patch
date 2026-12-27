@@ -1,0 +1,29 @@
+--- a/native/legacy_search/src/live_basket.rs
++++ b/native/legacy_search/src/live_basket.rs
+@@ -275,1 +275,11 @@
+-        if old_own != available { self.own ^= bit; }
++        // A partial payment need not invalidate bids using the same good:
++        // it must close the actor's supply or this contact's acceptance.
++        // The acquired and given rows themselves always get a new need check.
++        self.finalists.invalidate(g);
++        if old_own && !available || old_accept && !accept_now {
++            self.finalists.spent(g);
++        }
++        if old_own == available && old_supply == supply_now && old_accept == accept_now {
++            return;
++        }
++        if old_own != available { self.own ^= bit; }
+@@ -284,2 +294,1 @@
+-        if !old_supply && supply_now && self.rows[g].filled {
+-            self.finalists.invalidate(g);
++        if !old_supply && supply_now && self.rows[g].filled {
+@@ -494,1 +503,1 @@
+-                market.finalists.spent(y);
++                // update() must invalidate closed payments even without a blanket rescan.
+--- a/native/legacy_search/src/lib.rs
++++ b/native/legacy_search/src/lib.rs
+@@ -10315,3 +10315,1 @@
+-            if let Some(market) = live.as_mut() {
+-                market.finalists.spent(offer_good);
+-            } else if use_replan_cache {
++            if live.is_none() && use_replan_cache {

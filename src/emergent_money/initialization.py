@@ -34,7 +34,8 @@ def create_initial_state(config: SimulationConfig, backend: BaseBackend) -> Simu
     storage_target = config.storage_target_multipliers()[None, :]
     stock_limit = (base_need * config.stock_limit_multiplier * storage_target).astype(np.float32)
     previous_stock_limit = stock_limit.copy()
-    stock = (base_need * config.initial_stock_fraction).astype(np.float32)
+    stock_dtype = np.float64 if config.experimental_stock_f64 else np.float32
+    stock = base_need.astype(stock_dtype) * config.initial_stock_fraction
 
     friend_id = np.full(config.friend_shape, -1, dtype=np.int32)
     friend_activity = np.zeros(config.friend_shape, dtype=np.float32)
@@ -77,15 +78,16 @@ def create_initial_state(config: SimulationConfig, backend: BaseBackend) -> Simu
     recent_needs_increment = np.ones((config.population,), dtype=np.float32)
 
     market_recent_production = (base_need_vector * config.history * config.population).astype(np.float32)
+    tce_dtype = np.float64 if config.tce_f64 else np.float32
     market = MarketState(
         elastic_need=backend.asarray(base_need_vector.copy(), dtype=np.float32),
         previous_elastic_need=backend.asarray(base_need_vector.copy(), dtype=np.float32),
         average_price=backend.asarray(np.full((config.goods,), config.initial_price, dtype=np.float32), dtype=np.float32),
         recent_production=backend.asarray(market_recent_production, dtype=np.float32),
         produced_this_period=backend.asarray(np.zeros((config.goods,), dtype=np.float32), dtype=np.float32),
-        periodic_tce_cost=backend.asarray(np.zeros((config.goods,), dtype=np.float32), dtype=np.float32),
+        periodic_tce_cost=backend.asarray(np.zeros(config.goods, dtype=tce_dtype), dtype=tce_dtype),
         periodic_spoilage=backend.asarray(np.zeros((config.goods,), dtype=np.float32), dtype=np.float32),
-        cost_of_tce_in_time=backend.asarray(np.zeros((config.goods,), dtype=np.float32), dtype=np.float32),
+        cost_of_tce_in_time=backend.asarray(np.zeros(config.goods, dtype=tce_dtype), dtype=tce_dtype),
         cost_of_spoilage_in_time=backend.asarray(np.zeros((config.goods,), dtype=np.float32), dtype=np.float32),
         consumer_count=backend.asarray(np.zeros((config.goods,), dtype=np.int32), dtype=np.int32),
         retailer_count=backend.asarray(np.zeros((config.goods,), dtype=np.int32), dtype=np.int32),
@@ -112,10 +114,17 @@ def create_initial_state(config: SimulationConfig, backend: BaseBackend) -> Simu
         accepted_quantity=np.zeros((config.population,), dtype=np.float32),
     )
 
+    price_observations = None
+    if config.experimental_personal_prices:
+        price_observations = np.zeros((*config.agent_good_shape, config.price_memory_width), dtype=np.float64)
+        # A first turn starts with no sale or purchase observations.
+        sum_period_sales_value.fill(0.)
+        sum_period_purchase_value.fill(0.)
     return SimulationState(
+        price_observations=price_observations,
         base_need=backend.asarray(base_need, dtype=np.float32),
         need=backend.asarray(need, dtype=np.float32),
-        stock=backend.asarray(stock, dtype=np.float32),
+        stock=backend.asarray(stock, dtype=stock_dtype),
         stock_limit=backend.asarray(stock_limit, dtype=np.float32),
         previous_stock_limit=backend.asarray(previous_stock_limit, dtype=np.float32),
         innate_efficiency=backend.asarray(innate_efficiency, dtype=np.float32),

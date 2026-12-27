@@ -1,0 +1,40 @@
+--- a/native/legacy_search/src/lib.rs
++++ b/native/legacy_search/src/lib.rs
+@@ -9324,1 +9324,3 @@
+-        let candidates = if let Some(market) = live.as_mut() {
++        // A replan exposes exactly one candidate. Do not allocate a Vec for every attempt.
++        let mut batch = Vec::new();
++        let single = if let Some(market) = live.as_mut() {
+@@ -9344,1 +9346,1 @@
+-            best.into_iter().collect()
++            best
+@@ -9664,4 +9666,4 @@
+-            best_candidate.into_iter().collect()
+-        } else {
+-            let full_plan_start = profile.as_ref().map(|_| Instant::now());
+-            let planned_candidates = plan_agent_basket_candidates_from_cached_links(
++            best_candidate
++        } else {
++            let full_plan_start = profile.as_ref().map(|_| Instant::now());
++            batch = plan_agent_basket_candidates_from_cached_links(
+@@ -9707,10 +9709,10 @@
+-            planned_candidates
+-        };
+-        if candidates.is_empty() {
+-            break;
+-        }
+-
+-        let mut processed_candidate = false;
+-        let mut executed_any = false;
+-        let mut changed_forbidden = false;
+-        for candidate in candidates {
++            None
++        };
++        if single.is_none() && batch.is_empty() {
++            break;
++        }
++
++        let mut processed_candidate = false;
++        let mut executed_any = false;
++        let mut changed_forbidden = false;
++        for candidate in single.into_iter().chain(batch) {

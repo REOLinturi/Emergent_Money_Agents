@@ -8,6 +8,7 @@ import numpy as np
 
 from .backend.base import BaseBackend
 from .config import SimulationConfig
+from .consumption_metrics import actual_basket
 from .dto import GoodRoleSnapshot, GoodSnapshot, InequalitySnapshot, MarketSnapshot, PhenomenaSnapshot, RecentTrendWindowSnapshot
 from .metrics import MetricsSnapshot
 from .state import ROLE_CONSUMER, ROLE_PRODUCER, ROLE_RETAILER, SimulationState
@@ -29,6 +30,8 @@ def _good_metric_arrays(
     state: SimulationState,
     backend: BaseBackend,
     config: SimulationConfig | None = None,
+    *,
+    include_local_diagnostics: bool = True,
 ) -> dict[str, np.ndarray]:
     xp = backend.xp
     base_need_all = backend.to_numpy(state.base_need).astype(np.float64, copy=False)
@@ -191,41 +194,50 @@ def _good_metric_arrays(
     # both sides are exchanging goods. Money-like goods are diagnosed ex post by
     # wide local circulation, stock held beyond own consumption scale, and large
     # transaction-cost loss relative to the good's own consumption need.
-    friend_purchased = backend.to_numpy(state.friend_purchased).astype(np.float64, copy=False)
-    friend_sold = backend.to_numpy(state.friend_sold).astype(np.float64, copy=False)
+    friend_purchased = backend.to_numpy(state.friend_purchased)
+    friend_sold = backend.to_numpy(state.friend_sold)
     friend_id = backend.to_numpy(state.friend_id)
-    local_liquidity = _local_liquidity_diagnostic_arrays(
-        friend_id=friend_id,
-        friend_purchased=friend_purchased,
-        friend_sold=friend_sold,
-        transparency=backend.to_numpy(state.transparency).astype(np.float64, copy=False),
-        recent_sales=recent_sales,
-        recent_purchases=recent_purchases,
-        recent_inventory_inflow=recent_inventory_inflow,
-        recent_production=backend.to_numpy(state.recent_production).astype(np.float64, copy=False),
-        purchase_price=purchase_price,
-        sales_price=sales_price,
-        stock=stock,
-        stock_limit=backend.to_numpy(state.stock_limit).astype(np.float64, copy=False),
-        base_need=base_need,
-        needs_level=needs_level,
-        history=int(config.history if config is not None else 4),
-        min_acceptance=float(
-            config.experimental_exchange_media_reserve_min_acceptance
-            if config is not None
-            else 2.0
-        ),
-        reserve_bootstrap_floor=float(
-            config.experimental_exchange_media_reserve_bootstrap_floor
-            if config is not None
-            else 1.0
-        ),
-    )
-    seller_specialization_salience = _log_salience(local_liquidity["seller_specialization_score"])
-    merchant_round_trip_salience = _log_salience(merchant_round_trip_breadth)
+    # Cycle aggregates use circulation but not the optional local table fields.
+    local_liquidity = {}
+    if include_local_diagnostics:
+        friend_purchased = friend_purchased.astype(np.float64, copy=False)
+        friend_sold = friend_sold.astype(np.float64, copy=False)
+        local_liquidity = _local_liquidity_diagnostic_arrays(
+            friend_id=friend_id,
+            friend_purchased=friend_purchased,
+            friend_sold=friend_sold,
+            transparency=backend.to_numpy(state.transparency).astype(np.float64, copy=False),
+            recent_sales=recent_sales,
+            recent_purchases=recent_purchases,
+            recent_inventory_inflow=recent_inventory_inflow,
+            recent_production=backend.to_numpy(state.recent_production).astype(np.float64, copy=False),
+            purchase_price=purchase_price,
+            sales_price=sales_price,
+            stock=stock,
+            stock_limit=backend.to_numpy(state.stock_limit).astype(np.float64, copy=False),
+            base_need=base_need,
+            needs_level=needs_level,
+            history=int(config.history if config is not None else 4),
+            local_min_sales=float(config.experimental_local_liquidity_min_sales if config is not None else 2.0),
+            local_bias=float(config.experimental_local_liquidity_stock_bias if config is not None else 1.0),
+            single_inflow=bool(config is not None and config.experimental_liquidity_single_inflow),
+            min_acceptance=float(
+                config.experimental_exchange_media_reserve_min_acceptance
+                if config is not None
+                else 2.0
+            ),
+            reserve_bootstrap_floor=float(
+                config.experimental_exchange_media_reserve_bootstrap_floor
+                if config is not None
+                else 1.0
+            ),
+        )
     if friend_purchased.ndim == 3 and friend_sold.ndim == 3 and friend_id.ndim == 2:
         known_friend = friend_id >= 0
-        friend_activity = (friend_purchased > _EPSILON) | (friend_sold > _EPSILON)
+        # A one-element f64 array avoids scalar-promotion differences across
+        # NumPy versions, without two full widened history tensors per report.
+        threshold = np.array([_EPSILON], dtype=np.float64)
+        friend_activity = (friend_purchased > threshold) | (friend_sold > threshold)
         friend_activity &= known_friend[:, :, None]
         network_circulation_breadth = np.mean(np.any(friend_activity, axis=1), axis=0, dtype=np.float64)
     else:
@@ -249,12 +261,22 @@ def _good_metric_arrays(
         * stock_salience
         * exchange_turnover_balance
     )
-    intermediation_purity_score = (
-        exchange_media_score
-        * np.sqrt(np.clip(non_consumption_flow_share, 0.0, 1.0))
-        * np.sqrt(np.clip(merchant_round_trip_salience, 0.0, 1.0))
-        * np.sqrt(np.clip(seller_specialization_salience, 0.0, 1.0))
-    )
+    purity = {}
+    if include_local_diagnostics:
+        # Compute independently: a product can circulate even with zero TCE.
+        purity["circulation_score"] = (
+            np.sqrt(np.clip(trade_flow_salience, 0.0, 1.0))
+            * np.sqrt(np.clip(network_circulation_breadth, 0.0, 1.0))
+            * exchange_route_breadth * stock_salience * exchange_turnover_balance
+        )
+        seller_specialization_salience = _log_salience(local_liquidity["seller_specialization_score"])
+        merchant_round_trip_salience = _log_salience(merchant_round_trip_breadth)
+        purity["intermediation_purity_score"] = (
+            exchange_media_score
+            * np.sqrt(np.clip(non_consumption_flow_share, 0.0, 1.0))
+            * np.sqrt(np.clip(merchant_round_trip_salience, 0.0, 1.0))
+            * np.sqrt(np.clip(seller_specialization_salience, 0.0, 1.0))
+        )
     demand_order = np.argsort(base_need, kind="stable")
     demand_rank = np.empty_like(demand_order)
     demand_rank[demand_order] = np.arange(1, base_need.size + 1, dtype=np.int64)
@@ -299,7 +321,7 @@ def _good_metric_arrays(
         "non_consumption_flow_share": non_consumption_flow_share,
         "retailer_stock_share": retailer_stock_share,
         "merchant_round_trip_breadth": merchant_round_trip_breadth,
-        "intermediation_purity_score": intermediation_purity_score,
+        **purity,
         "storage_class": storage_class,
         "storage_spoilage_rate": storage_spoilage_rate,
         "storage_target_multiplier": storage_target_multiplier,
@@ -326,6 +348,9 @@ def _local_liquidity_diagnostic_arrays(
     base_need: np.ndarray,
     needs_level: np.ndarray,
     history: int,
+    local_min_sales: float = 2.0,
+    local_bias: float = 1.0,
+    single_inflow: bool = False,
     min_acceptance: float = 2.0,
     reserve_bootstrap_floor: float = 1.0,
 ) -> dict[str, np.ndarray]:
@@ -378,22 +403,42 @@ def _local_liquidity_diagnostic_arrays(
         out=np.ones_like(own_sales),
         where=(own_sales > _EPSILON) | (own_sources > _EPSILON),
     )
-    volume_scale = max(float(min_acceptance) * float(max(history, 1)), 1.0)
+    # The local buffer uses a direct acceptance count, not the optional
+    # second reserve's threshold per unit of need. Match native f32 sources.
+    local_sources = recent_purchases.astype(np.float32)
+    if not single_inflow:
+        local_sources += recent_inventory_inflow.astype(np.float32)
+    local_total = (local_sources + recent_production.astype(np.float32)).astype(np.float64)
+    local_turnover = np.divide(
+        np.minimum(own_sales,local_total),
+        np.maximum(np.maximum(own_sales,local_total),_EPSILON),
+        out=np.ones_like(own_sales),
+        where=(own_sales > _EPSILON) | (local_total > _EPSILON),
+    )
+    local_accept = visible_sold > 0.0
+    local_count = np.sum(local_accept, axis=1, dtype=np.float64)
+    local_breadth = local_count / np.maximum(known_count, 1.0)
+    local_transparency = np.sum(transparency, axis=1, where=local_accept, dtype=np.float64)
+    local_transparency /= np.maximum(local_count, 1.0)
+    volume_scale = max(local_min_sales * float(max(history, 1)), 1.0)
     volume_score = np.clip(visible_acceptance / volume_scale, 0.0, 1.0)
-    active_signal = (known_count > 0) & (visible_acceptance >= float(min_acceptance)) & (acceptance_breadth > _EPSILON)
+    active_signal = (visible_acceptance >= local_min_sales) & (local_breadth > _EPSILON)
     local_score_by_agent = np.where(
         active_signal,
-        transparency_mean
-        * np.sqrt(np.clip(acceptance_breadth, 0.0, 1.0))
-        * np.maximum(turnover_score, 0.25)
+        local_transparency
+        * np.sqrt(local_breadth)
+        * np.maximum(local_turnover, 0.25)
         * volume_score,
         0.0,
-    )
+    ).clip(0.0, 1.0)
     local_stock_scale = np.maximum(
-        np.maximum(np.minimum(recent_sales, recent_purchases + recent_inventory_inflow), visible_acceptance),
-        np.full_like(visible_acceptance, max(float(min_acceptance), 1.0)),
+        np.maximum(np.minimum(recent_sales, local_sources), visible_acceptance),
+        max(local_min_sales, 1.0),
     )
-    local_target_increment = local_stock_scale * local_score_by_agent
+    local_target_increment = np.where(
+        (local_bias > _EPSILON) & (local_score_by_agent > _EPSILON),
+        local_bias * local_stock_scale * local_score_by_agent, 0.0,
+    )
 
     spread_ok = purchase_price <= sales_price + _EPSILON
     own_need_scale = np.maximum(needs_level[:, None] * base_need[None, :], _EPSILON)
@@ -464,7 +509,7 @@ def _local_liquidity_diagnostic_arrays(
 
     return {
         "local_liquidity_score": np.mean(local_score_by_agent, axis=0, dtype=np.float64),
-        "local_liquidity_acceptance_breadth": np.mean(acceptance_breadth, axis=0, dtype=np.float64),
+        "local_liquidity_acceptance_breadth": np.mean(local_breadth, axis=0, dtype=np.float64),
         "local_liquidity_visible_acceptance": np.sum(visible_acceptance, axis=0, dtype=np.float64),
         "local_liquidity_target_increment": np.sum(local_target_increment, axis=0, dtype=np.float64),
         "exchange_media_reserve_score": np.mean(reserve_score_by_agent, axis=0, dtype=np.float64),
@@ -491,7 +536,7 @@ def _report_good_ids_from_base_need(base_need: np.ndarray) -> np.ndarray:
 
 
 def compute_monetary_aggregates(state: SimulationState, backend: BaseBackend) -> tuple[float, float, float, float, float, float]:
-    arrays = _good_metric_arrays(state, backend)
+    arrays = _good_metric_arrays(state, backend, include_local_diagnostics=False)
     monetary_concentration, rare_goods_monetary_share = _score_concentration_and_rare_share(
         arrays["monetary_score"],
         arrays["is_rare"],
@@ -564,6 +609,7 @@ def compute_good_snapshots(
             value_weighted_monetary_score=float(arrays["value_weighted_monetary_score"][good_id]),
             report_good_id=int(arrays["report_good_id"][good_id]),
             exchange_media_score=float(arrays["exchange_media_score"][good_id]),
+            circulation_score=float(arrays["circulation_score"][good_id]),
             relative_tce_loss=float(arrays["relative_tce_loss"][good_id]),
             relative_trade_flow=float(arrays["relative_trade_flow"][good_id]),
             relative_stock=float(arrays["relative_stock"][good_id]),
@@ -609,6 +655,7 @@ def compute_good_snapshots(
         "average_efficiency",
         "base_need",
         "exchange_media_score",
+        "circulation_score",
         "relative_tce_loss",
         "relative_trade_flow",
         "relative_stock",
@@ -793,14 +840,19 @@ def compute_inequality_snapshot(
     average_price = backend.to_numpy(state.market.average_price).astype(np.float64, copy=False)
     stock_value = np.sum(stock * average_price[None, :], axis=1, dtype=np.float64)
     stock_value_gini, stock_value_top_decile_share, stock_value_mean, stock_value_median = _distribution_snapshot(stock_value)
+    booked = None
+    if config.experimental_consumption_rule != "proportional":
+        _, booked = actual_basket(state, backend, config)
     living_standard, smith_cost, aspiration_balance = _compute_living_standard_components(
         state=state,
         backend=backend,
         config=config,
+        booked=booked,
     )
     fixed_basket_living_standard = _compute_fixed_basket_living_standard_values(
         state=state,
         backend=backend,
+        booked=booked,
     )
     living_standard_gini, living_standard_top_decile_share, living_standard_mean, living_standard_median = _distribution_snapshot(living_standard)
     smith_cost_gini, smith_cost_top_decile_share, smith_cost_mean, smith_cost_median = _distribution_snapshot(smith_cost)
@@ -1044,7 +1096,12 @@ def _compute_living_standard_values(
     backend: BaseBackend,
     config: SimulationConfig,
 ) -> np.ndarray:
-    living_standard, _smith_cost, _aspiration_balance = _compute_living_standard_components(state=state, backend=backend, config=config)
+    booked = None
+    if config.experimental_consumption_rule != "proportional":
+        _, booked = actual_basket(state, backend, config)
+    living_standard, _smith_cost, _aspiration_balance = _compute_living_standard_components(
+        state=state, backend=backend, config=config, booked=booked
+    )
     return living_standard
 
 
@@ -1053,6 +1110,7 @@ def _compute_living_standard_components(
     state: SimulationState,
     backend: BaseBackend,
     config: SimulationConfig,
+    booked: np.ndarray | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     stock = backend.to_numpy(state.stock).astype(np.float64, copy=False)
     base_need = backend.to_numpy(state.base_need).astype(np.float64, copy=False)
@@ -1111,7 +1169,7 @@ def _compute_living_standard_components(
     ) / total_needs_value[valid_mask]
 
     baseline_quantity = np.sum(base_need, axis=1, dtype=np.float64)
-    fulfilled_quantity = np.maximum(effective_need - need_remaining, 0.0)
+    fulfilled_quantity = booked if booked is not None else np.maximum(effective_need - need_remaining, 0.0)
     achieved_quantity = np.sum(fulfilled_quantity, axis=1, dtype=np.float64)
     living_standard = np.ones_like(baseline_quantity, dtype=np.float64)
     valid_baseline = baseline_quantity > _EPSILON
@@ -1126,13 +1184,17 @@ def _compute_fixed_basket_living_standard_values(
     *,
     state: SimulationState,
     backend: BaseBackend,
+    booked: np.ndarray | None = None,
 ) -> np.ndarray:
     base_need = backend.to_numpy(state.base_need).astype(np.float64, copy=False)
-    need_remaining = backend.to_numpy(state.need).astype(np.float64, copy=False)
-    needs_level = backend.to_numpy(state.needs_level).astype(np.float64, copy=False)
-    elastic_need = backend.to_numpy(state.market.elastic_need).astype(np.float64, copy=False)
-    effective_need = _effective_need_matrix(base_need=base_need, elastic_need=elastic_need, needs_level=needs_level)
-    fulfilled_quantity = np.maximum(effective_need - need_remaining, 0.0)
+    if booked is not None:
+        fulfilled_quantity = booked
+    else:
+        need_remaining = backend.to_numpy(state.need).astype(np.float64, copy=False)
+        needs_level = backend.to_numpy(state.needs_level).astype(np.float64, copy=False)
+        elastic_need = backend.to_numpy(state.market.elastic_need).astype(np.float64, copy=False)
+        effective_need = _effective_need_matrix(base_need=base_need, elastic_need=elastic_need, needs_level=needs_level)
+        fulfilled_quantity = np.maximum(effective_need - need_remaining, 0.0)
     per_good_level = np.divide(
         fulfilled_quantity,
         np.maximum(base_need, _EPSILON),
@@ -1224,6 +1286,19 @@ def _planner_capacity_bounds(
         positive_goods[np.argsort(demand[positive_goods], kind="stable")],
         positive_goods,
     ]
+    if rates.size >= 4096 and iterations > 0:
+        from .legacy_search_backend import _load_native_search_module
+
+        solve = getattr(_load_native_search_module(), "planner_greedy_bound", None)
+        if solve is not None:
+            # Keep NumPy's stable tie order and the exact reduction above.
+            # Only the four independent, report-only searches move to Rayon.
+            by_good = np.zeros((demand.size, budget.size), dtype=np.int64)
+            for good_id, order in sorted_agents_by_good.items():
+                by_good[good_id] = order
+            greedy = solve(rates, budget, demand, by_good, np.asarray(orders, dtype=np.int64),
+                           upper_bound, iterations, _EPSILON)
+            return float(upper_bound), greedy
     greedy_bound = 0.0
     for good_order in orders:
         low = 0.0

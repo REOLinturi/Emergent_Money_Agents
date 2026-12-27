@@ -13,9 +13,11 @@ from typing import Any
 from urllib.parse import parse_qs, urlparse
 
 from .analytics import analyze_history, compute_good_snapshots, compute_inequality_snapshot, compute_role_snapshots, summarize_recent_trends
+from .consumption_metrics import dashboard_outcomes
 from .config import SimulationConfig
 from .dto import GoodRoleSnapshot, GoodSnapshot, InequalitySnapshot, MarketSnapshot, PhenomenaSnapshot, ProgressSnapshot, RecentTrendWindowSnapshot
 from .long_run import load_checkpoint
+from .liquidity import LiquidityArchive, circulation
 from .metrics import MetricsSnapshot
 from .service import SimulationService
 
@@ -31,6 +33,8 @@ class DashboardController:
         self._run_flag = threading.Event()
         self._stop_flag = threading.Event()
         self._last_error: str | None = None
+        self._media_cycle = -1
+        self._media_goods: list[GoodSnapshot] = []
         self._worker = threading.Thread(target=self._run_loop, daemon=True, name="emergent-money-dashboard")
         self._worker.start()
 
@@ -55,12 +59,27 @@ class DashboardController:
         with self._lock:
             return asdict(self.service.get_market_snapshot())
 
+    def _media_goods_locked(self) -> list[GoodSnapshot]:
+        # Both endpoints need the same all-good calculation, not just the top twelve.
+        engine = self.service.engine
+        if self._media_cycle != engine.cycle:
+            self._media_goods = self.service.get_goods_snapshot(
+                limit=engine.config.goods, sort_by="exchange_media_score")
+            self._media_cycle = engine.cycle
+        return self._media_goods
+
+    def get_liquidity_payload(self) -> dict[str, Any]:
+        with self._lock:
+            return dict(circulation(self._media_goods_locked()), cycle=self._media_cycle, windows=[])
+
     def get_history_payload(self, limit: int | None = None) -> list[dict[str, Any]]:
         with self._lock:
             return [asdict(item) for item in self.service.get_history(limit=limit)]
 
     def get_goods_payload(self, *, limit: int = 10, sort_by: str = "monetary_score") -> list[dict[str, Any]]:
         with self._lock:
+            if sort_by == "exchange_media_score" and limit > 0:
+                return [asdict(item) for item in self._media_goods_locked()[:limit]]
             return [asdict(item) for item in self.service.get_goods_snapshot(limit=limit, sort_by=sort_by)]
 
     def get_phenomena_payload(self, *, top_goods: int = 10) -> dict[str, Any]:
@@ -77,11 +96,11 @@ class DashboardController:
 
     def get_inequality_payload(self) -> dict[str, Any]:
         with self._lock:
-            return asdict(self.service.get_inequality_snapshot())
+            return asdict(self.service.get_inequality_snapshot()) | dashboard_outcomes(self.service.engine)
 
     def get_progress_payload(self) -> dict[str, Any]:
         with self._lock:
-            cycle = self.service.engine.state.cycle
+            cycle = self.service.engine.cycle
             return asdict(
                 ProgressSnapshot(
                     current_cycle=cycle,
@@ -112,6 +131,7 @@ class DashboardController:
             self._last_error = None
             self._run_flag.clear()
             self.service.reset(config=config, backend_name=backend_name)
+            self._media_cycle = -1
 
     def start(self) -> None:
         self._last_error = None
@@ -229,6 +249,8 @@ def _market_snapshot_from_payload(payload: dict[str, Any]) -> MarketSnapshot:
 class ArtifactDashboardController:
     def __init__(self, artifact_dir: str | Path, *, top_goods: int = 10) -> None:
         self.artifact_dir = Path(artifact_dir)
+        self._liquidity = LiquidityArchive(self.artifact_dir)
+        self._goods_cycle = None
         self.top_goods = top_goods
         self._lock = threading.Lock()
         self._last_error: str | None = None
@@ -241,6 +263,7 @@ class ArtifactDashboardController:
         self._goods: list[GoodSnapshot] = []
         self._role_goods: list[GoodRoleSnapshot] = []
         self._inequality = _empty_inequality_snapshot()
+        self._outcomes: dict[str, Any] = {}
         self._progress = ProgressSnapshot(
             current_cycle=0,
             target_cycle=None,
@@ -287,6 +310,14 @@ class ArtifactDashboardController:
             self._refresh_locked()
             return asdict(self._current_market)
 
+    def get_liquidity_payload(self) -> dict[str, Any]:
+        with self._lock:
+            self._refresh_locked()
+            audit = self._liquidity.read(self._config, self._current_market.cycle)
+            return dict(circulation(self._goods), cycle=self._goods_cycle,
+                        goods=[dict(id=g.good_id, label=g.report_good_id, rare=g.is_rare)
+                               for g in sorted(self._goods, key=lambda g: g.good_id)], **audit)
+
     def get_history_payload(self, limit: int | None = None) -> list[dict[str, Any]]:
         with self._lock:
             self._refresh_locked()
@@ -311,6 +342,7 @@ class ArtifactDashboardController:
             "average_efficiency",
             "base_need",
             "exchange_media_score",
+            "circulation_score",
             "relative_tce_loss",
             "relative_trade_flow",
             "relative_stock",
@@ -385,7 +417,7 @@ class ArtifactDashboardController:
     def get_inequality_payload(self) -> dict[str, Any]:
         with self._lock:
             self._refresh_locked()
-            return asdict(self._inequality)
+            return asdict(self._inequality) | self._outcomes
 
     def get_progress_payload(self) -> dict[str, Any]:
         with self._lock:
@@ -454,7 +486,9 @@ class ArtifactDashboardController:
         if signature == self._checkpoint_signature:
             return
         self._checkpoint_signature = signature
+        self._outcomes = {}
         if not checkpoint_json.exists():
+            self._goods_cycle = None
             self._checkpoint_history = []
             self._goods = []
             self._role_goods = []
@@ -474,6 +508,8 @@ class ArtifactDashboardController:
                 config=engine.config,
                 limit=None,
             )
+            self._goods_cycle = engine.cycle
+            self._outcomes = dashboard_outcomes(engine)
             self._role_goods = compute_role_snapshots(
                 state=engine.state,
                 backend=engine.backend,
@@ -611,6 +647,9 @@ class _DashboardHandler(BaseHTTPRequestHandler):
             return
         if parsed.path == "/api/market":
             self._send_json(self.controller.get_market_payload())
+            return
+        if parsed.path == "/api/liquidity":
+            self._send_json(self.controller.get_liquidity_payload())
             return
         if parsed.path == "/api/history":
             self._send_json(self.controller.get_history_payload(limit=_optional_int(params.get("limit", [None])[0])))

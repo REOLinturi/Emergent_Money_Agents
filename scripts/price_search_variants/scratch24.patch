@@ -1,0 +1,70 @@
+--- a/native/legacy_search/src/lib.rs
++++ b/native/legacy_search/src/lib.rs
+@@ -5957,1 +5957,1 @@
+-        transparency,&friends,&reciprocal,
++        transparency,&friends,&reciprocal, Vec::new(),
+@@ -5966,1 +5966,2 @@
+-    transparency: ArrayView3<'_,f32>, friends: &[i32], reciprocal: &[i32],
++    transparency: ArrayView3<'_,f32>, friends: &[i32], reciprocal: &[i32],
++    mut inputs: Vec<u32>,
+@@ -5970,1 +5971,2 @@
+-    let mut inputs = Vec::with_capacity(goods * (3 + 5 * acquaintances) + 2 * acquaintances);
++    inputs.clear();
++    inputs.reserve(goods * (3 + 5 * acquaintances) + 2 * acquaintances);
+@@ -9265,8 +9267,15 @@
+-                let inputs = pack_quotes(
+-                    agent_id, goods, initial_transparency, terms, role,
+-                    purchase_price, sales_price, transparency.view(), &agent_friend_ids, &reciprocal_slots,
+-                );
+-                let index_start = profile.as_ref().map(|_| Instant::now());
+-                let m = live_basket::Market::from_contacts(
+-                    inputs,own,goods,&agent_friend_ids,&probe_stats.availability,
+-                );
++                let mut scratch = probe_stats.scratch.take();
++                let backing = scratch.as_mut().map_or_else(Vec::new,|m| m.take_inputs());
++                let inputs = pack_quotes(
++                    agent_id, goods, initial_transparency, terms, role,
++                    purchase_price, sales_price, transparency.view(), &agent_friend_ids, &reciprocal_slots, backing,
++                );
++                let index_start = profile.as_ref().map(|_| Instant::now());
++                let m = if let Some(mut m) = scratch {
++                    m.rebind(inputs,own,goods,&agent_friend_ids,&probe_stats.availability);
++                    m
++                } else {
++                    live_basket::Market::from_contacts(
++                        inputs,own,goods,&agent_friend_ids,&probe_stats.availability,
++                    )
++                };
+@@ -10427,1 +10436,3 @@
+-    }
++    } else {
++        probe_stats.scratch = live;
++    }
+@@ -11322,1 +11333,2 @@
+-    consumption: Option<live_basket::Opening>,
++    consumption: Option<live_basket::Opening>,
++    scratch: Option<live_basket::Market>,
+--- a/native/legacy_search/src/live_basket.rs
++++ b/native/legacy_search/src/live_basket.rs
+@@ -185,1 +185,20 @@
+-    fn bind(&mut self, contacts: &[i32], statuses: &[super::availability::Gates]) {
++    pub(super) fn take_inputs(&mut self) -> Vec<u32> {
++        std::mem::take(&mut self.inputs)
++    }
++
++    // Only the allocation crosses the agent boundary, not the contents.
++    pub(super) fn rebind(&mut self, inputs: Vec<u32>, own: u128, goods: usize, contacts: &[i32],
++                         statuses: &[super::availability::Gates]) {
++        assert_eq!((self.rows.len(), self.accept.len()), (goods,contacts.len()));
++        self.inputs = inputs;
++        self.own = own;
++        self.finalists = Finalists::new(goods);
++        for row in &mut self.rows { row.reset(); }
++        self.supply_by_slot.fill(0);
++        self.sellers.fill(0);
++        self.accept.fill(0);
++        self.buyers.fill(0);
++        self.bind(contacts,statuses);
++    }
++
++    fn bind(&mut self, contacts: &[i32], statuses: &[super::availability::Gates]) {

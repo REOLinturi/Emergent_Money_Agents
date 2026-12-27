@@ -1,0 +1,27 @@
+--- a/native/legacy_search/src/lib.rs
++++ b/native/legacy_search/src/lib.rs
+@@ -11751,1 +11751,10 @@
+-    let ordinary_turns = events.is_none();
++    let ordinary_turns = events.is_none();
++    // Audit only: permute entire turns, never IDs, RNG inputs or phases.
++    let mirror = engine.hasattr("_audit_reverse_turns")?
++        && engine.getattr("_audit_reverse_turns")?.extract::<bool>()?;
++    if mirror && (!ordinary_turns || search_probe_stats.choices.is_none()
++        || search_probe_stats.attempts.is_none() || personal.is_none()
++        || search_probe_stats.access.is_some() || search_probe_stats.quotes.is_some()
++        || order_actors.is_some()) {
++        return Err(PyValueError::new_err("Mirroring requires the isolated full price trace"));
++    }
+@@ -11756,2 +11765,3 @@
+-            default_events = (0..population)
+-                .flat_map(|agent_id| (0..5u8).map(move |phase| (agent_id, phase)))
++            default_events = (0..population)
++                .map(|index| if mirror { population - 1 - index } else { index })
++                .flat_map(|agent_id| (0..5u8).map(move |phase| (agent_id, phase)))
+@@ -11788,1 +11798,5 @@
+-    let mut signals = if search_probe_stats.live && goods >= 64 && endogenous_standardization_strength > 0.0 {
++    if mirror && !search_probe_stats.live && score_lookahead != 0 {
++        return Err(PyValueError::new_err("Mirroring requires the live or serial reference search"));
++    }
++    if mirror { engine.setattr("_mirrored_turn_cycle", cycle + 1)?; }
++    let mut signals = if search_probe_stats.live && goods >= 64 && endogenous_standardization_strength > 0.0 {

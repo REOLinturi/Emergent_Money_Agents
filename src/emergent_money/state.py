@@ -97,3 +97,4 @@ class SimulationState:
     recent_needs_increment: ArrayLike
     trade: TradeBuffers
     market: MarketState
+    price_observations: ArrayLike = None

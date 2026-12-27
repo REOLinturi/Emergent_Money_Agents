@@ -1,0 +1,231 @@
+--- a/native/legacy_search/src/lib.rs
++++ b/native/legacy_search/src/lib.rs
+@@ -2822,1 +2822,2 @@
+-    live_select_calls: u64,
++    live_select_calls: u64,
++    work: [[u64;30];3],
+@@ -2878,1 +2879,61 @@
+-                "market_index_ms={:.3} quote_pack_ms={:.3}"
++                "market_index_ms={:.3} quote_pack_ms={:.3} ",
++                    "inv_sessions={} ",
++                    "inv_checks={} ",
++                    "inv_dirty={} ",
++                    "inv_active={} ",
++                    "inv_new_rows={} ",
++                    "inv_scored={} ",
++                    "inv_positive={} ",
++                    "inv_refills={} ",
++                    "inv_repairs={} ",
++                    "inv_toggles={} ",
++                    "inv_heap_keys={} ",
++                    "inv_rechecks={} ",
++                    "inv_expired={} ",
++                    "inv_blocked={} ",
++                    "inv_rejected={} ",
++                    "inv_empty_rows={} ",
++                    "inv_ready={} ",
++                    "inv_ready32={} ",
++                    "inv_slots32={} ",
++                    "inv_reopens={} ",
++                    "inv_probes={} ",
++                    "inv_wins={} ",
++                    "inv_reset={} ",
++                    "inv_refresh={} ",
++                    "inv_appended={} ",
++                    "inv_store={} ",
++                    "inv_partial={} ",
++                    "inv_closed={} ",
++                    "inv_bids={} ",
++                    "inv_more={} ",
++                    "use_sessions={} ",
++                    "use_checks={} ",
++                    "use_dirty={} ",
++                    "use_active={} ",
++                    "use_new_rows={} ",
++                    "use_scored={} ",
++                    "use_positive={} ",
++                    "use_refills={} ",
++                    "use_repairs={} ",
++                    "use_toggles={} ",
++                    "use_heap_keys={} ",
++                    "use_rechecks={} ",
++                    "use_expired={} ",
++                    "use_blocked={} ",
++                    "use_rejected={} ",
++                    "use_empty_rows={} ",
++                    "use_ready={} ",
++                    "use_ready32={} ",
++                    "use_slots32={} ",
++                    "use_reopens={} ",
++                    "use_probes={} ",
++                    "use_wins={} ",
++                    "use_reset={} ",
++                    "use_refresh={} ",
++                    "use_appended={} ",
++                    "use_store={} ",
++                    "use_partial={} ",
++                    "use_closed={} ",
++                    "use_bids={} ",
++                    "use_more={} "
+@@ -2918,1 +2979,61 @@
+-            Self::ms(self.quote_pack_ns),
++            Self::ms(self.quote_pack_ns),
++                self.work[1][0],
++                self.work[1][1],
++                self.work[1][2],
++                self.work[1][3],
++                self.work[1][4],
++                self.work[1][5],
++                self.work[1][6],
++                self.work[1][7],
++                self.work[1][8],
++                self.work[1][9],
++                self.work[1][10],
++                self.work[1][11],
++                self.work[1][12],
++                self.work[1][13],
++                self.work[1][14],
++                self.work[1][15],
++                self.work[1][16],
++                self.work[1][17],
++                self.work[1][18],
++                self.work[1][19],
++                self.work[1][20],
++                self.work[1][21],
++                self.work[1][22],
++                self.work[1][23],
++                self.work[1][24],
++                self.work[1][25],
++                self.work[1][26],
++                self.work[1][27],
++                self.work[1][28],
++                self.work[1][29],
++                self.work[2][0],
++                self.work[2][1],
++                self.work[2][2],
++                self.work[2][3],
++                self.work[2][4],
++                self.work[2][5],
++                self.work[2][6],
++                self.work[2][7],
++                self.work[2][8],
++                self.work[2][9],
++                self.work[2][10],
++                self.work[2][11],
++                self.work[2][12],
++                self.work[2][13],
++                self.work[2][14],
++                self.work[2][15],
++                self.work[2][16],
++                self.work[2][17],
++                self.work[2][18],
++                self.work[2][19],
++                self.work[2][20],
++                self.work[2][21],
++                self.work[2][22],
++                self.work[2][23],
++                self.work[2][24],
++                self.work[2][25],
++                self.work[2][26],
++                self.work[2][27],
++                self.work[2][28],
++                self.work[2][29],
+@@ -9326,1 +9447,4 @@
+-            for x in market.finalists.changes() {
++            market.work[1] += 1;
++            market.work[2] += market.finalists.pending() as u64;
++            let mut positive_needs = 0u64;
++            for x in market.finalists.changes() {
+@@ -9331,1 +9455,2 @@
+-                    market.first(x, &agent_friend_ids, &forbidden_offer_by_need[x*goods..][..goods],
++                    positive_needs += 1;
++                    market.first(x, &agent_friend_ids, &forbidden_offer_by_need[x*goods..][..goods],
+@@ -9337,1 +9462,11 @@
+-            let best = market.finalists.best(&cached_candidates);
++            market.work[3] += market.finalists.population() as u64;
++            if attempts == 0 {
++                market.work[0] += 1;
++                market.work[16] += positive_needs;
++                market.work[17] += (positive_needs >= 32) as u64;
++                market.work[18] += (positive_needs >= 32 &&
++                    agent_friend_ids.iter().filter(|&&id| id >= 0).count() >= 48) as u64;
++            } else {
++                market.work[7] += positive_needs;
++            }
++            let best = market.finalists.best(&cached_candidates);
+@@ -10421,2 +10556,8 @@
+-    if deal_type == CONSUMPTION_DEAL {
+-        if let Some(market) = live {
++    if let (Some(m),Some(p)) = (live.as_mut(),profile.as_deref_mut()) {
++        for (sum,v) in p.work[deal_type as usize].iter_mut().zip(m.work.iter()) {
++            *sum += *v;
++        }
++        m.work = [0;30];
++    }
++    if deal_type == CONSUMPTION_DEAL {
++        if let Some(market) = live {
+--- a/native/legacy_search/src/live_basket.rs
++++ b/native/legacy_search/src/live_basket.rs
+@@ -83,1 +83,3 @@
+-    pub(super) fn invalidate(&mut self, g: usize) {
++    pub(super) fn pending(&self) -> u32 { self.dirty.count_ones() }
++    pub(super) fn population(&self) -> u32 { self.active.count_ones() }
++    pub(super) fn invalidate(&mut self, g: usize) {
+@@ -128,1 +130,2 @@
+-    pub(super) finalists: Finalists,
++    pub(super) finalists: Finalists,
++    pub(super) work: [u64;30],
+@@ -200,1 +203,2 @@
+-            finalists: Finalists::new(goods),
++            finalists: Finalists::new(goods),
++            work: [0;30],
+@@ -223,1 +227,7 @@
+-        self.rows[need].push(slot,offer,score);
++        self.work[5] += 1;
++        self.work[6] += (score > 0.) as u64;
++        if self.rows[need].filled {
++            self.work[24] += 1;
++            self.work[29] += (score>0.) as u64;
++        }
++        self.rows[need].push(slot,offer,score);
+@@ -228,1 +238,2 @@
+-        self.rows[need].reset();
++        self.work[22] += 1;
++        self.rows[need].reset();
+@@ -233,1 +244,3 @@
+-        if !self.rows[need].filled {
++        self.work[20] += 1;
++        if !self.rows[need].filled {
++            self.work[4] += 1;
+@@ -240,1 +253,2 @@
+-            self.rows[need].filled = true;
++            self.rows[need].filled = true;
++            self.work[15] += self.rows[need].peek().is_none() as u64;
+@@ -243,1 +257,2 @@
+-            let code = !(key as u32) as usize;
++            self.work[11] += 1;
++            let code = !(key as u32) as usize;
+@@ -248,1 +263,2 @@
+-                return Some(BasketCandidate {
++                self.work[21] += 1;
++                return Some(BasketCandidate {
+@@ -255,1 +271,8 @@
+-            self.rows[need].expire();
++            self.work[12] += 1;
++            self.work[13] += blocked[offer] as u64;
++            self.work[14] += refused.contains(&(need,slot,offer)) as u64;
++            if self.rows[need].heap.is_none() {
++                self.work[8] += 1;
++                self.work[10] += self.rows[need].candidates.len() as u64;
++            }
++            self.rows[need].expire();
+@@ -275,1 +298,8 @@
+-        if old_own != available { self.own ^= bit; }
++        self.work[23] += 1;
++        self.work[25] += (!old_supply && supply_now) as u64;
++        self.work[26] += (old_own == available && old_supply == supply_now && old_accept == accept_now) as u64;
++        self.work[27] += (old_own && !available) as u64;
++        self.work[28] += (!old_accept && accept_now) as u64;
++        self.work[9] += (old_own != available) as u64;
++        self.work[19] += (!old_own && available) as u64;
++        if old_own != available { self.own ^= bit; }

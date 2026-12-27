@@ -269,6 +269,7 @@ class GoodSnapshot:
     storage_class: int = 1
     storage_spoilage_rate: float = 0.0
     storage_target_multiplier: float = 1.0
+    circulation_score: float = 0.0
 
 
 @dataclass(slots=True, frozen=True)

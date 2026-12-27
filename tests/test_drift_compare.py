@@ -4,6 +4,7 @@ import json
 
 from emergent_money.config import SimulationConfig
 from emergent_money.drift_compare import (
+    _recommended_nontrivial_frontier,
     _summarize_hybrid_wave_diagnostics,
     run_hybrid_consumption_comparison,
     run_hybrid_consumption_frontier_sweep,
@@ -234,4 +235,39 @@ def test_hybrid_consumption_frontier_sweep_nontrivial_recommendation_prioritizes
         output_path=tmp_path / 'frontier-sweep-volume-priority.json',
     )
 
-    assert summary['recommended_nontrivial_frontier']['frontier_size'] == 2
+    # Check the criterion from the raw outcomes rather than freezing which
+    # frontier happened to be closest under a particular economic policy.
+    drift = {}
+    for trial in summary['comparisons']:
+        pairs = list(zip(trial['sequential'], trial['hybrid'], strict=True))
+        assert len(pairs) == 5
+        assert all(seq['seed'] == alt['seed'] for seq, alt in pairs)
+        delta = sum(alt['accepted_trade_volume'] - seq['accepted_trade_volume']
+                    for seq, alt in pairs) / len(pairs)
+        drift[trial['frontier_size']] = abs(delta)
+    assert set(drift) == {2, 3, 4}
+    winner = summary['recommended_nontrivial_frontier']
+    assert drift[winner['frontier_size']] == min(drift.values())
+    assert abs(winner['mean_delta']['accepted_trade_volume']) == min(drift.values())
+
+
+def test_nontrivial_frontier_prioritizes_volume_then_peak_before_trade_count() -> None:
+    def candidate(size: int, mean: float, peak: float, trades: float) -> dict:
+        return {
+            'frontier_size': size,
+            'mean_delta': {
+                'accepted_trade_volume': mean, 'accepted_trade_count': trades,
+                'production_total': 0., 'utility_proxy_total': 0., 'rare_goods_monetary_share': 0.,
+            },
+            'peak_delta_cycles': {'accepted_trade_volume': {'delta': peak}, 'production_total': {'delta': 0.}},
+        }
+
+    trials = [
+        candidate(1, 0., 0., 0.),       # Exact reference is not an alternative.
+        candidate(2, -8., -8., 0.),     # Smaller trade-count drift, larger volume drift.
+        candidate(3, -2., -10., 1.),    # Same magnitude of mean, larger peak drift.
+        candidate(4, 2., 9., 7.),
+    ]
+    assert _recommended_nontrivial_frontier(trials)['frontier_size'] == 4
+    trials.append(candidate(5, -2., -9., 3.))
+    assert _recommended_nontrivial_frontier(trials)['frontier_size'] == 5

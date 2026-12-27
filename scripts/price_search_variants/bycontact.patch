@@ -1,0 +1,34 @@
+--- a/native/legacy_search/src/live_basket.rs
++++ b/native/legacy_search/src/live_basket.rs
+@@ -226,1 +226,18 @@
+-    pub(super) fn reset(&mut self, need: usize) {
++    // Traverse the partner's contiguous quote block while it is hot.
++    // The packed priority retains the original need / slot / offer tie order.
++    pub(super) fn quote_rows(&mut self, needs: u128) {
++        for slot in 0..self.accept.len() {
++            let wants = needs & self.supply_by_slot[slot];
++            if wants == 0 { continue; }
++            let offers = self.own & self.accept[slot];
++            if offers == 0 { continue; }
++            for x in Bits(wants) {
++                for y in Bits(offers & !(1 << x)) {
++                    self.add(x,slot,y);
++                }
++            }
++        }
++        for g in Bits(needs) { self.rows[g].filled = true; }
++    }
++
++    pub(super) fn reset(&mut self, need: usize) {
+--- a/native/legacy_search/src/lib.rs
++++ b/native/legacy_search/src/lib.rs
+@@ -9326,1 +9326,8 @@
+-            for x in market.finalists.changes() {
++            if attempts == 0 && deal_type == SURPLUS_DEAL && goods >= 64 {
++                let mut needs = 0u128;
++                for g in 0..goods {
++                    if max_need_for!(g)>0. { needs |= 1 << g; }
++                }
++                if needs.count_ones() >= 32 { market.quote_rows(needs); }
++            }
++            for x in market.finalists.changes() {

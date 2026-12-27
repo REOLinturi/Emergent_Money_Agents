@@ -1,0 +1,43 @@
+--- a/native/legacy_search/src/lib.rs
++++ b/native/legacy_search/src/lib.rs
+@@ -1637,1 +1637,1 @@
+-                candidate,
++                candidate, None,
+@@ -1862,1 +1862,1 @@
+-                candidate,
++                candidate, None,
+@@ -5213,1 +5213,2 @@
+-    candidate: BasketCandidate,
++    candidate: BasketCandidate,
++    reciprocal_hint: Option<i32>,
+@@ -5230,1 +5231,6 @@
+-    let reciprocal_slot = find_friend_slot_scan_internal(friend_ids, fid, agent_id as i32);
++    // A validated slot belongs to the current bilateral partner only.
++    // Unknown or replaced links always fall back to the original scan.
++    let reciprocal_slot = match reciprocal_hint {
++        Some(i) if i>=0 && friend_ids.get([fid,i as usize]) == Some(&(agent_id as i32)) => i,
++        _ => find_friend_slot_scan_internal(friend_ids, fid, agent_id as i32),
++    };
+@@ -9772,1 +9778,2 @@
+-                candidate,
++                candidate,
++                reciprocal_slots.get(candidate.friend_slot as usize).copied(),
+@@ -9958,1 +9965,1 @@
+-                                transparency.view(), friend_id.view(), alt,
++                                transparency.view(), friend_id.view(), alt, None,
+@@ -11065,1 +11072,1 @@
+-                    candidate,
++                    candidate, None,
+--- a/native/legacy_search/src/basket_order.rs
++++ b/native/legacy_search/src/basket_order.rs
+@@ -67,1 +67,1 @@
+-                            elastic,base,stock,role,limit,bid,ask,levels,tr,ids,c,
++                            elastic,base,stock,role,limit,bid,ask,levels,tr,ids,c, None,
+--- a/native/legacy_search/src/payment_access.rs
++++ b/native/legacy_search/src/payment_access.rs
+@@ -76,1 +76,1 @@
+-                    role, limit, bid, ask, levels, transparency, ids, candidate,
++                    role, limit, bid, ask, levels, transparency, ids, candidate, None,
+@@ -462,1 +462,1 @@
+-                            alternative,
++                            alternative, None,

@@ -13,6 +13,7 @@ from .config import SimulationConfig
 from .dto import MarketSnapshot
 from .engine import SimulationEngine
 from .metrics import MetricsSnapshot
+from .power_guard import keep_awake
 
 _CHECKPOINT_STEM = "checkpoint_latest"
 _CHECKPOINT_VERSION = 1
@@ -30,6 +31,7 @@ def save_checkpoint(engine: SimulationEngine, destination_dir: str | Path, *, co
         "backend_name": engine.backend.metadata.name,
         "cycle": engine.cycle,
         "config": asdict(engine.config),
+        "native_basket_execution": getattr(engine, '_native_basket_execution', None),
         "history": [asdict(item) for item in engine.history],
         "scalars": scalars,
     }
@@ -53,6 +55,13 @@ def load_checkpoint(source: str | Path) -> SimulationEngine:
 
     with np.load(arrays_path, allow_pickle=False) as archive:
         arrays = {key: archive[key] for key in archive.files}
+    memory = arrays.get("state__price_observations")
+    if config.experimental_personal_prices:
+        if (memory is None or memory.shape != engine.state.price_observations.shape
+                or memory.dtype != np.float64 or not np.isfinite(memory).all() or (memory < 0.).any()):
+            raise ValueError("Missing or invalid personal price observations")
+    elif memory is not None:
+        raise ValueError("Unexpected personal price observations")
     _restore_dataclass("state", engine.state, engine.backend, arrays, metadata["scalars"])
 
     engine.cycle = int(metadata["cycle"])
@@ -60,6 +69,7 @@ def load_checkpoint(source: str | Path) -> SimulationEngine:
     return engine
 
 
+@keep_awake
 def run_long_simulation(
     *,
     cycles: int,
@@ -115,6 +125,7 @@ def run_long_simulation(
         "runtime_seconds": runtime_seconds,
         "backend_name": engine.backend.metadata.name,
         "device": engine.backend.metadata.device,
+        "native_basket_execution": getattr(engine, '_native_basket_execution', None),
         "config": asdict(engine.config),
         "latest_market": asdict(latest_market),
         "phenomena": asdict(phenomena),
@@ -148,6 +159,8 @@ def _flatten_dataclass(
     arrays: dict[str, np.ndarray],
     scalars: dict[str, bool | int | float],
 ) -> None:
+    if value is None:
+        return
     if is_dataclass(value):
         for field in fields(value):
             _flatten_dataclass(f"{prefix}__{field.name}", getattr(value, field.name), backend, arrays, scalars)

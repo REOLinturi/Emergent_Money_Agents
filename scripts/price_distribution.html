@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keräily ja jakelu | Emergent Money</title>
+<style>
+:root{--ink:#132f30;--forest:#19634f;--sea:#34777e;--gold:#ab571f;--pale:#e1e9df;--line:#cbd6c9;--paper:#fffefa;--muted:#435e59}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.53 "Segoe UI",sans-serif;background:radial-gradient(ellipse at 86% 0%,#efe4c6,transparent 58%),linear-gradient(112deg,#eef3ed,#f8f6ee);font-variant-numeric:tabular-nums}
+main{width:min(1170px,94%);margin:0 auto;padding:32px 0 42px}
+h1,h2,h3,.big{font-family:Georgia,serif;line-height:1.09;font-weight:500;letter-spacing:-.03em}
+h1{font-size:clamp(36px,5.5vw,71px);margin:5px 0 12px}
+h2{font-size:clamp(26px,3vw,34px);margin:0 0 6px}
+h3{font-size:23px;margin:12px 0}
+p{margin:4px 0 12px;color:var(--muted)}
+small,footer{font-size:13px;color:var(--muted)}
+.kicker{font-size:12px;color:var(--forest);font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+header{margin-bottom:20px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+header p{max-width:680px;margin:0}
+.stamp{text-align:right;font-size:13px;color:var(--muted);max-width:235px;text-wrap:balance}
+.controls{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:15px 0;border-block:1px solid #aebdaf;margin-bottom:16px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:650;color:var(--muted);min-width:0}
+select,button{color:var(--ink);background:var(--paper);font:inherit;border:1px solid #bdc9bc;border-radius:6px;cursor:pointer}
+select{max-width:100%;padding:10px 6px;font-size:15px;font-weight:400}
+:focus-visible{outline:3px solid #ae5617;outline-offset:3px}
+section,.summary{padding:clamp(16px,2.4vw,27px);background:var(--paper);border:1px solid var(--line);border-radius:14px;min-width:0}
+.summary{background:#153e37;color:#fffefa;margin-bottom:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.summary>div:not(:first-child){border-left:1px solid #658176;padding-left:22px}
+.summary small,.summary p{color:#d2e3d9}
+.summary p{margin:7px 0 0;font-size:14px}
+.big{font-size:clamp(34px,4vw,51px);display:block;margin:4px 0}
+.split{display:grid;grid-template-columns:1.17fr 1fr;gap:16px}
+.route{display:flex;align-items:center;gap:5px;margin:27px 0 11px;flex-wrap:wrap}
+.node{border:1px solid var(--line);font-size:13px;letter-spacing:.01em;border-radius:5px;padding:7px 9px;background:#edf2eb;font-weight:650}
+.node.mid{background:#f8ecd6;color:#89400c;border-color:#e0c3a0}
+.route i{font-style:normal;color:var(--gold)}
+.track{height:15px;border-radius:4px;background:#edf2ec;overflow:hidden}
+.track.missing{background:none;border-bottom:1px dashed #829187;height:1px}
+.track i{display:block;height:100%;background:var(--forest);transition:width .24s}
+.row{display:grid;grid-template-columns:150px 1fr 79px;align-items:center;gap:8px;margin:14px 0;font-size:15px}
+.row b,.cell strong{text-align:right;white-space:nowrap}
+.row:nth-child(2) i{background:var(--sea)}
+.row:nth-child(3) i{background:#8c642d}
+.row:nth-child(4) i{background:var(--gold)}
+hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:10px 0}
+.kv b{color:var(--forest);white-space:nowrap}
+.legend{color:var(--gold)}
+.wide{margin-top:16px}
+.goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 22px;margin-top:16px}
+.cell{display:grid;grid-template-columns:2.4em 1fr 5.2em;align-items:center;gap:7px;border:1px solid transparent;text-align:left;font-size:14px;padding:4px}
+.cell:hover,.cell[aria-pressed=true]{border-color:#6a8878;background:#edf1e8}
+.cell[data-rare=true] i{background:var(--gold)}
+.cell .track{height:10px}
+.flex{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.flex label{min-width:min(100%,260px)}
+#info{font-size:14px;margin-bottom:10px}
+details{border-top:1px solid var(--line);padding-top:12px;margin:15px 0 0}
+summary{cursor:pointer;font-weight:600;color:var(--forest)}
+details p{max-width:920px;margin:10px 0}
+footer{padding:16px 3px}
+.farmtable{display:grid;grid-template-columns:minmax(0,1fr) repeat(2, minmax(75px, 16%));gap:0 12px;align-items:center;margin-top:8px;font-size:15px}
+.farmtable b{text-align:right;font-size:14px;color:var(--forest);white-space:nowrap}
+.farmtable hr{grid-column:1/-1;margin:7px 0}
+.farmtable small{text-align:right}
+.supmix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.supmix div:first-child{grid-column:1/-1}
+.supmix div:first-child small{color:#884322;font-weight:700}
+.supmix b{display:block;color:var(--forest);font-variant-numeric:tabular-nums}
+@media(min-width:760px){.supmix{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));align-items:center}.supmix div:first-child{grid-column:auto}}
+@media(max-width:520px){.farmtable{gap:0 5px;font-size:13px}.farmtable b{font-size:12px}.farmtable{grid-template-columns:minmax(0,1fr) 71px 71px}.cell{grid-template-columns:2em 1fr 6em}}
+@media(max-width:980px){.controls{grid-template-columns:repeat(3,minmax(0,1fr))}.split{grid-template-columns:1fr}.goods{grid-template-columns:1fr 1fr}.stamp{display:none}}
+@media(max-width:620px){main{padding-top:19px}.summary,.goods{grid-template-columns:1fr}.summary>div:not(:first-child){padding:12px 0 0;border-left:none;border-top:1px solid #658176}.controls{grid-template-columns:1fr 1fr}.row{grid-template-columns:112px 1fr 61px;font-size:13px}.kv{font-size:14px}.node{padding:5px 7px}.summary{gap:12px}.summary p{margin:3px 0}.flex label{width:100%}}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="kicker">Emergent Money &nbsp; / &nbsp; Jakeluverkosto</div>
+<h1>Tuottajalta kuluttajalle</h1>
+<p>Yksi tavarayksikkö, yksi lopullinen käyttö. Tarkastele, milloin saman tuotteen virrat yhdistyvät ja milloin ne jakautuvat.</p></div>
+<div class="stamp" id="stamp"></div></header>
+<div class="controls">
+<label>Väestö<select id="population"></select></label>
+<label>Päätössääntö<select id="policy"></select></label>
+<label>Kulutusjakso<select id="end"></select></label>
+<label>Satunnaissiemen<select id="seed"></select></label>
+<label>Erän käyttö<select id="order"><option value="both">Molemmat</option><option value="fifo">Vanhin ensin</option><option value="lifo">Uusin ensin</option></select></label>
+<label>Tuotteet<select id="group"></select></label>
+</div>
+<noscript>Raportin valinnat edellyttävät JavaScriptiä.</noscript>
+<p id="info" role="status"></p>
+<div class="summary" id="summary"></div>
+<div class="split">
+<section>
+<h2>Montako välikättä?</h2>
+<p>Osuudet jäljitetyistä ulkopuolisista toimituksista kulutettuna määränä.</p>
+<div id="legs"></div>
+<hr>
+<div id="legs2"></div>
+<small>Paluu aiemmalle haltijalle, oma tuotanto, tuntematon alkuperä ja yli 11 siirron reitit eivät ole näiden osuuksien nimittäjässä.</small>
+</section>
+<section>
+<h2>Keräily ennen tukkua</h2>
+<div class="route"><span class="node">Tuottajat</span><i>→</i><span class="node mid">Kerääjä</span><i>→</i><span class="node mid">Tukku</span><i>→</i><span class="node">Jakelija</span><i>→</i><span class="node">Kulutus</span></div>
+<p>Päällekkäiset tehtävät. Koko reitillä jokaisen vaiheen pitää näkyä samassa toimituksessa.</p>
+<div id="roles"></div>
+<details><summary>Keräilyn, tukun ja jakelun osuudet erikseen</summary><div id="assembly"></div></details>
+<small>Tukkukanavan tehtävät tunnistetaan vain reiteistä, joilla on vähintään kaksi välikättä. Nimittäjänä pysyvät kaikki jäljitetyt ulkopuoliset toimitukset.</small>
+</section>
+</div>
+<details class="wide" id="scales" hidden>
+<summary>Miten väestökoko liittyy keräilyyn?</summary>
+<p id="sizenote"></p>
+<label id="sizechoice">Tämän vertailun tuotepainot<select id="sizemode">
+<option value="equal">Jokainen tuote yhtä painava</option>
+<option value="units">Toteutuneet määrät</option></select></label>
+<div class="farmtable" id="sizerows"></div>
+<p id="sizerange"></p>
+<small>Parit ovat samalta ajalta ja samasta säännöstä. Saman siemenen suurempi väestö ei ole pienemmän jatke. Myös verkosto muuttuu. Osuudet koskevat jäljitettyä ulkopuolista toimitusmäärää, eivät sopimuksia kuljetuspalveluista.</small>
+</details>
+<section class="wide" id="widths" hidden>
+<div class="flex"><h2>Kapeneeko ketju ennen jakelua?</h2>
+<label>Reitin pituus<select id="stages"><option value="4">4 siirtoa · 3 välikättä</option>
+<option value="3">3 siirtoa · 2 välikättä</option><option value="2">2 siirtoa · 1 välikäsi</option>
+<option value="1">Suora toimitus</option><option value="5">5 siirtoa · 4 välikättä</option></select></label>
+<label>Erät<select id="pathkind"><option value="all">Kaikki tämän pituiset</option>
+<option value="no_immediate">Ei välittömän tarpeen maksua</option></select></label>
+<label>Toimijamäärä<select id="widthkind"><option value="effective">Määrillä painotettu eli tehollinen</option><option value="people">Kaikki osallistujat</option></select></label></div>
+<p id="widthnote"></p>
+<div id="sectionview"></div>
+<div id="waist"></div>
+<details><summary>Miten tätä luetaan?</summary>
+<p>Seuraa samaa kulutettua tavaraa jokaisessa vaiheessa. Palkki kapenee, jos tavara siirtyy harvempien toimijoiden käsiin. Tehollinen määrä kertoo, monenko yhtä suuren toimijan kokonaisuutta jakauma vastaa. Tehtäviä ei tässä päätellä nimestä tai roolikoodista. Toimijoiden määrän lasku ei osoita, että eri alkuperien tavara yhdistyi samaan erään.</p>
+<p>Ryhmässä palkki kuvaa tuotekohtaisten leveyksien perille tulleella määrällä painotettua keskiarvoa, ei eri nimikkeitä käsittelevien henkilöiden summaa. Vertaa myös yksittäisiä tuotteita. Muoto-osuudet lasketaan saman nimikkeen sisällä ja yhdistetään vasta sen jälkeen. Reitin alussa ja lopussa erikseen näkyvä kapeneminen ja laajeneminen eivät tarkoita samaa kuin täysi suppilo.</p>
+<p>Suodatus poistaa reitit, joilla joku luovutti tätä tuotetta vastineeksi välittömään käyttöön saamastaan toisesta tuotteesta. Se ei poista kaikkia mahdollisia maksukäyttöjä. Vertailuosuuden nimittäjä pysyy kaikissa jäljitetyissä ulkopuolisissa toimituksissa.</p>
+</details>
+</section>
+<section class="wide" id="collection" hidden>
+<h2>Kuka kerää tuottajilta?</h2>
+<p>Osuus jäljitetyistä ulkopuolisista toimituksista. Eri rivit voivat koskea samaa tavaraa. Tiukka ja väljempi luokitus tehdään erikseen.</p>
+<div class="farmtable" id="farmrows"></div>
+<details><summary>Kokoaminen: eräkoko ja vaihtohävikki</summary>
+<div class="farmtable" id="loads"></div>
+<p>Verrataan vähintään kolme luovutusta käsittäviä toimituksia. Koottu tarkoittaa, että toisessa luovutuksessa on vähintään 1,5 tehollista alkuperää siinä osassa, jonka voimme jäljittää kulutukseen. Erän koko on toisen luovutuksen koko bruttomäärä ja se lasketaan vain kerran. Erien lukumäärä on otosten keskiarvo. Eri tuotteiden määriä kannattaa verrata saman nimikkeen sisällä.</p>
+<p>Kasvanut erä: kuinka suuri osa perille tulleesta määrästä kuului suurempaan toiseen luovutukseen kuin sitä edeltävä vastaanotettu erä. Toisen luovutuksen vaihtohävikki on painotettu perille tulleilla yksiköillä. Koko reitin vaihtohävikki vertaa toimitettua määrää sitä vastaavaan lähtömäärään. Ei pilaantumista tai reitin vastikkeiden kustannuksia. Ketjun pituus, tuote ja kumppanit voivat kaikki vaikuttaa vertailuun.</p>
+<div id="loss"></div>
+</details>
+<details><summary>Mahdollisuus ja toteuma: kuinka monella on ainakin kolme lähdettä?</summary>
+<p>Osuus koko väestöstä yhdellä tuotteella tai henkilö–tuote-pareista tuoteryhmässä. Tässä pieni ja suuri tavaraerä kumpikin riittävät havainnoksi. Oikea sarake painottaa lähteiden määrää niiden osuuksilla: kolmen yhtä suuren lähteen vaikutus vastaa kolmea, yhden suuren ja kahden pienen selvästi vähempää.</p>
+<div class="farmtable" id="localrows"></div>
+<p>Ylin rivi käyttää omia tuttavalistoja ennen seurannan alkua. Valmistajaksi lasketaan henkilö, jonka tavaraa päätyi jollekin toiselle kulutukseen. Tehollinen määrä käyttää tämän koko toimitusmäärää, ei kyseisen henkilön saamia tarjouksia. Seuraavat rivit perustuvat juuri tämän vastaanottajan kautta kulkeneisiin lopulta kulutettuihin määriin suoraan eri valmistajilta. Tuttavat voivat vaihtua ja muutkin voivat aloittaa kaupan. Tämä ei ole myyntitarjousten tai menetettyjen mahdollisuuksien laskenta.</p>
+</details>
+<details><summary>Miten keräilyn eri muodot erotetaan?</summary>
+<p>Rajaa tehtävän tunnistus toimituksiin, joissa on vähintään kaksi välikättä. Suoraan keräävä tukku hankkii vähintään kolmelta teholliselta alkuperältä ja toimittaa vähintään kahdelle edelleen välittävälle henkilölle. Sitä ei vaadita vain harvoille toimittavaksi kerääjäksi. Samassa erässä yhdistyminen on erillinen lisävaatimus.</p>
+<p>Erillinen kerääjä hankkii vähintään kolmelta teholliselta valmistajalta, ja näitä on vähintään kaksinkertainen määrä jatkoasiakkaisiin nähden. Välittömästi seuraava tukku saa tavaraa vähintään kahdelta teholliselta välittäjältä ja toimittaa vähintään kahdelle edelleen välittävälle henkilölle. Loppujakelijan ei tarvitse olla erikoistunut. Usean kerääjän rivillä sekä tukun hankinta että sen jatkojakelu lasketaan vain tunnistetuilta kerääjiltä edelleen välittäjille päätyneistä toimituksista.</p>
+<p>Sekahankinnassa tukun suoraan tuottajilta ja erikoistuneilta kerääjiltä saamat osuudet ovat kumpikin vähintään 10 % sen tässä tarkastelluista edelleen toimitetuista määristä. Tukulla on yhteensä vähintään kaksi tehollista toimittajaa ja kaksi jatkovälittäjää. Suorat hankinnat ja ensimmäiseltä välittäjältä tulleet otetaan huomioon, myöhempiä portaita ei. Väljät rajat: 3 muuttuu kahdeksi, 2 ja kaksinkertainen suhde muuttuvat 1,5:ksi. Eräraja ja 10 % eivät muutu. Tulos voi myös pienentyä, jos uudet käyttäjät muuttavat virtojen jakaumia.</p>
+</details>
+</section>
+<section class="wide" id="indices" hidden>
+<div class="flex"><h2>Miten tuotepainot vaikuttavat?</h2>
+<label>Painotus tässä taulukossa<select id="index"></select></label>
+<label>Vertailusarake<select id="against"></select></label></div>
+<p id="indexnote"></p>
+<div class="farmtable" id="indexrows"></div>
+<details><summary>Mistä painot tulevat?</summary>
+<p>Ryhmäpaino kertoo tuoteryhmän osuuden koko 30 tuotteen nimittäjästä. Muut luvut ovat reittiosuuksia ryhmän sisällä. Yhden tuotteen reittiosuudet eivät muutu painotuksesta. Muu sivu esittää määriä alkuperäiseen tapaan.</p>
+<p>Kustannus on seurannan alussa vallinnut mallin arvio valmistustyöstä yksikköä kohti. Se ei ole yksittäinen vaihtosuhde, myyntihinta eikä suora työtuntien mittaus. Yhteinen kustannus on aika- ja varastopuskurin kustannusten geometrinen keskiarvo saman siemenen ja jakson alussa.</p>
+<p>Vakioitu kori painottaa alkuperäistä tarvetta yhteisellä kustannuksella. Se antaa molemmille säännöille samat painot, ei kuvaa toteutunutta kulutusta. Yhtä suuret tuotepainot eivät suosi myöskään suurta perustarvetta. Niiden keskiarvo kuvaa tyypillisen nimikkeen rakennetta, ei keskivertoihmistä. Osuudet lasketaan erikseen kullekin siemenelle ja eräjärjestykselle ennen keskiarvoa.</p>
+</details>
+</section>
+<section class="wide" id="forced" hidden>
+<div class="flex"><h2>Milloin yksi lähde ei riitä?</h2>
+<label>Luovutuksen käyttö<select id="purpose"><option value="all">Kaikki siirrot</option>
+<option value="immediate">Heti käytettäväksi</option><option value="payment">Vastike heti käytetystä</option>
+<option value="storage">Varastovaihto, kumpikin suunta</option></select></label></div>
+<p id="forcedhint"></p>
+<div class="farmtable" id="forcedrows"></div>
+<details><summary>Alaraja ilman oletusta erien käyttöjärjestyksestä</summary>
+<p>Vaaditaan, ettei koko nettosiirtoa olisi voinut selittää yhdellä lähteellä edes sen eduksi valitulla varastojärjestyksellä. Omat ja alun tavarat saavat aina olla apuna. Valmistajatarkistuksessa hyvitetään lisäksi mahdollisesti muilta hankitut yksiköt. Kaksi myyjää ei vielä osoita kahta valmistajaa.</p>
+<p>Jokaisesta luovutuksesta lasketaan sen koko vastaanotettu määrä, jos ehto täyttyy. Tämä ei ole muualta vaatiman osuuden määrä eikä loppukulutuksen osuus. Sama yksikkö voi nyt kulkea useissa siirroissa. Mukana ovat myös itse kulutukseen päätymättömät, palaavat ja varastoon jäävät erät. Tehtävän erikoistumista ei edellytetä.</p>
+<p>Vain välittömään käyttöön siirtyvässä tavarassa havaitaan suoraan ketjun pää. Varastovaihdossa kumpikin saa tavaraa varastoon. Vastike kertoo käyttötarkoituksen tässä vaihdossa, ei rahaa tai agentin pysyvää tehtävää.</p>
+</details>
+</section>
+<section class="wide" id="repeat" hidden>
+<div class="flex"><h2>Jatkuuko sama toimitussuhde?</h2>
+<label>Tarkasteltava yhteys<select id="relay">
+<option value="farm_hub">Itse keräävä tukku → jatkojakelija</option>
+<option value="collector_wholesale">Kerääjä → tukku</option>
+<option value="collector_trade_joint">Kerääjä → usean kerääjän tukku</option>
+</select></label></div>
+<p id="timeframe"></p>
+<div class="farmtable" id="fresh"></div>
+<p id="renewal"></p>
+<div class="farmtable" id="recurrent"></div>
+<details><summary>Yhteinen lähetys ja sen reitti</summary><div id="examples"></div></details>
+<details><summary>Miten pysyvyyttä voi arvioida?</summary>
+<p>Ensimmäinen taulukko käyttää puoliskon aikana sekä syntynyttä että kulutettua jäljitettyä ulkopuolista määrää. Toisessa taulukossa määräosuuksien nimittäjä on vain jälkipuoliskolla valittua tehtävää hoitaneiden kautta kulkenut uusi tavara. Nopeasti kiertävä tavara korostuu. Ei tietoa tarkoittaa, että ainakin yhden valitun eräjärjestyksen tai siemenen nimittäjä puuttuu.</p>
+<p>Samaan suuntaan ja samassa kohdassa on pitänyt kulkea sama tuote, mutta ei sama fyysinen erä. Vanha suhde ei vaadi aiempaa erikoistumista. Vertailutaso kysyy, kuinka usein vastaava aiempi roolipari esiintyisi kaikissa saman tuotteen samanpituisissa ja samaan maksukäyttöluokkaan kuuluvissa toimituksissa. Painotus tarkastellun tehtävän erillä, ei todiste syystä.</p>
+<p>Suhteet lasketaan tuote ja suunnattu toimijapari kerrallaan. Sama lähetys lasketaan vain kerran, vaikka sen saisi moni kuluttaja. Lukumäärät ovat valittujen otosten keskiarvoja. Sekä valmistus että käyttö rajataan samaan puoliskoon, joten tämä mittaa toistoa eikä varastojen hidasta purkautumista.</p>
+</details>
+</section>
+<section class="wide" id="suppliers" hidden>
+<div class="flex"><h2>Pienten ja suurten tuottajien toimitukset</h2>
+<label id="supweight">Nimikkeiden painotus<select id="suppliermode">
+<option value="equal">Sama paino nimikkeille</option>
+<option value="pooled">Määrät yhteen</option>
+<option value="common">Sama tuotejakauma ryhmille</option>
+</select></label></div>
+<p>Ryhmä määräytyy tuotekohtaisesti kierroksilla 451–475 varastoon valmistetusta määrästä. Pienet ovat valmistaneiden alin puolikas ja suuret ylin kymmenesosa. Toimitukset koskevat uutta, kierroksilla 476–500 valmistettua ja kulutettua tavaraa.</p>
+<div id="supcounts" class="farmtable"></div>
+<h3>Mitä reittiä tavara päätyi muille?</h3>
+<p id="supnote"></p>
+<div id="suproutes" class="farmtable"></div>
+<details id="mixview" hidden><summary>Miten tuotejakauma vaikuttaa eroon?</summary>
+<p>Pienet miinus suuret, prosenttiyksikköä. Yhteensä = ero määrät yhteen laskien. Se jakautuu kahteen osaan: sama tuotejakauma kummallekin ryhmälle ja eri tuotteiden painojen ero. Laskelma käyttää aina näitä molempia painotuksia.</p>
+<div id="mixrows"></div></details>
+<details class="wide"><summary>Miten osuuksia tulkitaan?</summary>
+<p>Kun valitset saman tuotejakauman, jokaisen nimikkeen paino on pienten ja suurten ryhmäkohtaisten painojen keskiarvo. Verrataan saman tuotevalikoiman tuloksia ilman, että vähäinen tuote saa automaattisesti yhtä suuren painon kuin yleinen. Lukumäärät eivät muutu.</p>
+<p>Tuottaja lasketaan kerran kutakin valmistamaansa nimikettä kohti, tasatulokset painoin. Lukumäärät ovat valittujen aineistojen keskiarvoja. Valmistajaryhmä ei ole sama kuin tuloluokka. Tuottajalta itselleen jäänyt, hävinnyt tai vielä hyllyssä oleva tavara ei kuulu toimitusten nimittäjään.</p>
+<p>Osuuksia verrataan vain niillä nimikkeillä, joille molempien ryhmien nimittäjä on positiivinen kaikissa valituissa siemenissä ja kirjanpidoissa. Nimikkeiden lukumäärä kerrotaan rivillä. Summattaessa nimikkeiden paino riippuu nimittäjästä kussakin ryhmässä. Siemenet ja kirjanpidot saavat yhtä suuren painon. Nolla tarkoittaa havaittua osuutta, ei puuttuvaa tietoa.</p>
+<p>Kolme tehollista asiakasta vaatii riittävän tasaisesti jakautuvia määriä eri suorille loppukäyttäjille. Keräilytehtävät voivat olla päällekkäisiä. Maksurajaus poistaa osoittajasta erän, jos sillä maksettiin suoraan käyttöön menevä ostos. Varastojen välisen vaihdon tarkoitusta ei voi päätellä.</p></details>
+</section>
+<section class="wide" id="people" hidden>
+<div class="flex"><h2>Keiden kautta uusi tuotanto kulkee?</h2>
+<label>Jakson alkupuolen ryhmä<select id="cohort">
+<option value="income_top">Tulovastine, ylin 10 %</option>
+<option value="income_bottom">Tulovastine, alin 10 %</option>
+<option value="living_top">Elintaso, ylin 10 %</option>
+<option value="living_bottom">Elintaso, alin 10 %</option>
+<option value="production_top">Tuotannon arvo, ylin 10 %</option>
+<option value="assets_top">Varastoarvo, ylin 10 %</option>
+<option value="partners_top">Eniten kumppaneita, 10 %</option>
+<option value="breadth_top">Tehollisia kumppaneita eniten, 10 %</option>
+<option value="leader">Tehtävän kärki samalla tuotteella</option>
+<option value="again">Kaikki jo tehtävässä olleet</option>
+</select></label></div>
+<p>Vain jakson jälkipuoliskolla valmistettu ja jo tuolloin toisen henkilön kuluttama tavara. Kunkin tehtävän oma määrä on 100 %. Yhtä henkilöä ei pakoteta yhteen tehtävään.</p>
+<div id="strata"></div>
+<details><summary>Miten ryhmät muodostetaan?</summary>
+<p>Valittu ryhmä perustuu alkupuoliskolla mitattuun tulokseen. Tasatulokset kymmenysrajalla jaetaan painoin. Tehtävän kärjessä ovat enintään 10 % koko väestöstä, vain kyseisessä tehtävässä havaittuja. Kahdessa viimeisessä vaihtoehdossa ryhmä voi siksi vaihtua riviltä toiselle. Yksikkö on kulutettu määrä, ei kauppojen lukumäärä eikä ansaittu kate. Mukana ovat vain kokonaan jäljitetyt toimitukset muille ilman paluita. Hitaasti läpimenevä tavara jää suhteessa aliedustetuksi.</p>
+<p>Tulovastine on kulutuksen arvo ja varaston määrän muutoksen arvo saman kierroksen yhteisillä tuotekohtaisilla hinnoilla. Elintaso on toteutuneiden kulutusyksiköiden summa suhteessa peruskorin yksiköihin. Tehollinen kumppanimäärä painottaa kauppojen lukumäärällä. Ryhmien erot eivät yksin osoita syy-yhteyttä.</p></details>
+</section>
+<section class="wide">
+<div class="flex"><h2>Erot tuotteiden välillä</h2><label>Vertailtava mittari<select id="chart">
+<option value="any_intermediary">Vähintään yksi välikäsi</option><option value="collector">Kerääjä</option><option value="collected_onward">Kerääjältä toiselle välittäjälle</option><option value="channel_collector">Kerääjä, vain tukkukanava</option><option value="mixed">Monen tuottajan erä</option><option value="combined">Yhdistetty keräily ja jakelu</option><option value="mixed_split">Erän kokoaminen ja jakaminen</option><option value="full">Koko porrastunut reitti</option><option value="top_share">Suurimman alkuperän osuus</option><option value="top_effective">Suurimman tehollinen asiakasmäärä</option><option value="effective">Tehollisia valmistajia</option>
+</select></label></div>
+<p id="chartnote"></p>
+<small><span class="legend">Ruskea: g0–g7</span> · Vihreä: g8–g29. Valitse rivi nähdäksesi tuotteen tiedot. Palkin asteikko alkaa aina nollasta.</small>
+<div class="goods" id="bars"></div>
+<hr>
+<h3 id="focus"></h3>
+<div id="leader"></div>
+<div id="headroom" hidden>
+<hr>
+<div class="flex"><h3>Mikä rajoittaa erikoistumista?</h3>
+<label>Valmistajan valinta<select id="workmode">
+<option value="earlier">Jaksoa edeltänyt kärki</option>
+<option value="fastest">Jakson alun taitavin</option>
+<option value="actual">Kunkin kierroksen suurin</option>
+</select></label></div>
+<p id="workwhere"></p>
+<div class="split">
+ <div><div id="workbars"></div><small id="workhours"></small></div>
+ <div id="worksummary"></div>
+</div>
+<details><summary>Mihin valmistuspäätös päättyi?</summary>
+<p>Osuus kierroksista. Erityistaitoa vaativassa varastotuotannossa tarkistetaan ensin ajankäyttö, sitten varastotila ja oma kannattavuus, lopuksi kilpailu muiden valmistettavien tuotteiden kanssa. Ensimmäinen este kirjataan. Pelkkä täysi hylly ei osoita kysynnän puutetta.</p>
+<div id="workreason"></div>
+<p>Jaksoa edeltänyt kärki määräytyy vähitellen vaimenevasta tuotantohistoriasta. Taito ja varastoraja luetaan ennen omaa valmistusta. Tuttu voi käydä kauppaa myös ennen valmistajan vuoroa. Valmistus ei ole toimitus: kysyntään verrattu kapasiteetti ei sisällä myöhempää vaihtohävikkiä tai pilaantumista.</p>
+</details>
+</div>
+</section>
+<section class="wide">
+<h2>Mitä voidaan päätellä?</h2>
+<div id="bounds"></div>
+<details id="olderRepeat"><summary>Toistuvatko tehtävät ja suhteet?</summary>
+<p>Osuudet jakson jälkipuoliskon jäljitetyistä ulkopuolisista toimituksista. Sama henkilö täyttää tehtävän kriteerit samalla tuotteella molemmilla puoliskoilla erikseen. Toistuvat suhteet edellyttävät lisäksi, että jokainen reitin peräkkäinen pari havaittiin samassa järjestyksessä alkupuoliskolla, ei välttämättä koko reittiä kerralla.</p><div id="again"></div></details>
+<details><summary>Mitä tunnistimme toimitusketjuksi?</summary>
+<p>Seuraamme yksiköiden siirtymisiä kumpaankin suuntaan kauppojen todellisessa järjestyksessä. Tunnemme kulutuksen, emme oston tarkoitusta. Myös maksuvälineenä käytetty tavara voi päätyä kulutukseen. Pilaantunut, vaihdossa kadonnut ja yhä varastossa oleva tavara ei ole perille toimitettua.</p>
+<p>Kerääjä yhdistää usean tuottajan toimituksia harvemmille vastaanottajille, jakelija tekee päinvastoin. Suuremmalla puolella on vähintään kolme tehollista kumppania ja vähintään kaksi kertaa niin monta kuin toisella. Tukku toimii kahden muun välikäden välissä ja sen kummallakin puolella on vähintään kaksi tehollista kumppania. Yhdistetty toimija saa suoraan vähintään kolmelta teholliselta alkuperältä ja toimittaa suoraan vähintään kolmelle teholliselle kuluttajalle. Tehollinen määrä on määrien summan neliö jaettuna neliöiden summalla.</p>
+<p>Erien kokoaminen ja jakaminen vaatii toisen luovutuksen yhdistäneen vähintään 1,5 tehollista alkuperää ja toiseksi viimeisen jakautuneen vähintään 1,5 teholliselle käyttäjälle. Tätä voi tapahtua ilman pysyviä ammattirooleja. Myös erilliset keräily- ja jakoerämittarit rajoittuvat vähintään kolmen luovutuksen toimituksiin. Väljemmässä luokittelussa kerääjän ja jakelijan rajat ovat 2 ja 1,5-kertainen ero, tukun rajat ovat 1,5 molemmin puolin. Malli ei kuvaa jalostusta tai kuljetusmatkoja.</p>
+</details>
+<details><summary>Miten tulkitsen prosentteja ja alarajaa?</summary>
+<p>Kaikki kulutus sisältää myös omaan käyttöön tuotetun. Jäljitetty ulkopuolinen toimitus alkaa tunnistetulta toiselta tuottajalta, ei ennen seurantaa kertyneestä varastosta. Alkusaldoa ja myöhempiä ostoja ei todellisuudessa yksilöidä. Vanhin tai uusin ensin ovat peilaavia kirjanpito-oletuksia, eivät täsmällisiä rajoja. Molemmat-valinta näyttää niiden aritmeettisen keskiarvon. Siemenet saavat keskenään saman painon. Ryhmän sisällä yksikkömäärät painottavat tuotteita. Tämä ei ole arvo-osuus eikä rahamittari.</p>
+<p>Vähimmäisosuutta varten lyhyille reiteille annetaan kaikki mahdollinen etu. Se on riippumaton varaston käytön järjestyksestä, voi sisältää paluita ja koskee kaikkia kulutettuja yksiköitä. Se ei ole alaraja erillisen tukkukaupan osuudelle. Aikavälin ulkopuolista toimintaa ei tunneta.</p>
+</details>
+<details><summary>Mitä päätössäännöt muuttavat?</summary>
+<p>Kaikissa suojataan perustarve ja hillitään välittäjän ostohinnan nostoa kasvavalla ylijäämällä. Baseline-hold ei vaadi erillistä jälleenhankintapuskuria. Buffer-hold suhteuttaa lisävarmuuden koko korin uusimiseen. Pause-hold sallii nykyisen tason säilyttämisen, jos siihen on varaa. Stocked-hold hyväksyy lisäksi tavaralla katetun puskurin. Aika- ja varastopuskurin ero ei ole yksi ainoa parametri.</p></details>
+</section>
+<footer>Paikallinen tutkimusraportti · 30 tuotetta · 100 aktiivista tuttavapaikkaa · aineistotunniste {{SOURCE}}</footer>
+</main>
+<script type="application/json" id="raw">{{DATA}}</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const db=JSON.parse(byId('raw').textContent);
+const data=db.rows.map(row=>Object.fromEntries(db.keys.map((k,i)=>[k,row[i]])));
+const num=(v,d=1)=>v==null?'ei tietoa':Number(v).toLocaleString('fi-FI',{maximumFractionDigits:d,minimumFractionDigits:d});
+const pct=v=>v==null?'ei tietoa':v>0&&v<.0000005?'&lt;0,00005 %':num(v*100,v===0?0:v<.001?5:v<.01?3:1)+' %';
+const many=a=>[...new Set(a)];
+const groupNames={all:'Kaikki tuotteet',rare:'g0–g7',middle:'g8–g21',common:'g22–g29'};
+const policies={'baseline-hold':'Peruskori','buffer-hold':'Aikapuskuri','pause-hold':'Tason säilytys','stocked-hold':'Varastopuskuri'};
+const farmLabels=[
+ ['farm_hub','Suoraan usealta tuottajalta keräävä tukku'],
+ ['farm_hub_mixed','Sama tukku, usean tuottajan tavaraa samassa erässä'],
+ ['farm_hub_batch','Lisäksi erän jakautuminen usealle loppukäyttäjälle'],
+ ['collector_hub','Kerääjän jälkeen monelta monelle, myös suoraan loppukäyttöön'],
+ ['collector_hub_retail','Edellisestä suoraan loppukäyttöön'],
+ ['collector_wholesale','Erillinen kerääjä ja heti tämän jälkeen tukku'],
+ ['collector_wholesale_batch','Kerääjän samassa toimituksessa usean alkuperän tavaraa tukkuun'],
+ ['collector_trade_joint','Tukku saa usealta kerääjältä ja toimittaa usealle välittäjälle'],
+ ['dual_source','Sekahankinta: sekä tuottajilta että kerääjiltä'],
+ ['dual_via','Sekahankinnan reiteistä kerääjän kautta']
+];
+const hasFarm=db.keys.includes('farm_hub');
+if(hasFarm){
+ byId('collection').hidden=false;
+ byId('people').hidden=false;
+ for(const [key,label] of farmLabels)byId('chart').append(new Option(label,key));
+}
+if(db.indices) data.forEach((r,i)=>r.weights=db.indices[i]);
+const scheme={
+ units:['Kappalemäärät','Perille tulleiden määrien painot.'],
+ equal:['Sama paino tuotteille','Kukin valittu nimike painaa yhtä paljon.'],
+ cost:['Määrä × oma kustannusarvio','Määrät on painotettu kunkin ajon omalla valmistuskustannusarviolla.'],
+ common_cost:['Määrä × yhteinen kustannus','Sama kustannus molemmille säännöille, mutta määrät toteuman mukaan.'],
+ common_basket:['Vakioitu kori','Sama alkuperäinen tarve ja sama kustannusarvio kummallekin säännölle.']
+};
+function supplierContrast(books,indices,key,base,mode){
+ const nums=db.supplierKeys.indexOf(key), den=db.supplierKeys.indexOf(base);
+ const cohorts=['small','large'];
+ if(nums<0 || den<0)throw Error('Missing supplier metric');
+ const valid=indices.filter(i=>books.every(w=>cohorts.every(c=>w.series[c][i][den]>0)));
+ if(!valid.length||!books.length)return {n:0,values:[null,null],mix:null,within:null,change:null};
+ const values=[0,0];
+ let mix=0,within=0,change=0;
+ for(const w of books){
+  const total=cohorts.map(c=>valid.reduce((sum,i)=>sum+w.series[c][i][den],0));
+  for(const i of valid){
+   const entries=cohorts.map(c=>w.series[c][i]);
+   const weights=entries.map((r,j)=>r[den]/total[j]);
+   const rates=entries.map(r=>r[nums]/r[den]);
+   const common=(weights[0]+weights[1])/2;
+   mix+=(weights[0]-weights[1])*(rates[0]+rates[1])/2;
+   within+=common*(rates[0]-rates[1]);
+   change+=weights[0]*rates[0]-weights[1]*rates[1];
+   for(let j=0;j<2;j++){
+    const weight=mode==='common'?common:mode==='pooled'?weights[j]:1/valid.length;
+    values[j]+=rates[j]*weight;
+   }
+  }
+ }
+ if(Math.abs(change-mix-within)>1e-10)throw Error('Unbalanced product decomposition');
+ return {n:valid.length,values:values.map(t=>t/books.length),
+         mix:mix/books.length,within:within/books.length,change:change/books.length};
+}
+function explainMix(books,indices){
+ const change=v=>v==null?'ei tietoa':Math.abs(v)<1e-10?'0':(v>0?'+':'')+num(v*100,Math.abs(v)<.001?4:2);
+ const titles=['Yhteensä','Sama jakauma','Jakaumaero'];
+ const items=[['onward','Ainakin kaksi välikättä'],['farm_hub','Suoraan keräävä tukku'],
+              ['collector_wholesale','Erillinen kerääjä ennen tukkua']];
+ return items.map(([key,name])=>{
+  const part=supplierContrast(books,indices,key,'traced','common');
+  const reversal=part.change*part.within<0&&Math.min(Math.abs(part.change),Math.abs(part.within))>=.0000005;
+  return '<div class="supmix"><div><strong>'+name+'</strong>'+(reversal?' <small>suunta vaihtuu</small>':'')+'</div>'+
+    [part.change,part.within,part.mix].map((v,i)=>'<div><small>'+titles[i]+'</small><b>'+change(v)+'</b></div>').join('')+'</div>';
+ }).join('');
+}
+function showSuppliers(rows){
+ const books=rows.map(r=>(db.suppliers||[]).find(w=>
+  ['population','seed','policy','order','end','sample'].every(k=>w[k]===r[k])));
+ const ok=books.length>0&&books.every(Boolean);
+ byId('suppliers').hidden=!ok;
+ if(!ok){
+  byId('mixview').hidden=true;
+  for(const id of ['supcounts','supnote','suproutes','mixrows'])byId(id).replaceChildren();
+  return;
+ }
+ const [a,b]=db.groups[rows[0].group];
+ const indices=Array.from({length:b-a},(_,i)=>a+i);
+ const mode=byId('suppliermode').value;
+ byId('mixview').hidden=indices.length===1;
+ byId('mixrows').innerHTML=indices.length===1?'':explainMix(books,indices);
+ byId('supweight').hidden=indices.length===1;
+ const header='<span></span><small>Pienet</small><small>Suuret</small>';
+ const line=(name,values)=>'<hr><span>'+name+'</span>'+values.map(t=>'<b>'+t+'</b>').join('');
+ function rate([key,den,name]){
+  const item=supplierContrast(books,indices,key,den,mode);
+  const note=indices.length===1?'':' <small>('+item.n+'/'+indices.length+')</small>';
+  return line(name+note,item.values.map(pct));
+ }
+ const counts=[['people','Aiemmin valmistaneet'],['active','Jatkoi valmistusta'],['outside','Toimitti muille']];
+ byId('supcounts').innerHTML=header+counts.map(([key,title])=>{
+  const j=db.supplierKeys.indexOf(key);
+  return line(title,['small','large'].map(c=>num(books.reduce((z,w)=>
+   z+indices.reduce((s,i)=>s+w.series[c][i][j],0),0)/books.length,1)));
+ }).join('')+[
+  ['outside','people','Toimitti muille aiemmin valmistaneista'],
+  ['multiple','outside','Vähintään kolme tehollista suoraa asiakasta toimittaneista'],
+  ['indirect_only','outside','Vain epäsuoria reittejä käyttäneet toimittaneista'],
+  ['traced','production','Muille perille uudesta varastotuotannosta'],
+  ['own','production','Itselle käyttöön uudesta varastotuotannosta']
+ ].map(rate).join('');
+ byId('supnote').textContent='Osuus ryhmän muille perille menneestä määrästä. Kolme ensimmäistä reittiä kattavat koko määrän. Muut rivit tarkentavat usean välikäden reittejä.';
+ byId('suproutes').innerHTML=header+[
+  ['direct','Suoraan loppukäyttöön'],['one','Yksi välikäsi'],['onward','Ainakin kaksi välikättä'],
+  ['assembly','Kerääjä monelta harvalle'],['farm_hub','Suoraan keräävä tukku'],
+  ['no_pay_farm_hub','Sama ilman havaittua maksukäyttöä'],
+  ['collector_wholesale','Erillinen kerääjä ennen tukkua'],
+  ['no_pay_collector_wholesale','Sama ilman havaittua maksukäyttöä']
+ ].map(([k,l])=>rate([k,'traced',l])).join('');
+}
+function showScales(selected){
+ const first=selected[0], single=first.group.startsWith('g');
+ const pairs=[3000,10000].map(pop=>selected.map(r=>data.find(t=>t.population===pop&&
+   ['policy','seed','sample','end','order','group'].every(k=>t[k]===r[k]))));
+ const valid=pairs.every(side=>side.every(r=>r&&Number.isFinite(r.farm_hub)));
+ byId('scales').hidden=!valid;
+ if(!valid){
+  for(const id of ['sizenote','sizerows','sizerange'])byId(id).replaceChildren();
+  return;
+ }
+ const mode=byId('sizemode').value;
+ byId('sizechoice').hidden=single;
+ const specs=[['any_intermediary','Välitetty'],['three_plus','Kolme tai useampi välikäsi'],
+  ['farm_hub','Suoraan keräävä tukku'],['farm_hub_mixed','Sama, eri valmistajien tavaraa samassa erässä'],
+  ['collector_wholesale','Erillinen kerääjä ennen tukkua'],['collector_wholesale_batch','Sama, usean alkuperän erä tukkuun'],
+  ['collector_trade_joint','Tukku usean kerääjän varassa'],['full','Koko porrastunut reitti']];
+ function read(r){
+  if(single||mode==='units')return r;
+  const [lo,hi]=db.groups[r.group];
+  const goods=data.filter(t=>['population','policy','seed','sample','end','order'].every(f=>r[f]===t[f])&&
+    t.group.startsWith('g')&&Number(t.group.slice(1))>=lo&&Number(t.group.slice(1))<hi);
+  return Object.fromEntries(specs.map(([k])=>[k,goods.length===hi-lo?avg(goods,k):null]));
+ }
+ const values=pairs.map(side=>side.map(read));
+ const n=many(selected.map(r=>r.seed)).length;
+ const books=many(selected.map(r=>r.order)).length;
+ byId('sizenote').textContent=(groupNames[first.group]||first.group)+' · '+first.sample+'–'+first.end+' · '+
+   n+(n===1?' siemen':' siementä')+' · '+(books===2?'molemmat eräjärjestykset':first.order.toUpperCase())+'.';
+ byId('sizerows').innerHTML='<span></span><small>3 000</small><small>10 000</small>'+
+  specs.map(([k,l])=>'<hr><span>'+l+'</span>'+values.map(side=>'<b>'+pct(avg(side,k))+'</b>').join('')).join('');
+ const changes=values[0].map((r,i)=>(values[1][i].collector_wholesale-r.collector_wholesale)*100);
+ const display=v=>Math.abs(v)<.000005&&v!==0?(v>0?'alle +0,00001':'yli −0,00001'):((v>0?'+':'')+num(v,5));
+ const range=changes.length===1?display(changes[0]):display(Math.min(...changes))+' … '+display(Math.max(...changes));
+ byId('sizerange').textContent='Erillinen kerääjä ennen tukkua, ero (10 000 miinus 3 000): '+
+  (values.every(side=>side.every(v=>Number.isFinite(v.collector_wholesale)))?range+' prosenttiyksikköä.':'ei tietoa.')+
+  (changes.length>1?' Vaihteluväli valituissa pareissa, ei luottamusväli.':'');
+}
+function showIndices(selected){
+ if(!db.indices)return;
+ byId('indices').hidden=false;
+ const first=selected[0],rule=first.policy;
+ const corresponding=key=>selected.map(r=>data.find(t=>t.policy===key&&
+  ['population','seed','sample','end','order','group'].every(k=>t[k]===r[k])));
+ const matches=Object.keys(policies).filter(v=>v!==rule&&corresponding(v).every(Boolean));
+ const choices=Object.keys(scheme).filter(k=>selected.every(r=>r.weights[k]));
+ options('index',choices.map(k=>[k,scheme[k][0]]),'equal');
+ const index=byId('index').value;
+ const against=matches.filter(v=>corresponding(v).every(r=>r.weights[index]));
+ const main=rule==='buffer-hold'?'stocked-hold':'buffer-hold';
+ const baseline=index==='units'?'equal':'units';
+ options('against',[['self',scheme[baseline][0]+' tässä ajossa'],...against.map(k=>[k,policies[k]])],against.includes(main)?main:'self');
+ const target=byId('against').value, own=target==='self';
+ const rhs=own?selected:corresponding(target);
+ const second=own?baseline:index;
+ const labels=[['share','Valittujen tuotteiden paino kokonaisuudessa'],
+ ['any_intermediary','Vähintään yksi välikäsi'],['not_linked','Ei suoraa yhteyttä valmistajaan'],
+ ['three_plus','Vähintään kolme välikättä'],['combined','Yksi kerääjä-jakelija'],
+ ['farm_hub','Suoraan keräävä tukku'],['farm_hub_mixed','Sama, eri tuottajien tavaraa samassa erässä'],
+ ['collector_wholesale','Erillinen kerääjä ennen tukkua'],['collector_wholesale_batch','Sama, usean alkuperän erä tukkuun'],
+ ['collector_trade_joint','Tukku usean erikoistuneen kerääjän varassa'],
+ ['dual_source','Sekahankinta'],['full','Erikoistuneet kerääjä, tukku ja jakelija']];
+ const value=(rows,method,k)=>pct(avg(rows.map(r=>r.weights[method]),db.measures.indexOf(k)));
+ byId('indexnote').textContent=scheme[index][1]+' '+(own?'Oikealla sama ajo: '+scheme[second][0].toLowerCase()+'.':'Oikealla samat tuotteet, siemenet ja kierrokset: '+policies[target]+'.')+
+  ([index,second].some(v=>!['units','equal'].includes(v))?' Kustannusarviot kierrokselta '+many([...selected,...rhs].map(r=>r.weights.start)).join(', ')+'.':'');
+ byId('indexrows').innerHTML='<span></span><small>Valinta</small><small>Vertailu</small>'+
+  labels.map(([k,l])=>'<hr><span>'+l+'</span><b>'+value(selected,index,k)+'</b><b>'+value(rhs,second,k)+'</b>').join('');
+}
+function showWidths(selected){
+ const count=Number(byId('stages').value),measure=byId('widthkind').value;
+ const v=k=>avg(selected,'passage_'+byId('pathkind').value+'_'+count+'_'+k);
+ byId('widths').hidden=!Number.isFinite(v('share'));
+ if(byId('widths').hidden){
+  for(const id of ['widthnote','sectionview','waist'])byId(id).replaceChildren();
+  return;
+ }
+ const values=Array.from({length:count+1},(_,i)=>v(measure+'_'+i));
+ const peak=Math.max(1,...values.filter(Number.isFinite));
+ byId('widthnote').innerHTML='Täsmälleen '+count+' siirtoa: '+pct(v('share'))+' kaikesta jäljitetystä ulkopuolisesta määrästä. Mukana keskimäärin '+num(v('products'))+' tuotetta.';
+ byId('sectionview').innerHTML=values.map((z,i)=>'<div class="row"><span>'+(i===0?'Valmistajat':i===count?'Kuluttajat':i+'. välikäsi')+'</span>'+track(z,peak)+'<b>'+num(z)+'</b></div>').join('');
+ const entries=count===4?[['assembly','Valmistajia enemmän kuin ensimmäisiä välittäjiä'],['retail','Loppukäyttäjiä enemmän kuin viimeisiä välittäjiä'],['ends','Kumpikin ehto samalla tuotteella'],['waist','Keskimmäinen vaihe kapeampi kuin kumpikin viereinen'],['funnel','Täysi suppilo: kaksi kapenemista, kaksi laajenemista']]:
+   count>1?[['narrow','Välissä molempia päitä kapeampi vaihe']]:[];
+ byId('waist').innerHTML=entries.length?'<p>Osuus yllä olevasta reittimäärästä:</p>'+entries.map(([key,l])=>pair(l,pct(v(key+'_'+measure)))).join(''):'';
+}
+function showForced(selected){
+ const v=k=>avg(selected,'assembly_'+byId('purpose').value+'_'+k);
+ const active=Number.isFinite(v('events_total'));
+ byId('forced').hidden=!active;
+ if(!active){
+  byId('forcedhint').replaceChildren();byId('forcedrows').replaceChildren();
+  return;
+ }
+ byId('forcedhint').textContent='Riippumaton alaraja kaikista tämän ryhmän valituista yksisuuntaisista tavaransiirroista. Keskimäärin '+num(v('events_total'),0)+' siirtoa jaksossa. Oikealla osuus koko vastaanotetusta määrästä, ei kulutuksesta.';
+ byId('forcedrows').innerHTML='<span></span><small>Siirroista</small><small>Määrästä</small>'+
+  [['two_sellers','Vähintään kaksi eri toimittajaa'],['three_sellers','Vähintään kolme eri toimittajaa'],
+   ['two_producers','Vähintään kaksi suoraa valmistajaa'],['three_producers','Vähintään kolme suoraa valmistajaa'],
+   ['other_10_direct','Muista suorista valmistajista tarvitaan yli 10 % erästä'],
+   ['other_25_direct','Muista suorista valmistajista tarvitaan yli 25 % erästä']].map(([k,l])=>
+   '<hr><span>'+l+'</span><b>'+pct(v('events_'+k))+'</b><b>'+pct(v('net_'+k))+'</b>').join('');
+}
+function showSale(rows,role){
+ const host=byId('examples');
+ const ref=rows[0], [start,end]=db.groups[ref.group];
+ const evidence=db.consensus.filter(v=>rows.some(r=>['population','policy','seed','end','sample'].every(k=>r[k]===v[k])));
+ const goods=evidence.flatMap(v=>v.goods.slice(start,end).map((w,i)=>({...w[role],good:start+i,seed:v.seed})));
+ const tally=k=>goods.reduce((s,v)=>s+v[k],0);
+ host.replaceChildren();
+ function add(tag,words){
+  const node=document.createElement(tag);node.textContent=words;host.append(node);
+ }
+ add('h3','Samaksi tunnistettu toimitus');
+ add('p','Tiukka luokitus ja molemmat kirjanpitotavat aina mukana. Yhteensä '+num(tally('sales'),0)+' yhteistä lähetystä niistä '+num(tally('union'),0)+', jotka ainakin toinen tunnisti. Molemmat näkivät '+num(tally('pooled'),0)+' kootussa erässä, '+num(tally('repeated'),0)+' toistuvalla suhteella ja '+num(tally('pooled_repeat'),0)+' näillä molemmilla ehdoilla. Lukumäärät summataan valituista siemenistä ja tuotteista.');
+ add('p','Näistä yhteisistä lähetyksistä vähintään '+num(tally('two_sellers'),0)+' vaati tavaraa kahdelta eri toimittajalta, '+num(tally('two_producers'),0)+' kahdelta ja '+num(tally('three_producers'),0)+' kolmelta eri suoraltakin valmistajalta.');
+ if(goods.length && goods.every(x=>x.joint)){
+  const stat=(group,key)=>goods.reduce((s,v)=>s+v.joint[group][key],0);
+  const line=(group,title)=>title+': '+num(stat(group,'count'),0)+' lähetystä, '+
+   num(stat(group,'links'),0)+' tuote–toimijaparia. Vähintään kaksi eri toimittajaa oli välttämättömiä '+
+   num(stat(group,'two_sellers'),0)+' tapauksessa. Vähintään kahta suoraa valmistajaa tarvittiin '+
+   num(stat(group,'two_producers'),0)+' tapauksessa.';
+  add('h3','Sama toimitus myös aiemmin?');
+  add('p',line('pooled_repeat','Koottu erä, sama suhde myös aiemmin'));
+  add('p',line('pooled_same_prior','Näistä myös sama aiempi luovutus molemmissa tulkinnoissa'));
+  add('p','Tarkistuksessa vaaditaan kaksi eri lähetystä: yksi kierroksilla 451–475 ja toinen 476–500. Vaatimus useasta lähteestä koskee koko jälkimmäistä erää. Jos pakollista vähimmäismäärää ei voitu osoittaa, lähteitä saattoi silti olla monta.');
+ }
+ const candidates=goods.filter(x=>x.sales);
+ if(!candidates.length){
+  add('p','Ei molempien vahvistamaa lähetystä tässä valinnassa. Se ei sulje pois keräilyä muualla tai hitaammin kulkevissa erissä.');return;
+ }
+ const priority=x=>2*Number(x.pooled_example)+Number(x.repeat_example);
+ const z=candidates.sort((a,b)=>priority(b)-priority(a)||a.good-b.good||a.seed-b.seed)[0];
+ add('h3','Esimerkki yhteisestä lähetyksestä');
+ const y=z.lifo_path;
+ const link=y.link.map(i=>'#'+i).join(' → ');
+ const must=z.required.includes('three_producers')?'vähintään kolmelta suoralta valmistajalta':z.required.includes('two_producers')?'vähintään kahdelta suoralta valmistajalta':z.required.includes('two_sellers')?'vähintään kahdelta toimittajalta':null;
+ add('p','g'+z.good+' · siemen '+z.seed+' · tämän toiston siirto '+y.serial+' · '+link+'. Brutto '+num(y.gross,4)+', netto '+num(y.net,4)+'.');
+ add('p',must?'Tämän lähetyksen nettomäärään tarvittiin tavaraa '+must+'.':'Tässä lähetyksessä usean eri lähteen käyttöä ei voida vahvistaa varastojen alarajalla.');
+ for(const [which,r,total] of [['Vanhin ensin',z.fifo_path,z.fifo_used],['Uusin ensin',y,z.lifo_used]]){
+  add('p',which+': '+r.route.map(i=>'#'+i).join(' → ')+'. Reittiesimerkin erä '+num(r.parcel_net,4)+' yksikköä, valmistus '+r.birth+', käyttö '+r.use+'. Tästä lähetyksestä tehtävän kautta käyttöön jäljitetty yhteensä '+num(total,4)+'.');
+ }
+ const partners=v=>v.count+' (tehollisesti '+num(v.effective,2)+')';
+ add('p','Uusin ensin: tämän erän jäljitetyssä osassa '+partners(y.origins)+' tuottajaa. Lähettäjä keräsi jakson aikana '+partners(y.supplies)+' lähteestä ja toimitti '+partners(y.customers)+' jatkovälittäjälle.'+(role==='farm_hub'?'':' Tukku sai '+partners(y.via_sources)+' välittäjältä ja toimitti '+partners(y.via_receivers)+' eteenpäin välittävälle taholle.'));
+ add('p','Esimerkki, ei satunnaisotos. Ensin yhteinen kokoaminen ja toisto, sitten kokoaminen, sitten toisto. Tasatilanteessa ensimmäinen tuote ja siemen. Tuotteen sisällä valitaan suurempi yhteinen jäljitetty määrä pienemmän kirjanpitoarvion mukaan ja näytetään sen suurin osareitti kummassakin kirjassa. Tunnus # tarkoittaa henkilöä. Yhteinen siirto ei takaa yhteistä alkuperää tai loppukäyttäjää.');
+}
+function showRecurrence(rows){
+ const visible=rows.every(r=>Number.isFinite(r.fresh_late_share));
+ byId('repeat').hidden=!visible;
+ if(!visible){
+  for(const id of ['timeframe','fresh','renewal','recurrent','examples'])byId(id).replaceChildren();
+  return;
+ }
+ const first=rows[0],mid=(first.sample+first.end-1)/2,role=byId('relay').value;
+ showSale(rows,role);
+ const table=lines=>'<span></span><small>Tiukka</small><small>Väljä</small>'+lines.map(([k,label,amount])=>{
+  const v=cut=>{const x=avg(rows,'repeat_'+cut+'_'+role+'_'+k);return amount?num(x,1):pct(x);};
+  return '<hr><span>'+label+'</span><b>'+v('strict')+'</b><b>'+v('loose')+'</b>';
+ }).join('');
+ byId('timeframe').innerHTML='Vain saman puoliskon aikana valmistettu ja kulutettu tavara. Kierroksilla '+first.sample+'–'+mid+' se kattoi '+pct(avg(rows,'fresh_early_share'))+' ja kierroksilla '+(mid+1)+'–'+first.end+' '+pct(avg(rows,'fresh_late_share'))+' jäljitetyistä ulkopuolisista toimituksista.';
+ byId('fresh').innerHTML=table([['early_share','Tehtävän osuus uudesta tavarasta alussa'],['late_share','Tehtävän osuus uudesta tavarasta lopussa'],['matched_share','Tehtävä ja sama pari myös alussa, osuus kaikesta uudesta tavarasta lopussa']]);
+ byId('renewal').textContent='Seuraavat määräosuudet vain valitun tehtävän toimituksista jälkipuoliskolla:';
+ byId('recurrent').innerHTML=table([
+  ['established_link','Vanha suhde, aiempi tehtävä vapaa'],
+  ['matched_first','Sama lähettäjä, sama tehtävä'],
+  ['matched_both','Molemmat samassa tehtävässä, ei välttämättä yhdessä'],
+  ['matched_link','Sama lähettäjä ja vastaanottaja, sama tehtävä'],
+  ['expected_link','Vertailutaso samanlaisissa reiteissä'],
+  ['matched_triad','Sama pari ja myös sama tuottaja'],
+  ['matched_link_pooled','Sama pari, nyt yhdistetty erä'],
+  ['links','Eri suhteita (kpl)',true],['regular_links','Näistä toistuvia (kpl)',true],
+  ['shipments','Eri lähetyksiä (kpl)',true],['repeated_shipments','Näistä toistuvia suhteita pitkin (kpl)',true]]);
+}
+function options(id,rows,preferred){
+ const el=byId(id), prev=el.value;
+ el.replaceChildren(...rows.map(([k,name])=>new Option(name,k)));
+ el.value=rows.some(([k])=>String(k)===prev)?prev:String(preferred);
+}
+function pick(id,values){return values.filter(r=>String(r[id])===byId(id).value)}
+function avg(rows,k){
+ const v=rows.map(r=>r[k]);
+ return v.length&&v.every(Number.isFinite)?v.reduce((a,b)=>a+b,0)/v.length:null;
+}
+function pair(label,value){return '<div class="kv"><span>'+label+'</span><b>'+value+'</b></div>'}
+function tile(title,value,sub){return '<div><small>'+title+'</small><span class="big">'+value+'</span><p>'+sub+'</p></div>'}
+function track(v,ceiling=1){
+ if(!Number.isFinite(v))return '<span class="track missing"></span>';
+ return '<span class="track"><i style="width:'+Math.min(100,100*Math.max(v/ceiling,0))+'%"></i></span>';
+}
+function showCapacity(rows,focus){
+ const panels=(db.focusPanel||[]).filter(w=>rows.some(r=>
+  ['population','seed','policy','end','sample'].every(k=>w[k]===r[k])));
+ const ok=panels.length>0&&panels.length===many(rows.map(t=>t.seed)).length;
+ byId('headroom').hidden=!ok;
+ if(!ok){
+  for(const id of ['workbars','workwhere','worksummary','workhours','workreason'])byId(id).replaceChildren();
+  return;
+ }
+ const mode=byId('workmode').value, i=Number(focus.slice(1));
+ const q=k=>{
+  const j=db.focusKeys.indexOf(k);
+  if(j<0)throw Error('Missing focus metric '+k);
+  return panels.reduce((s,p)=>s+p.series[mode][i][j],0)/panels.length;
+ };
+ byId('workwhere').textContent=focus+' · kierrokset '+rows[0].sample+'–'+rows[0].end+
+  ' · '+panels.length+(panels.length===1?' siemen':' siementä')+
+  '. Valitse toinen tuote yllä olevasta luettelosta. Erien käyttöjärjestys ei vaikuta tähän laskelmaan.';
+ const stage=[['Koko työaika',1],['Oman tarpeen jälkeen',q('free_time')],
+  ['Mahtuisi varastoon',q('space_time')],['Kannattaa ja voi tehdä',q('bid_time')],
+  ['Tehtiin varastoon',q('stock_time')]];
+ const gifted=q('talented')===1;
+ byId('workbars').innerHTML=stage.map(([l,v])=>'<div class="row"><span>'+l+'</span>'+track(v)+'<b>'+pct(v)+'</b></div>').join('');
+ byId('workhours').textContent='Osuus koko työajasta. Kolme keskimmäistä riviä ovat peräkkäisiä ylärajoja, jos tämä tuote valmistettaisiin ensin. '+
+  (gifted?'':'Valinnassa on myös tekijöitä, joilla ei ole tämän tuotteen erityistaitoa. Heidän lopuksi tekemänsä ylijäämätyö ei kuulu palkkeihin.');
+ byId('worksummary').innerHTML=pair('Osuus päivän työajasta, myös omaan käyttöön',pct(q('time_share')))+
+  pair('Vähintään 90 % työajasta, osuus kierroksista',pct(q('full_time')))+
+  pair('Osuus koko tuotteen valmistuksesta',pct(q('market_share')))+
+  (mode==='actual'?pair('Eri kärkinimiä jaksolla',num(q('agents')))+pair('Useimmin kärjessä, osuus kierroksista',pct(q('most_frequent'))):
+   pair('Valmisti eniten, osuus kierroksista',pct(q('actual_lead'))))+
+  pair('Varastoon valmistettu suhteessa koko väestön tavoitteeseen',pct(q('actual_capacity')));
+ byId('workreason').innerHTML=pair('Aikaa jäljellä alle yksi yksikkö',pct(q('cause_no_time')))+
+  pair('Tilaa enintään yksi tavarayksikkö',pct(q('cause_no_room')))+
+  pair('Oma myyntihinta liian alhainen',pct(q('cause_low_ask')))+
+  pair('Muu tuote vei ajan ensin',pct(q('cause_lost_priority')))+
+  pair('Valmisti varastorajaan',pct(q('cause_limited_space')))+
+  pair('Valmisti jäljellä olevan ajan verran',pct(q('cause_limited_time')))+
+  (gifted?'':pair('Ei erityistaitoa tuotteeseen',pct(1-q('talented'))));
+}
+function refresh(){
+ let rows=pick('population',data);
+ const pol=many(rows.map(r=>r.policy));
+ options('policy',pol.map(v=>[v,policies[v]||v]),pol.includes('buffer-hold')?'buffer-hold':pol[0]);
+ rows=pick('policy',rows);
+ let ends=many(rows.map(r=>r.end)).sort((a,b)=>a-b);
+ options('end',ends.map(v=>[v,rows.find(r=>r.end===v).sample+'–'+v]),ends.at(-1));
+ rows=pick('end',rows);
+ let seeds=many(rows.map(r=>r.seed));
+ options('seed',seeds.length>1?[['all','Kaikki'],...seeds.map(s=>[s,s])]:[[seeds[0],seeds[0]]],seeds.length>1?'all':seeds[0]);
+ if(byId('seed').value!=='all')rows=pick('seed',rows);
+ if(byId('order').value!=='both')rows=pick('order',rows);
+ const selected=pick('group',rows),g=selected[0].group;
+ const a=k=>avg(selected,k);
+ showScales(selected);
+ showIndices(selected);
+ showWidths(selected);
+ showForced(selected);
+ showRecurrence(selected);
+ showSuppliers(selected);
+ const nSeeds=many(selected.map(x=>x.seed)).length;
+ byId('info').textContent='Valinta: '+(groupNames[g]||g)+' · '+selected[0].policy+' · '+nSeeds+(nSeeds===1?' siemen · ':' siementä · ')+(byId('order').value==='both'?'FIFO- ja LIFO-keskiarvo':byId('order').value.toUpperCase());
+ byId('summary').innerHTML=tile('Välitetty osuus',pct(a('any_intermediary')),'Jäljitetyistä ulkopuolisista toimituksista vähintään yhden välikäden kautta.')+
+  tile('Vähintään kaksi siirtoa',pct(a('at_least_2')),'Varovainen alaraja kaikesta kulutuksesta, myös oma tuotanto mukana.')+
+  tile('Monta tuottajaa ja asiakasta',pct(a('combined')),'Jäljitetyistä ulkopuolisista toimituksista yhden kerääjä-jakelijan kautta.');
+ const relayed=a('any_intermediary');
+ const steps=[['Suoraan',relayed===null?null:1-relayed],['Yksi',a('one')],['Kaksi',a('two')],['Kolme tai useampi',a('three_plus')]];
+ byId('legs').innerHTML=steps.map(([l,v])=>'<div class="row"><span>'+l+'</span>'+track(v)+'<b>'+pct(v)+'</b></div>').join('');
+ byId('legs2').innerHTML=pair('Ei keskinäistä vaihtoa tuottajan kanssa',pct(a('direct_outside')))+pair('Ei myöskään havaittua suoraa tuttavuutta',pct(a('not_linked')));
+ byId('roles').innerHTML=pair('Kerääjän kautta',pct(a('collector')))+pair('Kerääjältä vielä toiselle välittäjälle',pct(a('collected_onward')))+pair('Koko porrastunut reitti',pct(a('full')))+pair('Koko reitti, vain tukkukanava',pct(a('channel_full')))+pair('Tukkukanava, väljemmät ehdot',pct(a('channel_loose')))+pair('Sama erä koottu ja jaettu',pct(a('mixed_split')));
+ byId('assembly').innerHTML=pair('Kerääjä, vain tukkukanava',pct(a('channel_collector')))+pair('Tukku kahden välikäden välissä',pct(a('wholesaler')))+pair('Loppujakelijan kautta',pct(a('distributor')))+pair('Useasta lähteestä koottu erä',pct(a('mixed')))+pair('Usealle kuluttajalle jaettu erä',pct(a('split')));
+ byId('olderRepeat').hidden=g.startsWith('g')||!Number.isFinite(a('stable_collector'));
+ byId('again').innerHTML=byId('olderRepeat').hidden?'':pair('Sama kerääjä',pct(a('stable_collector')))+pair('Sama jakelija',pct(a('stable_distributor')))+pair('Porrastunut reitti, samat tehtävät',pct(a('stable_full')))+pair('Lisäksi toistuvat suhteet',pct(a('stable_full_edges')));
+ if(hasFarm){
+   const cohort=byId('cohort').value;
+   byId('strata').innerHTML=[['Valmistaja','origin'],['Ensimmäinen välittäjä','first_relay'],['Välittää edelleen','onward'],['Viimeinen jakelija','last_relay'],['Loppukäyttäjä','consumer'],['Välitetyn käyttäjä','mediated_consumer']].map(([label,job])=>{
+    const v=a('fresh_'+job+'_'+cohort);
+    return '<div class="row"><span>'+label+'</span>'+track(v)+'<b>'+pct(v)+'</b></div>';
+   }).join('');
+   const line=(label,l,r)=>'<hr><span>'+label+'</span><b>'+pct(a(l))+'</b><b>'+pct(a(r))+'</b>';
+   byId('farmrows').innerHTML='<span>Rakenne</span><small>Tiukka</small><small>Väljempi</small>'+
+    farmLabels.map(([k,label])=>line(label,k,'relaxed_'+k)).join('');
+   byId('localrows').innerHTML='<span>Lähteet</span><small>Lukumäärä</small><small>Tehollinen</small>'+
+    line('Tuttavina valmistajia ('+num(a('contacts'))+' eri tuttavaa keskimäärin)','opportunity','opportunity_eff')+
+    line('Sai tavaraa usealta valmistajalta','arrived_three','arrived_effective')+
+    line('Välitti usean valmistajan tavaraa','sent_three','sent_effective')+
+    line('Välitti edelleen toisille välittäjille','forward_three','forward_effective');
+   const qty=(label,k,d)=>'<hr><span>'+label+'</span><b>'+num(a(k+'_pooled'),d)+'</b><b>'+num(a(k+'_other'),d)+'</b>';
+   byId('loads').innerHTML='<span>Toinen luovutus</span><small>Koottu</small><small>Muu</small>'+
+    qty('Erien määrä','positions',0)+qty('Eräkoko keskimäärin','load',1)+
+    line('Kasvanut erä','larger_pooled','larger_other')+
+    line('Vaihtohävikki toisessa luovutuksessa','tce_second_pooled','tce_second_other')+
+    line('Vaihtohävikki koko reitillä','tce_pooled','tce_other');
+   byId('loss').innerHTML=pair('Vaihtohävikki suoralla reitillä',pct(a('tce_direct')))+
+    pair('Yhden välikäden kautta',pct(a('tce_one')))+pair('Kahden kautta',pct(a('tce_two')))+
+    pair('Vähintään kolmen kautta',pct(a('tce_long')));
+ }
+ const k=byId('chart').value;
+ const quantity=['effective','top_effective'].includes(k);
+ const goods=Array.from({length:30},(_,i)=>'g'+i),vs=goods.map(x=>avg(rows.filter(v=>v.group===x),k));
+ const greatest=Math.max(0,...vs.filter(Number.isFinite));
+ const ceiling=quantity?Math.max(1,Math.ceil(greatest)):Math.min(1,Math.pow(10,Math.ceil(Math.log10(greatest||1))));
+ const format=v=>quantity?num(v):pct(v);
+ byId('chartnote').innerHTML=(quantity?'Määrillä painotettu henkilömäärä. ':'Osuus tuotteen jäljitetyistä ulkopuolisista toimituksista. ')+'Palkkien yläraja '+format(ceiling)+'.';
+ byId('bars').innerHTML=goods.map((v,i)=>'<button type="button" class="cell" data-good="'+v+'" data-rare="'+(i<8)+'" aria-pressed="'+(v===g)+'">'+v+track(vs[i],ceiling)+'<strong>'+format(vs[i])+'</strong></button>').join('');
+ const focus=g.startsWith('g')?g:'g'+db.groups[g][0];
+ showCapacity(selected,focus);
+ const b=k=>avg(rows.filter(r=>r.group===focus),k);
+ byId('focus').textContent=focus+' · Valmistus ja perille päätynyt määrä';
+ byId('leader').innerHTML=pair('Valmistajia keskimäärin kierroksessa',num(b('active')))+pair('Määrällä painotettu tehollinen valmistajamäärä',num(b('effective')))+pair('Suurimman alkuperän osuus toimituksista',pct(b('top_share')))+pair('Sen toimituksia saaneita henkilöitä',num(b('top_reach'),0))+pair('Heistä vähintään 10 % omasta ulkoisesta saannista tätä kautta',num(b('top_material'),0))+pair('Suurimman alkuperän tehollinen asiakasmäärä',num(b('top_effective')))+pair('Sen toimituksista ilman havaittua suoraa suhdetta',pct(b('top_far')))+'<small>Suurin tarkoittaa suurinta kulutukseen jäljitettyä alkuperää tässä jaksossa, ei välttämättä suurinta valmistajaa kullakin kierroksella. Henkilömäärät voivat olla eri otosten keskiarvoja.</small>';
+ if(b('reach_distant_material_top')!==null){
+  byId('leader').innerHTML+=pair('Suurimmalta vähintään 10 %, ilman suoraa suhdetta',num(b('reach_distant_material_top'),1))+
+    pair('Suurimmalta vähintään puolet, ilman suoraa suhdetta',num(b('reach_distant_major_top'),1))+
+    pair('Eniten vähintään 10 % etäsaajia yhdellä alkuperällä',num(b('reach_distant_material_maximum'),1))+
+    pair('Alkuperiä, joilla yli sata tällaista etäsaajaa',num(b('reach_distant_material_above100'),1))+
+    '<small>Etäsaaja ei vaihtanut valmistajan kanssa eikä näkynyt suorassa tuttavasuhteessa kumpaankaan suuntaan seurannassa. Prosentit koskevat tämän nimikkeen jäljitettyä ulkoista saantia, eivät kaikkea kulutusta. Huippu lasketaan kummassakin kirjassa erikseen.</small>';
+ }
+ byId('bounds').innerHTML=pair('Välikäsien kautta jäljitetty, kaikesta kulutuksesta',pct(a('mediated_of_all')))+pair('Ei suoraa kauppaa tuottajan kanssa, kaikesta kulutuksesta',pct(a('outside_of_all')))+pair('Oma tuotanto, kaikesta kulutuksesta',pct(a('own')))+pair('Tuntematon alkusaldo, kaikesta kulutuksesta',pct(a('unknown')))+pair('Paluu aiemmalle haltijalle, kaikesta kulutuksesta',pct(a('returned')))+
+  '<p>Käyttäjän ja tuottajan suorat suhteet tarkistetaan koko havaintoikkunasta, myös kulutusjaksoa edeltävältä seuranta-ajalta. Puuttuva havainto ei tarkoita, etteivätkö he olisi koskaan tavanneet.</p>';
+}
+const sizes=many(data.map(r=>r.population)).sort((a,b)=>a-b);
+options('population',sizes.map(v=>[v,num(v,0)]),sizes[0]);
+options('group',[...Object.entries(groupNames),...Array.from({length:30},(_,i)=>['g'+i,'g'+i])],'all');
+byId('stamp').textContent=num(db.windows,0)+' havaintoikkunaa · '+num(db.trades,0)+' kauppatarkistusta, myös päällekkäiset toistot';
+document.querySelectorAll('select').forEach(el=>el.addEventListener('change',refresh));
+byId('bars').addEventListener('click',event=>{
+ const target=event.target.closest('button');
+ if(target){const g=target.dataset.good;byId('group').value=g;refresh();byId('bars').querySelector('[data-good="'+g+'"]').focus({preventScroll:true})}
+});
+refresh();
+</script>
+</body></html>

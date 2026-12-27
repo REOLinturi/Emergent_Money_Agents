@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
+from functools import cached_property
 from math import sqrt
+from weakref import proxy
 
 import numpy as np
 
@@ -108,9 +110,9 @@ class LegacyCycleRunner:
         self.period_length = float(self.config.cycle_time_budget)
         self._storage_spoilage_rates = self.config.storage_spoilage_rates().astype(np.float64, copy=False)
         self._storage_target_multipliers = self.config.storage_target_multipliers().astype(np.float64, copy=False)
-        self._friend_slot_maps = self._build_friend_slot_maps()
         self._exchange_search = exchange_search_backend or build_exchange_search_backend()
-        self._native_cycle = build_native_legacy_cycle_backend(self)
+        # The runner owns its native adapter, not the other way round.
+        self._native_cycle = build_native_legacy_cycle_backend(proxy(self))
         self._hybrid_wave_diagnostics: list[HybridWaveDiagnostics] = []
 
     def run(self) -> None:
@@ -1823,6 +1825,13 @@ class LegacyCycleRunner:
             return False
         return float(self.state.stock[agent_id, good_id]) < (aspirational_target - self.config.min_trade_quantity)
 
+    def _liquidity_purchases(self, agent_id: int, good_id: int) -> np.float32:
+        # Inventory receipts are already included in purchases.
+        purchases = self.state.recent_purchases[agent_id, good_id]
+        if self.config.experimental_liquidity_single_inflow:
+            return purchases
+        return purchases + self.state.recent_inventory_inflow[agent_id, good_id]
+
     def _local_liquidity_stock_scale(self, agent_id: int, good_id: int) -> float:
         """Observed local intermediary flow, in physical units.
 
@@ -1838,10 +1847,7 @@ class LegacyCycleRunner:
             observed_acceptance = float(np.sum(sold_to_friend, dtype=np.float64))
 
         own_sales = float(self.state.recent_sales[agent_id, good_id])
-        own_sources = float(
-            self.state.recent_purchases[agent_id, good_id]
-            + self.state.recent_inventory_inflow[agent_id, good_id]
-        )
+        own_sources = float(self._liquidity_purchases(agent_id, good_id))
         observed_turnover = max(min(own_sales, own_sources), 0.0)
         bootstrap_floor = max(float(self.config.experimental_local_liquidity_min_sales), 1.0)
         return max(observed_turnover, observed_acceptance, bootstrap_floor)
@@ -1871,8 +1877,7 @@ class LegacyCycleRunner:
 
         own_sales = float(self.state.recent_sales[agent_id, good_id])
         own_sources = float(
-            self.state.recent_purchases[agent_id, good_id]
-            + self.state.recent_inventory_inflow[agent_id, good_id]
+            self._liquidity_purchases(agent_id, good_id)
             + self.state.recent_production[agent_id, good_id]
         )
         turnover_score = 1.0
@@ -2621,7 +2626,8 @@ class LegacyCycleRunner:
                 sales_floor = price_floor / max(float(self.config.price_reduction), _EPSILON)
             sales_price = max(sales_price, sales_floor)
 
-        if role == ROLE_RETAILER and purchase_price >= sales_price:
+        # Compare the quotes other agents will actually see after publication.
+        if role == ROLE_RETAILER and np.float32(purchase_price) >= np.float32(sales_price):
             discounted_purchase = float(self.config.price_reduction) * sales_price
             if discounted_purchase >= price_floor:
                 purchase_price = discounted_purchase
@@ -2791,6 +2797,11 @@ class LegacyCycleRunner:
             return
         self._ensure_friend_link(agent_id, candidate, initial_transactions=2.0)
 
+    @cached_property
+    def _friend_slot_maps(self) -> list[dict[int, int]]:
+        # A fully native basket cycle never looks up a slot from Python.
+        return self._build_friend_slot_maps()
+
     def _build_friend_slot_maps(self) -> list[dict[int, int]]:
         friend_slot_maps: list[dict[int, int]] = []
         for agent_id in range(self.config.population):
@@ -2826,6 +2837,8 @@ class LegacyCycleRunner:
         return self._friend_slot_maps[agent_id].get(friend_id, -1)
 
     def _sync_friend_slot_maps(self, agent_ids: list[int] | tuple[int, ...]) -> None:
+        if "_friend_slot_maps" not in vars(self):
+            return
         for raw_agent_id in agent_ids:
             agent_id = int(raw_agent_id)
             if agent_id < 0 or agent_id >= self.config.population:
@@ -2856,4 +2869,6 @@ def run_legacy_cycle(engine) -> None:
 
     if can_use_native_legacy_cycle(engine) and run_native_legacy_cycle(engine):
         return
+    if engine.config.requires_stock_basket:
+        raise RuntimeError("Stock experiments require the native Rust basket, no Python fallback")
     LegacyCycleRunner(engine).run()

@@ -2,12 +2,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
 from . import available_backend_names
 from .artifact_analysis import summarize_run_artifact
-from .config import SimulationConfig
+from .config import CONSUMPTION_RULES, PROPOSAL_RULES, SURPLUS_RULES, SimulationConfig
 from .dashboard import serve_dashboard
 from .drift_compare import run_hybrid_consumption_comparison, run_hybrid_consumption_frontier_sweep
 from .native_behavior_compare import run_native_behavior_comparison
@@ -54,6 +55,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="Preferred non-exact phenomenon path: local agents run revalidated barter sessions over known acquaintances.",
     )
     parser.add_argument("--experimental-native-stage-math", action="store_true")
+    parser.add_argument(
+        "--native-basket-search", choices=("auto", "reference", "optimized"),
+        help="Computation only: qualified exact basket acceleration, or explicit reference rollback. Applies on resume too.",
+    )
     parser.add_argument(
         "--experimental-disable-native-cycle-bridge",
         action="store_true",
@@ -171,6 +176,80 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--tce-f64",
+        action="store_true",
+        help="Native after-trade basket: accumulate both transfer losses and value them in float64.",
+    )
+    parser.add_argument(
+        "--experimental-stock-f64",
+        action="store_true",
+        help="Native after-trade basket: use float64 physical stock and reject unbookable transfers.",
+    )
+    parser.add_argument(
+        "--experimental-no-roundtrip",
+        action="store_true",
+        help="Native after-trade basket: prevent an unchanged same-peer reverse inventory swap.",
+    )
+    parser.add_argument(
+        "--experimental-inventory-bid-limit",
+        action="store_true",
+        help="Native basket: cap the actor's inventory bids at own asks, not consumption bids (float64 stock).",
+    )
+    parser.add_argument(
+        "--experimental-personal-prices",
+        action="store_true",
+        help="Inventory-bid basket: measure pricing flows between each agent's own turns.",
+    )
+    parser.add_argument(
+        "--experimental-retail-price-window", type=int, choices=(1, 4), default=1,
+        help="Weight each of the last four personal periods equally when raising a retailer's ask.",
+    )
+    parser.add_argument(
+        "--experimental-price-gross-outflow", action="store_true",
+        help="Observe both agents' own gross stock debits for private price decisions only.",
+    )
+    parser.add_argument(
+        "--experimental-complete-price-observations", action="store_true",
+        help="Keep a private unit value for every settled trade, including gains rounded to one.",
+    )
+    parser.add_argument(
+        "--experimental-retail-hold-bid", action="store_true",
+        help="Do not raise a continuing retailer's bid while accumulating stock above own needs.",
+    )
+    parser.add_argument(
+        "--experimental-consumption-rule", choices=CONSUMPTION_RULES, default="proportional",
+        help="Keep sub-lot demand; baseline also prioritizes essential own production in a shortage.",
+    )
+    parser.add_argument(
+        "--experimental-surplus-rule", choices=SURPLUS_RULES, default="legacy",
+        help="Private affordability of the next basket. Proposal variants require baseline consumption.",
+    )
+    parser.add_argument(
+        "--experimental-producer-deliveries", action="store_true",
+        help="Separate net deliveries for producer pricing from gross retail shelf turnover.",
+    )
+    parser.add_argument(
+        "--experimental-retail-step", action="store_true",
+        help="Limit learned retail ask increases to one ordinary price hike per personal period.",
+    )
+    parser.add_argument(
+        "--experimental-retail-replacement-floor", action="store_true",
+        help="Allow a retailer's own recent inventory purchases to lower the surplus price floor.",
+    )
+    parser.add_argument(
+        "--experimental-retail-floor-in-scarcity", action="store_true",
+        help="Keep using observed replacement costs when retail stocks fall to own need or below.",
+    )
+    parser.add_argument(
+        "--experimental-liquidity-single-inflow", action="store_true",
+        help="Count inventory receipts once in the local liquidity buffer, as part of purchases.",
+    )
+    parser.add_argument(
+        "--experimental-trade-memory",
+        action="store_true",
+        help="Native basket: compare same-peer repurchases to local net terms (implies float64 stock).",
+    )
+    parser.add_argument(
         "--experimental-session-disable-replan-cache",
         action="store_true",
         help=(
@@ -258,7 +337,66 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.resume_from and (args.experimental_producer_deliveries or args.experimental_liquidity_single_inflow
+                             or args.experimental_complete_price_observations or args.experimental_surplus_rule != "legacy"
+                             or args.experimental_consumption_rule != "proportional" or args.experimental_retail_hold_bid
+                             or args.experimental_retail_floor_in_scarcity
+                             or args.experimental_price_gross_outflow or args.experimental_retail_step
+                             or args.experimental_retail_replacement_floor
+                             or args.experimental_retail_price_window != 1 or args.experimental_personal_prices
+                             or args.experimental_stock_f64 or args.experimental_no_roundtrip
+                             or args.experimental_trade_memory or args.experimental_inventory_bid_limit or args.tce_f64):
+        parser.error("Resume restores stock settings and TCE precision from the checkpoint. Omit these flags.")
+    if args.experimental_personal_prices and not args.experimental_inventory_bid_limit:
+        parser.error("Personal prices require --experimental-inventory-bid-limit.")
+    if args.experimental_retail_price_window != 1 and not args.experimental_personal_prices:
+        parser.error("Retail price averaging requires --experimental-personal-prices.")
+    if args.experimental_retail_hold_bid and (not args.experimental_price_gross_outflow
+            or not args.experimental_complete_price_observations or args.experimental_retail_replacement_floor):
+        parser.error("Bid hold requires complete gross observations and the ordinary use-value floor.")
+    if args.experimental_consumption_rule != "proportional" and not args.experimental_complete_price_observations:
+        parser.error("Consumption trial requires --experimental-complete-price-observations.")
+    if args.experimental_surplus_rule in PROPOSAL_RULES and args.experimental_consumption_rule != "baseline":
+        parser.error("A small-basket proposal requires --experimental-consumption-rule baseline.")
+    if args.experimental_surplus_rule in ("passive","bounded") and args.experimental_retail_replacement_floor:
+        parser.error("Run passive and replacement floor diagnostics separately.")
+    if args.experimental_surplus_rule != "legacy" and not args.experimental_complete_price_observations:
+        parser.error("Surplus experiments require --experimental-complete-price-observations.")
+    if args.experimental_surplus_rule in ("passive","bounded") and not args.experimental_price_gross_outflow:
+        parser.error("Passive sales history requires --experimental-price-gross-outflow.")
+    if args.experimental_complete_price_observations and not args.experimental_personal_prices:
+        parser.error("Complete price observations require --experimental-personal-prices.")
+    if args.experimental_producer_deliveries and not args.experimental_price_gross_outflow:
+        parser.error("Producer delivery test requires --experimental-price-gross-outflow.")
+    if args.experimental_price_gross_outflow and not args.experimental_personal_prices:
+        parser.error("Gross outflow requires --experimental-personal-prices.")
+    if args.experimental_retail_replacement_floor and not args.experimental_personal_prices:
+        parser.error("Retail replacement floor requires --experimental-personal-prices.")
+    if args.experimental_retail_floor_in_scarcity and not args.experimental_retail_replacement_floor:
+        parser.error("Scarcity test requires --experimental-retail-replacement-floor.")
+    if args.experimental_liquidity_single_inflow and (not args.experimental_personal_prices
+            or args.experimental_local_liquidity_stock_bias <= 0 or args.experimental_exchange_media_reserve_bias != 0):
+        parser.error("Single inflow requires personal prices and only the local liquidity buffer.")
+    if args.experimental_retail_step and (not args.experimental_personal_prices
+                                         or args.experimental_retail_price_window != 1):
+        parser.error("Retail step requires --experimental-personal-prices and a window of 1.")
+    if args.experimental_trade_memory and args.experimental_no_roundtrip:
+        parser.error("Choose either trade memory or the no-roundtrip guard, not both.")
+    if args.experimental_inventory_bid_limit and (args.experimental_trade_memory or args.experimental_no_roundtrip):
+        parser.error("Run the inventory bid limit without trade memory or the no-roundtrip guard.")
+    previous = os.environ.get('EM_NATIVE_BASKET_SEARCH')
+    try:
+        if args.native_basket_search is not None:
+            os.environ['EM_NATIVE_BASKET_SEARCH'] = args.native_basket_search
+        return _run_args(args)
+    finally:
+        if previous is None:
+            os.environ.pop('EM_NATIVE_BASKET_SEARCH', None)
+        else:
+            os.environ['EM_NATIVE_BASKET_SEARCH'] = previous
 
+
+def _run_args(args) -> int:
     config = SimulationConfig(
         population=args.population,
         goods=args.goods,
@@ -305,6 +443,24 @@ def main(argv: list[str] | None = None) -> int:
         experimental_endogenous_standardization_need_power=args.experimental_endogenous_standardization_need_power,
         experimental_session_replan_passes=args.experimental_session_replan_passes,
         experimental_session_replan_after_trade=args.experimental_session_replan_after_trade,
+        experimental_stock_f64=(args.experimental_stock_f64 or args.experimental_trade_memory
+                                or args.experimental_inventory_bid_limit),
+        experimental_inventory_bid_limit=args.experimental_inventory_bid_limit,
+        experimental_personal_prices=args.experimental_personal_prices,
+        experimental_retail_price_window=args.experimental_retail_price_window,
+        experimental_retail_replacement_floor=args.experimental_retail_replacement_floor,
+        experimental_retail_floor_in_scarcity=args.experimental_retail_floor_in_scarcity,
+        experimental_liquidity_single_inflow=args.experimental_liquidity_single_inflow,
+        experimental_retail_step=args.experimental_retail_step,
+        experimental_price_gross_outflow=args.experimental_price_gross_outflow,
+        experimental_producer_deliveries=args.experimental_producer_deliveries,
+        experimental_complete_price_observations=args.experimental_complete_price_observations,
+        experimental_surplus_rule=args.experimental_surplus_rule,
+        experimental_consumption_rule=args.experimental_consumption_rule,
+        experimental_retail_hold_bid=args.experimental_retail_hold_bid,
+        experimental_trade_memory=args.experimental_trade_memory,
+        tce_f64=args.tce_f64,
+        experimental_no_roundtrip=args.experimental_no_roundtrip,
         experimental_session_disable_replan_cache=args.experimental_session_disable_replan_cache,
         experimental_session_disable_offer_prefilter=args.experimental_session_disable_offer_prefilter,
         experimental_session_pairwise_offer_exhaustion=(

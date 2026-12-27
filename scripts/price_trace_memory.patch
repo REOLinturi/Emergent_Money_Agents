@@ -1,0 +1,29 @@
+--- a/src/emergent_money/legacy_cycle.py
++++ b/src/emergent_money/legacy_cycle.py
+@@ -4,1 +4,3 @@
+-from math import sqrt
++from functools import cached_property
++from math import sqrt
++from weakref import proxy
+@@ -111,3 +113,3 @@
+-        self._friend_slot_maps = self._build_friend_slot_maps()
+-        self._exchange_search = exchange_search_backend or build_exchange_search_backend()
+-        self._native_cycle = build_native_legacy_cycle_backend(self)
++        self._exchange_search = exchange_search_backend or build_exchange_search_backend()
++        # The runner owns its native adapter, not the other way round.
++        self._native_cycle = build_native_legacy_cycle_backend(proxy(self))
+@@ -2798,1 +2800,6 @@
+-    def _build_friend_slot_maps(self) -> list[dict[int, int]]:
++    @cached_property
++    def _friend_slot_maps(self) -> list[dict[int, int]]:
++        # A fully native basket cycle never looks up a slot from Python.
++        return self._build_friend_slot_maps()
++
++    def _build_friend_slot_maps(self) -> list[dict[int, int]]:
+@@ -2832,2 +2839,4 @@
+-    def _sync_friend_slot_maps(self, agent_ids: list[int] | tuple[int, ...]) -> None:
+-        for raw_agent_id in agent_ids:
++    def _sync_friend_slot_maps(self, agent_ids: list[int] | tuple[int, ...]) -> None:
++        if "_friend_slot_maps" not in vars(self):
++            return
++        for raw_agent_id in agent_ids:
