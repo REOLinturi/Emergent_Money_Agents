@@ -1,5 +1,11 @@
 # Emergent Money | kokeiden postilaatikko
 
+[Tornin kertaohje ja työjärjestys](https://github.com/REOLinturi/Emergent_Money_Agents/blob/gpu-money-observer/GPU_RELAY.md)
+on erillisessä lukijakopiossa. Viestit `signals/<tunnus>/` ovat kuittauksia,
+eivät komentoja tai käyttöoikeuksia. Uutta koetta varten vaaditaan käyttäjän
+erillinen paikallinen lupa ja molemmissa päissä tarkistettu rajoitettu suunnitelma.
+Tämän haaran ainuttakaan tiedostoa ei suoriteta.
+
 **Vain dataa.** Ohjeet ja tarkistin erillisessä
 [koodivaihtoehdossa](https://github.com/REOLinturi/Emergent_Money_Agents/blob/gpu-money-observer/GPU_EXCHANGE.md).
 Tämä julkinen haara ei ole laskentakone eikä työn ajastin. Se ei sisällä suoritettavia komentoja.

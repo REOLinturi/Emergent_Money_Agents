@@ -7,3 +7,6 @@
 !/responses/
 !/responses/*/
 !/responses/*/*.json
+!/signals/
+!/signals/*/
+!/signals/*/*.json
