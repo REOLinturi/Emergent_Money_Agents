@@ -106,6 +106,10 @@ Verrataan saman koneen erikokoisia talouksia yksi satunnaissiemen kerrallaan.</p
 <p class="note" id="answer" aria-live="polite"></p>
 <div class="scroll"><table id="seeds"></table></div>
 <p class="guide" id="hint"></p>
+<h3>Kuinka paljon sama koe vaihteli?</h3>
+<p id="repeatedMetric" class="guide"></p>
+<div class="scroll"><table id="repeat"></table></div>
+<p class="guide">Yksi ääni kullekin valmiille siemenelle, myös kun sille ei vielä ole vertailuparia. Pienin ja suurin arvo näytetään vasta kahdesta havainnosta alkaen. Havaittu vaihteluväli ei ole luottamusväli eikä sen sisään jäävä ero osoita vaikutusta olemattomaksi.</p>
 </section>
 <section>
 <small>03 &nbsp; / &nbsp; Yksi talous</small>
@@ -288,6 +292,12 @@ function compare(){
  const label=(host,k)=>a===b?fmt(k*1000,0):name(host);
  const rows=seeds.slice(0,d.planned).map(s=>[s,value(find(a,n,s)?.stats[m.k],m),value(find(b,l,s)?.stats[m.k],m),[value(d.diff[s]?.[m.k],m,true),'highlight']]);
  tab('seeds',['Siemen',label(a,n),label(b,l),'Erotus'],rows);
+ $('repeatedMetric').textContent=m.label+' · sama kone ja väestö kullakin rivillä';
+ tab('repeat',['Koe','Mittauksia','Pienin','Mediaani','Suurin'],labs.map(([host,k])=>{
+  const s=data.repetitions[host+'_'+(1000*k)]?.summary[m.k];
+  return [name(host)+' · '+fmt(k*1000,0),(s?.n||0)+' / '+(host==='tower'&&k===10?1:5),
+          s?.n>1?value(s.minimum,m):'·',value(s?.median,m),s?.n>1?value(s.maximum,m):'·'];
+ }));
  $('answer').textContent=stat?'Erojen mediaani '+value(stat.median,m,true)+' · '+stat.n+' / '+d.planned+' paria. Suurempi '+stat.up+', pienempi '+stat.down+', sama '+(stat.n-stat.up-stat.down)+'.':'Tälle mittarille ei vielä ole vertailukelpoista paria.';
  $('hint').textContent='Piste tarkoittaa puuttuvaa tai määrittelemätöntä arvoa. pp = prosenttiyksikköä. '+
  (a===b?'Kummankin kokeen erikoistumismahdollisuudet ja markkinoiden koko voivat erota.':'Sama väestö ja siemen. Ero voi liittyä myös suoritusjärjestykseen.');

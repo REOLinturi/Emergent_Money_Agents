@@ -209,6 +209,24 @@ def contrast(runs, left, right, seeds):
                 diff=split, summary=summaries)
 
 
+def repetitions(records):
+    """Keep distinct machines and populations separate, with one vote per seed."""
+    panels = {}
+    for machine, n, seed in sorted(records):
+        key = f'{machine}_{n}'
+        panels.setdefault(key, dict(machine=machine, population=n, seeds=[], summary={}))
+        panels[key]['seeds'].append(seed)
+    for panel in panels.values():
+        group = [records[panel['machine'], panel['population'], seed] for seed in panel['seeds']]
+        g.need(len({r['native'] for r in group}) == 1, 'Different binaries within repeats')
+        for key in group[0]['stats']:
+            values = [r['stats'][key] for r in group if r['stats'][key] is not None]
+            if values:
+                panel['summary'][key] = dict(n=len(values), median=statistics.median(values),
+                                             minimum=min(values), maximum=max(values))
+    return panels
+
+
 def assemble(records):
     runs = {(r['machine'], r['population'], r['seed']): r for r in records}
     g.need(len(runs) == len(records), 'Repeated cell, select one experiment explicitly')
@@ -222,7 +240,8 @@ def assemble(records):
         residual = {k: a[k]-b[k] if a[k] is not None and b[k] is not None else None for k in a}
     return dict(schema=1, start=101, end=3000, planned=len(LAPTOP)+len(relay.PRESETS),
                 finished=len(records), primary='tower100_20.medium',
-                measurements=records, contrasts=pairs, interaction2161=residual)
+                measurements=records, contrasts=pairs, interaction2161=residual,
+                repetitions=repetitions(runs))
 
 
 def join(replies):

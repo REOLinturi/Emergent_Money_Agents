@@ -91,6 +91,29 @@ rahakysyntää eikä sitä, että käytön kasvu olisi aiheuttanut kulutuksen
 pienenemisen. Jaksot menevät osin päällekkäin. Ne eivät ole riippumattomia
 toistoja. Yksi siemenpari ei todista väestövaikutuksen puuttumista.
 
+## Miten ensimmäisen parin havainto toistui?
+
+Sama kahden ikkunan pysyvyysehto jokaisella kannettavan 10k-siemenellä.
+Kolmas sarake kertoo, monenko siirtymän edellä M/D kasvoi. Neljäs kertoo,
+monessako näistä myös fyysinen M kasvoi. Kahdessa viimeisessä sarakkeessa
+on vertailu saman tuotteen pysymisjaksoihin, tasapainotus tuotteittain.
+
+| Siemen | Tuloja | M/D kasvoi | Myös M kasvoi | Tulo, ero | Poistuminen, ero |
+|---|---:|---:|---:|---:|---:|
+| 2161 | 141 | 115 | 114 | +3,78 pp | −4,36 pp |
+| 2162 | 125 | 96 | 92 | +3,11 pp | −4,23 pp |
+| 2163 | 138 | 115 | 115 | +4,17 pp | −3,83 pp |
+| 2164 | 142 | 114 | 114 | +3,27 pp | −3,47 pp |
+| 2165 | 124 | 97 | 97 | +3,97 pp | −3,40 pp |
+
+Ensimmäisen ajon lisäksi neljässä uudessa 10k-ajossa M/D kasvoi 422:ssa
+529 tulosta ja niistä 418:ssa myös fyysinen M kasvoi. Pelkkä nimittäjän
+pieneneminen ei siis riitä selittämään havaintoa. Pysymisvertailun
+suunta toistui siemenittäin, ei aivan jokaisella tuotteella. Ryhmän
+vaihtuminen ei silti ole satunnainen koe. Tämä lisätarkistus tarvitsee
+paikalliset tuotetaulukot; toisen koneen pelkästä aikahinnoitellusta
+koosteesta ei saa takaisin fyysistä muutosta.
+
 ## Toisto
 
 Aja vain valmiille paikalliselle rahamittaukselle. Varmista ensin

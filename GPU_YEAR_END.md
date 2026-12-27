@@ -4,7 +4,8 @@
 [Havaintojen määritelmät](GPU_MONEY.md) |
 [Ensimmäisen verrokin tulokset](GPU_MONEY_10K_RESULTS.md) |
 [Ensimmäisen parin erillinen määrätarkistus](GPU_ROUTE_CHANGES.md) |
-[Osakaupat ja käytön laajuus](GPU_TURN_BREADTH.md)
+[Osakaupat ja käytön laajuus](GPU_TURN_BREADTH.md) |
+[Viisi 10 000:n toistoa](#viisi-10-000n-toistoa)
 
 ## Kysymys ennen lisäajojen valmistumista
 
@@ -191,3 +192,80 @@ pohjasta palautumiseen. Älä korvaa keskeytynyttä mittausta uudella
 siemenellä äläkä käsittele eri väestöä samana kokeena. JSON:n cycle_check
 sisältää kummankin vaiheen havaintomäärän, suunnat, mediaanin ja vertailun
 indeksiin. Siinä osuudet ovat suhteita, määrät per 1 000 ja kierros.
+
+## Viisi 10 000:n toistoa
+
+[Postin versio 8324d40](https://github.com/REOLinturi/Emergent_Money_Agents/tree/8324d40).
+Kannettavan viisi 10k-ajoa valmistuivat. Yhteensä 15 000 kierrosta,
+11 980 601 222 toteutunutta vaihtoa, 30 tilatallennetta ja 1 500
+kymmenen kierroksen mittausjaksoa. Koko sarjan päiväkello tallennuksineen
+10 183 s, ajojen vaihteluväli 0,672–0,691 s/kierros. Ei asennus-,
+käynnistys- eikä erillisen verkkotarkistuksen aikaa. Tarkistuksissa ei
+ollut eroa tarkastettujen tilatallenteiden varastoissa eikä yksikään
+jakson alun pienikulutuksisten luettelo muuttunut tasetarkistuksessa.
+Yhden vuoron pisin havaittu yrityssarja oli 7 195.
+
+**Kierrokset 101–3 000.** Reitti = vastikkeena saatu ja eri henkilölle
+eri hyödykettä vastaan edelleen annettu vähimmäismäärä, arvostettuna
+kunkin jakson alun aikahinnoin. Kattavuuden nimittäjä on kaikki luovutukset,
+kahden viimeisen sarakkeen nimittäjä on vain tunnistettu maksureitti.
+Uusi ryhmä on vaihtuva joukko g25–g99-tuotteita, joita edellisenä päivänä
+kulutettiin vähiten (kaikkien tuotteiden alin neljännes).
+
+| Siemen | Keskielintaso | Elintason Gini | Laskut | Kattavuus | g0–g24 maksukerroista | g0–g24 reitistä | Uusi ryhmä reitistä |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2161 | 32,38 | 0,3265 | 23 | 4,987 % | 13,82 % | 0,00645 % | 74,78 % |
+| 2162 | 33,94 | 0,3315 | 23 | 5,073 % | 13,91 % | 0,00614 % | 78,01 % |
+| 2163 | 33,01 | 0,3256 | 22 | 5,078 % | 13,91 % | 0,00656 % | 78,43 % |
+| 2164 | 33,77 | 0,3304 | 22 | 4,967 % | 13,91 % | 0,00666 % | 76,74 % |
+| 2165 | 32,84 | 0,3258 | 18 | 5,030 % | 14,20 % | 0,00633 % | 75,21 % |
+
+Kaikissa viidessä koko jakson suurin maksureittituote oli **g99**,
+osuus 11,06–13,51 %. Tämä ei ole pysyvä yksinomainen raha. Uuden ryhmän
+fyysinen kulutusosuus oli vain 2,64–2,99 %, mutta reitin jaksokohtainen
+ykkönen oli siinä 264–274 kertaa 290:stä. Pieni kulutus ei ole
+alkuominaisuus: tuotteen käyttötarkoitus, kulutustottumukset ja paikalliset
+hinnat voivat muuttua yhdessä. Alaraja suosii nopeasti todennettavaa
+kiertoa; pitkään säilytetyn varannon käyttö voi jäädä tunnistamatta.
+Maksureitin nettokattavuuden mediaani oli 2,97 % ja tunnistetun jakelun
+bruttokattavuuden mediaani 0,190 %. Niiden suhde ei mittaa koko talouden
+rahan ja jakelun suhdetta.
+
+**Erillinen tarkistus 2164–2165.** Edellä ennen valmistumista kuvattu
+suunta toistui. Muutosten mediaanit huipusta pohjaan olivat −5,08 ja
+−4,65 prosenttiyksikköä g0–g24:n maksuosuudessa, −159 ja −174 maksua sekä
+−166 ja −168 eri maksuyhteyttä tuhatta agenttia ja kierrosta kohti. Pohjasta
+palautuessa vastaavasti +3,67 ja +3,04 pp, +125 ja +131 maksua, +128 ja
++126 yhteyttä. Suunta ei ole jokaisessa laskussa sama: osuus pieneni
+22/22 ja 16/18 laskussa. Indeksi oli samansuuntainen vain 7/22 ja 7/18.
+
+Vain 10k-ajoissa 108 vahvistetun laskun aikana kaikkien kauppojen
+määrä väheni 108 kertaa, Gini nousi 103, kiinteän korin mediaani laski
+98 ja g0–g24:n osuus maksukerroista laski 104 kertaa. Pohjasta
+palautumiseen vastaavat päinvastaiset suunnat 108, 101, 99 ja 95 kertaa.
+Vanha kiertoindeksi ja maksuosuus liikkuivat laskuissa samansuuntaisesti
+45/108 kertaa. Tämän ryhmän osuus tunnistetusta maksureitistä **kasvoi**
+91 laskussa, mutta vain noin 0,004 prosenttiyksikköä (siemenkohtaisten
+mediaanien mediaani). Havaintoa maksukertojen osuuden pienenemisestä ei
+pidä laajentaa koskemaan kaikkia rahan ominaisuuksia. Laskujen määrä
+vaihtelee myös ikkunasta riippuen: viiden kierroksen jaksoilla ja eri
+alkukohdilla 25–29, kymmenellä 16–24 ja kahdellakymmenellä 7–16 per ajo.
+
+**Väestö ei ole sama kuin työnjako.** Kannettavan yhden 20k/10k-parin
+kattavuusero +0,028 pp ja keskielintason ero −0,19 ovat molemmat pienempiä
+kuin viiden 10k-toiston vaihteluvälien leveydet 0,111 pp ja 1,55. Tämä ei
+todista vaikutuksen puuttumista. Tuotteen suurimman valmistajan osuus
+tuotannosta, keskiarvo yli tuotteiden, sen sijaan putosi 3,35 %:sta
+1,89 %:iin. Ero −1,46 pp ylitti selvästi 10k-vaihteluvälin leveyden
+0,093 pp. Aiemmassa eri koneen 100k-ajossa osuus oli 0,54 %. Toimijan
+päätuotteen osuus omasta fyysisestä tuotannosta oli silti kaikissa
+lähellä 80 %:a, ei työajasta mitattuna. Paikallinen erikoistuminen
+voi pysyä korkeana, vaikka koko talouden tuotanto jakautuu useammalle.
+20k-siemenet 2162 ja 2163 katkesivat yritysrajaan. Ei korvaavia uusintoja.
+Tornin 100k:n ja 20k:n maksureittivertailu on yhä avoin.
+
+Saat vertailun tämän tiedoston yllä olevalla komennolla. JSON-kenttä
+`repetitions` näyttää yhden koneen ja väestön valmiiden toistojen
+mediaanin ja rajat mittarikohtaisesti. Yksi siemen saa yhden äänen.
+Parittaiset erot käyttävät edelleen vain kumpaankin soluun valmistuneita
+siemeniä. Näitä kahta laskutapaa ei saa sekoittaa.

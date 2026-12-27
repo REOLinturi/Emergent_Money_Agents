@@ -25,6 +25,22 @@ def test_paired_median_is_not_pooled_days_or_difference_of_panel_medians():
     assert out['contrasts']['crossover20']['matched'] == 0
 
 
+def test_repeat_ranges_include_unpaired_runs_but_do_not_create_pairs():
+    rows = [run('laptop', 10, 2163, None), run('laptop', 10, 2162, .3),
+            run('laptop', 10, 2161, .1), run('tower', 10, 2161, .25),
+            run('laptop', 20, 2162, .9)]
+    out = p.assemble(rows)
+    a = out['repetitions']['laptop_10000']
+    assert a['seeds'] == [2161, 2162, 2163]
+    assert a['summary']['medium'] == pytest.approx(dict(n=2, minimum=.1, median=.2, maximum=.3))
+    assert out['repetitions']['tower_10000']['summary']['medium']['median'] == .25
+    pair = out['contrasts']['laptop20_10']['summary']['medium']
+    assert pair['n'] == 1 and pair['median'] == pytest.approx(.6)
+    rows[0]['native'] = 'another'
+    with pytest.raises(ValueError, match='binaries within repeats'):
+        p.assemble(rows)
+
+
 def test_crossover_is_difference_of_differences():
     records = [run('tower', 20, 2161, .04), run('laptop', 20, 2161, .05),
                run('tower', 10, 2161, .07), run('laptop', 10, 2161, .04)]
