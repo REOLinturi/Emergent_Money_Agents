@@ -287,6 +287,10 @@ ennen uuden mittauksen julkaisua. Julkaise vastaus ja sent yhdessä.
   kerran, sent = 1–3 000 tarkistettu ja aineiston sormenjälki liitetty.
   Tilanneviesti on erillinen v1-vastaus, ei merkki elossa olevasta prosessista.
   Viimeisen viestin UTC-aika ei ole välttämättä viimeisen etenemistiedon aika.
+  Lukija näyttää pisimmälle ehtineen havainnon. Samalla kierroksella
+  näytetään myöhemmin alkava jatko-osa, saman osan kohdalla valmis tai
+  tauotettu aineisto ennen virhettä ja virhe ennen running-tilaa.
+  Järjestys ei todista viestien saapumisaikaa eikä anna lupaa uusintaan.
 - Paikallinen komento: mark $id blocked --reason busy. Vaihtoehdot busy,
   not-found, ambiguous, incompatible, missing-prefix, permission, capacity,
   duplicate, interrupted, failed, time. Ei vapaata tekstiä. Älä anna lupaa

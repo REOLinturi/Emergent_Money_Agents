@@ -258,7 +258,7 @@ def read_campaign(base):
         current = progress[key] = dict(state=state, reason=reason)
         if not replies:
             continue
-        last = max(replies, key=lambda d: (d['through'], bool(d['data']), d['start']))
+        last = relay.latest_observation(replies)
         current.update(through=last['through'], money=last['money'], status=last['status'])
         if key not in LAPTOP and state not in ('sent', 'received'):
             continue

@@ -204,6 +204,14 @@ def mark(base, key, role, event, reason=None):
     return g.publish_local(folder(base, 'signals', key)/signal_name(item), item)
 
 
+def latest_observation(replies):
+    """Prefer a terminal report over a live snapshot of the same completed day."""
+    # A continuation can report its starting checkpoint before its first day.
+    # Status v1 has no timestamp; filenames cannot establish arrival order.
+    rank = {'running': 0, 'interrupted': 1, 'summary_failed': 2, 'paused': 3, 'complete': 4}
+    return max(replies, key=lambda d: (d['through'], d['start'], rank[d['status']]))
+
+
 def inbox(base, role):
     for key in (EXISTING, *PRESETS):
         if not g.job_path(base, key).exists():
@@ -218,7 +226,7 @@ def inbox(base, role):
         if last:
             entry.update(last_utc=last['utc'], reason=last['reason'], result=last['result'])
         if replies:
-            latest = max(replies, key=lambda d: (d['through'], bool(d['data']), d['start']))
+            latest = latest_observation(replies)
             entry.update(observed={k: latest[k] for k in
                          ('start', 'through', 'target', 'seed', 'status', 'money', 'recent')})
         if state in ('hold', 'skipped', 'received'):

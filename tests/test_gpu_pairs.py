@@ -222,6 +222,8 @@ def test_record_status_without_treating_it_as_result(tmp_path):
                     model=g.MODEL, kernel=g.KERNEL, observer=g.OBSERVER,
                     saved=500, recent=1.2, ls=4., data=None)
     g.publish_local(tmp_path/'responses'/key/g.response_name(progress), progress)
+    live = dict(progress, status='running')
+    g.publish_local(tmp_path/'responses'/key/g.response_name(live), live)
     out = p.read_campaign(tmp_path)
     assert out['finished'] == 0 and out['planned'] == 26
     assert out['jobs'][key]['status'] == 'interrupted'

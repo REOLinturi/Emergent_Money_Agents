@@ -91,6 +91,30 @@ def test_dialogue_and_verified_continuation(box):
         r.thread(box, key)
 
 
+def test_same_day_interrupt_is_not_hidden_by_alphabetical_file_order(box):
+    job = r.preset(r.EXISTING)
+    tower(box, 'seen')
+    part = fake_run(job, end=225)
+    deliver(box, part)
+    live = dict(part, status='running', through=225, start=226, target=3000,
+                predecessor='e'*64, saved=None, data=None)
+    stopped = dict(live, status='interrupted')
+    deliver(box, live)
+    deliver(box, stopped)
+    for role in ('tower', 'laptop'):
+        status = list(r.inbox(box, role))[0]['observed']
+        assert status['start'] == 226 and status['status'] == 'interrupted'
+    assert r.latest_observation([live, stopped, part]) == stopped
+    with pytest.raises(ValueError, match='3000'):
+        r.result_digest([part, live, stopped])
+    later = dict(live, through=230)
+    assert r.latest_observation([later, stopped]) == later
+    failed = dict(later, status='summary_failed')
+    assert r.latest_observation([later, failed]) == failed
+    done = fake_run(job, start=226, end=230)
+    assert r.latest_observation([failed, done, later]) == done
+
+
 def test_receipts_disallow_unrelated_replies():
     job = r.preset(r.EXISTING)
     part = fake_run(job, end=225)
