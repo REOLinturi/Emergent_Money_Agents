@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Mittakaava ja maksukierto | Emergent Money</title>
+<style>
+:root {--ink:#172e29;--green:#006253;--muted:#4b625b;--rule:#c7cfc2;--paper:#f6f5ee;--warm:#994923;--light:#e2ece4}
+* {box-sizing:border-box}
+body {margin:0;color:var(--ink);background:linear-gradient(112deg,#eef2e7,transparent 36rem),var(--paper);font:1rem/1.53 "Trebuchet MS",Verdana,sans-serif}
+main {max-width:1210px;margin:auto;padding:2rem clamp(1rem,4vw,4rem) 4rem}
+header,section {border-top:1px solid var(--ink);padding:1.2rem 0 2rem}
+header {border-top:4px solid var(--green)}
+.kicker,small,dt,legend {font:600 .78rem/1.35 Consolas,"Courier New",monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--green)}
+.kicker {display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+h1,h2,h3,dd {font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.12;letter-spacing:-.03em}
+h1 {font-size:clamp(2.4rem,5.7vw,5rem);margin:.35em 0 .24em}
+h2 {font-size:clamp(1.7rem,3vw,2.4rem);margin:.23em 0 .48em}
+h3 {font-size:1.4rem;margin:1.3rem 0 .6rem}
+p {margin:.3rem 0 .85rem;color:var(--muted);max-width:82ch}
+dl {display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.65rem 0 .45rem}
+dl div {border-left:2px solid var(--rule);padding-left:1rem}
+dd {margin:.15rem 0;font-size:clamp(1.88rem,3.8vw,3.15rem);font-variant-numeric:tabular-nums}
+.pick {display:flex;align-items:end;gap:1rem;flex-wrap:wrap;margin:1.4rem 0}
+label {display:grid;gap:.32rem;color:var(--muted);max-width:100%;font-size:.9rem}
+select {font:inherit;font-weight:bold;max-width:100%;background:#fffef9;color:var(--ink);border:1px solid #72887b;padding:.67em;border-radius:4px}
+select:focus-visible,summary:focus-visible {outline:3px solid var(--warm);outline-offset:3px}
+.scroll {overflow:auto}
+table {border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;font-size:.94rem}
+th,td {padding:.57rem .6rem;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap;line-height:1.38}
+th {font-weight:600;color:var(--muted)}
+td:first-child,th:first-child {text-align:left;padding-left:0}
+thead tr {background:#e2e8dd}
+thead th:first-child {padding-left:.5rem}
+tbody tr:hover {background:#fbfaf4}
+.good,.note {background:var(--light);color:var(--green)}
+.alert {background:#fae3d6;color:#813a18}
+.idle {color:#576961}
+.good,.alert {font-weight:600}
+.note {border-left:3px solid var(--green);padding:.85rem 1rem;margin:.75rem 0;max-width:none}
+.guide {font-size:.88rem;margin:.8rem 0 .4rem}
+.bar {width:100%;height:.65rem;background:#dde3d8;display:block;margin:.25rem 0 0}
+i {height:100%;display:block;background:var(--green)}
+td.highlight {color:var(--green);font-weight:bold}
+#matrix th,#matrix td {text-align:center}
+#matrix th:first-child {text-align:left;padding-left:.55rem}
+#matrix td {border:3px solid var(--paper);font-size:.83rem}
+#matrix tbody th {font-weight:500;line-height:1.2}
+summary {cursor:pointer;color:var(--green);font-weight:bold;padding:1rem 0}
+li {margin-bottom:.55rem;max-width:84ch;color:var(--muted)}
+#bars {display:grid;gap:1rem;margin:1.3rem 0}
+.row {display:grid;grid-template-columns:minmax(8rem,1fr) 4fr 6rem;gap:1rem;align-items:center;font-size:.94rem}
+strong {font-variant-numeric:tabular-nums}
+.row strong {text-align:right}
+.track {background:#dee5da;fill:var(--green);height:1.5rem}
+.row.alt i {background:var(--warm)}
+footer {border-top:1px solid var(--rule);padding-top:1rem;color:var(--muted);font-size:.85rem}
+@media (max-width:640px) {
+ main {padding-top:1rem}
+ dl {grid-template-columns:1fr 1fr;gap:1.1rem .5rem}
+ dl div {padding-left:.6rem}
+ dl div:first-child {grid-column:span 2}
+ dd {font-size:2rem}
+ dt,small,.kicker {font-size:.7rem}
+ th,td {font-size:.86rem;padding:.54rem .45rem}
+ .row {gap:.6rem;grid-template-columns:6rem 1fr 5.25rem;font-size:.82rem}
+ #matrix td {font-size:.76rem}
+ .pick {display:grid;grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:no-preference) {i {animation:open .35s ease-out;transform-origin:left}@keyframes open {from {transform:scaleX(0)}}}
+@media print {body {background:white} .scroll {overflow:visible} tr,.row {break-inside:avoid} th,td {font-size:.72rem} select {appearance:none;border:0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker"><span>Emergent Money &nbsp; / &nbsp; G60</span><span>Vuodenvaihde 2026 &nbsp; / &nbsp; tallennettu tilanne</span></div>
+<h1>Mittakaava ja maksukierto</h1>
+<p>Kun jokaisella on paikka sadalle tuttavalle, mitä väestön kasvu muuttaa?
+Verrataan saman koneen erikokoisia talouksia yksi satunnaissiemen kerrallaan.</p>
+<dl>
+<div><dt>Varmennettuja ajoja</dt><dd id="total"></dd></div>
+<div><dt>Päävertailun pareja</dt><dd id="count"></dd></div>
+<div><dt>100 000 vs. 20 000</dt><dd id="primary"></dd></div>
+</dl>
+<p class="guide" id="primaryNote"></p>
+</header>
+<section>
+<small>01 &nbsp; / &nbsp; Kokeet</small>
+<h2>Mitkä tulokset ovat mukana?</h2>
+<p>Yksi ruutu on yksi 3 000 kierroksen mittaus. Valmiissa ruudussa näkyy tunnistetun maksureitin osuus kaikesta luovutusten aika-arvosta, kierrokset 101–3 000.</p>
+<div class="scroll"><table id="matrix"></table></div>
+<p class="guide">Pyyntö ei tarkoita, että koe on käynnissä. Aineiston puuttuminen ei tarkoita nollaa. Luvut eivät päivity tästä tiedostosta verkkoon.</p>
+<p id="initial" class="guide"></p>
+<div class="scroll"><table id="previous"></table></div>
+</section>
+<section>
+<small>02 &nbsp; / &nbsp; Erotukset</small>
+<h2>Sama siemen, kaksi taloutta</h2>
+<div class="pick">
+<label>Ensimmäinen miinus jälkimmäinen<select id="pair"></select></label>
+<label>Mittari<select id="metric"></select></label>
+</div>
+<p class="note" id="answer" aria-live="polite"></p>
+<div class="scroll"><table id="seeds"></table></div>
+<p class="guide" id="hint"></p>
+</section>
+<section>
+<small>03 &nbsp; / &nbsp; Yksi talous</small>
+<h2>Mikä toimii maksuvälineenä?</h2>
+<div class="pick">
+<label>Valmis koe<select id="run"></select></label>
+<label>Jakso<select id="phase"></select></label>
+</div>
+<div id="detail">
+<p id="route"></p>
+<div id="bars"></div>
+<p class="guide">Palkit esittävät osuutta tunnistetun maksureitin aika-arvosta asteikolla 0–100 %. Vihreä ryhmä on määritelty jo kokeen alussa. Ruskea ryhmä vaihtuu kymmenen kierroksen välein aiemman toteutuneen kulutuksen perusteella.</p>
+<div class="scroll"><table id="groups"></table></div>
+<p class="guide">Maksukerrat koskevat suoran kulutusoston vastikkeita. Maksureitti ja jakelu ovat eri suuntiin pääteltyjä virtoja. Viimeinen sarake suhteuttaa ryhmän maksureitin kaikkiin luovutuksiin, ei vain tunnistettuun reittiin.</p>
+<h3>Elintaso ja työnjako</h3>
+<div class="scroll"><table id="econ"></table></div>
+</div>
+</section>
+<details><summary>Rajaukset ja tulkinta</summary>
+<ul>
+<li>Vähimmäisvirta on täytynyt saada vastikkeena ja luovuttaa eri taholle toista tavaraa vastaan. Alkuvarasto, oma tuotanto, vaihtoehtoiset hankinnat ja mahdolliset paluut hyvitetään ensin. Se ei ole kaiken rahankäytön määrä eikä todiste yksittäisen toimijan aikomuksesta.</li>
+<li>Yhteinen paino on kunkin jakson alun aikahinta. Nettoluvusta vähennetään vielä siirtokitka. Jakelussa vastikkeen ja välitettävän tavaran roolit ovat päinvastaiset.</li>
+<li>Gini koskee saavutettua elintasoa tai varastoarvoja, ei rahatulon jakaumaa. Pääerikoistuminen perustuu tuotantomääriin, ei työaikaan. Elintasoluvut ovat kierroskohtaisten tunnuslukujen keskiarvoja.</li>
+<li>Vahvistettu lasku: mediaanielintason kymmenen kierroksen keskiarvo putoaa vähintään 20 % ja nousee pohjasta vähintään 25 %. Lukumäärä riippuu jaksotuksesta.</li>
+<li>Ero on ensimmäinen miinus jälkimmäinen. Yksi havainto on yksi siemenpari. Laitevertailu sisältää myös ajoitusvaihtelua. Tulos ei yksin osoita kausaalista vaikutusta.</li>
+</ul>
+</details>
+<footer>G60 Both · 100 tuotetta · 100 aktiivista tuttavaa · kiinteä koeohjelma 2161–2165 · paikallinen ja verkkoyhteydetön raportti</footer>
+</main>
+<script>
+'use strict';
+const data = /*DATA*/;
+const $=id=>document.getElementById(id);
+const fmt=(x,n=2)=>Number.isFinite(x)?x.toLocaleString('fi-FI',{minimumFractionDigits:n,maximumFractionDigits:n}):'·';
+const pc=(x,n=2)=>Number.isFinite(x)?fmt(100*x,n)+' %':'·';
+const m=(k,label,unit='%',digits=2)=>({k,label,unit,digits});
+const measures=[
+ m('medium','Maksureitin alaraja'),m('net','Maksureitti kitkan jälkeen'),m('distribution','Jakelureitin alaraja'),
+ m('rare_contribution','g0–g24 maksureitti kaikista luovutuksista','%',6),m('new_contribution','Uusi ryhmä kaikista luovutuksista'),
+ m('rare_medium','g0–g24 maksureitistä','%',5),m('new_medium','Uusi ryhmä maksureitistä'),
+ m('rare_pay','g0–g24 maksukerroista'),m('new_pay','Uusi ryhmä maksukerroista'),
+ m('living_standard_median','Mediaanielintaso','×'),m('living_standard_mean','Keskielintaso','×'),
+ m('fixed_basket_living_standard_median','Kiinteän korin mediaani','×'),m('living_standard_gini','Elintason Gini','',4),
+ m('stock_value_gini','Varastoarvon Gini','',4),m('aspiration_shortfall_share','Alle tavoitteen jäävät'),
+ m('top_specialty','Päätuotteen määräosuus'),m('mean_leader_share','Suurimman tuottajan osuus'),
+ m('per_capita_trades','Kauppoja henkilöä kohti',''),m('one_way','Yksisuuntaiset tuttavuudet kaupoissa'),
+ m('tce','TCE / tuotannon aika-arvo'),m('spoil','Pilaantuminen / tuotannon aika-arvo'),
+ m('confirmed','Vahvistetut laskut','',0),m('median_fall','Laskujen syvyys, mediaani'),
+ m('seconds','Kierrosaika ilman tallennusta',' s',3)
+];
+const pairs={
+ tower100_20:['Torni 100 000 vs. 20 000','tower',100,'tower',20],
+ tower50_20:['Torni 50 000 vs. 20 000','tower',50,'tower',20],
+ tower100_50:['Torni 100 000 vs. 50 000','tower',100,'tower',50],
+ laptop20_10:['Kannettava 20 000 vs. 10 000','laptop',20,'laptop',10],
+ crossover20:['20 000: torni vs. kannettava','tower',20,'laptop',20],
+ crossover10:['10 000: torni vs. kannettava','tower',10,'laptop',10]
+};
+function option(id,key,label) {$(id).add(new Option(label,key))}
+function tab(id,head,rows) {
+ const table=$(id); table.replaceChildren();
+ const header=table.createTHead().insertRow();
+ for (const s of head) {const c=document.createElement('th');c.scope='col';c.textContent=s; header.appendChild(c)}
+ const body=table.createTBody();
+ for(const row of rows) {
+  const tr=body.insertRow();
+  row.forEach((v,j)=>{
+   const cell=document.createElement(j?'td':'th');
+   if (!j) cell.scope='row';
+   if(Array.isArray(v)) {cell.textContent=v[0];cell.className=v[1]} else cell.textContent=v;
+   tr.appendChild(cell)
+  })
+ }
+}
+function value(v,s,diff=false) {
+ if(!Number.isFinite(v)) return '·';
+ const sign=diff && v>0?'+':'';
+ return sign+(s.unit==='%'?fmt(v*100,s.digits)+(diff?' pp':' %'):fmt(v,s.digits)+s.unit)
+}
+const find=(machine,k,seed)=>data.measurements.find(r=>r.machine===machine && r.population===k*1000 && r.seed===seed);
+const name=machine=>machine==='tower'?'Torni':'Kannettava';
+const primary=data.contrasts.tower100_20, primaryStats=primary.summary.medium;
+$('total').textContent=data.finished+' / '+data.planned;
+$('count').textContent=primary.matched+' / '+primary.planned;
+$('primary').textContent=primaryStats?value(primaryStats.median,measures[0],true):'Vielä avoin';
+$('primaryNote').textContent='Päävertailu: saman tornikoneen maksureitin kattavuuden siemenkohtaisten erojen mediaani prosenttiyksikköinä. '+
+ (!primaryStats?'Vähintään yksi valmis pari tarvitaan.':'Yksittäinen pari ei ratkaise väestövaikutusta.');
+const seeds=[2161,2162,2163,2164,2165];
+const states={invite:'Pyydetty',seen:'Kuitattu',reserved:'Varattu',sent:'Lähetetty',received:'Vastaanotettu',blocked:'Este',skipped:'Ohitettu',hold:'Pidossa',reported:'Ilmoitettu',planned:'Suunniteltu'};
+function cell(machine,k,seed) {
+ const r=find(machine,k,seed); if(r) return [pc(r.stats.medium),'good'];
+ if (machine==='tower' && k===10 && seed!==2161) return 'Ei ohjelmassa';
+ const key=machine+'-'+String(k).padStart(3,'0')+'k-m'+seed;
+ const j=data.jobs[machine==='laptop' && k===10 && seed===2161?'laptop-10k-01':key]||{};
+ if(['blocked','skipped','hold'].includes(j.state)) return [states[j.state],'alert'];
+ if(['interrupted','summary_failed','paused'].includes(j.status)) return ['Kesken: '+j.through,'alert'];
+ if(j.status==='running') return [fmt(j.through,0)+' / 3 000','idle'];
+ return [states[j.state]||'Suunniteltu','idle']
+}
+const labs=[['laptop',10],['laptop',20],['tower',10],['tower',20],['tower',50],['tower',100]];
+tab('matrix',['Kone ja väestö',...seeds],labs.map(([host,k])=>[name(host)+' · '+fmt(k*1000,0),...seeds.map(s=>cell(host,k,s))]));
+const old=data.jobs['tower-100k-01'];
+$('initial').textContent=old?'Tornin alkuperäinen 100 000: '+(states[old.state]||'ei vielä vastausta')+
+ (old.through!=null?' · kierros '+fmt(old.through,0):'')+(old.money===false?' · ei jatkuvaa rahamittausta':'')+'.':'';
+const original=data.existing_tower;
+if(original){
+ const o=original.mean;
+ tab('previous',['Vanha torni','Elintaso','Mediaani','Gini','Laskuja','TCE','Pilaantuminen'],
+ [[original.seed,fmt(o.living_standard_mean),fmt(o.living_standard_median),fmt(o.living_standard_gini,4),original.cycles,pc(o.tce),pc(o.spoil)]]);
+}
+for(const [id,p] of Object.entries(pairs)) option('pair',id,p[0]);
+measures.forEach((s,i)=>option('metric',i,s.label));
+$('pair').value=Object.keys(pairs).find(k=>data.contrasts[k].matched)||'tower100_20';
+function compare(){
+ const pair=$('pair').value, m=measures[Number($('metric').value)];
+ const d=data.contrasts[pair], [,a,n,b,l]=pairs[pair], stat=d.summary[m.k];
+ const label=(host,k)=>a===b?fmt(k*1000,0):name(host);
+ const rows=seeds.slice(0,d.planned).map(s=>[s,value(find(a,n,s)?.stats[m.k],m),value(find(b,l,s)?.stats[m.k],m),[value(d.diff[s]?.[m.k],m,true),'highlight']]);
+ tab('seeds',['Siemen',label(a,n),label(b,l),'Erotus'],rows);
+ $('answer').textContent=stat?'Erojen mediaani '+value(stat.median,m,true)+' · '+stat.n+' / '+d.planned+' paria. Suurempi '+stat.up+', pienempi '+stat.down+', sama '+(stat.n-stat.up-stat.down)+'.':'Tälle mittarille ei vielä ole vertailukelpoista paria.';
+ $('hint').textContent='Piste tarkoittaa puuttuvaa tai määrittelemätöntä arvoa. pp = prosenttiyksikköä. '+
+ (a===b?'Kummankin kokeen erikoistumismahdollisuudet ja markkinoiden koko voivat erota.':'Sama väestö ja siemen. Ero voi liittyä myös suoritusjärjestykseen.');
+}
+$('pair').onchange=$('metric').onchange=compare;
+compare();
+data.measurements.forEach((r,i)=>option('run',i,name(r.machine)+' · '+fmt(r.population,0)+' · '+r.seed));
+for(const [k,s] of [['all','101–3 000'],['500','101–500'],['1000','501–1 000'],['1500','1 001–1 500'],['2000','1 501–2 000'],['2500','2 001–2 500'],['3000','2 501–3 000']]) option('phase',k,s);
+function detail(){
+ const run=data.measurements[Number($('run').value)];
+ $('detail').hidden=!run;
+ if(!run) return;
+ const key=$('phase').value;
+ const s=key==='all'?run.stats:run.phases[key];
+ $('route').textContent='Maksureitti '+pc(s.medium)+', kitkan jälkeen '+pc(s.net)+'. Jakelureitin alaraja '+pc(s.distribution)+' kaikesta luovutusten aika-arvosta.';
+ const bars=$('bars');bars.replaceChildren();
+ const groups=[['rare','g0–g24'],['new','Uusi ryhmä']];
+ groups.forEach(([g,label],i)=>{
+  const x=s[g+'_medium'],row=document.createElement('div'), t=document.createElement('span'), track=document.createElement('div'), fill=document.createElement('i'), out=document.createElement('strong');
+  row.className='row'+(i?' alt':'');t.textContent=label;track.className='track';fill.style.width=pcWidth(x); track.appendChild(fill);
+  out.textContent=pc(x,x<.001?5:2); row.append(t,track,out);bars.appendChild(row)
+ });
+ function pcWidth(x){return (Number.isFinite(x)?Math.max(0,Math.min(x,1))*100:0)+'%'}
+ tab('groups',['Ryhmä','Maksukerrat','Maksun arvo','Jakelusta','Maksureitti kaikesta'],groups.map(([g,label])=>[label,pc(s[g+'_pay']),pc(s[g+'_pay_value']),pc(s[g+'_distribution']),pc(s[g+'_contribution'],g==='rare'?6:2)]));
+ tab('econ',['Mittari','Havainto'],measures.filter(q=>['living_standard_mean','living_standard_median','fixed_basket_living_standard_median','living_standard_gini','stock_value_gini','top_specialty','mean_leader_share','tce','spoil'].includes(q.k)).map(q=>[q.label,value(s[q.k],q)]))
+}
+$('run').onchange=$('phase').onchange=detail;
+detail();
+</script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 
 **[Tornin ja kannettavan työjono, kuittaukset ja ohje tornille](GPU_RELAY.md)**
 Local, user-authorized review only. The mailbox never executes a request.
+See [the paired population design and offline report](GPU_YEAR_END.md).
 
 **GPU payment observer:** [10,000-agent results and interactive report instructions](GPU_MONEY_10K_RESULTS.md),
 [two-machine handoff without interrupting an active run](GPU_EXCHANGE.md)

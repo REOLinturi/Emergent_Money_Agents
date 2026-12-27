@@ -1,0 +1,232 @@
+"""Paired G60 comparisons from verified v1 receipts. Read only; never launches a job."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import statistics
+
+from scripts import gpu_exchange as g
+from scripts import gpu_money_report as report
+from scripts import gpu_relay as relay
+
+
+SOURCE = '019fa9a65885749404ec669ac327e0900107a3fd0cad8cad219d3d977cb33d45'
+CONTROL = 'laptop-10k-01'
+SEEDS = tuple(range(2161, 2166))
+LAPTOP = {(f'laptop-{k:03}k-m{seed}' if (k, seed) != (10, 2161) else CONTROL):
+          (k*1000, seed) for seed in SEEDS for k in (10, 20)}
+PAIRS = {
+    'tower100_20': (('tower', 100000), ('tower', 20000)),
+    'tower50_20': (('tower', 50000), ('tower', 20000)),
+    'tower100_50': (('tower', 100000), ('tower', 50000)),
+    'laptop20_10': (('laptop', 20000), ('laptop', 10000)),
+    'crossover20': (('tower', 20000), ('laptop', 20000)),
+    'crossover10': (('tower', 10000), ('laptop', 10000)),
+}
+MEASURES = (report.MEAN, report.MED, report.FIXED, report.GINI, 'living_standard_p10',
+            'living_standard_p90', 'living_standard_top_decile_share', 'stock_value_gini',
+            'aspiration_shortfall_share', 'top_specialty', 'mean_leader_share',
+            'average_efficiency', 'retailer_share', 'per_capita_output', 'per_capita_trades',
+            'tce', 'spoil')
+
+
+def laptop_job(key):
+    pop, seed = LAPTOP[key]
+    if key == CONTROL:
+        return g.new_job(key, pop, 'laptop')
+    return g.new_job(key, pop, 'laptop', action='review-new-run', revision=relay.SIMULATOR,
+                     money=True, seed=seed, target=3000)
+
+
+def money_stats(item):
+    """Distinguish a share of the identified flow from its absolute coverage."""
+    out = {k: item[k] for k in ('medium', 'net', 'private', 'distribution', 'broad', 'prior')}
+    leaders = item['leaders'].get('medium')
+    winners = item['winners']['medium']
+    out.update(leader_share=leaders['top'][0][1] if leaders else None,
+               hhi=leaders['hhi'] if leaders else None,
+               turnover=report.divide(winners['changes'], winners['days_of_ten'] - 1)
+               if winners['days_of_ten'] >= 2 else None)
+    for group in ('g0', 'rare', 'new', 'small', 'last10'):
+        for metric in ('pay', 'pay_value', 'medium', 'medium_net', 'distribution', 'issued',
+                       'pay_both', 'consumed', 'coverage'):
+            out[f'{group}_{metric}'] = item['shares'][group][metric]
+        relative = out[group+'_medium']
+        # If issued > 0 and no medium was identified, the contribution is 0,
+        # but the group's share within the missing medium remains undefined.
+        out[group+'_contribution'] = (None if item['medium'] is None else
+                                      (relative or 0.) * item['medium'])
+    return out
+
+
+def describe(doc, machine):
+    g.need(doc['status'] == 'complete' and doc['start'] == 1 and
+           doc['through'] == doc['target'] == 3000, 'Not one full experiment')
+    g.need(doc['money'] and doc['runtime'] == SOURCE and doc['observer'] == g.OBSERVER,
+           'Missing observer or different source')
+    g.need(doc['sm'] == {'laptop': 89, 'tower': 120}[machine], 'Unexpected GPU architecture')
+    g.need(len(doc['data']['windows']) == 300 and all(
+        a == 10*j+1 and b == a+9 and (low is None) == (j == 0)
+        for j, (a, b, low, _) in enumerate(doc['data']['windows'])), 'Discontinuous payment data')
+    summary, _ = report.read_reply(doc)
+    mean = summary['mature']['mean']
+    stats = {k: mean[k] for k in MEASURES}
+    cycles = summary['mature']['cycles']
+    stats.update(one_way=summary['one_way'], confirmed=cycles['confirmed'],
+                 median_fall=cycles['median_fall'],
+                 seconds=summary['time']['mature_without_saves'],
+                 all_seconds=summary['time']['all'])
+    main = summary['money']
+    stats.update(money_stats(main))
+    phases = {}
+    for end, half in summary['halves'].items():
+        phases[end] = {k: half['mean'][k] for k in MEASURES}
+        phases[end].update(money_stats(half['money']))
+    for k in ('medium', 'rare_contribution', 'new_contribution', report.MED, report.GINI):
+        x, y = phases['500'][k], phases['3000'][k]
+        stats['change_'+k] = None if x is None or y is None else y-x
+    return dict(job=doc['job'], machine=machine, seed=doc['seed'],
+                population=doc['population'], sm=doc['sm'], source=doc['runtime'],
+                native=doc['native'], series=relay.digest(doc['data']), stats=stats, phases=phases,
+                leaders=main['leaders'].get('medium', {}).get('top', []),
+                checkpoints=len(doc['data']['checkpoints']),
+                grids=cycles['grids'], totals=main['totals'], trade_count=summary['count'])
+
+
+def contrast(runs, left, right, seeds):
+    """Within a seed subtract right from left. A day is never a replicate."""
+    split = {}
+    for seed in seeds:
+        a, b = [runs.get((*key, seed)) for key in (left, right)]
+        if a is None or b is None:
+            continue
+        if left[0] == right[0]:
+            g.need(a['native'] == b['native'], 'Different binaries on the same host')
+        split[str(seed)] = {k: (x-b['stats'][k] if x is not None and b['stats'][k] is not None else None)
+                            for k, x in a['stats'].items()}
+    summaries = {}
+    for k in next(iter(split.values()), {}):
+        values = [s[k] for s in split.values() if s[k] is not None]
+        if values:
+            summaries[k] = dict(n=len(values), median=statistics.median(values),
+                                minimum=min(values), maximum=max(values),
+                                up=sum(x>0 for x in values), down=sum(x<0 for x in values))
+    return dict(planned=len(seeds), matched=len(split), missing=[n for n in seeds if str(n) not in split],
+                diff=split, summary=summaries)
+
+
+def assemble(records):
+    runs = {(r['machine'], r['population'], r['seed']): r for r in records}
+    g.need(len(runs) == len(records), 'Repeated cell, select one experiment explicitly')
+    g.need(len({r['series'] for r in records}) == len(records), 'Repeated data')
+    pairs = {k: contrast(runs, *choice, (2161,) if k == 'crossover10' else SEEDS)
+             for k, choice in PAIRS.items()}
+    a = pairs['crossover20']['diff'].get('2161')
+    b = pairs['crossover10']['diff'].get('2161')
+    residual = None
+    if a and b:
+        residual = {k: a[k]-b[k] if a[k] is not None and b[k] is not None else None for k in a}
+    return dict(schema=1, start=101, end=3000, planned=len(LAPTOP)+len(relay.PRESETS),
+                finished=len(records), primary='tower100_20.medium',
+                measurements=records, contrasts=pairs, interaction2161=residual)
+
+
+def join(replies):
+    """Use a verified prefix, including paused parts; never fill a missing day."""
+    relay.result_digest(replies)
+    parts = g.chain(replies)
+    if len(parts) == 1:
+        return parts[0]
+    data = dict(parts[0]['data'])
+    for k in ('rows', 'networks', 'checkpoints', 'windows'):
+        data[k] = [row for d in parts for row in d['data'][k]]
+    data['clocks'] = {k: [row for d in parts for row in d['data']['clocks'][k]] for k in g.CLOCKS}
+    return dict(parts[-1], data=data, start=1, predecessor=None)
+
+
+def read_campaign(base):
+    records, progress = [], {}
+    existing = None
+    for key in (*LAPTOP, relay.EXISTING, *relay.PRESETS):
+        if not g.job_path(base, key).exists():
+            progress[key] = dict(state='not-requested')
+            continue
+        if key in LAPTOP:
+            job = g.read_job(base, key)
+            g.need(g.encoded(job) == g.encoded(laptop_job(key)), 'Unexpected laptop experiment')
+            replies = g.receive(base, key)
+            state = 'reported' if replies else 'planned'
+            reason = None
+        else:
+            job, log, replies = relay.thread(base, key)
+            state = log[-1]['event'] if log else 'uninvited'
+            reason = log[-1]['reason'] if log else None
+        current = progress[key] = dict(state=state, reason=reason)
+        if not replies:
+            continue
+        last = max(replies, key=lambda d: (d['through'], bool(d['data']), d['start']))
+        current.update(through=last['through'], money=last['money'], status=last['status'])
+        if key not in LAPTOP and state not in ('sent', 'received'):
+            continue
+        if last['status'] != 'complete' or last['through'] != 3000:
+            continue
+        doc = join(replies)
+        if key == relay.EXISTING:
+            summary, _ = report.read_reply(doc)
+            existing = dict(population=doc['population'], seed=doc['seed'], sm=doc['sm'],
+                            source=doc['runtime'], native=doc['native'], money=doc['money'],
+                            series=relay.digest(doc['data']), mean=summary['mature']['mean'],
+                            cycles=summary['mature']['cycles']['confirmed'],
+                            time=summary['time'], one_way=summary['one_way'])
+            if not doc['money']:
+                current['exclude'] = 'macroeconomy only'
+                continue
+            if (doc['seed'] not in SEEDS or doc['runtime'] != SOURCE or doc['sm'] != 120 or
+                    len(doc['data']['windows']) != 300 or
+                    any(w[2] is None for w in doc['data']['windows'][1:])):
+                current['exclude'] = 'outside cohort or reset observer'
+                continue
+        if key in LAPTOP:
+            g.need((doc['population'], doc['seed']) == LAPTOP[key], 'Wrong control run')
+        records.append(describe(doc, job['machine']))
+        current['included'] = True
+    result = assemble(records)
+    result['jobs'] = progress
+    result['existing_tower'] = existing
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--box', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--html', type=Path)
+    args = parser.parse_args()
+    base = args.box.resolve(strict=True)
+    g.need(g.job_path(base, CONTROL).exists(), 'Not the GPU experiment mailbox')
+    result = read_campaign(base)
+    report.save(result, args.out)
+    if args.html:
+        render(result, args.html)
+    print(json.dumps(dict(finished=result['finished'], planned=result['planned'],
+                     states=dict(Counter(x['state'] for x in result['jobs'].values())),
+                     matched={k: x['matched'] for k, x in result['contrasts'].items()})))
+
+
+def render(result, output):
+    template = Path(__file__).with_name('gpu_pairs.html').read_text(encoding='utf-8')
+    g.need(template.count('/*DATA*/') == 1, 'Expected one data slot')
+    raw = json.dumps(result, ensure_ascii=True, allow_nan=False, separators=(',', ':')).replace('<', r'\u003c')
+    body = template.replace('/*DATA*/', raw)
+    output.parent.mkdir(exist_ok=True, parents=True)
+    if output.exists():
+        g.need(output.read_text(encoding='utf-8') == body, 'Do not overwrite a different report')
+    else:
+        with output.open('x', encoding='utf-8') as file:
+            file.write(body)
+
+
+if __name__ == '__main__':
+    main()

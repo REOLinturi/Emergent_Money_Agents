@@ -32,6 +32,8 @@ def invite(base, key):
 def fake_run(job, start=1, end=3000, seed=2161, money=False):
     """Small valid 3000-day aggregate without importing the simulator."""
     rows = [[d] + [0] * (len(g.METRICS)-1) for d in range(start, end+1)]
+    for row in rows:
+        row[g.METRICS.index('living_standard_median')] = 1.
     clocks = {k: [{'seconds': 1, 'saved_seconds': 0, 'unilateral_trades': 0,
                    'choices': [0]*7}[k]] * len(rows) for k in g.CLOCKS}
     data = dict(columns=list(g.METRICS), rows=rows, clocks=clocks, networks=[],
@@ -98,6 +100,22 @@ def test_receipts_disallow_unrelated_replies():
                  [part, tail, dict(tail, data=None, target=2500, through=900, status='running')]):
         with pytest.raises(ValueError):
             r.result_digest(docs)
+
+
+def test_legacy_split_is_a_macro_observation_not_a_payment_control(box):
+    from scripts import gpu_pairs as pairs
+    tower(box, 'seen')
+    job = r.preset(r.EXISTING)
+    deliver(box, fake_run(job, end=225))
+    deliver(box, fake_run(job, start=226))
+    tower(box, 'sent')
+    outcome = pairs.read_campaign(box)
+    assert outcome['finished'] == 0
+    assert outcome['existing_tower']['money'] is False
+    assert outcome['existing_tower']['mean']['start'] == 101
+    assert outcome['existing_tower']['mean']['through'] == 3000
+    assert outcome['jobs'][r.EXISTING]['exclude'] == 'macroeconomy only'
+    assert outcome['contrasts']['tower100_20']['matched'] == 0
 
 
 def test_reservations_consume_one_slot_even_on_failure(box):

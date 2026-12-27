@@ -82,3 +82,30 @@ ei riippumaton ensimmäisen hypoteesin keksimistesti tai julkinen ennakkorekiste
 
 Kaikki luvut ovat simulaation sisäisiä. Mittaus ei muuta agentin tietoja
 eikä ratkaise, mikä kauppiaan tarkoitus oli.
+
+## Tee vertailu postista
+
+Käytä puhdasta, tarkistettua erilliskopiota, ei käynnissä olevan simulaation
+hakemistoa. Päivitä vain postikopio kuten [torniohjeessa](GPU_RELAY.md).
+Python 3.11:n vakiokirjasto riittää. Käynnistä lukijan juuresta:
+
+~~~powershell
+$box = (Resolve-Path ..\EM-posti).Path
+$stamp = git -C $box rev-parse --short HEAD
+python -m scripts.gpu_pairs --box $box --out "tmp/vertailu-$stamp.json" --html "tmp/vertailu-$stamp.html"
+~~~
+
+Valitse ainutkertainen nimi, jos lukija tai työpuu on muuttunut. Vanhaa
+raporttia ei korvata. Ei verkkokutsuja eikä asennuksia. HTML:n ensimmäinen
+taulu on kyseisen postiversion tilanne, ei elävä prosessiseuranta. Vertailu
+laskee vain mittaukset oikeasta 100/100-kokoonpanosta ja rahahavainnoijan
+versiosta. Sen lisäksi tarkista paikallinen koekohtainen aineisto
+GPU_MONEY.md-ohjeen mukaan ennen tuloksen lähettämistä. Postista ei voi
+varmistaa paikallisten tiedostojen eheyttä eikä todentaa koneen käyttäjää.
+
+JSON: measurements sisältää täydet ajot. existing_tower kuvaa myös
+alkuperäisen ilman jatkuvaa rahamittausta tehdyn ajon taloutta aineiston
+saavuttua. jobs näyttää valitun aineiston ja esteet. contrasts sisältää
+siemenittäin erot, niiden mediaanin sekä suunnitellut ja toteutuneet parit.
+Osuudet ovat JSON:ssa suhdelukuja, HTML:n pp on prosenttiyksikkö.
+Puuttuva nimittäjä merkitään null, ei nollaksi.
