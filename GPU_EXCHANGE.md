@@ -1,5 +1,9 @@
 # Kahden laskentakoneen käytäntö
 
+**Jatkuva yhteys ja käyttäjän erikseen valtuuttama vuoden 2026 työjono:**
+[GPU_RELAY.md](GPU_RELAY.md). Alla on yksittäisen aineistosiirron ohje.
+Pelkkä JSON-pyyntö ei anna lupaa käynnistää laskentaa.
+
 [Kannettavan varmennettu verrokki](GPU_MONEY_10K_RESULTS.md) |
 [Yhteinen tuloshaara](https://github.com/REOLinturi/Emergent_Money_Agents/tree/gpu-lab-exchange)
 

@@ -1,0 +1,197 @@
+"""Exercise both sides of the relay on isolated folders without a GPU or a remote."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+import pytest
+
+from scripts import gpu_exchange as g, gpu_relay as r
+
+
+FIRST, SECOND = list(r.PRESETS)[:2]
+
+
+@pytest.fixture
+def box(tmp_path, monkeypatch):
+    monkeypatch.setattr(r, 'utc_now', lambda: '2026-12-27T18:00:00Z')
+    g.publish_local(g.job_path(tmp_path, r.EXISTING), r.preset(r.EXISTING))
+    r.mark(tmp_path, r.EXISTING, 'laptop', 'invite')
+    return tmp_path
+
+
+def tower(base, state, reason=None, key=r.EXISTING):
+    return r.mark(base, key, 'tower', state, reason)
+
+
+def invite(base, key):
+    r.mark(base, key, 'laptop', 'invite')
+    return tower(base, 'seen', key=key)
+
+
+def fake_run(job, start=1, end=3000, seed=2161, money=False):
+    """Small valid 3000-day aggregate without importing the simulator."""
+    rows = [[d] + [0] * (len(g.METRICS)-1) for d in range(start, end+1)]
+    clocks = {k: [{'seconds': 1, 'saved_seconds': 0, 'unilateral_trades': 0,
+                   'choices': [0]*7}[k]] * len(rows) for k in g.CLOCKS}
+    data = dict(columns=list(g.METRICS), rows=rows, clocks=clocks, networks=[],
+                checkpoints=[[end, 'e'*64]], products=[], windows=[])
+    if money:
+        data.update(products=list(g.PRODUCTS), windows=[
+            [t, min(end, t+9), None if t == start else list(range(25)), [[0]*100]*len(g.PRODUCTS)]
+            for t in range(start, end+1, 10)])
+    return dict(schema=1, job=job['id'], request=r.digest(job), status='complete',
+                population=job['population'], seed=seed, start=start, through=end, target=end,
+                money=money, predecessor='e'*64 if start>1 else None, runtime='b'*64,
+                native='a'*64, sm=120, model=g.MODEL, kernel=g.KERNEL,
+                observer=g.OBSERVER if money else None, saved=end, recent=1, ls=0, data=data)
+
+
+def deliver(base, doc):
+    job = g.read_job(base, doc['job'])
+    g.validate_response(job, doc)
+    return g.publish_local(base/'responses'/job['id']/g.response_name(doc), doc)
+
+
+def test_dialogue_and_verified_continuation(box):
+    key = r.EXISTING
+    job = r.preset(key)
+    assert list(r.inbox(box, 'tower'))[0]['next'] == 'acknowledge'
+    assert r.mark(box, key, 'laptop', 'invite') is None
+    with pytest.raises(ValueError):
+        r.mark(box, key, 'laptop', 'seen')
+    tower(box, 'seen')
+    assert tower(box, 'seen') is None
+    with pytest.raises(ValueError):
+        tower(box, 'reserved')
+    with pytest.raises(ValueError):
+        tower(box, 'blocked', 'run this command')
+    tower(box, 'blocked', 'busy')
+    with pytest.raises(ValueError):
+        r.mark(box, key, 'laptop', 'received')
+    part = fake_run(job, end=225)
+    deliver(box, part)
+    tail = fake_run(job, start=226)
+    update = dict(tail, status='running', through=229, saved=None, data=None)
+    deliver(box, update)
+    with pytest.raises(ValueError, match='3000'):
+        tower(box, 'sent')
+    deliver(box, tail)
+    receipt = g.load(tower(box, 'sent'))
+    assert receipt['result'] == r.result_digest([tail, update, part])
+    assert list(r.inbox(box, 'laptop'))[0]['next'] == 'verify-result'
+    ack = g.load(r.mark(box, key, 'laptop', 'received'))
+    assert ack['result'] == receipt['result'] and ack['previous'] == r.digest(receipt)
+    assert list(r.inbox(box, 'tower'))[0]['next'] == 'closed'
+    # Even a new, individually valid reply must not silently revise a received result.
+    deliver(box, dict(part, native='1'*64))
+    with pytest.raises(ValueError, match='non-overlapping'):
+        r.thread(box, key)
+
+
+def test_receipts_disallow_unrelated_replies():
+    job = r.preset(r.EXISTING)
+    part = fake_run(job, end=225)
+    tail = fake_run(job, start=226)
+    for docs in ([tail], [part], [part, dict(tail, native='1'*64)], [part, dict(tail, seed=2162)],
+                 [part, dict(tail, predecessor='2'*64)], [part, dict(tail, status='paused')],
+                 [part, tail, dict(tail, data=None, target=2500, through=900, status='running')]):
+        with pytest.raises(ValueError):
+            r.result_digest(docs)
+
+
+def test_reservations_consume_one_slot_even_on_failure(box):
+    invite(box, FIRST)
+    invite(box, SECOND)
+    with pytest.raises(ValueError, match='existing'):
+        tower(box, 'reserved', key=FIRST)
+    tower(box, 'seen')
+    tower(box, 'blocked', 'incompatible')
+    with pytest.raises(ValueError, match='open'):
+        tower(box, 'reserved', key=SECOND)
+    tower(box, 'reserved', key=FIRST)
+    assert tower(box, 'reserved', key=FIRST) is None
+    tower(box, 'blocked', 'failed', FIRST)
+    with pytest.raises(ValueError, match='unreserved'):
+        tower(box, 'reserved', key=FIRST)
+    with pytest.raises(ValueError):
+        r.mark(box, FIRST, 'laptop', 'hold')
+    with pytest.raises(ValueError, match='open'):
+        tower(box, 'reserved', key=SECOND)
+    tower(box, 'skipped', 'failed', FIRST)
+    tower(box, 'reserved', key=SECOND)
+    assert list(r.inbox(box, 'tower'))[2]['reserved']
+    with pytest.raises(ValueError, match='skip'):
+        tower(box, 'skipped', 'time', SECOND)
+
+
+def test_no_repeat_when_current_was_instrumented(box):
+    invite(box, FIRST)
+    tower(box, 'seen')
+    deliver(box, fake_run(r.preset(r.EXISTING), money=True))
+    tower(box, 'sent')
+    with pytest.raises(ValueError, match='already exists'):
+        tower(box, 'reserved', key=FIRST)
+    tower(box, 'skipped', 'duplicate', FIRST)
+    assert list(r.inbox(box, 'laptop'))[1]['state'] == 'skipped'
+
+
+def test_foreign_request_ignored_but_modified_local_job_fails(box):
+    g.publish_local(g.job_path(box, 'other-job'), g.new_job('other-job', 10000))
+    assert len(list(r.inbox(box, 'tower'))) == 1
+    with pytest.raises(ValueError):
+        r.mark(box, 'other-job', 'laptop', 'invite')
+    for change in (dict(seed=1000), dict(revision='a'*40), dict(money=False), dict(target=20),
+                   dict(population=3000), dict(schema=True)):
+        path = g.job_path(box, FIRST)
+        path.write_bytes(g.encoded(dict(r.preset(FIRST), **change)))
+        with pytest.raises(ValueError):
+            tower(box, 'seen', key=FIRST)
+
+
+def test_wrong_filename_and_changed_or_reordered_signal(box):
+    path = tower(box, 'seen')
+    original = g.load(path)
+    for change in (dict(previous='a'*64), dict(number=4), dict(event='received'),
+                   dict(utc='broken'), dict(text='hello'), dict(request='1'*64),
+                   dict(role='laptop'), dict(utc='2026-12-27T18:15:00Z')):
+        path.write_bytes(g.encoded(dict(original, **change)))
+        with pytest.raises(ValueError):
+            list(r.inbox(box, 'laptop'))
+
+
+def test_cutoff_stops_new_reservations_not_results(box, monkeypatch):
+    tower(box, 'seen')
+    tower(box, 'blocked', 'interrupted')
+    invite(box, FIRST)
+    monkeypatch.setattr(r, 'utc_now', lambda: r.CUTOFF)
+    with pytest.raises(ValueError, match='window'):
+        tower(box, 'reserved', key=FIRST)
+    with pytest.raises(ValueError, match='window'):
+        invite(box, SECOND)
+    assert not g.job_path(box, SECOND).exists()
+    assert list(r.inbox(box, 'tower'))[1]['next'] == 'window-closed'
+    deliver(box, fake_run(r.preset(r.EXISTING)))
+    tower(box, 'sent')
+    r.mark(box, r.EXISTING, 'laptop', 'received')
+
+
+def test_cli_works_isolated_without_site_or_gpu(box):
+    command = [sys.executable, '-I', '-S', str(Path(r.__file__).resolve()),
+               '--role', 'tower', '--box', str(box)]
+    out = subprocess.check_output(command + ['inbox'], cwd=box)
+    assert json.loads(out)[0]['state'] == 'invite'
+    assert subprocess.run(command+['plan'], cwd=box, capture_output=True).returncode
+    assert not (box/'runs').exists()
+    assert not list(box.rglob('*.py'))
+
+
+def test_presets_are_full_fixed_experiments():
+    seen = set()
+    for key in r.PRESETS:
+        job = r.preset(key)
+        assert job['action'] == 'review-new-run' and job['money'] is True
+        assert job['goods'] == job['contacts'] == 100
+        assert job['target'] == 3000 and job['revision'] == r.SIMULATOR
+        seen.add((job['seed'], job['population']))
+    assert len(seen) == len(r.PRESETS) == 16
