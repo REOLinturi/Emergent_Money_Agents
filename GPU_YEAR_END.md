@@ -141,3 +141,53 @@ saavuttua. jobs näyttää valitun aineiston ja esteet. contrasts sisältää
 siemenittäin erot, niiden mediaanin sekä suunnitellut ja toteutuneet parit.
 Osuudet ovat JSON:ssa suhdelukuja, HTML:n pp on prosenttiyksikkö.
 Puuttuva nimittäjä merkitään null, ei nollaksi.
+
+## Lisäkysymys: voiko ensimmäisen torniajon indeksiä käyttää maksamisen sijasta?
+
+Ei sellaisenaan. Vanha g0–g24-kiertoindeksi on osuus kaikkien tuotteiden
+pisteistä. Pisteisiin vaikuttavat sekä kitka, varastot ja vaihdon volyymi
+suhteessa tarpeeseen että käytön laajuus ja ostojen ja myyntien tasapaino
+([laskenta](scripts/parallel_lab/readout.py)). Se ei seuraa, luovuttiko joku
+tuotetta kulutusoston vastikkeena tai käyttikö saatua vastiketta myöhemmin
+toisella kumppanilla. Aiemman 100 000:n ajon 23 vahvistetussa laskussa
+kiertoindeksi nousi 12 kertaa. Elintason Gini nousi 22 kertaa. Nämä voidaan
+mitata; alla kuvattuja maksukertoja ei voida palauttaa niistä.
+
+Vertaile uuden raportin kohdassa 04 saman laskun huippua ja pohjaa sekä
+pohjaa ja ensimmäistä vähintään 25 % palautumista. Jokaista päivämäärää
+vastaa siihen päättyvä kymmenen kierroksen jakso. Jätä keskeneräiset laskut
+ja keskeytyneet ajot pois. Puuttuva muutos tai tasatulos ei kuulu
+samansuuntaisuuden nimittäjään. Määrävertailussa laske kerrat ja eri
+maksuyhteydet erikseen tuhatta agenttia ja kierrosta kohti. Ryhmän osuus
+maksukerroista voi laskea myös toisten tuotteiden käytön kasvaessa.
+
+Ensimmäinen tarkistus neljällä valmiilla mittaroidulla kannettavan ajolla
+([posti bd43f4f](https://github.com/REOLinturi/Emergent_Money_Agents/tree/bd43f4f)).
+Muutos on pohja miinus huippu, raportissa jaksonmuutosten mediaani.
+Taulukon maksu on suoraan kulutukseen ostetun tuotteen vastike.
+
+| Väestö, siemen | Laskut | g0–g24 osuus maksukerroista, muutos | g0–g24 kerrat / 1 000, muutos | g0–g24 yhteydet / 1 000, muutos | Indeksin ja maksuosuuden sama suunta |
+|---|---:|---:|---:|---:|---:|
+| 10 000, 2161 | 23 | −4,46 pp | −171,00 | −171,55 | 10/23 |
+| 10 000, 2162 | 23 | −3,77 pp | −162,84 | −165,84 | 14/23 |
+| 10 000, 2163 | 22 | −4,30 pp | −164,68 | −160,78 | 7/22 |
+| 20 000, 2161 | 22 | −4,52 pp | −171,64 | −163,44 | 11/22 |
+
+Ryhmän maksuosuus pieneni 86/90 laskussa ja nousi 81/90 palautumisessa.
+Myös g0–g24-maksukertojen määrä pieneni 85 laskussa, muiden tuotteiden määrä
+vain 45:ssä. Samasta maksajasta, vastaanottajasta ja maksutuotteesta vain
+yksi kerta päivässä laskien g0–g24-yhteyksien määrä pieneni 85 laskussa.
+Maksajan arvostuksella mitattu maksuosuus pieneni vain 50:ssä.
+Tunnistetun maksureitin aika-arvosta tämän ryhmän erittäin pieni osuus
+puolestaan kasvoi 77:ssä (mediaanimuutokset noin +0,003–0,004 pp).
+Indeksi ja ryhmän osuus maksukerroista liikkuivat samaan suuntaan vain
+42/90 kertaa. Luku kertoo suuntien vastaavuudesta näissä tapahtumissa,
+ei mittareiden yleisestä korrelaatiosta tai riippumattomista toistoista.
+
+**Jatkotarkistus, ei koeohjelman päätulos.** Tarkista seuraavissa valmiissa
+10 000:n ajoissa (2164, 2165) samoilla rajoilla, vähenevätkö laskujen
+mediaanilla sekä osuus että kerrat ja eri yhteydet. Käännä vertailu myös
+pohjasta palautumiseen. Älä korvaa keskeytynyttä mittausta uudella
+siemenellä äläkä käsittele eri väestöä samana kokeena. JSON:n cycle_check
+sisältää kummankin vaiheen havaintomäärän, suunnat, mediaanin ja vertailun
+indeksiin. Siinä osuudet ovat suhteita, määrät per 1 000 ja kierros.

@@ -146,6 +146,72 @@ def test_bridge_share_weights_types_by_observed_count_not_mean_of_percentages():
     assert s['rare_medium'] == .25 and s['medium'] == .4
 
 
+def test_cycle_check_does_not_infer_payment_from_tower_or_pending_crash():
+    rows = [dict(through=t, index=x, gini=.3, fixed=2., median=v, trades=70., friction=.2)
+            for t, x, v in [(110, .1, 25), (120, .25, 16), (130, .2, 28), (140, .3, 17)]]
+    cycles = dict(events=[dict(peak=110, bottom=120, rebound=130),
+                          dict(peak=130, bottom=140, rebound=None)])
+    result = p.cycle_check(dict(mature=dict(blocks=rows, cycles=cycles)))
+    assert result['confirmed'] == 1 and result['matched'] == 0
+    assert result['decline']['index']['median'] == pytest.approx(.15)
+    assert result['recovery']['index']['down'] == 1
+    assert result['decline']['medium']['median'] is None
+    assert result['decline']['pay']['n'] == 0
+
+
+def test_cycle_check_aligns_dates_not_row_order_and_excludes_ties_and_missing():
+    rows = [dict(through=t, index=x, gini=.3, fixed=2., median=25., trades=70., friction=.2)
+            for t, x in [(110, .1), (120, .3), (130, .1), (140, .1), (150, .2), (160, .1)]]
+    dates = [dict(peak=110, bottom=120, rebound=130), dict(peak=140, bottom=150, rebound=160)]
+    mature = dict(blocks=rows, cycles=dict(events=dates))
+    def money(event, share):
+        return dict(event, pay=share, pay_value=share, pair_good=share,
+                    medium=share, new=share, coverage=share)
+    a = money(dates[0], [.2, .15, .15])
+    b = money(dates[1], [.25, .3, None])
+    result = p.cycle_check(dict(mature=mature, events=[b, a]))
+    assert result['confirmed'] == result['matched'] == 2
+    assert result['decline']['medium']['same'] == 1
+    assert result['decline']['medium']['comparable'] == 2
+    assert result['recovery']['pay']['median'] == 0
+    assert result['recovery']['pay']['n'] == 1
+    assert result['recovery']['pay']['comparable'] == 0
+    single = p.cycle_check(dict(mature=mature, events=[b]))
+    assert single['decline']['medium']['same'] == single['matched'] == 1
+    with pytest.raises(ValueError, match='calendar'):
+        p.cycle_check(dict(mature=mature, events=[b, b]))
+    with pytest.raises(ValueError, match='calendar'):
+        p.cycle_check(dict(mature=mature, events=[dict(a, bottom=111)]))
+
+
+def test_cycle_rate_has_fixed_exposure_distinct_from_share_and_no_forward_fill():
+    rows = [dict(through=t, index=.01, gini=.3, fixed=2., median=25., trades=70., friction=.2)
+            for t in (110, 120, 130)]
+    event = dict(peak=110, bottom=120, rebound=130)
+    mature = dict(blocks=rows, cycles=dict(events=[event]))
+    share = [.25, .2, .4]
+    summary = dict(n=10000, mature=mature, events=[
+        dict(event, pay=share, pay_value=share, pair_good=share,
+             medium=share, new=share, coverage=share)])
+    windows = []
+    for start, r, other, edges in [(101, 100, 300, 75), (111, 200, 800, 70), (121, 200, 300, 70)]:
+        w = window(start, 100, 10, 10)
+        w['products']['pay'][24] = r
+        w['products']['pay'][25] = other
+        w['products']['pay_edges'][24] = edges
+        windows.append(w)
+    c = p.cycle_check(summary, windows[::-1])
+    assert c['decline']['pay']['down'] == 1
+    assert c['decline']['rare_pay']['median'] == 1
+    assert c['decline']['rare_pay_edges']['median'] == pytest.approx(-.05)
+    assert c['decline']['rest_pay']['median'] == 5
+    assert c['recovery']['rare_pay']['median'] == 0
+    assert c['recovery']['rare_pay']['comparable'] == 0
+    assert p.cycle_check(summary, windows[1:])['decline']['rare_pay']['n'] == 0
+    with pytest.raises(ValueError, match='Partial'):
+        p.cycle_check(summary, [dict(windows[0], start=102), *windows[1:]])
+
+
 def test_record_status_without_treating_it_as_result(tmp_path):
     key = 'laptop-020k-m2161'
     job = p.laptop_job(key)

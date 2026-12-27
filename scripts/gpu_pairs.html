@@ -134,6 +134,24 @@ Verrataan saman koneen erikokoisia talouksia yksi satunnaissiemen kerrallaan.</p
 <div class="scroll"><table id="econ"></table></div>
 </div>
 </section>
+<section>
+<small>04 &nbsp; / &nbsp; Suhdannekäänteet</small>
+<h2>Kertooko vanha kiertoindeksi maksamisesta?</h2>
+<p>Alkuperäinen indeksi painottaa varastoja, kitkaa ja kaupan laajuutta suhteessa tarpeeseen. Mittaroiduissa ajoissa samoilta kierroksilta tunnetaan myös ostosten maksut ja maksuna eteenpäin annetun tavaran vähimmäisvirta.</p>
+<label>Suhdanteen vaihe<select id="stage">
+<option value="decline">Huipusta pohjaan</option>
+<option value="recovery">Pohjasta palautumisrajan ylitykseen</option>
+</select></label>
+<p class="note" id="cycleNote" aria-live="polite"></p>
+<div class="scroll"><table id="shifts"></table></div>
+<p class="guide">Mediaani jaksojen sisäisistä muutoksista prosenttiyksikköinä. Viisi ensimmäistä osuusmittaria koskevat g0–g24-ryhmää. Arvo on maksajan omassa arvostuksessa. Kattavuus koskee kaikkien tuotteiden tunnistettua maksureittiä suhteessa kaikkien luovutusten aika-arvoon. Piste tarkoittaa puuttuvaa tietoa.</p>
+<h3>Kuinka usein muutoksen suunta täsmäsi?</h3>
+<div class="scroll"><table id="agreement"></table></div>
+<p class="guide">Samaan suuntaan kuin vanha indeksi liikkuneet tapaukset / vertailukelpoiset tapaukset. Molemmissa on oltava mitattu, nollasta poikkeava muutos. Vertailu ei osoita syytä eikä oikeuta täydentämään tornin puuttuvia maksuja.</p>
+<h3>Muuttuiko myös maksujen määrä?</h3>
+<div class="scroll"><table id="rates"></table></div>
+<p class="guide">Muutosten mediaani, tapahtumia tuhatta agenttia ja kierrosta kohti. Yhteyksissä sama maksaja, vastaanottaja ja maksutuote lasketaan vain kerran päivässä. Väestö ja aikaväli ovat samat huipulla ja pohjassa. Muut tuotteet ovat g25–g99.</p>
+</section>
 <details><summary>Rajaukset ja tulkinta</summary>
 <ul>
 <li>Vähimmäisvirta on täytynyt saada vastikkeena ja luovuttaa eri taholle toista tavaraa vastaan. Alkuvarasto, oma tuotanto, vaihtoehtoiset hankinnat ja mahdolliset paluut hyvitetään ensin. Se ei ole kaiken rahankäytön määrä eikä todiste yksittäisen toimijan aikomuksesta.</li>
@@ -233,6 +251,27 @@ const old=data.jobs['tower-100k-01'];
 $('initial').textContent=old?'Tornin alkuperäinen 100 000: '+(states[old.state]||'ei vielä vastausta')+
  (old.through!=null?' · kierros '+fmt(old.through,0):'')+(old.money===false?' · ei jatkuvaa rahamittausta':'')+'.':'';
 const original=data.existing_tower;
+function turningPoints() {
+ const stage=$('stage').value||'decline';
+ const runs=data.measurements.map(r=>[name(r.machine)+' · '+fmt(r.population,0)+' · '+r.seed,r.cycle_check]);
+ if(original&&!original.money) runs.unshift(['Torni · '+fmt(original.population,0)+' · alkuperäinen',original.cycle_check]);
+ const keys=['index','pay','pay_value','pair_good','medium','coverage'];
+ const labels=['Maksukerrat','Maksujen arvo','Pari-tuotepäivät','Maksureitti','Kattavuus'];
+ const pp=(v,k)=>value(v,m(k,k,'%',k==='medium'?5:2),true);
+ const aligned=s=>s.comparable?s.same+' / '+s.comparable:'·';
+ $('cycleNote').textContent=!runs.length?'Ei vielä valmiita mittauksia.':
+  (stage==='decline'?'Huippu ja sitä seuraava pohja':'Pohja ja ensimmäinen vähintään 25 % palautuminen')+
+  ' samoista kymmenen kierroksen jaksoista. Vain vahvistetut laskut kierroksilta 101–3 000.';
+ tab('shifts',['Koe','Laskuja','Kiertoindeksi',...labels],
+  runs.map(([title,c])=>[title,c.confirmed,...keys.map(k=>pp(c[stage][k].median,k))]));
+ tab('agreement',['Koe',...labels],
+  runs.map(([title,c])=>[title,...keys.slice(1).map(k=>aligned(c[stage][k]))]));
+ tab('rates',['Koe','g0–g24 maksut','g0–g24 yhteydet','Muut maksut','Muut yhteydet'],
+  runs.map(([title,c])=>[title,...['rare_pay','rare_pay_edges','rest_pay','rest_pay_edges']
+    .map(k=>value(c[stage][k].median,m(k,k,''),true))]));
+}
+$('stage').onchange=turningPoints;
+turningPoints();
 if(original){
  const o=original.mean;
  tab('previous',['Siemen','Elintaso','Mediaani','Gini','Laskuja','TCE','Pilaantuminen'],

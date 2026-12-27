@@ -104,6 +104,53 @@ def money_stats(item):
     return out
 
 
+def cycle_check(summary, windows=()):
+    """Same dated peak, trough and recovery; never infer receipts from a score."""
+    mature = summary['mature']
+    dates = ('peak', 'bottom', 'rebound')
+    days = {w['through']: w for w in mature['blocks']}
+    events = [e for e in mature['cycles']['events'] if e['rebound'] is not None]
+    points = [tuple(e[t] for t in dates) for e in events]
+    payments = {tuple(e[t] for t in dates): e for e in summary.get('events', ())}
+    g.need(len(payments) == len(summary.get('events', ())) and
+           set(payments).issubset(points), 'Inconsistent event calendar')
+    levels = {k: [[days[t][k] for t in p] for p in points]
+              for k in ('index', 'gini', 'fixed', 'median', 'trades', 'friction')}
+    for k in ('pay', 'pay_value', 'pair_good', 'medium', 'new', 'coverage'):
+        levels[k] = [payments[p][k] if p in payments else [None]*3 for p in points]
+    source = {w['through']: w for w in windows}
+    g.need(len(source) == len(windows), 'Duplicate payment interval')
+
+    def rate(t, key, group):
+        w = source[t]
+        g.need(w['start'] == t-9, 'Partial payment interval')
+        return sum(w['products'][key][group]) * 1000 / (10*summary['n'])
+
+    for k in ('pay', 'pay_edges', 'pay_both', 'pay_people'):
+        for label, group in (('rare', slice(25)), ('rest', slice(25, None))):
+            levels[label+'_'+k] = [[rate(t, k, group) for t in p]
+                                   if p in payments and all(t in source for t in p)
+                                   else [None]*3 for p in points]
+
+    def changes(seq, j):
+        return [None if row[j] is None or row[j+1] is None else row[j+1]-row[j]
+                for row in seq]
+
+    def stats(delta, index):
+        known = [v for v in delta if v is not None]
+        signs = [(x > 0) == (y > 0) for x, y in zip(delta, index, strict=True)
+                 if x is not None and x != 0 and y != 0]
+        return dict(n=len(known), up=sum(x > 0 for x in known), down=sum(x < 0 for x in known),
+                    median=statistics.median(known) if known else None,
+                    same=sum(signs), comparable=len(signs))
+
+    result = dict(confirmed=len(points), matched=len(payments))
+    for j, stage in enumerate(('decline', 'recovery')):
+        index = changes(levels['index'], j)
+        result[stage] = {k: stats(changes(series, j), index) for k, series in levels.items()}
+    return result
+
+
 def describe(doc, machine):
     g.need(doc['status'] == 'complete' and doc['start'] == 1 and
            doc['through'] == doc['target'] == 3000, 'Not one full experiment')
@@ -113,7 +160,7 @@ def describe(doc, machine):
     g.need(len(doc['data']['windows']) == 300 and all(
         a == 10*j+1 and b == a+9 and (low is None) == (j == 0)
         for j, (a, b, low, _) in enumerate(doc['data']['windows'])), 'Discontinuous payment data')
-    summary, _ = report.read_reply(doc)
+    summary, windows = report.read_reply(doc)
     mean = summary['mature']['mean']
     stats = {k: mean[k] for k in MEASURES}
     cycles = summary['mature']['cycles']
@@ -136,7 +183,7 @@ def describe(doc, machine):
                 population=doc['population'], sm=doc['sm'], source=doc['runtime'],
                 native=doc['native'], series=relay.digest(doc['data']), stats=stats, phases=phases,
                 leaders=main['leaders'].get('medium', {}).get('top', []),
-                checkpoints=len(doc['data']['checkpoints']),
+                checkpoints=len(doc['data']['checkpoints']), cycle_check=cycle_check(summary, windows),
                 grids=cycles['grids'], totals=main['totals'], trade_count=summary['count'])
 
 
@@ -219,12 +266,13 @@ def read_campaign(base):
             continue
         doc = join(replies)
         if key == relay.EXISTING:
-            summary, _ = report.read_reply(doc)
+            summary, windows = report.read_reply(doc)
             existing = dict(population=doc['population'], seed=doc['seed'], sm=doc['sm'],
                             source=doc['runtime'], native=doc['native'], money=doc['money'],
                             series=relay.digest(doc['data']), mean=summary['mature']['mean'],
                             cycles=summary['mature']['cycles']['confirmed'],
                             time=summary['time'], one_way=summary['one_way'],
+                            cycle_check=cycle_check(summary, windows),
                             contacts=network_stats(doc, 101, 3000))
             if not doc['money']:
                 current['exclude'] = 'macroeconomy only'
