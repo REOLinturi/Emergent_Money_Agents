@@ -3,7 +3,8 @@
 [Tornin ohje ja postin kuittaukset](GPU_RELAY.md) |
 [Havaintojen määritelmät](GPU_MONEY.md) |
 [Ensimmäisen verrokin tulokset](GPU_MONEY_10K_RESULTS.md) |
-[Ensimmäisen parin erillinen määrätarkistus](GPU_ROUTE_CHANGES.md)
+[Ensimmäisen parin erillinen määrätarkistus](GPU_ROUTE_CHANGES.md) |
+[Osakaupat ja käytön laajuus](GPU_TURN_BREADTH.md)
 
 ## Kysymys ennen lisäajojen valmistumista
 
