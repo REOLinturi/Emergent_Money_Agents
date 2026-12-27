@@ -1,5 +1,12 @@
 ## Exact Legacy Optimization Plan
 
+Current priorities, 2026-10-03: see `PROJECT_ASSESSMENT_AND_ROADMAP.md` for the implementation assessment, reproducibility gates, information-boundary audit, and mature-state profiling plan. Entries below remain the detailed optimization history; old timing extrapolations are not current performance guarantees.
+
+Fresh mature basket profiles and the next dependency-preserving acceleration
+stages are in `SCALING_AND_ACCELERATION_PLAN.md`. The accepted basket hot path
+is already Rust-owned; target calculations, ranking structures, and eventual
+device-resident sessions now matter more than another Python wrapper port.
+
 ### Purpose
 
 This document defines the stepwise optimization policy for the exact legacy execution path in `legacy_cycle.py`.
@@ -758,3 +765,106 @@ Agent information-boundary rule:
 - any decision-changing heuristic must use only the active agent's own state, own history, and direct-acquaintance observations from attempted or executed trades
 - global dashboard metrics, population aggregates, and ex post monetary-role scores are forbidden as decision inputs
 - the current opt-in local-liquidity stock-buffer heuristic satisfies this by reading only `friend_sold`, direct-link transparency, and the active agent's own recent turnover; see `MODEL_INFORMATION_BOUNDARY.md`
+
+## 2026-10-04 A/B Acceleration Decision
+
+The completed isolated comparison favors narrow A for the next implementation
+step: reuse the active agent's exhaustive quote ranking between need and surplus
+sessions, validate actual score inputs, and repair all goods pairs only for
+changed friends. At tested mature states this preserves the current Rust basket
+reference's arrays and accounting counters and gains about 1.24x at both N=3000
+and N=10000, G=100/F=30. It is not a new claim of Legacy-C equivalence.
+
+B's staggered economic phases gain about 1.19x/1.28x in those separate panels,
+but alter decision timing and increased inequality in the small three-seed screen.
+Its roughly 3% speed advantage over A at 10k is not yet grounds for promotion.
+Keep B diagnostic, preserve every requested good/friend, and do not revive
+globally synchronized preparation or candidate pruning.
+
+The production DLL remains unchanged. Next: integrate local A reuse with an
+uncached parity/rollback gate, then accelerate live eligibility and basket
+execution, preferably without returning full sorted rankings from the GPU.
+The 2x engineering target is still unmet. Complete measurements, scope and
+reproduction are in [AGENT_WAVE_EXPERIMENTS.md](AGENT_WAVE_EXPERIMENTS.md).
+
+## 2026-10-04 Follow-Up: Exact Basket Computation
+
+The subsequent isolated A panel supersedes the preceding 1.24x/under-2x
+performance decision. Combine session-local exact target memoization,
+unchanged-arithmetic packed observed inputs and stable full-key radix ranking.
+Repeated matched states measured 2.12x at 3000/100/30, 2.02x at 10000/100/30
+and 2.09x at 3000/100/100. All configured goods/friends, candidate alternatives,
+publication order, state arrays and cycle counters were retained in these
+timing fixtures. This is parity to the current Rust basket reference, not a
+new proof of equivalence to Python-exact or the original Legacy-C heuristics.
+
+The initial 2x engineering target is now met in these three mature fixtures.
+Production DLL and ordinary cycle defaults remain unchanged. The completed
+three-seed, 500-cycle screen matches all 78 common metrics at every cycle of
+the frozen reference. Integrate next with an uncached rollback gate; this
+screen is not a new target-scale monetary validation. B's staggered schedule
+adds no further speed here. Exact lazy
+prefix ranking loses to eager packed ranking; coarse approximate priorities
+also add no speed. Preserve these rejection results instead of silently
+selecting a different economic schedule.
+
+Next substantial experiment: device-resident local ranking and live eligibility
+with compact decision output, not full candidate-list GPU round trips. Separate
+any later dyadic/event concurrency from the computationally exact A seam.
+See [BASKET_ACCELERATION_EXPERIMENTS.md](BASKET_ACCELERATION_EXPERIMENTS.md)
+for options, dependency invalidation, timing scope, hashes and qualification.
+
+## 2026-10-04 Production Integration Gate
+
+Completed: ordinary Python bridge integration of the exact basket computation,
+explicit `auto/reference/optimized` selection, resume metadata, isolated and
+installed-path tests, and protected native-binary backup. The ordinary
+non-basket exact model is unchanged. The stronger bridge test exposed an
+early dependency-index activation regression; restore activation after the
+first attempt even when static scores are already prepared. Three seeds now
+match every state array/counter/snapshot for 500 cycles. Matched mature-state
+normal-cycle medians are 2.06x/2.16x/2.14x at 3k/100/30, 3k/100/100 and
+10k/100/30 respectively. These are current-Rust-reference comparisons.
+
+The bounded resident-CUDA scorer/necessary-live-filter is deliberately not
+promoted: compact output removes full-list transfer but a CPU/GPU synchronization
+per trade still costs too much. Next move live local quantity planning and a
+multi-decision session boundary on-device, with trace/quantity/exhaustion and
+information-boundary gates before full-cycle integration. Keep all configured
+friends/goods and sequential agent turn order; do not disguise a scheduling
+or heuristic change as exact computation acceleration.
+
+## 2026-10-04 Resident-Session Follow-Up
+
+Completed: exact dependency-index reuse between unchanged prepared basket
+sessions, preserving activation after the first attempt and invalidating on
+changed quote/contact inputs. It is installed after isolated and installed
+parity gates. The incremental normal-cycle gain is about 5% at the tested
+3000/100/100 state, smaller/noisier with 30 friends, on top of the prior 2x.
+Offer-block masks preserved state but slowed the 100-friend case and were
+removed, not left as another production path.
+
+CUDA now performs an entire owned local search/quantity/accounting/replan
+session, including its serial binding decisions. Fixed-size work buffers can
+be reset across actors, and local diagnostic state uses a contiguous transfer
+arena. Per-attempt decisions/quantities and local f32 accounting match the Rust
+oracle in the tested cases. This is not authoritative engine publication,
+reciprocal registration or a full-cycle GPU backend. Inclusive performance is
+still mixed, particularly for empty sessions; production remains CPU/Rust.
+
+Authoritative population storage, reciprocal registration, consumption
+preparation and remaining-need production are now implemented in the isolated
+CUDA population owner. The ordinary CPU paths are unchanged. A mature-state
+gate found and fixed lost positive subnormal history observations in the
+previous local kernel; array-exact stage checks are required, not just a similar
+macro result. No per-actor population/local state is copied across PCIe.
+
+All actor-local phases are now implemented in the CUDA population owner and
+gated against the Rust event oracle, including contact renewal, surplus/leisure,
+learning, private prices/roles, spoilage and transparency/reputation. Common
+market/cultural-demand closing, cycle reset and snapshot/checkpoint integration
+remain. The intermediate target is inclusive 10 seconds per 10000/100/100
+cycle. Actor-only timing is not target acceptance.
+Do not substitute global synchronization or fewer goods/friends. See
+[SCALING_AND_ACCELERATION_PLAN.md](SCALING_AND_ACCELERATION_PLAN.md#resident-local-session-gate)
+and [measured evidence](BASKET_ACCELERATION_EXPERIMENTS.md#2026-10-04-local-session-on-cuda).

@@ -4,6 +4,16 @@ This file records the current fallback baseline for the non-exact phenomenon pat
 
 ## Active Baseline
 
+2026-10-04 computation update: the qualified depth-1 native after-trade basket
+path now uses exact packed/radix/target caching under `auto`, without changing
+the economic turn schedule or opportunities. `--native-basket-search reference`
+restores the retained calculation. A first-attempt cache-index activation
+difference was corrected before deployment; three-seed 500-cycle full-state
+bridge parity and mature matched-checkpoint gates pass. See
+`BASKET_ACCELERATION_EXPERIMENTS.md` for current hashes, speed and rollback.
+The historical macro baseline below remains the economic reference; the new
+component CUDA experiment is not a substitute for it.
+
 Run artifact:
 
 - `runs/agentbasket_replan_pairwise_b1_ast2_3000_100_100_500_seed2009_20260507_night`

@@ -1,5 +1,7 @@
 # Target 10K GPU-First Plan for Emergent Money Agents
 
+Status note, 2026-10-03: this is a historical scaffold plan. Its CUDA timings and claims of exact behavior do not describe the accepted sequential per-agent basket model. Use `PROJECT_ASSESSMENT_AND_ROADMAP.md` for current priorities and measured large-run evidence.
+
 ## Purpose
 
 This document records the current execution plan for the practical target model:

@@ -148,6 +148,15 @@ The accepted interpretation is therefore:
 
 ## Active and Retired Phenomenon Paths
 
+The 2026-10-03 wave clarification in
+`SCALING_AND_ACCELERATION_PLAN.md` distinguishes parallel computation from
+simultaneous economic preparation. Do not consume or prepare all agents'
+baseline needs before higher-consumption agents act. Complete-session shadow
+evaluation with ordered, dependency-validated publication is a possible future
+execution optimization, not promotion of the retired wave/rolling-frontier
+paths. Phase-staggered real concurrent execution remains a separate model
+experiment requiring validation.
+
 The repository keeps two normal work targets:
 
 - `exact`: the reference path for correctness and selected short cross-checks

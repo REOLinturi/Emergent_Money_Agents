@@ -4,6 +4,113 @@ This note records the working plan for explaining when rare goods become
 exchange media and when high-volume common goods are sufficient. It is a
 diagnostic plan, not a decision to force rare goods to become money.
 
+## Paired inventory-flow audit
+
+The [cycle 20–50 audit](INVENTORY_CIRCULATION_20_50.md) uses the accepted
+inventory bid cap and float64 stock/TCE, with v2 as a control. On two
+3000/30/100 paths, 45–47% of rare delivered quantity was traceable to a
+different prior partner under FIFO/LIFO, versus about 42% for other goods.
+This is intermediation, not identification of money. The follow-up
+[diversity and distribution audit](INVENTORY_DIVERSITY.md) found similar
+local partner breadth and network bridging. Of clean relayed quantities,
+31–32% of rare vs 28–29% of other goods reached a fourth party. Matching
+delivery size relative to the recipient's current need, holding duration
+and period reversed that contrast (27–28% vs 31%). Large relative lots
+could themselves reflect anticipated use as payment.
+
+The [choice and payment-memory audit](INVENTORY_PAYMENT_CHOICES.md)
+compared 395,658 sampled inventory choices on cycles 25–44. Removing
+own consumption payments since cycle 20 from the local sales-count
+channel alone made 503 chosen proposals infeasible. In 314 cases a
+rival remained, own need was already covered and no such payment had
+occurred that turn. In 308 of these, a highest-scoring surviving product
+was acquired later in that turn. This is a local sensitivity test, not
+a simulated replacement path or proof of a monetary motive.
+The [payment access audit](PAYMENT_ACCESS.md) then tested 930,383
+consumption payments. Removing recent discretionary stock of the payment
+good left no feasible payment in 3.38% of rare payments early and 13.05%
+late (other goods 1.71% and 4.00%). The same pattern held per holding,
+but not per unit of private stock value for the whole rare group.
+The three downturns did not show a consistent additional effect. Of the
+314 early choices only one lot lacked a full later payment substitute,
+and own production was feasible. The [mature lot follow-up](MATURE_PAYMENT_LEARNING.md)
+linked past payments, acquisition and later use in cycles 380–450. Prior
+use predicted future payment, but only two of 669 strict acquisitions
+left no alternative payment when removed. Both repeated known barter
+pairs in one seed. A uniquely useful payment did not induce more frequent
+replenishment. The [opening position audit](PAYMENT_POSITIONS.md) found
+that broader acceptance predicted more pivotal rare payments in new
+relationships (0.225% vs 0.389% per matched position over three cycles).
+Most of the association involved more opportunities for use. It nearly
+vanished within the same actor and product, and incremental forward
+prediction improved only slightly. The [persistence and countergood audit](ACCEPTANCE_PERSISTENCE.md)
+found no robust positive interaction for pivotal payments in new relationships.
+For heavily traded rare goods, broader countergood variety predicted more pivotal
+payments overall. The [equal-outlay audit](EQUAL_COST_LIQUIDITY.md) found
+predictable standalone purchasing power but few pivotal additional lots.
+In [separate short trials](TRANSPARENCY_TRIAL.md), stronger reputation
+increased living standards, while the receiver's own product experience
+opened more new relationships in the mature economy. Neither established
+rare-money adoption. Replicate the reputation effect across longer paired
+runs and measure who qualifies for the experience discount before combining
+mechanisms or changing inventory decisions. The [500-cycle pairs](STANDARDIZATION_COMPARISON.md)
+confirmed higher living standards and deeper drawdowns in both seeds. Rare
+goods became disproportionately important in pivotal recent-stock payments
+under both weights. Next, check longer phase-matched windows, new counterparties
+and whether own production could cover the purchase.
+Do not rank policies by turnover or the rare share of dashboard scores alone.
+
+The [paired advance-purchase audit](ANTICIPATORY_PAYMENTS.md) isolated the
+effect of recent own consumption payments on a local count, not the whole
+liquidity mechanism. It enlarged 4.03% of eligible rare orders, but the
+increment accounted for only 0.118% of their total private outlay. Removing
+the increment prevented a later purchase in one case out of 6,737. Do not
+equate dependence on the whole recent position with demand for the marginal
+lot. Next compare the value of preserving a buffer vs. the cost of the
+forgone alternative over longer horizons. Keep decision rules fixed.
+
+The [payment necessity forecast](PAYMENT_NECESSITY.md) tested whether a
+previous lack of payment substitutes predicts a future pivotal holding.
+It added information to acceptance counts, also on the two other seeds,
+but did not replace them or reliably predict the net advantage of an
+additional equal-cost lot. In within-agent comparisons separate forecast
+starts by at least eight cycles so an earlier outcome cannot be part of
+the later five-cycle signal.
+
+The [last spendable balance audit](LAST_RESERVE.md) found a local warning:
+another still-open consumption need could only be paid with this good.
+Of 110 warnings, 17 supported a separate substitution and 38 more a
+combined purchase replacing two consecutive trades, versus 25/2,789
+without the warning. Only three of the 55 were rare. Across turns, role
+and stock information were more useful than payment history, and ranking
+future successes did not pay for a general reserve.
+
+The [payment order audit](BASKET_PAYMENT_ORDER.md) replayed 129,016 local
+consumption baskets from identical states, including displaced uses of the
+other payment good. Paying differently when the threatened surplus on
+another purchase exceeded the substitution premium improved 273 of 336
+selected baskets and worsened 29. The gain was 5.57% of selected private
+surplus but just 0.0253% of all consumption trade surplus. Rare payments
+showed no special advantage. Prioritising all exclusive needs helped close
+more time deficits but reduced total private surplus. Separate the two
+objectives. Next test how much survives with only personally elicited or
+remembered quotes, across partners, economic phases and new seeds. Feasible
+local quotes are not observed rejections. No behavioural change.
+
+The [private payment price audit](PAYMENT_PRICES.md) found that rare
+payments relied more on the counterparty valuing the tender above the
+payer's ask. The last trade-driven ask increase alone closed few options.
+Sales counts and prices span personal turns, but the quantities testing
+sell-through start at the global cycle boundary. First isolate consistent
+personal accounting. Then test four equally weighted period estimates
+against that control, not a pooled trade average. Investigate the private
+production-cost floor for intermediaries separately. The audit changes
+neither the simulation nor its pricing rules.
+
+The [controlled personal-price trials](PERSONAL_PRICE_TRIALS.md) now separate
+the observation clock, the four-period increase and the cost of replacing a
+retail surplus. These are opt-in experiments, not modifications to archived runs.
+
 ## Current Observation
 
 The current `3000/100/100` per-agent basket run does not show a slow migration
@@ -964,3 +1071,353 @@ The helper script exposes this as:
   old signal may be partly artifact.
 - If common goods remain money-like under all corrected diagnostics, the model
   is telling us that under these parameters "grain sacks are enough."
+
+## 2026-05-14 Post-3000 Decision Gate
+
+The active endogenous-local-standardization continuation run should be treated
+as a decision gate, not merely as another long run:
+
+```text
+runs/agentbasket_endog_std_s05_resume1500_to3000_3000_100_30_seed2009_20260514
+```
+
+When it reaches cycle `3000`, do the following before starting the next long
+experiment:
+
+1. Summarize the artifact:
+
+```powershell
+.\.venv\Scripts\python.exe -m emergent_money --summarize-run-dir `
+  runs\agentbasket_endog_std_s05_resume1500_to3000_3000_100_30_seed2009_20260514
+```
+
+2. Re-run exchange-media purity analysis:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\analyze_exchange_media_purity.py `
+  runs\agentbasket_endog_std_s05_resume1500_to3000_3000_100_30_seed2009_20260514
+```
+
+3. Compare against:
+
+- the same run at cycle `1500`;
+- the no-standardization `3000/100/30` control;
+- the recent peak and final windows, especially `living_standard_mean`,
+  `rare_goods_exchange_media_share`, `rare_goods_monetary_share`,
+  `value_weighted_rare_goods_monetary_share`, TCE/output, spoilage/output,
+  and intermediation-purity share.
+
+Decision rule for the next overnight run:
+
+- If rare exchange-media remains clearly above the no-standardization control
+  and purity analysis still shows non-consumption intermediation, run a fresh
+  `3000/100/30` threshold test with weaker endogenous standardization
+  (`strength=0.25`). This tests whether the mechanism is robust or requires a
+  finely tuned boost.
+- If rare exchange-media fades near the control level by cycle `3000`, run a
+  stronger endogenous-standardization test (`strength=0.75`) to see whether
+  the current mechanism is directionally right but too weak.
+- If welfare collapses or a clear anomaly appears, do not launch a long
+  overnight run. Diagnose the anomaly first.
+- If rare exchange-media is high but highly cyclical, the fallback overnight
+  run is simply to continue the current state toward cycle `5000` to test
+  durability over a second long macro phase.
+
+Preferred fresh-run command template:
+
+```powershell
+.\scripts\start_agentbasket_overnight.ps1 `
+  -RunName agentbasket_endog_std_s025_3000_100_30_1500_seed2011_YYYYMMDD `
+  -Cycles 1500 `
+  -Population 3000 `
+  -Goods 100 `
+  -Acquaintances 30 `
+  -Seed 2011 `
+  -InitialTransparency 0.70 `
+  -StorageClassMode none `
+  -StandardizationMode none `
+  -TransparencyLearningMode recent-count `
+  -EndogenousStandardizationStrength 0.25 `
+  -EndogenousStandardizationNeedPower 0.5 `
+  -Port 8068
+```
+
+If the cycle-3000 analysis instead indicates that `0.5` is too weak, keep the
+same template but use `-EndogenousStandardizationStrength 0.75` and a matching
+run name. Use a different seed from the main run so the next result tests both
+parameter sensitivity and seed robustness.
+
+## 2026-05-15 Endogenous Standardization Strength 0.25 Result
+
+The weaker endogenous-local-standardization threshold test was:
+
+```text
+runs/agentbasket_endog_std_s025_3000_100_30_1500_seed2011_20260514_night
+```
+
+Configuration highlights:
+
+- population/goods/acquaintances: `3000/100/30`;
+- seed: `2011`;
+- no exogenous product-level standardization;
+- no rarity-linked storage advantage;
+- recent-count transparency learning;
+- endogenous local standardization strength: `0.25`;
+- need-power normalization: `0.5`.
+
+The run was extended to cycle `3500`. The final state:
+
+- mean living standard: `20.43`;
+- peak mean living standard: `25.51` at cycle `205`;
+- production: `27.52B`;
+- peak production: `35.11B` at cycle `1475`;
+- rare exchange-media share: `60.2%`;
+- rare monetary share: `11.6%`;
+- value-weighted rare monetary share: `16.7%`;
+- TCE/output: `24.9%`;
+- spoilage/output: `5.4%`;
+- living-standard Gini: `0.301`.
+
+The important dynamic is that the rare-money signal was not an early-only
+artifact. It was low around cycle `1500` (`rare exchange-media 29.3%`,
+`value-weighted rare money 3.0%`) but strengthened later:
+
+```text
+cycle 1500: rare exchange-media 29.3%, rare money 2.9%, value rare 3.0%
+cycle 2000: rare exchange-media 26.0%, rare money 3.3%, value rare 3.7%
+cycle 2500: rare exchange-media 28.6%, rare money 3.9%, value rare 5.0%
+cycle 3000: rare exchange-media 43.5%, rare money 6.0%, value rare 8.2%
+cycle 3500: rare exchange-media 60.2%, rare money 11.6%, value rare 16.7%
+```
+
+The purity check at cycle `3500` reported:
+
+- rare exchange-media share: `60.2%`;
+- rare intermediation-purity share: `45.8%`;
+- rare value-weighted money share: `16.7%`.
+
+Top exchange-media goods were rare goods `g13`, `g12`, `g14`, and `g15`, all
+classified as `exchange+merchant-money` with low consumer-flow shares. This
+supports the interpretation that the late rare signal is not simply ordinary
+consumer supply-chain throughput.
+
+Comparison with the `0.5` strength run:
+
+- `0.5` produced higher final welfare at cycle `3000` (`26.32` versus `20.43`
+  here at cycle `3500`) and lower final TCE/output (`21.6%` versus `24.9%`);
+- both strengths produced a strong rare exchange-media signal near the end
+  (`62.5%` for `0.5`, `60.2%` for `0.25`);
+- the weaker `0.25` run suggests that rare exchange-media emergence is not
+  finely tuned to strength `0.5`, but welfare and timing remain seed- and
+  cycle-phase-sensitive.
+
+Next implication: before strengthening the mechanism to `0.75`, prefer a
+replication matrix around `0.25` and `0.5` with at least two additional seeds,
+or a continuation of this run only if the question is whether the late rare
+signal survives a following downturn.
+
+## 2026-05-16 Seed 2013 Replication Pair
+
+The first replication pair used the same macro configuration as the prior
+endogenous-local-standardization runs:
+
+```text
+3000 agents, 100 goods, 30 acquaintances, seed 2013,
+recent-count transparency learning, no exogenous standardization,
+no rarity-linked storage advantage.
+```
+
+Two strengths were run to cycle `3000`:
+
+```text
+runs/agentbasket_endog_std_s025_3000_100_30_3000_seed2013_replicaA_20260515
+runs/agentbasket_endog_std_s05_3000_100_30_3000_seed2013_replicaA_20260515
+```
+
+Final and peak values:
+
+| strength | final LS | peak LS | peak LS cycle | final rare exchange-media | final rare money | final value rare money | final TCE/output |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `0.25` | `20.05` | `24.93` | `1450` | `47.5%` | `8.7%` | `11.3%` | `23.6%` |
+| `0.5` | `19.16` | `30.10` | `2735` | `46.5%` | `4.9%` | `6.7%` | `19.0%` |
+
+The cycle traces show strong phase dependence:
+
+```text
+strength 0.25:
+cycle 1500: LS 19.43, rare exchange-media 26.5%, value rare 4.6%
+cycle 2500: LS 21.73, rare exchange-media 47.1%, value rare 9.2%
+cycle 3000: LS 20.05, rare exchange-media 47.5%, value rare 11.3%
+
+strength 0.5:
+cycle 1500: LS 26.11, rare exchange-media 48.4%, value rare 10.3%
+cycle 2500: LS 18.64, rare exchange-media 63.3%, value rare 11.5%
+cycle 3000: LS 19.16, rare exchange-media 46.5%, value rare 6.7%
+```
+
+Purity analysis at cycle `3000`:
+
+| strength | rare exchange-media | rare intermediation-purity | rare value-money |
+|---|---:|---:|---:|
+| `0.25` | `47.5%` | `28.9%` | `11.3%` |
+| `0.5` | `46.5%` | `23.2%` | `6.7%` |
+
+Interpretation:
+
+- The rare exchange-media result replicated under a new seed for both
+  strengths. It is not specific to seed `2009` or `2011`.
+- The stronger `0.5` mechanism produced a higher welfare and production peak
+  in this seed, but ended in a lower phase by cycle `3000`.
+- Rare goods remained important as exchange media, but value-weighted merchant
+  money still often shifted toward high-demand common goods. In the `0.5`
+  seed-2013 run, common goods such as `g92`, `g96`, and `g98` dominated the
+  value-weighted monetary ranking even while rare goods remained visible in
+  exchange-media rankings.
+- Therefore the current mechanism supports two distinct phenomena: rare goods
+  as settlement-like exchange media, and common high-demand goods as merchant
+  working-capital goods.
+
+Next implication: do not interpret `rare exchange-media` and
+`value-weighted money` as one phenomenon. Future dashboard and paper language
+should keep the distinction explicit. The next empirical step is either a
+second seed pair (`2017`) to confirm the replication, or a continuation of the
+seed-2013 pair if the question is cycle phase rather than parameter robustness.
+
+## 2026-05-16 Seed 2017 Replication Pair
+
+The second replication pair was:
+
+```text
+runs/agentbasket_endog_std_s025_3000_100_30_3000_seed2017_replicaB_20260516
+runs/agentbasket_endog_std_s05_3000_100_30_3000_seed2017_replicaB_20260516
+```
+
+Both runs completed to cycle `3000`.
+
+Final and peak values:
+
+| strength | final LS | peak LS | peak LS cycle | final rare exchange-media | peak rare exchange-media | final rare money | final value rare money | final TCE/output |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `0.25` | `23.05` | `24.83` | `640` | `32.3%` | `62.8%` | `4.6%` | `5.1%` | `26.4%` |
+| `0.5` | `22.67` | `29.58` | `1395` | `33.4%` | `75.1%` | `2.8%` | `3.7%` | `20.4%` |
+
+The time slices show that rare exchange-media can be strong during the run but
+not necessarily persist to the final cycle:
+
+```text
+strength 0.25:
+cycle 1000: rare exchange-media 26.4%, value rare 3.1%
+cycle 2000: rare exchange-media 41.1%, value rare 7.1%
+cycle 3000: rare exchange-media 32.3%, value rare 5.1%
+
+strength 0.5:
+cycle 1000: rare exchange-media 46.3%, value rare 7.6%
+cycle 1500: rare exchange-media 46.1%, value rare 8.2%
+cycle 3000: rare exchange-media 33.4%, value rare 3.7%
+```
+
+Purity analysis at cycle `3000`:
+
+| strength | rare exchange-media | rare intermediation-purity | rare value-money |
+|---|---:|---:|---:|
+| `0.25` | `32.3%` | `11.7%` | `5.1%` |
+| `0.5` | `33.4%` | `11.8%` | `3.7%` |
+
+Interpretation:
+
+- The peak rare exchange-media signal replicated strongly again, especially at
+  strength `0.5`, where peak rare exchange-media reached `75.1%`.
+- The final state at cycle `3000` was not rare-money-dominant. Common
+  high-demand goods dominated value-weighted merchant-money rankings.
+- This confirms that rare exchange-media emergence is real but phase-sensitive.
+  It also confirms the earlier distinction between settlement-like rare
+  exchange media and common merchant working-capital money.
+- Strength `0.5` repeatedly produces higher macro peaks than `0.25`, but does
+  not guarantee that the final sampled cycle has a stronger rare-money share.
+
+Next implication: the next long experiment should not simply add another seed
+pair. The more informative test is to extend the current seed-2017 `0.5` run
+from cycle `3000` toward `5000`, because it ended shortly after a strong rare
+exchange-media peak and then fell to a common-money-dominant phase. Continuing
+it tests whether rare settlement media re-emerges cyclically or whether common
+merchant money permanently displaces it.
+
+## 2026-05-17 Seed 2017 Strength 0.5 Continuation to 5000
+
+The seed-2017, strength-`0.5` run was continued:
+
+```text
+runs/agentbasket_endog_std_s05_3000_100_30_3000_seed2017_replicaB_20260516
+```
+
+Continuation:
+
+- start cycle: `3000`;
+- end cycle: `5000`;
+- continuation runtime: `22378s` for `2000` cycles, about `11.2s/cycle`.
+
+Final state at cycle `5000`:
+
+- mean living standard: `23.60`;
+- fixed-basket living standard: `3.60`;
+- production: `31.07B`;
+- rare exchange-media share: `57.3%`;
+- rare monetary share: `10.6%`;
+- value-weighted rare monetary share: `15.3%`;
+- TCE/output: `20.0%`;
+- spoilage/output: `6.2%`;
+- living-standard Gini: `0.290`.
+
+Important continuation dynamics:
+
+```text
+cycle 3000: rare exchange-media 33.4%, rare money 2.8%, value rare 3.7%
+cycle 3500: rare exchange-media 42.3%, rare money 4.8%, value rare 6.6%
+cycle 4000: rare exchange-media 70.1%, rare money 10.0%, value rare 13.0%
+cycle 4500: rare exchange-media 53.8%, rare money 10.8%, value rare 13.7%
+cycle 5000: rare exchange-media 57.3%, rare money 10.6%, value rare 15.3%
+```
+
+Peak values over the full 5000 cycles:
+
+- peak living standard: `29.91` at cycle `4365`;
+- peak production: `40.18B` at cycle `2945`;
+- peak rare exchange-media: `78.6%` at cycle `3645`;
+- peak value-weighted rare money: `30.7%` at cycle `3650`.
+
+The continuation answers the immediate question: the common-money-dominant
+state at cycle `3000` was not permanent. Rare settlement-like exchange media
+re-emerged strongly between cycles `3500` and `4000` and remained materially
+present at cycle `5000`.
+
+Purity analysis at cycle `5000`:
+
+- rare exchange-media share: `57.3%`;
+- rare intermediation-purity share: `31.6%`;
+- rare value-weighted money share: `15.3%`;
+- top exchange-media goods: `g16`, `g9`, `g13`, `g94`, `g92`;
+- top value-weighted money goods: `g16`, `g92`, `g94`, `g38`, `g13`.
+
+Interpretation:
+
+- `g16` is the strongest final exchange-media and value-weighted money good,
+  and it is in the rare quartile.
+- Common goods `g92` and `g94` remain very strong merchant-money and
+  intermediation-purity goods.
+- The model is therefore not producing a single money object. It is producing
+  a layered monetary structure: rare settlement media plus common merchant
+  working-capital media.
+- This supports reporting rare exchange media and merchant working-capital
+  money as related but distinct phenomena.
+
+Next implication: the next experiment should vary the network or demand
+environment rather than only adding more seeds at the same setting. Candidate
+tests:
+
+1. `3000/100/20`, strength `0.5`, to test whether a smaller local market makes
+   rare settlement media more persistent.
+2. `3000/100/30`, strength `0.5`, continue to `7000`, to observe another full
+   monetary phase cycle.
+3. `3000/100/30`, strength `0.5`, same seed with storage-class `mod3`, to test
+   whether durability changes the layered money structure without giving rare
+   goods an automatic advantage.

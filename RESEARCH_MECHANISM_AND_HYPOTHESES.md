@@ -1,5 +1,16 @@
 # Research Mechanism and Hypotheses
 
+[Verkostoasema, lahjakkuus ja jakauman molemmat ääripäät](NETWORK_AND_DISTRIBUTION.md): ennakkoon rajattu ristiinkoe erottaa alkuverkoston arvonnan ja lähtölahjakkuudet. Kulutusta, tulovastinetta, tuotantoa ja varastoa ei samaisteta.
+
+Current research priorities and evidence limits are recorded in `PROJECT_ASSESSMENT_AND_ROADMAP.md` (2026-10-03). That assessment includes the demand-scaled reputation ablation, the explicit shared cultural-demand environment, matched population experiments, and the distinction between endpoint differences and common-window results. Historical rich-neighbor findings below require replication on the accepted model.
+
+`CULTURAL_DEMAND_AND_PRIVATE_VALUES.md` records the original report's deliberate
+distinction between local private valuations and culturally modified additional
+consumption based on average production costs. Retain the shared basket as the
+reference: local cultural diffusion would be an optional extension, not a
+private-information bug fix. The current model approximates imitation in
+aggregate rather than simulating explicit meme transmission.
+
 This note captures a possible research framing for the current exact-reference simulation line. It is meant to be a paper-oriented document, not just a development memo.
 
 ## Proposed Contribution Paragraph
