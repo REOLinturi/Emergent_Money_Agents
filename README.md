@@ -1,22 +1,49 @@
 # Emergent Money Agents
 
-This repository contains the historical Emergent Money documents together with a new GPU-first Python scaffold for rebuilding the simulation.
+**Experimental GPU branch:** [RTX PRO 6000 workstation setup, verification
+and continuation (Finnish)](GPU_TOWER_START.md) and [20,000 to one million
+people: measurements vs estimates](GPU_POPULATION_SCALING.md). Use the
+isolated `scripts/gpu_tower.ps1` launcher, not the production CLI, for this
+experiment. The directed address book does not require reciprocal selection.
+The experimental order is not promoted to the serial reference.
+
+This repository contains the historical Emergent Money documents and a Python/Rust research simulator for decentralized barter, specialization, welfare, and money emergence.
+
+## Current Assessment And Priorities
+
+[December 2026 overview and open questions](PROJECT_ASSESSMENT_AND_ROADMAP.md) and [the affordability tests](PRIVATE_BUDGET_CHECKS.md) distinguish accounting corrections, model choices and performance comparisons. For a platform restart, check the [handoff](PRICE_TRIAL_HANDOFF.md) before starting a second process.
+
+See [PROJECT_ASSESSMENT_AND_ROADMAP.md](PROJECT_ASSESSMENT_AND_ROADMAP.md) for the 2026-10-03 implementation assessment, verified test results, run comparisons, research goals, and staged improvement plan. The accepted research path is sequential per-agent basket planning with Rust-owned after-trade replanning; the exact path supports validation. Earlier CUDA scaffold benchmarks below do not establish parity or runtime for this accepted model.
+
+See [SCALING_AND_ACCELERATION_PLAN.md](SCALING_AND_ACCELERATION_PLAN.md) for fresh mature-state CPU profiles, report/C differences, reserve consistency findings, dependency-preserving Rust/GPU stages, memory budgets, and the dynamical effects of increasing population, goods, and acquaintances.
+
+See [AGENT_WAVE_EXPERIMENTS.md](AGENT_WAVE_EXPERIMENTS.md) for the isolated ordered-lookahead (A) and staggered-economic-wave (B) experiments, their parity/phenomenon gates, measured copy/recomputation costs, and current rejection/promotion decisions. These probes do not replace the accepted sequential model.
+
+See [BASKET_ACCELERATION_EXPERIMENTS.md](BASKET_ACCELERATION_EXPERIMENTS.md) for target-cache, exact ranking and dependency-index reuse measurements, production gates, and the isolated CUDA population-resident implementation. All configured goods/friends remain eligible; computation selection does not select a new economic model.
 
 ## Historical Sources
 
 - `EmergentMoney.pdf` - original paper and model description
 - `Working_Legacy_Code_Reference.pdf` - annotated legacy C reference
 - `Modernizing the Emergent Money Simulation - Comprehensive Plan.pdf` - earlier modernization draft
-- `TARGET_10K_PLAN.md` - updated implementation plan for the current `10,000 / 100 / 150` scaling target
+- `TARGET_10K_PLAN.md` - historical GPU scaffold plan for the `10,000 / 100 / 150` target; see the current assessment above for accepted-path timings
 - `EXACT_OPTIMIZATION_PLAN.md` - exact-path optimization plan, validation gates, and post-current-run backend metrics backlog
 - `DEVELOPMENT_ENVIRONMENT.md` - required tools, setup commands, Rust/CUDA notes, and machine-transfer checklist
 - `ARCHITECTURE.md` - engineering rules, backend choice, and UI/service interfaces
-- `MODEL_INFORMATION_BOUNDARY.md` - agent decision information boundary: only local own-history and direct-acquaintance observations may affect heuristics
+- `MODEL_INFORMATION_BOUNDARY.md` - local private economic evidence, with the report's shared cultural-demand environment explicitly separated
+- [CULTURAL_DEMAND_AND_PRIVATE_VALUES.md](CULTURAL_DEMAND_AND_PRIVATE_VALUES.md) - original report sources, imitation in consumption patterns, and why shared cultural demand is compatible with local private valuations
 - `MARKET_ORDER_AND_PARALLELISM.md` - why exact barter commit stays sequential, how that maps to primitive exchange, and when richer market institutions can justify more parallel execution
 - `PHENOMENON_BASELINE.md` - current fallback baseline for the Rust per-agent basket phenomenon path and rejection rules for weaker optimization experiments
 - `WELFARE_METRICS.md` - dashboard welfare metrics, fixed-vs-elastic basket interpretation, and offline capacity diagnostics
+- [Payment access](ANTICIPATORY_PAYMENTS.md) - circulation vs observed payments, decisive reserves and advance purchases. [Offline dashboard with four audited runs](experiment_results/payment_dashboard.html).
 - `LIQUIDITY_RESERVE_PLAN.md` - planned local exchange-media reserve heuristic, report compatibility notes, and acceptance tests
 - `MONEY_EMERGENCE_DIAGNOSTIC_PLAN.md` - diagnostic plan for why rare goods do or do not become exchange media
+- [Personal price trials](PERSONAL_PRICE_TRIALS.md), [restart instructions](PRICE_TRIAL_HANDOFF.md) and [serial basket search benchmarks](PRICE_SEARCH_PERFORMANCE.md)
+- [Physical collection, wholesale and distribution chains](DISTRIBUTION_CHAINS.md), [offline interactive delivery report](experiment_results/price_distribution.html) and [network position vs. initial talent](NETWORK_AND_DISTRIBUTION.md)
+- [10,000 agents, 100 goods, 100 contacts, 3,000 cycles](experiment_results/price_timeline_3000.html) and [payment use in 16 downturns](experiment_results/price_local_view.html). See [measurement definitions and caveats](LOCAL_CYCLES_AND_DELIVERY.md). The long R series used CPU Rust, not CUDA.
+- [30 versus 100 goods at 10,000 agents: production, household budgets and market access](ASSORTMENT_AND_DELIVERY.md) and [interactive comparison of delivery routes and roles](experiment_results/price_assortment.html)
+- [Which consumption targets persist, and who repeatedly collects and delivers goods?](experiment_results/price_ladder.html) (self-contained Finnish report, 10,000 agents, 100 active contact slots, two seeds). [Methods and limitations](PRIVATE_BUDGET_CHECKS.md).
+- [Scale, welfare and repeated delivery links](experiment_results/price_grid.html) (Finnish, offline): 24 economies, four follow-ups and a test of what past inventory can tell one agent. [Study design](PRIVATE_BUDGET_CHECKS.md#väestö-ja-valikoima-tulokset-kaikista-24-taloudesta) and [role vs. customer continuity](DISTRIBUTION_CHAINS.md#vaihtuuko-tuote-työ-vai-kauppakumppani).
 - `RESEARCH_MECHANISM_AND_HYPOTHESES.md` - paper-oriented contribution framing, research hypotheses, Burt structural-holes note, and source/data plan for the network-spillover line
 
 ## Current Direction
@@ -46,6 +73,38 @@ The current implementation already includes:
 The active-friend and candidate-good buffers remain in the state for snapshots, debugging, and later experiments, but they do not define the current barter semantics.
 
 The repository now keeps two active execution paths. The `exact` path is the reference/validation path. The current non-exact phenomenon path is `--experimental-agent-basket-planning` with Rust-owned `--experimental-session-replan-after-trade`: one active agent evaluates its locally visible basket opportunity set across known acquaintances, commits one validated barter decision, replans from the changed local state, and then eventually hands control to the next agent. Offer-good exhaustion is handled pairwise by need/offer pair; globally banning an exhausted offer good inside the active basket is retained only as a rejected diagnostic because it weakens the 3000/100/100 per-agent basket dynamics. Static no-replan basket lists, synchronized session-clearing, and wave-based variants are retained only as historical comparison/diagnostic branches unless explicitly selected.
+
+With basket-search native ABI 1, `--native-basket-search auto` (the default)
+selects exact packed-input/radix/target-cache computation only for native
+depth-1 after-trade basket replanning with its cache enabled and no extra or
+retired rounds. `--native-basket-search reference` explicitly restores the
+previous computation; `optimized` rejects an unqualified configuration before
+economic mutation. This option also applies to checkpoint resumes without
+changing scenario parameters. Checkpoint/summary metadata records the actual
+selected implementation and Rayon worker count. An old Rust binary requires
+an explicit `reference` choice for qualified basket runs, or a rebuild.
+The ordinary non-basket exact model is unchanged. The resident-GPU experiment
+is not selected by any of these options or installed as a production backend.
+`ResidentBasketPopulation` now owns all population arrays on the GPU, gathers
+only the current actor/direct contacts, and publishes stock/accounting changes
+and reciprocal contact observations without per-actor state transfers. It also
+has gated all ordered actor phases: consumption, contact renewal, surplus/leisure
+production, private prices/roles, learning, spoilage, transparency and reputation.
+The isolated `step()` API now also resets/closes a complete economic cycle.
+Market/cultural-demand arithmetic stays on-device, with an explicit CPU
+snapshot/reporting boundary and checkpoints that can resume on Rust. Whole-cycle
+parity passes. Parallel accounting/cache invalidation beats Rust in a small
+3000/100/100 panel, but GPU remains slower at mature 10000/100/30; this is not
+a qualified production speedup or mature 10000/100/100 acceptance.
+The intermediate performance target remains 10 seconds per complete
+10000/100/100 cycle, not per exchange component. See the
+[complete-cycle gate](BASKET_ACCELERATION_EXPERIMENTS.md#2026-10-04-complete-resident-cycles).
+Do not substitute the measured 30-contact checkpoint for the 100-contact target.
+
+Long checkpointed runs automatically inhibit Windows idle sleep and release
+the request when they exit. They do not change power-plan settings or block
+forced restarts, explicit sleep or power loss. Keep AC power connected;
+see [development operations](DEVELOPMENT_ENVIRONMENT.md#keep-long-computations-awake).
 
 ## Scaffold Layout
 
@@ -146,9 +205,9 @@ $env:PYTHONPATH = 'src'
 python -m emergent_money --compare-native-search --cycles 5 --population 32 --goods 6 --acquaintances 6 --active-acquaintances 3 --demand-candidates 2 --supply-candidates 2 --compare-seeds 2009 --compare-native-sample-limit 64 --compare-native-benchmark-iterations 10
 ```
 
-## Practical Target Run
+## Historical CUDA Scaffold Benchmark
 
-For the current practical target, use explicit scaling parameters and the tuned blocked CUDA scan:
+The following command and measurements belong to the earlier CUDA scaffold and are retained as engineering history. They are not an accepted long-run benchmark for the current sequential exact or per-agent basket paths. With `use_exact_legacy_mechanics=True`, `SimulationEngine.create` selects NumPy even if `--backend cuda` was requested.
 
 ```powershell
 $env:CUPY_CACHE_DIR = "$PWD\.cupy_cache"
@@ -162,7 +221,7 @@ Measured in this workspace on an `RTX 4090` after warm-up:
 - `1,000` cycles: about `2.6 min`
 - `3,000` cycles: about `7.9 min`
 
-These numbers are environment-specific, but they show that the current exact CUDA path is now comfortably inside the practical runtime target for the target scenario.
+These numbers must not be used to estimate the current accepted model's runtime. The stored `10000/100/30` basket continuation from cycle 700 to 2000 averaged about `35.06 s/cycle`; new CUDA scoring work requires a fresh parity and mature-state performance gate.
 A whole-cycle parity harness is also available for the optional native exact-cycle entrypoint. It is intended as the acceptance gate for any larger Rust port than exchange search alone:
 
 ```powershell

@@ -1,0 +1,13 @@
+# Windows x64, CPython 3.11. The native laboratory is built/extracted separately.
+numpy==2.4.3
+cupy-cuda12x==14.0.1
+cuda-pathfinder==1.4.1
+nvidia-cuda-runtime-cu12==12.9.79
+nvidia-cuda-nvrtc-cu12==12.9.86
+maturin==1.12.6
+pytest==9.0.2
+packaging==26.0
+iniconfig==2.3.0
+pluggy==1.6.0
+colorama==0.4.6
+Pygments==2.19.2
