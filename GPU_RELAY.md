@@ -139,6 +139,34 @@ lisäykset eri töihin voi yhdistää puhtaassa postikopiossa rebasella:
 git rebase FETCH_HEAD, sitten inbox, tiedostotarkistus ja push. Saman työn
 ristiriidassa pysähdy ja selvitä tila. Älä kadota jo tehtyä työtä.
 
+### Jos yhteys katkesi juuri lähetyksessä
+
+1. Älä tulkitse aikakatkaisua keskeytyneeksi GPU-ajoksi tai epäonnistuneeksi
+   lähetykseksi. Tarkista erikseen oma ajoprosessi, progress.json ja ajoa
+   vastaava paikallinen postiketju. Säilytä myös lähettämätön paikallinen
+   commit. Älä tee varauksesta tai työstä toista kopiota.
+2. Tarkista oikea origin ja haara. Nouda haara uudelleen. Alla $sent on
+   oman aiemmin tehdyn posticommitin koko tunniste, ei kirjeketjun SHA256.
+   Jos fetch epäonnistuu, älä käytä vanhaa FETCH_HEAD-arvoa.
+
+~~~powershell
+git -C $box fetch origin gpu-lab-exchange
+if ($LASTEXITCODE -ne 0) { throw 'Postin tila ei ole tiedossa' }
+git -C $box merge-base --is-ancestor $sent FETCH_HEAD
+$published = $LASTEXITCODE
+~~~
+
+3. Koodi 0: oma commit on jo etähaaran historiassa, vaikka joku olisi
+   ehtinyt vastata sen jälkeen. Tarkista uudet muutokset ja inbox edellä
+   kuvatusti. Koodi 1: tarkista ensin, onko täsmälleen sama viesti jo
+   toisella commitilla. Jos sitä ei ole, julkaise alkuperäinen viesti
+   edellä kuvatuin yhdistämisrajoin. Muu koodi: tila jäi epäselväksi.
+4. Tarkista **sisältö**, ei vain historia. Puuttuva tai muuttunut viesti,
+   ristiriitainen kuittaus tai epäselvä suoritustila estää uuden aloituksen.
+   Varauksen uusintaluku ei valtuuta uutta käynnistystä. Lähetyskatkos
+   ei edellytä uutta käyttäjän ohjetta eikä uudelleenlaskentaa. Valmiin
+   työn myöhästynyt kuittaus on sallittu uusien varausten sulkeuduttua.
+
 ## Mitä torni tekee seuraavaksi
 
 1. **Nykyinen 100 000 ensin.** Ei uutta GPU-kuormaa, kunnes vanha ajo on päättynyt

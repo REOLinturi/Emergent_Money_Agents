@@ -194,6 +194,43 @@ def test_cutoff_stops_new_reservations_not_results(box, monkeypatch):
     r.mark(box, r.EXISTING, 'laptop', 'received')
 
 
+def test_offline_delivery_of_a_reserved_run_survives_repeated_sync(box, monkeypatch):
+    """The old run is unmeasured; power/network loss must not reopen a reservation."""
+    tower(box, 'seen')
+    deliver(box, fake_run(r.preset(r.EXISTING)))
+    tower(box, 'sent')
+    invite(box, FIRST)
+    invite(box, SECOND)
+    tower(box, 'reserved', key=FIRST)
+    outcome = fake_run(r.preset(FIRST), money=True)
+    progress = dict(outcome, status='running', through=37, saved=None, data=None)
+    original = deliver(box, progress)
+    assert deliver(box, progress) == original
+    assert tower(box, 'reserved', key=FIRST) is None
+    assert list(r.inbox(box, 'tower'))[1]['next'] == 'report-only'
+    with pytest.raises(ValueError, match='open'):
+        tower(box, 'reserved', key=SECOND)
+    with pytest.raises(ValueError, match='3000'):
+        tower(box, 'sent', key=FIRST)
+
+    # The result survives locally while there is no remote. On reconnection
+    # retransmit exactly the same files, not another job or reservation.
+    receipt = deliver(box, outcome)
+    assert deliver(box, outcome) == receipt
+    posted = g.load(tower(box, 'sent', key=FIRST))
+    assert tower(box, 'sent', key=FIRST) is None
+    assert posted['result'] == r.result_digest([progress, outcome])
+    tower(box, 'reserved', key=SECOND)  # may start before laptop checks its inbox
+    monkeypatch.setattr(r, 'utc_now', lambda: r.CUTOFF)
+    ack = g.load(r.mark(box, FIRST, 'laptop', 'received'))
+    assert ack['result'] == posted['result']
+    assert r.mark(box, FIRST, 'laptop', 'received') is None
+    _, log, replies = r.thread(box, FIRST)
+    assert [s['event'] for s in log] == ['invite', 'seen', 'reserved', 'sent', 'received']
+    assert len(replies) == 2
+    assert not (box/'runs').exists()
+
+
 def test_cli_works_isolated_without_site_or_gpu(box):
     command = [sys.executable, '-I', '-S', str(Path(r.__file__).resolve()),
                '--role', 'tower', '--box', str(box)]
