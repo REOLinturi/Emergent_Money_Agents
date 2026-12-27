@@ -12,6 +12,9 @@ build/
 .rustup/
 runs/
 tmp/
+portable/
+output/EM-GPU-*.zip
+output/EM-GPU-*.sha256
 rustup-init.exe
 
 # Local one-off launchers produced during exploratory long runs. Keep

@@ -209,7 +209,7 @@ def relative_check(root, manifest):
         raise ValueError("Expected a checkpoint under the specified run")
     c=data["config"]
     shape=(c["goods"],c["acquaintances"],c["active_acquaintances"])
-    if (data["version"]!=1 or data["mode"]!="Both" or shape!=(100,100,100) or
+    if (not 6<=data["pages"]<=13 or data["version"]!=1 or data["mode"]!="Both" or shape!=(100,100,100) or
             not 102<c["population"]<=MAX or not 1<=data["cycle"]<=3000 or
             manifest.parent.name!=f'gpu_{data["cycle"]:07d}' or data["width"]!=512):
         raise ValueError("Not a 100/100 Both width-512 checkpoint")
@@ -220,7 +220,9 @@ def relative_check(root, manifest):
 
 
 def latest(root,cycle=None):
-    if cycle:
+    if cycle is not None:
+        if not 1<=cycle<=3000:
+            raise ValueError("Invalid source day")
         candidates=[root/f"gpu_{cycle:07d}"/"manifest.json"]
     else:
         candidates=sorted(root.glob("gpu_???????/manifest.json"),reverse=True)
@@ -234,18 +236,25 @@ def latest(root,cycle=None):
     raise ValueError("No complete checkpoint with valid digest in the specified run")
 
 
-def preserve_prefix(src,dst,upto):
+def preserve_prefix(src,dst,upto,history=None):
     """Copy only complete days covered by the checkpoint. The rest are speculative."""
+    if history is not None and len(history)!=upto:
+        raise ValueError("Checkpoint does not contain the expected day history")
     with src.open("rb") as f, dst.open("xb") as out:
         for i in range(1,upto+1):
             line=f.readline()
-            if not line.endswith(b"\n") or read_cycle(line)!=i:
+            if not line.endswith(b"\n"):
                 raise ValueError("Incomplete or discontinuous metrics before the checkpoint")
+            row = json.loads(line)
+            if row["cycle"]!=i:
+                raise ValueError("Incomplete or discontinuous metrics before the checkpoint")
+            # Resident snapshots have placeholders for household inequalities.
+            # Only compare the exact aggregate fields the checkpoint stores.
+            if history is not None and any(row[key]!=history[i-1][key] for key in
+                    ("cycle","production_total","stock_total",
+                     "accepted_trade_count","accepted_trade_volume")):
+                raise ValueError("Metrics from a different run or a damaged source")
             out.write(line)
-
-
-def read_cycle(line):
-    return int(json.loads(line)["cycle"])
 
 
 def guard_verified(env,proof):
@@ -301,7 +310,7 @@ def plan_run(args):
         seed=config["seed"]
         plan=requirements(config["population"],args.target,args.save,meta["pages"],meta["width"],meta["cycle"])
     else:
-        if args.from_day:
+        if args.from_day is not None:
             raise ValueError("Specify a source run for a continuation")
         seed=2161 if args.seed is None else args.seed
         plan=requirements(100000 if args.population is None else args.population,args.target,args.save)
@@ -422,7 +431,7 @@ def execute(cp,args,env):
     root.mkdir()
     log=root/"metrics.jsonl"
     if folder:
-        preserve_prefix(folder.parent/log.name,log,first)
+        preserve_prefix(folder.parent/log.name,log,first,meta["history"])
     info=dict(started=now(),status="running",plan=plan,run=args.run,seed=seed,config=asdict(e.config),
               from_run=args.resume,from_body=meta["sha256"] if meta else None,
               environment=env,allocation=dev.allocated,preflight=check,
@@ -487,8 +496,12 @@ def execute(cp,args,env):
         raise
     reached=e.cycle==args.target
     report.update(status="complete" if reached else "paused",complete=reached,updated=now())
-    result = compact_result(report, rows, clocks, networks)
-    save(root/"result.json", result)
+    try:
+        save(root/"result.json", compact_result(report, rows, clocks, networks))
+    except BaseException as ex:
+        report.update(status="summary_failed",complete=False,error=type(ex).__name__,updated=now())
+        save(root/"progress.json",report)
+        raise
     save(root/"progress.json",report)
     say(dict(status=report["status"],cycle=e.cycle,saved=report["latest_saved"],run=args.run))
 

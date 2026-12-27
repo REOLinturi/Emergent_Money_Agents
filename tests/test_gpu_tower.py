@@ -178,3 +178,17 @@ def test_fresh_comparison_requires_same_origin_kernel_and_settings(monkeypatch):
     trial["seconds"][106]=0.
     with pytest.raises(ValueError,match="timing"):
         tower.compare({}, trial)
+
+
+def test_history_is_matched_to_the_correct_simulation(tmp_path):
+    saved = dict(cycle=1, production_total=200., stock_total=392., accepted_trade_count=7,
+                 accepted_trade_volume=43., living_standard_mean=0.)
+    source = tmp_path/"metrics"
+    source.write_text(json.dumps({**saved,"living_standard_mean":1.2})+"\n",encoding="utf-8")
+    tower.preserve_prefix(source, tmp_path/"ok", 1, [saved])
+    with pytest.raises(ValueError,match="different run"):
+        tower.preserve_prefix(source, tmp_path/"wrong", 1, [dict(saved,stock_total=391.)])
+    with pytest.raises(ValueError,match="day history"):
+        tower.preserve_prefix(source, tmp_path/"missing", 1, [])
+    with pytest.raises(ValueError,match="source day"):
+        tower.latest(tmp_path,0)
