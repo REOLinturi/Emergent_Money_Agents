@@ -1,0 +1,172 @@
+diff --git a/native/legacy_search/src/lib.rs b/native/legacy_search/src/lib.rs
+--- a/native/legacy_search/src/lib.rs
++++ b/native/legacy_search/src/lib.rs
+@@ -23,0 +24,1 @@
++mod owner;
+@@ -2985,1 +2986,1 @@
+-) {
++) -> i32 {
+@@ -2996,1 +2997,1 @@
+-        return;
++        return candidate;
+@@ -3017,0 +3019,1 @@
++    candidate
+@@ -11879,0 +11882,30 @@
++    let mut capture = if std::env::var("EM_OWNER_CAPTURE").as_deref() == Ok("1") {
++        if !transparency_recent_count || !ordinary_turns || history!=4 || legacy_price_floor.is_some()
++            || !search_probe_stats.live || personal.as_ref().is_none_or(|p| !p.probe_supported()) {
++            return Err(PyValueError::new_err("Owner replay requires the live four-period study rule"));
++        }
++        let cache=signals.as_ref().ok_or_else(|| PyValueError::new_err("No uniform signal table"))?;
++        Some(owner::Capture::new(
++            population, goods, acquaintances, cache, market_periodic_spoilage.view(),
++            &storage_spoilage_rates, &storage_target_multipliers, spoilage_rate,
++            vec![
++                initial_efficiency,
++                gifted_efficiency_floor,
++                initial_transparency_for_execution,
++                stock_limit_multiplier as f64,
++                activity_discount,
++                stock_spoil_threshold,
++                price_reduction,
++                price_hike,
++                price_leap,
++                min_trade_quantity,
++                max_stocklimit_decrease,
++                max_stocklimit_increase,
++                max_efficiency_downgrade,
++                max_efficiency_upgrade,
++                use_value_price_floor_fraction,
++                endogenous_standardization_strength,
++                personal.as_ref().unwrap().hold_bid as u8 as f64,
++            ],
++        )?)
++    } else {None};
+@@ -12278,1 +12310,1 @@
+-            add_random_friend_internal(
++            let direct = add_random_friend_internal(
+@@ -12293,0 +12326,1 @@
++            if let Some(log) = capture.as_mut() { log.links.push(direct); }
+@@ -12420,0 +12454,48 @@
++            if let Some(log) = capture.as_mut() {
++                let v = personal.as_ref().unwrap().data.as_array();
++                log.boundary(false, agent_id, friend_activity.row(agent_id),
++                    friend_purchased.index_axis(Axis(0),agent_id),
++                    friend_sold.index_axis(Axis(0),agent_id),
++                    |g| [
++                        stock[[agent_id,g]].wide(),
++                        stock_limit[[agent_id,g]] as f64,
++                        previous_stock_limit[[agent_id,g]] as f64,
++                        efficiency[[agent_id,g]] as f64,
++                        learned_efficiency[[agent_id,g]] as f64,
++                        recent_production[[agent_id,g]] as f64,
++                        recent_sales[[agent_id,g]] as f64,
++                        recent_purchases[[agent_id,g]] as f64,
++                        recent_inventory_inflow[[agent_id,g]] as f64,
++                        recent_purchase_value[[agent_id,g]] as f64,
++                        recent_sales_value[[agent_id,g]] as f64,
++                        recent_inventory_inflow_value[[agent_id,g]] as f64,
++                        produced_this_period[[agent_id,g]] as f64,
++                        produced_last_period[[agent_id,g]] as f64,
++                        sold_this_period[[agent_id,g]] as f64,
++                        sold_last_period[[agent_id,g]] as f64,
++                        purchased_this_period[[agent_id,g]] as f64,
++                        purchased_last_period[[agent_id,g]] as f64,
++                        purchase_times[[agent_id,g]] as f64,
++                        sales_times[[agent_id,g]] as f64,
++                        sum_period_purchase_value[[agent_id,g]] as f64,
++                        sum_period_sales_value[[agent_id,g]] as f64,
++                        spoilage[[agent_id,g]] as f64,
++                        role[[agent_id,g]] as f64,
++                        purchase_price[[agent_id,g]] as f64,
++                        sales_price[[agent_id,g]] as f64,
++                        reputation_product_experience[[agent_id,g]] as f64,
++                        reputation_seller_activity[[agent_id,g]] as f64,
++                        reputation_seller_breadth[[agent_id,g]] as f64,
++                        talent_mask[[agent_id,g]] as f64,
++                        base_need[[agent_id,g]] as f64,
++                        effective_need_value(base_need,elastic_need,needs_level.view(),agent_id,g) as f64,
++                        v[[agent_id,g,0]], v[[agent_id,g,1]], v[[agent_id,g,2]],
++                        v[[agent_id,g,3]], v[[agent_id,g,4]], v[[agent_id,g,5]],
++                        v[[agent_id,g,6]], v[[agent_id,g,7]], v[[agent_id,g,8]],
++                    ],
++                )?;
++            }
++            if let Some(log) = capture.as_mut() {
++                log.contacts.extend(friend_id.row(agent_id).iter().copied());
++            }
++            let closing_start = capture.as_ref().map(|_| Instant::now());
+@@ -12491,0 +12573,50 @@
++            if let Some(log) = capture.as_mut() {
++                log.seconds += closing_start.unwrap().elapsed().as_secs_f64();
++                log.quotes.extend_from_slice(transparency.index_axis(Axis(0),agent_id)
++                    .as_slice().ok_or_else(|| PyValueError::new_err("Non-contiguous transparency"))?);
++                log.loss.push(periodic_spoilage[agent_id]);
++            }
++            if let Some(log) = capture.as_mut() {
++                let v = personal.as_ref().unwrap().data.as_array();
++                log.boundary(true, agent_id, friend_activity.row(agent_id),
++                    friend_purchased.index_axis(Axis(0),agent_id),
++                    friend_sold.index_axis(Axis(0),agent_id),
++                    |g| [
++                        stock[[agent_id,g]].wide(),
++                        stock_limit[[agent_id,g]] as f64,
++                        previous_stock_limit[[agent_id,g]] as f64,
++                        efficiency[[agent_id,g]] as f64,
++                        learned_efficiency[[agent_id,g]] as f64,
++                        recent_production[[agent_id,g]] as f64,
++                        recent_sales[[agent_id,g]] as f64,
++                        recent_purchases[[agent_id,g]] as f64,
++                        recent_inventory_inflow[[agent_id,g]] as f64,
++                        recent_purchase_value[[agent_id,g]] as f64,
++                        recent_sales_value[[agent_id,g]] as f64,
++                        recent_inventory_inflow_value[[agent_id,g]] as f64,
++                        produced_this_period[[agent_id,g]] as f64,
++                        produced_last_period[[agent_id,g]] as f64,
++                        sold_this_period[[agent_id,g]] as f64,
++                        sold_last_period[[agent_id,g]] as f64,
++                        purchased_this_period[[agent_id,g]] as f64,
++                        purchased_last_period[[agent_id,g]] as f64,
++                        purchase_times[[agent_id,g]] as f64,
++                        sales_times[[agent_id,g]] as f64,
++                        sum_period_purchase_value[[agent_id,g]] as f64,
++                        sum_period_sales_value[[agent_id,g]] as f64,
++                        spoilage[[agent_id,g]] as f64,
++                        role[[agent_id,g]] as f64,
++                        purchase_price[[agent_id,g]] as f64,
++                        sales_price[[agent_id,g]] as f64,
++                        reputation_product_experience[[agent_id,g]] as f64,
++                        reputation_seller_activity[[agent_id,g]] as f64,
++                        reputation_seller_breadth[[agent_id,g]] as f64,
++                        talent_mask[[agent_id,g]] as f64,
++                        base_need[[agent_id,g]] as f64,
++                        effective_need_value(base_need,elastic_need,needs_level.view(),agent_id,g) as f64,
++                        v[[agent_id,g,0]], v[[agent_id,g,1]], v[[agent_id,g,2]],
++                        v[[agent_id,g,3]], v[[agent_id,g,4]], v[[agent_id,g,5]],
++                        v[[agent_id,g,6]], v[[agent_id,g,7]], v[[agent_id,g,8]],
++                    ],
++                )?;
++            }
+@@ -12566,0 +12698,3 @@
++    if let Some(log) = capture {
++        log.finish(engine, signals.as_ref().unwrap(), market_periodic_spoilage.view())?;
++    }
+diff --git a/native/legacy_search/src/personal_prices.rs b/native/legacy_search/src/personal_prices.rs
+--- a/native/legacy_search/src/personal_prices.rs
++++ b/native/legacy_search/src/personal_prices.rs
+@@ -5,1 +5,1 @@
+-    data: PyReadwriteArray3<'py, f64>,
++    pub(super) data: PyReadwriteArray3<'py, f64>,
+@@ -18,0 +19,4 @@
++    pub(super) fn probe_supported(&self) -> bool {
++        self.window==4 && !self.replacement && !self.step && self.gross_outflow
++            && self.producer_deliveries && self.complete && self.data.as_array().dim().2>=9
++    }
+diff --git a/native/legacy_search/src/signals.rs b/native/legacy_search/src/signals.rs
+--- a/native/legacy_search/src/signals.rs
++++ b/native/legacy_search/src/signals.rs
+@@ -8,2 +8,2 @@
+-    scale: Vec<f64>,
+-    table: Vec<f64>,
++    pub(super) scale: Vec<f64>,
++    pub(super) table: Vec<f64>,

@@ -1,0 +1,1275 @@
+diff --git a/native/legacy_search/src/lib.rs b/native/legacy_search/src/lib.rs
+--- a/native/legacy_search/src/lib.rs
++++ b/native/legacy_search/src/lib.rs
+@@ -23,0 +24,7 @@
++mod read_sets;
++mod receipts;
++mod histories;
++mod counter;
++mod turns;
++mod relations;
++mod bookings;
+@@ -2985,1 +2992,1 @@
+-) {
++) -> (i32,i32) {
+@@ -2996,1 +3003,1 @@
+-        return;
++        return (-1,-1);
+@@ -2998,2 +3005,1 @@
+-    let new_to_peer = audit.is_some()
+-        && find_friend_slot_scan_internal(friend_id.view(), candidate as usize, agent_id as i32) < 0;
++    let new_to_peer = find_friend_slot_scan_internal(friend_id.view(), candidate as usize, agent_id as i32) < 0;
+@@ -3017,0 +3024,1 @@
++    (candidate,if new_to_peer {slot as i32} else {-1})
+@@ -3207,0 +3215,1 @@
++    group_closing: bool,
+@@ -3562,0 +3571,1 @@
++    if group_closing { return; }
+@@ -3711,2 +3720,3 @@
+-) -> (f64, f64) {
+-    let rule = personal.as_ref().map_or(surplus::Rule::Legacy, |m| m.surplus);
++    from_trial: Option<surplus::Rule>,
++) -> (f64, f64) {
++    let rule = from_trial.unwrap_or_else(||personal.as_ref().map_or(surplus::Rule::Legacy, |m| m.surplus));
+@@ -5236,0 +5247,27 @@
++) -> Option<PlannedExchangeInternal> {
++    plan_known_slot(agent_id,need_good,initial_transparency_for_execution,terms,max_need,
++        min_trade_quantity,trade_rounding_buffer,elastic_need,base_need,stock,role,stock_limit,
++        purchase_price,sales_price,needs_level,transparency,friend_ids,candidate,None)
++}
++
++#[allow(clippy::too_many_arguments)]
++fn plan_known_slot<S: Stock>(
++    agent_id: usize,
++    need_good: usize,
++    initial_transparency_for_execution: f64,
++    terms: TradeTerms<'_>,
++    max_need: f64,
++    min_trade_quantity: f64,
++    trade_rounding_buffer: f64,
++    elastic_need: ArrayView1<'_, f32>,
++    base_need: ArrayView2<'_, f32>,
++    stock: ArrayView2<'_, S>,
++    role: ArrayView2<'_, i32>,
++    stock_limit: ArrayView2<'_, f32>,
++    purchase_price: ArrayView2<'_, f32>,
++    sales_price: ArrayView2<'_, f32>,
++    needs_level: ArrayView1<'_, f32>,
++    transparency: ArrayView3<'_, f32>,
++    friend_ids: ArrayView2<'_, i32>,
++    candidate: BasketCandidate,
++    cached_slot: Option<i32>,
+@@ -5253,1 +5290,3 @@
+-    let reciprocal_slot = find_friend_slot_scan_internal(friend_ids, fid, agent_id as i32);
++    let reciprocal_slot = cached_slot.filter(|&s|s < 0 ||
++        friend_ids.get((fid,s as usize)).copied()==Some(agent_id as i32))
++        .unwrap_or_else(||find_friend_slot_scan_internal(friend_ids,fid,agent_id as i32));
+@@ -5341,0 +5381,56 @@
++#[allow(clippy::too_many_arguments)]
++fn lab_quantity<S: Stock>(
++    friend_need_sales_price:f64,friend_offer_purchase_price:f64,need_transparency:f64,
++    my_need_purchase_price:f64,receiving_transparency:f64,my_offer_sales_price:f64,
++    my_offer_need:f64,friend_need_scale:f64,friend_offer_need:f64,
++    mine:S,peer_supplied:S,peer_paid:S,paid_role:i32,paid_limit:f32,
++    max_need:f64,min_trade_quantity:f64,trade_rounding_buffer:f64
++)->(i32,f64,f64) {
++    let switch_average = ((friend_need_sales_price
++        / (friend_offer_purchase_price * need_transparency).max(EPSILON as f64))
++        + ((my_need_purchase_price * receiving_transparency)
++            / my_offer_sales_price.max(EPSILON as f64)))
++        / 2.0;
++
++    let mut max_exchange = (((mine.wide()) - my_offer_need)
++        * receiving_transparency)
++        / switch_average.max(EPSILON as f64);
++    let reason_code = if max_exchange <= min_trade_quantity {
++        PLAN_OFFER_SURPLUS_BELOW_MIN
++    } else {
++        max_exchange = max_exchange.min(max_need);
++        let friend_supply =
++            ((peer_supplied.wide()) - friend_need_scale) * need_transparency;
++        max_exchange = max_exchange.min(friend_supply);
++        if max_exchange <= min_trade_quantity {
++            PLAN_FRIEND_SUPPLY_BELOW_MIN
++        } else if paid_role == ROLE_RETAILER {
++            let stock_capacity = S::capacity(paid_limit, peer_paid);
++            max_exchange = max_exchange.min(stock_capacity / switch_average.max(EPSILON as f64));
++            if max_exchange <= min_trade_quantity {
++                PLAN_PARTNER_CAPACITY_BELOW_MIN
++            } else {
++                max_exchange = (max_exchange - trade_rounding_buffer) as f32 as f64;
++                if max_exchange < min_trade_quantity {
++                    PLAN_ROUNDING_BUFFER_BELOW_MIN
++                } else {
++                    PLAN_OK
++                }
++            }
++        } else {
++            let immediate_need = friend_offer_need - (peer_paid.wide());
++            max_exchange = max_exchange.min(immediate_need / switch_average.max(EPSILON as f64));
++            if max_exchange <= min_trade_quantity {
++                PLAN_PARTNER_NEED_BELOW_MIN
++            } else {
++                max_exchange = (max_exchange - trade_rounding_buffer) as f32 as f64;
++                if max_exchange < min_trade_quantity {
++                    PLAN_ROUNDING_BUFFER_BELOW_MIN
++                } else {
++                    PLAN_OK
++                }
++            }
++        }
++    };
++    (reason_code,max_exchange,switch_average)
++}
+@@ -5986,0 +6082,41 @@
++
++// Preserve role bits and price bits. Only peer data is transposed, so
++// updating the actor's current bid between the two sessions is unchanged.
++#[allow(clippy::too_many_arguments)]
++fn pack_linear(
++    begin:usize, actor:usize, n:usize, initial:f32, terms:TradeTerms<'_>,
++    role:ArrayView2<'_,i32>, bids:ArrayView2<'_,f32>, asks:ArrayView2<'_,f32>,
++    clarity:ArrayView3<'_,f32>, peers:&[i32], back:&[i32]
++) -> Vec<u32> {
++    let len = 3*n+peers.len()*(1+5*n);
++    let mut out = Vec::with_capacity(len);
++    for x in 0..n {
++        out.extend([role[[actor,x]] as u32,bids[[actor,x]].to_bits(),asks[[actor,x]].to_bits()]);
++    }
++    let raw = terms.familiarity.is_none() && terms.standards.iter().all(|&x|x==0.);
++    for (s,&id) in peers.iter().enumerate() {
++        out.push(id as u32);
++        if id<0 { out.resize(out.len()+5*n,0); continue; }
++        let p=id as usize;
++        let r=role.row(p);
++        let b=bids.row(p);
++        let a=asks.row(p);
++        let f=clarity.index_axis(Axis(0),actor).index_axis_move(Axis(0),begin+s);
++        let rev=(back[s]>=0).then(||clarity.index_axis(Axis(0),p).index_axis_move(Axis(0),back[s] as usize));
++        out.extend((0..n).map(|x|r[x] as u32));
++        out.extend((0..n).map(|x|b[x].to_bits()));
++        out.extend((0..n).map(|x|a[x].to_bits()));
++        if raw {
++            out.extend((0..n).map(|x|f[x].to_bits()));
++            match rev {
++                Some(q) => out.extend((0..n).map(|x|q[x].to_bits())),
++                None => out.resize(out.len()+n,initial.to_bits()),
++            }
++        } else {
++            out.extend((0..n).map(|x|terms.quote(f[x],actor,p,x).to_bits()));
++            out.extend((0..n).map(|x|terms.quote(rev.as_ref().map_or(initial,|t|t[x]),p,actor,x).to_bits()));
++        }
++    }
++    assert_eq!(out.len(),len);
++    out
++}
+@@ -5992,0 +6129,10 @@
++    pack_quote_slice(0,agent_id,goods,initial_transparency,terms,role,purchase_price,sales_price,
++        transparency,friends,reciprocal)
++}
++
++#[allow(clippy::too_many_arguments)]
++fn pack_quote_slice(
++    begin: usize, agent_id: usize, goods: usize, initial_transparency: f32, terms: TradeTerms<'_>,
++    role: ArrayView2<'_,i32>, purchase_price: ArrayView2<'_,f32>, sales_price: ArrayView2<'_,f32>,
++    transparency: ArrayView3<'_,f32>, friends: &[i32], reciprocal: &[i32],
++) -> Vec<u32> {
+@@ -6011,1 +6157,1 @@
+-            let from = transparency.index_axis(Axis(0),agent_id).index_axis_move(Axis(0),slot);
++            let from = transparency.index_axis(Axis(0),agent_id).index_axis_move(Axis(0),begin+slot);
+@@ -6029,1 +6175,1 @@
+-                    transparency[[agent_id, slot, good]],
++                    transparency[[agent_id, begin+slot, good]],
+@@ -9162,1 +9308,14 @@
+-        .then(|| Observations::capture(agent_id,goods,friend_id.view(),friend_sold.view(),transparency.view()));
++        .then(|| {
++            let direct=||Observations::capture(agent_id,goods,friend_id.view(),friend_sold.view(),transparency.view());
++            let Some(mut obs)=probe_stats.window.prepared_evidence(agent_id) else {return direct();};
++            if probe_stats.window.verify {
++                let fresh=direct();
++                assert_eq!(obs.known,fresh.known);
++                for (i,(a,b)) in obs.goods.iter_mut().zip(fresh.goods).enumerate() {
++                    if a.dirty {continue;}
++                    assert_eq!((a.observed.to_bits(),a.sellers,a.clarity.to_bits()),
++                        (b.observed.to_bits(),b.sellers,b.clarity.to_bits()),"agent {agent_id}, good {i}");
++                }
++            }
++            obs
++        });
+@@ -9246,2 +9405,17 @@
+-            reciprocal_slots[friend_slot] =
+-                find_friend_slot_scan_internal(friend_id.view(), fid as usize, agent_id as i32);
++            let direct = || find_friend_slot_scan_internal(friend_id.view(),fid as usize,agent_id as i32);
++            let back = if probe_stats.back_index {
++                // A new link inserts only the active actor into a peer's list.
++                // Until this turn a previously absent reverse link cannot
++                // appear; a previously present one can have been evicted.
++                let saved = if deal_type == CONSUMPTION_DEAL {
++                    probe_stats.window.back(agent_id,friend_slot,fid)
++                } else {
++                    probe_stats.consumption.as_ref().and_then(|c|
++                        (c.actor==agent_id && c.contacts[friend_slot]==fid)
++                            .then(||c.reciprocal[friend_slot]))
++                };
++                saved.filter(|&b| b<0 || friend_id[[fid as usize,b as usize]]==agent_id as i32)
++                    .unwrap_or_else(direct)
++            } else { direct() };
++            if probe_stats.window.verify { assert_eq!(direct(),back); }
++            reciprocal_slots[friend_slot] = back;
+@@ -9252,0 +9427,8 @@
++    if deal_type==SURPLUS_DEAL {
++        if let Some(t)=probe_stats.turns.as_mut() {
++            t.push(agent_id,&agent_friend_ids,&reciprocal_slots,stock.view(),role,stock_limit,
++                   purchase_price,sales_price,base_need,elastic_need,needs_level,initial_transparency,
++                   transparency.view(),friend_sold.view(),recent_sales.view(),recent_purchases.view(),
++                   recent_inventory_inflow.view(),recent_production);
++        }
++    }
+@@ -9295,8 +9477,44 @@
+-                let inputs = pack_quotes(
+-                    agent_id, goods, initial_transparency, terms, role,
+-                    purchase_price, sales_price, transparency.view(), &agent_friend_ids, &reciprocal_slots,
+-                );
+-                let index_start = profile.as_ref().map(|_| Instant::now());
+-                let m = live_basket::Market::from_contacts(
+-                    inputs,own,goods,&agent_friend_ids,&probe_stats.availability,
+-                );
++                let pack=if probe_stats.linear {pack_linear} else {pack_quote_slice};
++                let refresh = |s:usize, data:&mut Vec<u32>| {
++                    let tile = pack(s,agent_id,goods,initial_transparency,terms,role,purchase_price,
++                        sales_price,transparency.view(),&agent_friend_ids[s..s+1],&reciprocal_slots[s..s+1]);
++                    let at = 3*goods+s*(1+5*goods);
++                    data[at..at+1+5*goods].copy_from_slice(&tile[3*goods..]);
++                };
++                let buffered = if deal_type == CONSUMPTION_DEAL {
++                    probe_stats.window.take_quotes(agent_id,&agent_friend_ids,&reciprocal_slots,
++                        purchase_price.row(agent_id),refresh)
++                } else { None };
++                let validated = buffered.is_some();
++                let inputs = buffered.unwrap_or_else(|| pack(0,
++                    agent_id, goods, initial_transparency, terms, role,
++                    purchase_price, sales_price, transparency.view(), &agent_friend_ids, &reciprocal_slots,
++                ));
++                if validated && probe_stats.window.verify {
++                    let direct = pack(0,agent_id,goods,initial_transparency,terms,role,
++                        purchase_price,sales_price,transparency.view(),&agent_friend_ids,&reciprocal_slots);
++                    if let Some(i) = inputs.iter().zip(&direct).position(|(a,b)|a!=b) {
++                        panic!("agent {agent_id}, quote {i}: expected {}, got {}",direct[i],inputs[i]);
++                    }
++                    assert_eq!(inputs.len(),direct.len());
++                }
++                let index_start = profile.as_ref().map(|_| Instant::now());
++                let mut m = if validated && probe_stats.window.indexed {
++                    probe_stats.window.indexed_market(agent_id,inputs,own,&agent_friend_ids,&probe_stats.availability)
++                } else {
++                    live_basket::Market::from_contacts(
++                        inputs,own,goods,&agent_friend_ids,&probe_stats.availability,
++                    )
++                };
++                if probe_stats.linear {
++                    if probe_stats.window.verify {
++                        let direct=pack_quotes(agent_id,goods,initial_transparency,terms,role,
++                            purchase_price,sales_price,transparency.view(),&agent_friend_ids,&reciprocal_slots);
++                        m.check_linear(&direct);
++                    }
++                    m.set_linear();
++                }
++                m.validated = validated;
++                if validated && probe_stats.window.drafting {
++                    probe_stats.window.qualify(agent_id,&m,&agent_friend_ids,stock.view());
++                }
+@@ -9351,0 +9570,5 @@
++    let mut recover=false;
++    let mut from_trial=if probe_stats.window.drafting && live.as_ref().is_some_and(|m|m.validated) {
++        probe_stats.window.trial(deal_type==SURPLUS_DEAL)
++    } else {None};
++    let mut spare=Vec::new();
+@@ -9354,1 +9577,12 @@
+-        let candidates = if let Some(market) = live.as_mut() {
++        if probe_stats.window.bound && from_trial.as_ref().and_then(|v|v.get(attempts))
++            .is_some_and(|t|!live.as_ref().unwrap().allowed(t.pick) ||
++                (probe_stats.window.shopping && (probe_stats.window.changed & (1<<t.pick.friend_slot))!=0)) {
++            probe_stats.window.fallback(deal_type==SURPLUS_DEAL,attempts);
++            from_trial=None;
++            recover=true;
++        }
++        let candidates = if let Some(script)=from_trial.as_ref() {
++            if attempts>=script.len() {break;}
++            probe_stats.window.counts[11]+=1;
++            vec![script[attempts].pick]
++        } else if let Some(market) = live.as_mut() {
+@@ -9355,0 +9590,10 @@
++            let bulk = (attempts == 0 || recover) && deal_type == SURPLUS_DEAL && probe_stats.kernel.enabled();
++            recover=false;
++            let mut active = 0u128;
++            if bulk {
++                for x in 0..goods {
++                    if !(max_need_for!(x) <= 0.) { active |= 1 << x; }
++                }
++                if probe_stats.reduce { market.finalists.vector_leader(goods); }
++                probe_stats.window.merge(agent_id,market,active,probe_stats.kernel);
++            }
+@@ -9357,2 +9601,6 @@
+-                let need = max_need_for!(x);
+-                let candidate = if need <= 0. {
++                let skip = if bulk { active & (1 << x) == 0 } else { max_need_for!(x) <= 0. };
++                if probe_stats.window.shadow.all {
++                    if skip {probe_stats.window.shadow.active&=!(1<<x);}
++                    else {probe_stats.window.shadow.active|=1<<x;}
++                }
++                let candidate = if skip {
+@@ -9367,1 +9615,14 @@
+-            let best = market.finalists.best(&cached_candidates);
++            let mut best = market.finalists.best(&cached_candidates);
++            if probe_stats.lazy {
++                while let Some(c)=best {
++                    if market.allowed(c) {break;}
++                    let x=c.need_good as usize;
++                    // The winner had a positive target. Its own target cannot
++                    // change without invalidating x, including via new stock.
++                    let next=market.first(x,&agent_friend_ids,&forbidden_offer_by_need[x*goods..][..goods],&unbookable);
++                    market.finalists.publish(x,Some(c),next);
++                    cached_candidates[x]=next;
++                    probe_stats.postponed+=1;
++                    best=market.finalists.best(&cached_candidates);
++                }
++            }
+@@ -9367,0 +9629,10 @@
++            if attempts == 0 && deal_type == SURPLUS_DEAL {
++                if let Some(p) = probe_stats.panels.as_mut() { p.collect(agent_id,market); }
++            }
++            if attempts==0 && probe_stats.window.shadow.enabled {
++                probe_stats.window.report_open(agent_id,deal_type==SURPLUS_DEAL,market,
++                    &agent_friend_ids,best,&cached_candidates);
++            }
++            if probe_stats.window.shadow.all {
++                probe_stats.window.shadow.pick(best,&agent_friend_ids,&forbidden_offer_by_need,&unbookable);
++            }
+@@ -9374,1 +9645,5 @@
+-            best.into_iter().collect()
++            if probe_stats.reuse {
++                let mut out=std::mem::take(&mut spare);
++                if let Some(item)=best {out.push(item);}
++                out
++            } else {best.into_iter().collect()}
+@@ -9746,1 +10021,1 @@
+-        for candidate in candidates {
++        for candidate in candidates.iter().copied() {
+@@ -9784,1 +10059,2 @@
+-            let mut plan = plan_specific_exchange_candidate(
++            probe_stats.deps.attempt(agent_id,candidate.friend_id as usize,need_good,offer_good);
++            let mut plan = plan_known_slot(
+@@ -9802,0 +10079,1 @@
++                if probe_stats.direct_slot {reciprocal_slots.get(candidate.friend_slot as usize).copied()} else {None},
+@@ -9803,0 +10081,9 @@
++            if attempts==0 && probe_stats.window.shadow.enabled {
++                if let Some(p)=&plan {
++                    probe_stats.window.shadow.compare(deal_type==SURPLUS_DEAL,p,
++                        stock[[agent_id,offer_good]].wide(),
++                        effective_need_value(base_need,elastic_need,needs_level,agent_id,offer_good) as f64,
++                        purchase_price[[agent_id,need_good]] as f64,sales_price[[agent_id,offer_good]] as f64,
++                        max_need,min_trade_quantity,trade_rounding_buffer);
++                }
++            }
+@@ -9834,0 +10121,21 @@
++            if let Some(script)=from_trial.as_ref() {
++                let t=script[attempts];
++                // The price, roles, knowledge and feasibility bits matched at
++                // entry. Always settle today's quantity. A different outcome
++                // invalidates the future trace, never a completed exchange.
++                if !plan.as_ref().is_some_and(|p|p.reason_code==t.code &&
++                    (p.reason_code!=PLAN_OK || p.max_exchange.to_bits()==t.quantity.to_bits())) {
++                    assert!(probe_stats.window.follow);
++                    probe_stats.window.fallback(deal_type==SURPLUS_DEAL,attempts+1);
++                    from_trial=None;
++                    recover=true;
++                }
++            }
++            if probe_stats.window.shadow.all {
++                if let Some(p)=&plan {
++                    probe_stats.window.shadow.measure(candidate,p,stock[[agent_id,offer_good]].wide(),
++                        stock[[agent_id,need_good]].wide(),
++                        effective_need_value(base_need,elastic_need,needs_level,agent_id,offer_good) as f64,
++                        max_need,min_trade_quantity,trade_rounding_buffer,deal_type==SURPLUS_DEAL);
++                }
++            }
+@@ -10046,0 +10354,9 @@
++                if probe_stats.direct_slot || probe_stats.back_index {
++                    // Handle duplicate contacts conservatively (ordinary networks are unique).
++                    for (s,&id) in agent_friend_ids.iter().enumerate() {
++                        if id == friend_idx as i32 { reciprocal_slots[s]=ensured_slot as i32; }
++                    }
++                }
++                if !probe_stats.window.snapshot_writes.is_empty() {
++                    probe_stats.window.snapshot_writes[friend_idx]|=1<<ensured_slot;
++                }
+@@ -10104,1 +10420,4 @@
+-            recent_inventory_inflow[[friend_idx, offer_good]] += friend_gift_in as f32;
++            let pending = (!probe_stats.ledger.rows.is_empty() || probe_stats.ledger.packed()) && agent_id != friend_idx;
++            if !pending {
++                recent_inventory_inflow[[friend_idx, offer_good]] += friend_gift_in as f32;
++            }
+@@ -10110,4 +10429,6 @@
+-            recent_sales[[friend_idx, need_good]] += friend_need_out as f32;
+-            sold_this_period[[friend_idx, need_good]] += friend_need_out as f32;
+-            recent_purchases[[friend_idx, offer_good]] += friend_gift_in as f32;
+-            purchased_this_period[[friend_idx, offer_good]] += friend_gift_in as f32;
++            if !pending {
++                recent_sales[[friend_idx, need_good]] += friend_need_out as f32;
++                sold_this_period[[friend_idx, need_good]] += friend_need_out as f32;
++                recent_purchases[[friend_idx, offer_good]] += friend_gift_in as f32;
++                purchased_this_period[[friend_idx, offer_good]] += friend_gift_in as f32;
++            }
+@@ -10117,2 +10438,4 @@
+-            purchase_times[[friend_idx, offer_good]] += 1;
+-            sales_times[[friend_idx, need_good]] += 1;
++            if !pending {
++                purchase_times[[friend_idx, offer_good]] += 1;
++                sales_times[[friend_idx, need_good]] += 1;
++            }
+@@ -10163,8 +10486,10 @@
+-            add_assign_like_numpy_float32(
+-                &mut recent_purchase_value[[friend_idx, offer_good]],
+-                friend_gift_in * friend_purchase_unit_value,
+-            );
+-            add_assign_like_numpy_float32(
+-                &mut recent_sales_value[[friend_idx, need_good]],
+-                friend_need_out * friend_sales_unit_value,
+-            );
++            if !pending {
++                add_assign_like_numpy_float32(
++                    &mut recent_purchase_value[[friend_idx, offer_good]],
++                    friend_gift_in * friend_purchase_unit_value,
++                );
++                add_assign_like_numpy_float32(
++                    &mut recent_sales_value[[friend_idx, need_good]],
++                    friend_need_out * friend_sales_unit_value,
++                );
++            }
+@@ -10177,4 +10502,6 @@
+-            add_assign_like_numpy_float32(
+-                &mut recent_inventory_inflow_value[[friend_idx, offer_good]],
+-                friend_gift_in * friend_purchase_unit_value,
+-            );
++            if !pending {
++                add_assign_like_numpy_float32(
++                    &mut recent_inventory_inflow_value[[friend_idx, offer_good]],
++                    friend_gift_in * friend_purchase_unit_value,
++                );
++            }
+@@ -10195,8 +10522,10 @@
+-                add_assign_like_numpy_float32(
+-                    &mut sum_period_purchase_value[[friend_idx, offer_good]],
+-                    friend_purchase_unit_value,
+-                );
+-                add_assign_like_numpy_float32(
+-                    &mut sum_period_sales_value[[friend_idx, need_good]],
+-                    friend_sales_unit_value,
+-                );
++                if !pending {
++                        add_assign_like_numpy_float32(
++                            &mut sum_period_purchase_value[[friend_idx, offer_good]],
++                            friend_purchase_unit_value,
++                        );
++                        add_assign_like_numpy_float32(
++                            &mut sum_period_sales_value[[friend_idx, need_good]],
++                            friend_sales_unit_value,
++                        );
++                }
+@@ -10204,0 +10534,9 @@
++            if pending {
++                probe_stats.ledger.post(friend_idx,receipts::Credit {
++                    x: need_good as u16, y: offer_good as u16,
++                    out:friend_need_out, incoming:friend_gift_in,
++                    sales:friend_sales_unit_value,buy:friend_purchase_unit_value,
++                    include:personal.as_ref().is_some_and(|p| p.complete)
++                        || (my_value_correction > 1.0 && friend_value_correction > 1.0),
++                });
++            }
+@@ -10221,0 +10560,1 @@
++                    if probe_stats.window.shadow.all {probe_stats.window.shadow.reopen(n);}
+@@ -10258,1 +10597,3 @@
+-                    m.update(g,friend_slot,own,supply,accept);
++                    if from_trial.is_none() || probe_stats.window.follow || deal_type==CONSUMPTION_DEAL {
++                        m.update(g,friend_slot,own,supply,accept);
++                    }
+@@ -10259,0 +10601,19 @@
++                if let Some(script)=from_trial.as_ref() {
++                    if probe_stats.window.follow && m.status(friend_slot,need_good,offer_good)!=script[attempts-1].after {
++                        probe_stats.window.fallback(deal_type==SURPLUS_DEAL,attempts);
++                        from_trial=None;
++                        recover=true;
++                    }
++                }
++                probe_stats.deps.traded(agent_id,friend_idx,need_good,offer_good,
++                    probe_stats.availability[friend_idx],plan.candidate.reciprocal_slot<0);
++                if deal_type==CONSUMPTION_DEAL && probe_stats.window.shadow.enabled {
++                    probe_stats.window.touched_peer(agent_id,friend_slot);
++                }
++                if probe_stats.window.shadow.all {
++                    probe_stats.window.shadow.settlement(m,friend_slot,need_good,offer_good,friend_need_out,friend_gift_in);
++                }
++                if probe_stats.window.observe_ahead {
++                    probe_stats.window.stamps[friend_idx]=agent_id+1;
++                    if deal_type==CONSUMPTION_DEAL {probe_stats.window.local_changes|=1<<offer_good;}
++                }
+@@ -10348,1 +10708,16 @@
+-                market.finalists.spent(offer_good);
++                if probe_stats.lazy {
++                    // A spent good cannot *improve* any other existing quote.
++                    // Keep the previous maximum as an upper bound until it wins.
++                    market.finalists.invalidate(offer_good);
++                } else if probe_stats.direct && market.holds(offer_good) {
++                    market.spent_at(offer_good,friend_slot,&cached_candidates);
++                } else {
++                // The actor still holds y and this peer can still take it.
++                // All other y offers therefore have identical eligibility.
++                // The bought row was already invalidated by best().
++                if probe_stats.window.precise && !market.depends_on(friend_slot,offer_good) {
++                    market.finalists.invalidate(offer_good);
++                } else {
++                    market.finalists.spent(offer_good);
++                }
++                }
+@@ -10443,0 +10819,4 @@
++        if probe_stats.reuse {
++            spare=candidates;
++            spare.clear();
++        }
+@@ -10452,0 +10832,1 @@
++    if probe_stats.window.shadow.all {probe_stats.window.shadow.close(deal_type==SURPLUS_DEAL,attempts);}
+@@ -11354,0 +11735,2 @@
++    panels: Option<live_basket::Panels>,
++    turns:Option<turns::Sample>,
+@@ -11355,0 +11738,1 @@
++    kernel: live_basket::Kernel,
+@@ -11356,0 +11740,1 @@
++    window: live_basket::Window,
+@@ -11357,0 +11742,1 @@
++    deps: read_sets::Dependencies,
+@@ -11358,0 +11744,1 @@
++    ledger: receipts::Ledger,
+@@ -11359,0 +11746,1 @@
++    direct_slot: bool,
+@@ -11360,0 +11748,1 @@
++    reduce: bool,
+@@ -11361,0 +11750,1 @@
++    back_index: bool,
+@@ -11362,0 +11752,6 @@
++    linear: bool,
++    lazy:bool,
++    direct:bool,
++    reuse:bool,
++    postponed:u64,
++    slim:bool,
+@@ -11400,0 +11796,1 @@
++include!("personal_lanes.rs");
+@@ -11403,0 +11800,3 @@
++        if n<=128 && std::env::var_os("EM_LAB_SOA").is_some() {
++            if let Some(obs)=personal_lanes(agent,n,contacts,sold,transparency) {return obs;}
++        }
+@@ -11869,0 +12269,2 @@
++        search_probe_stats.panels = live_basket::Panels::new(population)?;
++        search_probe_stats.turns=turns::Sample::capture(population,goods,acquaintances,terms)?;
+@@ -11872,0 +12274,2 @@
++        search_probe_stats.kernel = live_basket::Kernel::requested()?;
++        search_probe_stats.deps.start(population,goods,&search_probe_stats.availability);
+@@ -11873,0 +12277,4 @@
++    search_probe_stats.window = live_basket::Window::requested(search_probe_stats.kernel)?;
++    if !search_probe_stats.live && search_probe_stats.window.due(0) {
++        return Err(PyValueError::new_err("Lookahead requires eligible live baskets"));
++    }
+@@ -11874,0 +12282,29 @@
++    search_probe_stats.ledger.configure(population,goods,search_probe_stats.live &&
++        search_probe_stats.choices.is_none() && search_probe_stats.quotes.is_none() &&
++        search_probe_stats.access.is_none() &&
++        recent_sales.is_standard_layout() &&
++        recent_purchases.is_standard_layout() &&
++        recent_inventory_inflow.is_standard_layout() &&
++        sold_this_period.is_standard_layout() &&
++        purchased_this_period.is_standard_layout() &&
++        purchase_times.is_standard_layout() &&
++        sales_times.is_standard_layout() &&
++        recent_purchase_value.is_standard_layout() &&
++        recent_sales_value.is_standard_layout() &&
++        recent_inventory_inflow_value.is_standard_layout() &&
++        sum_period_purchase_value.is_standard_layout() &&
++        sum_period_sales_value.is_standard_layout())?;
++    search_probe_stats.ledger.copy_pages(true,
++        &mut recent_sales,
++        &mut recent_purchases,
++        &mut recent_inventory_inflow,
++        &mut sold_this_period,
++        &mut purchased_this_period,
++        &mut purchase_times,
++        &mut sales_times,
++        &mut recent_purchase_value,
++        &mut recent_sales_value,
++        &mut recent_inventory_inflow_value,
++        &mut sum_period_purchase_value,
++        &mut sum_period_sales_value,
++    );
+@@ -11879,0 +12316,1 @@
++    search_probe_stats.direct_slot = search_probe_stats.live && std::env::var_os("EM_LAB_SLOT").is_some();
+@@ -11880,0 +12318,1 @@
++    search_probe_stats.reduce = std::env::var_os("EM_LAB_MAX").is_some();
+@@ -11881,0 +12320,1 @@
++    search_probe_stats.back_index = search_probe_stats.live && std::env::var_os("EM_LAB_BACK").is_some();
+@@ -11882,0 +12322,179 @@
++    search_probe_stats.linear = search_probe_stats.live && std::env::var_os("EM_LAB_LINEAR").is_some();
++    if search_probe_stats.linear && (search_probe_stats.window.classic_gpu() || search_probe_stats.panels.is_some()) {
++        return Err(PyValueError::new_err("Linear packets not supported on this device or capture"));
++    }
++    search_probe_stats.window.setup_observation(search_probe_stats.live && !search_probe_stats.linear)?;
++    if search_probe_stats.window.observe_ahead {
++        search_probe_stats.window.stamps=vec![0;population];
++    }
++    if search_probe_stats.window.drafting && (!search_probe_stats.live ||
++        personal.as_ref().is_some_and(|p|p.surplus.previous()) ||
++        search_probe_stats.choices.is_some() || search_probe_stats.quotes.is_some() ||
++        search_probe_stats.access.is_some() || !search_options.target_cache ||
++        goods<64 || local_liquidity_stock_bias<=EPSILON as f64) {
++        return Err(PyValueError::new_err("draft requires live personal search with cached targets and no auxiliary queries"));
++    }
++    search_probe_stats.window.cycle_start(engine.py(),friend_id.view(),transparency.view(),
++        initial_transparency,terms,search_probe_stats.linear)?;
++    search_probe_stats.lazy = search_probe_stats.live && std::env::var_os("EM_LAB_LAZY").is_some();
++    search_probe_stats.direct = search_probe_stats.live && std::env::var_os("EM_LAB_DIRECT").is_some();
++    search_probe_stats.reuse = search_probe_stats.live && std::env::var_os("EM_LAB_REUSE").is_some();
++    if search_probe_stats.lazy && (search_probe_stats.choices.is_some() || search_probe_stats.access.is_some() ||
++        search_probe_stats.quotes.is_some() || search_probe_stats.window.shadow.enabled ||
++        search_probe_stats.window.drafting || search_probe_stats.direct) {
++        return Err(PyValueError::new_err("Lazy validation requires live single-basket search only"));
++    }
++    search_probe_stats.slim=search_probe_stats.live && std::env::var_os("EM_LAB_SLIM").is_some();
++    // Closing a trading turn still sets every immediately binding price,
++    // target, role and physical balance. The evening treatment changes
++    // only the clock for direct-contact learning, not that for trade.
++    let at_dusk=std::env::var_os("EM_LAB_EVENING").is_some();
++    engine.setattr("_parallel_evening",at_dusk)?;
++    let history_mode=std::env::var("EM_LAB_HISTORY");
++    if at_dusk && !matches!(history_mode.as_deref(),Ok("cpu"|"cuda"|"serial")) {
++        return Err(PyValueError::new_err("Evening requires serial, cpu or cuda history"));
++    }
++    let mut group = if let Ok(mode)=history_mode {
++        let eligible=search_probe_stats.live && transparency_recent_count
++            && search_probe_stats.choices.is_none() && search_probe_stats.quotes.is_none()
++            && search_probe_stats.access.is_none() && !search_probe_stats.window.drafting
++            && !search_probe_stats.window.shadow.enabled && !search_probe_stats.window.classic_gpu()
++            && std::env::var_os("EM_LAB_LEDGER").is_none() && goods>0 && acquaintances>0
++            && population>0 && friend_id.is_standard_layout() && talent_mask.is_standard_layout()
++            && friend_activity.is_standard_layout() && friend_purchased.is_standard_layout()
++            && friend_sold.is_standard_layout() && transparency.is_standard_layout()
++            && reputation_product_experience.is_standard_layout()
++            && reputation_seller_activity.is_standard_layout() && reputation_seller_breadth.is_standard_layout();
++        Some(histories::Pending::configure(engine.py(),&mode,eligible,signals.as_ref(),
++            goods,acquaintances,initial_transparency_for_execution,history,activity_discount as f32,
++            endogenous_standardization_strength)?)
++    } else {None};
++    let batch_news=std::env::var_os("EM_LAB_NEWS").is_some();
++    if at_dusk && !batch_news {
++        return Err(PyValueError::new_err("Evening requires yesterday's disclosed contact signals"));
++    }
++    if batch_news && (signals.is_none() || !transparency_recent_count || !search_probe_stats.live
++        || search_probe_stats.window.shopping) {
++        return Err(PyValueError::new_err("News requires cached recent counts, no second economic treatment"));
++    }
++    engine.setattr("_parallel_news",batch_news)?;
++    engine.setattr("_parallel_shopping",search_probe_stats.window.shopping)?;
++    let gpu_closing=std::env::var("EM_LAB_HISTORY").as_deref()==Ok("owner");
++    if gpu_closing {
++        if history!=4 || legacy_price_floor.is_some() || !ordinary_turns
++            || personal.as_ref().is_none_or(|p| !p.probe_supported()) {
++            return Err(PyValueError::new_err("Owner prices require the four-period rule"));
++        }
++        group.as_mut().unwrap().set_params(engine.py(),vec![
++            initial_efficiency,
++            gifted_efficiency_floor,
++            initial_transparency_for_execution,
++            stock_limit_multiplier as f64,
++            activity_discount,
++            stock_spoil_threshold,
++            price_reduction,
++            price_hike,
++            price_leap,
++            min_trade_quantity,
++            max_stocklimit_decrease,
++            max_stocklimit_increase,
++            max_efficiency_downgrade,
++            max_efficiency_upgrade,
++            use_value_price_floor_fraction,
++            endogenous_standardization_strength,
++            personal.as_ref().unwrap().hold_bid as u8 as f64,
++        ],signals.as_ref().unwrap(),&storage_spoilage_rates,&storage_target_multipliers,spoilage_rate)?;
++    }
++    let mut learning=Vec::new();
++    macro_rules! publish_owners {
++        ($hg:ident,$end:expr)=>{{
++            if gpu_closing && $hg.first<$end {
++                let first=$hg.first;
++                let stride=41*goods;
++                let mut v=personal.as_mut().unwrap().data.as_array_mut();
++                learning.resize(($end-first)*stride,0.);
++                for i in first..$end {
++                    let begin=(i-first)*stride;
++                    for g in 0..goods {
++                        let j=begin+g;
++                        learning[j+0*goods]=stock[[i,g]].wide();
++                        learning[j+1*goods]=stock_limit[[i,g]] as f64;
++                        learning[j+2*goods]=previous_stock_limit[[i,g]] as f64;
++                        learning[j+3*goods]=efficiency[[i,g]] as f64;
++                        learning[j+4*goods]=learned_efficiency[[i,g]] as f64;
++                        learning[j+5*goods]=recent_production[[i,g]] as f64;
++                        learning[j+6*goods]=recent_sales[[i,g]] as f64;
++                        learning[j+7*goods]=recent_purchases[[i,g]] as f64;
++                        learning[j+8*goods]=recent_inventory_inflow[[i,g]] as f64;
++                        learning[j+9*goods]=recent_purchase_value[[i,g]] as f64;
++                        learning[j+10*goods]=recent_sales_value[[i,g]] as f64;
++                        learning[j+11*goods]=recent_inventory_inflow_value[[i,g]] as f64;
++                        learning[j+12*goods]=produced_this_period[[i,g]] as f64;
++                        learning[j+13*goods]=produced_last_period[[i,g]] as f64;
++                        learning[j+14*goods]=sold_this_period[[i,g]] as f64;
++                        learning[j+15*goods]=sold_last_period[[i,g]] as f64;
++                        learning[j+16*goods]=purchased_this_period[[i,g]] as f64;
++                        learning[j+17*goods]=purchased_last_period[[i,g]] as f64;
++                        learning[j+18*goods]=purchase_times[[i,g]] as f64;
++                        learning[j+19*goods]=sales_times[[i,g]] as f64;
++                        learning[j+20*goods]=sum_period_purchase_value[[i,g]] as f64;
++                        learning[j+21*goods]=sum_period_sales_value[[i,g]] as f64;
++                        learning[j+22*goods]=spoilage[[i,g]] as f64;
++                        learning[j+23*goods]=role[[i,g]] as f64;
++                        learning[j+24*goods]=purchase_price[[i,g]] as f64;
++                        learning[j+25*goods]=sales_price[[i,g]] as f64;
++                        learning[j+26*goods]=reputation_product_experience[[i,g]] as f64;
++                        learning[j+27*goods]=reputation_seller_activity[[i,g]] as f64;
++                        learning[j+28*goods]=reputation_seller_breadth[[i,g]] as f64;
++                        learning[j+29*goods]=talent_mask[[i,g]] as f64;
++                        learning[j+30*goods]=base_need[[i,g]] as f64;
++                        learning[j+31*goods]=effective_need_value(base_need,elastic_need,needs_level.view(),i,g) as f64;
++                        for h in 0..9 {learning[j+(32+h)*goods]=v[[i,g,h]];}
++                    }
++                }
++                let results=$hg.update(engine.py(),$end,&learning)?;
++                let results=results.as_slice()?;
++                assert_eq!(results.len(),learning.len());
++                for i in first..$end {
++                    let begin=(i-first)*stride;
++                    periodic_spoilage[i]=0.;
++                    for g in 0..goods {
++                        let get=|j:usize| results[begin+g+j*goods];
++                        stock[[i,g]] = S::amount(get(0));
++                        stock_limit[[i,g]] = get(1) as f32;
++                        previous_stock_limit[[i,g]] = get(2) as f32;
++                        efficiency[[i,g]] = get(3) as f32;
++                        learned_efficiency[[i,g]] = get(4) as f32;
++                        recent_production[[i,g]] = get(5) as f32;
++                        recent_sales[[i,g]] = get(6) as f32;
++                        recent_purchases[[i,g]] = get(7) as f32;
++                        recent_inventory_inflow[[i,g]] = get(8) as f32;
++                        recent_purchase_value[[i,g]] = get(9) as f32;
++                        recent_sales_value[[i,g]] = get(10) as f32;
++                        recent_inventory_inflow_value[[i,g]] = get(11) as f32;
++                        produced_last_period[[i,g]] = get(13) as f32;
++                        sold_last_period[[i,g]] = get(15) as f32;
++                        purchased_last_period[[i,g]] = get(17) as f32;
++                        purchase_times[[i,g]] = get(18) as i32;
++                        sales_times[[i,g]] = get(19) as i32;
++                        sum_period_purchase_value[[i,g]] = get(20) as f32;
++                        sum_period_sales_value[[i,g]] = get(21) as f32;
++                        spoilage[[i,g]] = get(22) as f32;
++                        role[[i,g]] = get(23) as i32;
++                        purchase_price[[i,g]] = get(24) as f32;
++                        sales_price[[i,g]] = get(25) as f32;
++                        periodic_spoilage[i]+=spoilage[[i,g]];
++                        market_periodic_spoilage[g]+=spoilage[[i,g]];
++                        for h in 0..9 {v[[i,g,h]]=get(32+h);}
++                    }
++                    search_probe_stats.availability[i]=availability::row(
++                        i,base_need,elastic_need,needs_level.view(),stock.view(),stock_limit.view(),role.view(),
++                    );
++                    inventory_bids.as_mut().unwrap().row_mut(i).assign(&purchase_price.row(i));
++                }
++            }
++        }};
++    }
++    if let Ok(width_raw)=std::env::var("EM_LAB_DESK") {
++        include!("counter_cycle.rs");
++    } else {
+@@ -11884,0 +12503,180 @@
++        if phase==0 {
++            if let Some(history_group)=group.as_mut() {
++                if !at_dusk && history_group.before(agent_id,friend_id.view(),search_probe_stats.window.due(agent_id),seed,cycle) {
++                    publish_owners!(history_group,agent_id);
++                    history_group.flush(engine.py(),agent_id,signals.as_mut().unwrap(),
++                    initial_transparency_for_execution, history, activity_discount as f32,
++                    endogenous_standardization_strength,friend_id.view(),talent_mask,
++                    friend_activity.view_mut(),friend_purchased.view_mut(),friend_sold.view_mut(),
++                    transparency.view_mut(),reputation_product_experience.view_mut(),
++                    reputation_seller_activity.view_mut(),reputation_seller_breadth.view_mut())?;
++                }
++            }
++        }
++        if phase == 0 && search_probe_stats.window.due(agent_id) {
++            let linear=search_probe_stats.linear;
++            let slim=search_probe_stats.slim;
++            let indexed=search_probe_stats.window.indexed;
++            let prep_obs=search_probe_stats.window.observe_ahead && search_options.target_cache &&
++                goods>=64 && local_liquidity_stock_bias>EPSILON as f64;
++            let follow=search_probe_stats.window.follow;
++            let do_trial=search_probe_stats.window.drafting;
++            let trial_rule=personal.as_ref().map_or(surplus::Rule::Legacy,|m|m.surplus);
++            let trial_rule_c=personal.as_ref().map_or(consumption::Rule::Proportional,|m|m.consumption);
++            let gates = &search_probe_stats.availability;
++            search_probe_stats.window.batch(engine.py(),agent_id,population,search_probe_stats.kernel,|a| {
++                let contacts=friend_id.row(a).to_vec();
++                let back:Vec<_>=contacts.iter().map(|&id| if id<0 {-1} else {
++                    find_friend_slot_scan_internal(friend_id.view(),id as usize,a as i32)
++                }).collect();
++                let pack=if linear {pack_linear} else {pack_quote_slice};
++                let mut inputs=pack(0,a,goods,initial_transparency,terms,role.view(),
++                    purchase_price.view(),sales_price.view(),transparency.view(),&contacts,&back);
++                for g in 0..goods {
++                    inputs[3*g+1] = purchase_price[[a,g]].min(sales_price[[a,g]]).to_bits();
++                }
++                // A stale gate is allowed only as a computation hint, never a decision.
++                let mut m=live_basket::Market::reserve(inputs,gates[a].supply,goods,&contacts,gates,back,indexed);
++                if slim && linear {m.keep_open_index();}
++                if linear {m.set_linear();}
++                if prep_obs {
++                    m.set_personal(Observations::capture(a,goods,friend_id.view(),
++                        friend_sold.view(),transparency.view()));
++                }
++                if do_trial {
++                    use ndarray::{Array1,Array2,Axis};
++                    m.project(a,&contacts,|d,draft,balances,seen|{
++                        let n=goods;
++                        macro_rules! one {($arr:ident)=>{$arr.row(a).insert_axis(Axis(0))};}
++                        let base=one!(base_need);
++                        let eff=one!(efficiency);
++                        let bid=one!(purchase_price);
++                        let ask=one!(sales_price);
++                        let limits=one!(stock_limit);
++                        let mut wallet=one!(stock).mapv(|q|q.wide());
++                        let mut sales=one!(recent_sales).to_owned();
++                        let mut buys=one!(recent_purchases).to_owned();
++                        let mut times=one!(purchase_times).to_owned();
++                        let mut production=one!(recent_production).to_owned();
++                        let mut inflow=one!(recent_inventory_inflow).to_owned();
++                        let mut sold=friend_sold.index_axis(Axis(0),a).to_owned().insert_axis(Axis(0));
++                        let clarity=transparency.index_axis(Axis(0),a).insert_axis(Axis(0));
++                        let mut pending=Array2::zeros((1,n));
++                        let mut level=Array1::from_vec(vec![needs_level[a]]);
++                        let mut time=Array1::from_vec(vec![time_remaining[a]]);
++                        let mut made=one!(produced_this_period).to_owned();
++                        let debt=period_time_debt[a];
++                        prepare_agent_for_consumption_internal(0,n,period_length,history,basic_round_elastic,
++                            stock_limit_multiplier,max_needs_increase,max_needs_reduction,small_needs_increase,
++                            lifestyle_promotion_threshold,small_needs_reduction,base,pending.view_mut(),
++                            wallet.view_mut(),bid,ask,one!(purchased_last_period),sales.view(),one!(sold_this_period),
++                            one!(sold_last_period),buys.view(),eff,ndarray::aview1(&[period_failure[a]]),
++                            ndarray::aview1(&[debt]),level.view_mut(),ndarray::aview_mut1(&mut [recent_needs_increment[a]]),
++                            elastic_need,None,(1.0-activity_discount) as f32,Some(trial_rule));
++                        let prices=Array2::from_shape_fn((1,n),|(_,g)|bid[[0,g]].min(ask[[0,g]]));
++                        let mut evidence=Observations::capture(a,n,friend_id.view(),friend_sold.view(),transparency.view());
++                        let ours=|g| effective_need_value(base,elastic_need,level.view(),0,g);
++                        let others=|p,g| effective_need_value(base_need,elastic_need,needs_level.view(),p,g);
++                        for (index,stage) in [CONSUMPTION_DEAL,SURPLUS_DEAL].into_iter().enumerate() {
++                            let inventory=stage==SURPLUS_DEAL;
++                            if inventory {
++                                let active=if basic_round_elastic && level[0]>=small_needs_increase {level[0]} else {1.};
++                                produce_need_internal(0,n,eff,pending.view_mut(),time.view_mut(),production.view_mut(),
++                                    made.view_mut(),ndarray::aview_mut1(&mut [timeout[a]]),
++                                    trial_rule_c==consumption::Rule::Baseline,base,elastic_need,active);
++                                // The random addition registers the actor only with a
++                                // non-contact. It does not change this actor's offers.
++                                if debt<0. {time[0]+=debt/2.;}
++                                surplus_production_internal(0,n,switch_time,stock_limit_multiplier,price_hike_f32,
++                                    base,wallet.view_mut(),limits,one!(talent_mask),times.view(),eff,ask,time.view_mut(),
++                                    production.view_mut(),made.view_mut());
++                            }
++                            let price=if inventory {prices.view()} else {bid};
++                            let mut own=0u128;
++                            for g in 0..n { if wallet[[0,g]]>(ours(g)+1.) as f64 {own|=1<<g;} }
++                            draft.ever_own|=own;
++                            d.restart(own,price.row(0));
++                            let mut forbidden=vec![false;n*n];
++                            let mut cache=vec![None;n];
++                            let mut targets=vec![None;n];
++                            if inventory {d.fill_trial(n);}
++                            for _ in 0..max_attempts {
++                                for x in d.finalists.changes() {
++                                    let goal=*targets[x].get_or_insert_with(||basket_stage_max_need(0,x,stage,
++                                        terms.single_inflow,history,local_liquidity_stock_bias,local_liquidity_min_sales,
++                                        aspirational_stock_target,0.,0.,0.,elastic_need,base,wallet.view(),limits,price,
++                                        ask,level.view(),pending.view(),sales.view(),buys.view(),inflow.view(),
++                                        production.view(),one!(friend_id),sold.view(),clarity,Some(&mut evidence)));
++                                    let candidate=if goal<=0. {None} else {
++                                        d.first(x,&contacts,&forbidden[x*n..][..n],&[])
++                                    };
++                                    d.finalists.publish(x,cache[x],candidate);
++                                    cache[x]=candidate;
++                                }
++                                let Some(pick)=d.finalists.best(&cache) else {break;};
++                                let x=pick.need_good as usize;
++                                let y=pick.offer_good as usize;
++                                let p=pick.friend_id as usize;
++                                let s=pick.friend_slot as usize;
++                                for g in [x,y] {
++                                    if seen[s]&(1<<g)==0 {
++                                        let held=stock[[p,g]].wide();
++                                        balances[s*n+g]=held;
++                                        seen[s]|=1<<g;
++                                        if !follow {draft.read.push((s,g,held));}
++                                    }
++                                }
++                                let target=targets[x].unwrap();
++                                let (incoming,outgoing)=d.costs(s,x,y);
++                                let (code,q,rate)=lab_quantity(sales_price[[p,x]] as f64,purchase_price[[p,y]] as f64,
++                                    incoming,price[[0,x]] as f64,outgoing,ask[[0,y]] as f64,ours(y) as f64,
++                                    others(p,x) as f64,others(p,y) as f64,wallet[[0,y]],balances[s*n+x],balances[s*n+y],
++                                    role[[p,y]],stock_limit[[p,y]],target,min_trade_quantity,trade_rounding_buffer);
++                                draft.picks[index].push(live_basket::Entry {pick,code,quantity:q,after:0});
++                                if code!=PLAN_OK {forbidden[x*n+y]=true;continue;}
++                                let gift=q*rate;
++                                let out=gift/outgoing.max(EPSILON as f64);
++                                let take=q/incoming.max(EPSILON as f64);
++                                let debit=|v:f64,t:f64| v-t>=0. && v-t<v;
++                                let credit=|v:f64,t:f64| (v+t).is_finite() && v+t>v;
++                                if !debit(wallet[[0,y]],out) || !debit(balances[s*n+x],take)
++                                    || !credit(balances[s*n+y],gift) || (inventory&&!credit(wallet[[0,x]],q)) {
++                                    return false;
++                                }
++                                if inventory {
++                                    wallet[[0,x]]+=q;
++                                    inflow[[0,x]]+=q as f32;
++                                } else {
++                                    let v=&mut pending[[0,x]];
++                                    *v=trial_rule_c.remaining(*v,q as f32,min_trade_quantity as f32);
++                                }
++                                wallet[[0,y]]-=out;
++                                sales[[0,y]]+=gift as f32;
++                                buys[[0,x]]+=q as f32;
++                                times[[0,x]]+=1;
++                                sold[[0,s,y]]+=1.;
++                                evidence.goods[y].dirty=true;
++                                balances[s*n+x]-=take;
++                                balances[s*n+y]+=gift;
++                                for g in [y,x] {
++                                    targets[g]=None;
++                                    let peer_need=others(p,g);
++                                    let cap=if role[[p,g]]==ROLE_RETAILER {stock_limit[[p,g]]} else {peer_need};
++                                    let held=balances[s*n+g];
++                                    d.update(g,s,wallet[[0,g]]>(ours(g)+1.) as f64,
++                                        held>(peer_need+1.) as f64,held<((cap-1.) as f64));
++                                }
++                                if target-q>=1. && wallet[[0,y]]<1. { forbidden[x*n+y]=true; }
++                                d.track(s,draft);
++                                draft.picks[index].last_mut().unwrap().after=d.status(s,x,y);
++                                if d.depends_on(s,y) {d.finalists.spent(y);} else {d.finalists.invalidate(y);}
++                            }
++                        }
++                        true
++                    });
++                }
++                m
++            },|a,g| [role[[a,g]] as u32, purchase_price[[a,g]].to_bits(), sales_price[[a,g]].to_bits()])?;
++            search_probe_stats.window.observe(stock.view(),stock_limit.view(), |a,g|
++                effective_need_value(base_need,elastic_need,needs_level.view(),a,g) as f64);
++        }
+@@ -12104,0 +12903,37 @@
++            search_probe_stats.deps.enter(agent_id,friend_id.row(agent_id));
++            if let Some(row)=search_probe_stats.ledger.rows.get_mut(agent_id) {
++                if !row.is_empty() {
++                    search_probe_stats.ledger.front += row.len() as u64;
++                    receipts::Page {
++                        recent_sales: recent_sales.row_mut(agent_id).as_slice_mut().unwrap(),
++                        recent_purchases: recent_purchases.row_mut(agent_id).as_slice_mut().unwrap(),
++                        recent_inventory_inflow: recent_inventory_inflow.row_mut(agent_id).as_slice_mut().unwrap(),
++                        sold_this_period: sold_this_period.row_mut(agent_id).as_slice_mut().unwrap(),
++                        purchased_this_period: purchased_this_period.row_mut(agent_id).as_slice_mut().unwrap(),
++                        purchase_times: purchase_times.row_mut(agent_id).as_slice_mut().unwrap(),
++                        sales_times: sales_times.row_mut(agent_id).as_slice_mut().unwrap(),
++                        recent_purchase_value: recent_purchase_value.row_mut(agent_id).as_slice_mut().unwrap(),
++                        recent_sales_value: recent_sales_value.row_mut(agent_id).as_slice_mut().unwrap(),
++                        recent_inventory_inflow_value: recent_inventory_inflow_value.row_mut(agent_id).as_slice_mut().unwrap(),
++                        sum_period_purchase_value: sum_period_purchase_value.row_mut(agent_id).as_slice_mut().unwrap(),
++                        sum_period_sales_value: sum_period_sales_value.row_mut(agent_id).as_slice_mut().unwrap(),
++                    }.apply(row);
++                }
++            }
++            if search_probe_stats.ledger.packed() {
++                search_probe_stats.ledger.around(agent_id,receipts::Page {
++                        recent_sales: recent_sales.row_mut(agent_id).as_slice_mut().unwrap(),
++                        recent_purchases: recent_purchases.row_mut(agent_id).as_slice_mut().unwrap(),
++                        recent_inventory_inflow: recent_inventory_inflow.row_mut(agent_id).as_slice_mut().unwrap(),
++                        sold_this_period: sold_this_period.row_mut(agent_id).as_slice_mut().unwrap(),
++                        purchased_this_period: purchased_this_period.row_mut(agent_id).as_slice_mut().unwrap(),
++                        purchase_times: purchase_times.row_mut(agent_id).as_slice_mut().unwrap(),
++                        sales_times: sales_times.row_mut(agent_id).as_slice_mut().unwrap(),
++                        recent_purchase_value: recent_purchase_value.row_mut(agent_id).as_slice_mut().unwrap(),
++                        recent_sales_value: recent_sales_value.row_mut(agent_id).as_slice_mut().unwrap(),
++                        recent_inventory_inflow_value: recent_inventory_inflow_value.row_mut(agent_id).as_slice_mut().unwrap(),
++                        sum_period_purchase_value: sum_period_purchase_value.row_mut(agent_id).as_slice_mut().unwrap(),
++                        sum_period_sales_value: sum_period_sales_value.row_mut(agent_id).as_slice_mut().unwrap(),
++                },false);
++            }
++            search_probe_stats.window.local_changes=0;
+@@ -12134,0 +12970,1 @@
++                None,
+@@ -12278,1 +13114,1 @@
+-            add_random_friend_internal(
++            let (new_link,new_place) = add_random_friend_internal(
+@@ -12293,0 +13130,7 @@
++            search_probe_stats.deps.random_link(agent_id,new_link);
++            if search_probe_stats.window.observe_ahead && new_link>=0 {
++                search_probe_stats.window.stamps[new_link as usize]=agent_id+1;
++            }
++            if new_place>=0 && !search_probe_stats.window.snapshot_writes.is_empty() {
++                search_probe_stats.window.snapshot_writes[new_link as usize]|=1<<new_place;
++            }
+@@ -12420,0 +13264,1 @@
++            if !gpu_closing {
+@@ -12490,0 +13335,1 @@
++                group.is_some(),
+@@ -12491,0 +13337,16 @@
++            if search_probe_stats.ledger.packed() {
++                search_probe_stats.ledger.around(agent_id,receipts::Page {
++                        recent_sales: recent_sales.row_mut(agent_id).as_slice_mut().unwrap(),
++                        recent_purchases: recent_purchases.row_mut(agent_id).as_slice_mut().unwrap(),
++                        recent_inventory_inflow: recent_inventory_inflow.row_mut(agent_id).as_slice_mut().unwrap(),
++                        sold_this_period: sold_this_period.row_mut(agent_id).as_slice_mut().unwrap(),
++                        purchased_this_period: purchased_this_period.row_mut(agent_id).as_slice_mut().unwrap(),
++                        purchase_times: purchase_times.row_mut(agent_id).as_slice_mut().unwrap(),
++                        sales_times: sales_times.row_mut(agent_id).as_slice_mut().unwrap(),
++                        recent_purchase_value: recent_purchase_value.row_mut(agent_id).as_slice_mut().unwrap(),
++                        recent_sales_value: recent_sales_value.row_mut(agent_id).as_slice_mut().unwrap(),
++                        recent_inventory_inflow_value: recent_inventory_inflow_value.row_mut(agent_id).as_slice_mut().unwrap(),
++                        sum_period_purchase_value: sum_period_purchase_value.row_mut(agent_id).as_slice_mut().unwrap(),
++                        sum_period_sales_value: sum_period_sales_value.row_mut(agent_id).as_slice_mut().unwrap(),
++                },true);
++            }
+@@ -12492,0 +13354,1 @@
++                search_probe_stats.deps.close(agent_id);
+@@ -12509,0 +13372,1 @@
++            }
+@@ -12517,0 +13381,43 @@
++    }
++    if let Some(mut history_group)=group {
++        publish_owners!(history_group,population);
++        while history_group.first<population {
++            let end=history_group.stop(population);
++            history_group.flush(engine.py(),end,signals.as_mut().unwrap(),
++                    initial_transparency_for_execution, history, activity_discount as f32,
++                    endogenous_standardization_strength,friend_id.view(),talent_mask,
++                    friend_activity.view_mut(),friend_purchased.view_mut(),friend_sold.view_mut(),
++                    transparency.view_mut(),reputation_product_experience.view_mut(),
++                    reputation_seller_activity.view_mut(),reputation_seller_breadth.view_mut())?;
++        }
++        engine.setattr("_parallel_groups",history_group.tally.to_vec())?;
++    }
++    search_probe_stats.ledger.copy_pages(false,
++        &mut recent_sales,
++        &mut recent_purchases,
++        &mut recent_inventory_inflow,
++        &mut sold_this_period,
++        &mut purchased_this_period,
++        &mut purchase_times,
++        &mut sales_times,
++        &mut recent_purchase_value,
++        &mut recent_sales_value,
++        &mut recent_inventory_inflow_value,
++        &mut sum_period_purchase_value,
++        &mut sum_period_sales_value,
++    );
++    search_probe_stats.ledger.finish(goods,
++        &mut recent_sales,
++        &mut recent_purchases,
++        &mut recent_inventory_inflow,
++        &mut sold_this_period,
++        &mut purchased_this_period,
++        &mut purchase_times,
++        &mut sales_times,
++        &mut recent_purchase_value,
++        &mut recent_sales_value,
++        &mut recent_inventory_inflow_value,
++        &mut sum_period_purchase_value,
++        &mut sum_period_sales_value,
++    );
++    engine.setattr("_parallel_credits",(search_probe_stats.ledger.front,search_probe_stats.ledger.back))?;
+@@ -12564,0 +13471,6 @@
++    if let Some(p) = search_probe_stats.panels {
++        let py = engine.py();
++        engine.setattr("_parallel_samples", p.data.into_pyarray_bound(py))?;
++        engine.setattr("_parallel_keys", p.keys.into_pyarray_bound(py))?;
++    }
++    if let Some(t)=search_probe_stats.turns {t.publish(engine)?;}
+@@ -12565,0 +13478,1 @@
++    engine.setattr("_parallel_kernel", search_probe_stats.kernel.name())?;
+@@ -12566,0 +13480,6 @@
++    engine.setattr("_parallel_window", search_probe_stats.window.tally.to_vec())?;
++    search_probe_stats.window.shadow.export(engine)?;
++    engine.setattr("_parallel_draft", search_probe_stats.window.counts.to_vec())?;
++    engine.setattr("_parallel_bytes", search_probe_stats.window.transfer.to_vec())?;
++    engine.setattr("_parallel_resets", search_probe_stats.window.reset_stats.to_vec())?;
++    engine.setattr("_parallel_expired", search_probe_stats.postponed)?;
+@@ -12567,0 +13487,1 @@
++    search_probe_stats.deps.export(engine)?;
+@@ -13003,0 +13924,1 @@
++    module.add_function(wrap_pyfunction!(bookings::lab_directed_groups, module)?)?;
+diff --git a/native/legacy_search/src/live_basket.rs b/native/legacy_search/src/live_basket.rs
+--- a/native/legacy_search/src/live_basket.rs
++++ b/native/legacy_search/src/live_basket.rs
+@@ -5,0 +6,7 @@
++include!("opening_samples.rs");
++include!("rank_lanes.rs");
++include!("quote_window.rs");
++include!("linear.rs");
++include!("signs.rs");
++include!("stale.rs");
++include!("draft.rs");
+@@ -25,0 +33,3 @@
++    // Keys not transferred by the device are all strictly below this
++    // total-order key. Zero means the row has no hidden alternatives.
++    bound: u64,
+@@ -69,0 +80,1 @@
++        self.bound = 0;
+@@ -80,0 +92,2 @@
++    keys: Vec<u32>,
++    reduce: bool,
+@@ -85,1 +98,1 @@
+-        Self { dirty: u128::MAX >> (128-n), active: 0, paying: vec![0;n] }
++        Self { dirty: u128::MAX >> (128-n), active: 0, paying: vec![0;n], keys: Vec::new(), reduce:false }
+@@ -87,0 +101,4 @@
++    pub(super) fn vector_leader(&mut self, n:usize) {
++        self.keys.resize((n+7)/8*8,0);
++        self.reduce=true;
++    }
+@@ -101,0 +119,3 @@
++        if self.reduce {
++            self.keys[g]=after.map_or(0,|c|c.score.to_bits());
++        }
+@@ -112,0 +133,7 @@
++        #[cfg(target_arch="x86_64")]
++        if self.reduce && std::is_x86_feature_detected!("avx2") {
++            // SAFETY: vector_leader allocated whole vectors and the CPU supports AVX2.
++            let x=unsafe { leader(&self.keys) }?;
++            self.invalidate(x);
++            return rows[x];
++        }
+@@ -133,0 +161,10 @@
++    reciprocal: Vec<i32>,
++    pub(super) validated: bool,
++    repriced: bool,
++    changed:u128,
++    linear: bool,
++    limits: Vec<u32>,
++    signs: Option<Signs>,
++    observed:Option<super::Observations>,
++    script: Option<Draft>,
++    slim:bool,
+@@ -152,0 +190,14 @@
++    pub(super) fn reserve(inputs: Vec<u32>, own: u128, goods: usize, contacts: &[i32],
++                          statuses: &[super::availability::Gates], back: Vec<i32>, indexed: bool) -> Self {
++        let mut m = Self::empty(goods,contacts.len(),inputs);
++        m.own = own;
++        m.reciprocal = back;
++        if indexed { m.bind(contacts,statuses); return m; }
++        for (s,&p) in contacts.iter().enumerate() {
++            if p >= 0 {
++                m.supply_by_slot[s] = statuses[p as usize].supply;
++                m.accept[s] = statuses[p as usize].accept;
++            }
++        }
++        m
++    }
+@@ -157,0 +209,1 @@
++            if self.linear { self.limits[g]=self.inputs[3*g+1]; }
+@@ -181,0 +234,11 @@
++    // Losing the reverse link changes every offer evaluated at this peer.
++    // Rebuild its terms and invalidate all cached row heads, even if they had
++    // previously priced that peer out. No second trade is made on old terms.
++    pub(super) fn reprice(&mut self,slot:usize, f:impl Fn(usize)->f32) {
++        let n=self.rows.len();
++        let tile=3*n+slot*(1+5*n)+1+4*n;
++        for g in 0..n {self.inputs[tile+g]=f(g).to_bits();}
++        self.signs=None;
++        self.finalists=Finalists::new(n);
++        for row in &mut self.rows {row.reset();}
++    }
+@@ -204,0 +268,6 @@
++            reciprocal: Vec::new(), validated: false, repriced:false, changed:0,
++            linear: false, limits:Vec::new(),
++            signs: None,
++            observed:None,
++            script:None,
++            slim:false,
+@@ -207,1 +276,1 @@
+-            rows: (0..goods).map(|_| Row { candidates: Vec::new(), heap: None, leader: 0, filled:false }).collect(),
++            rows: (0..goods).map(|_| Row { candidates: Vec::new(), heap: None, leader: 0, bound: 0, filled:false }).collect(),
+@@ -217,0 +287,1 @@
++        if self.linear {return self.add_linear(need,slot,offer);}
+@@ -247,1 +317,10 @@
+-        while let Some(key) = self.rows[need].peek() {
++        loop {
++            let head = self.rows[need].peek();
++            let floor = self.rows[need].bound;
++            if floor!=0 && head.unwrap_or(0)<floor {
++                // A former runner-up may now win. Rebuild the entire live
++                // row (including later openings), retaining all rejections.
++                self.rows[need].reset();
++                return self.first(need,friends,blocked,refused);
++            }
++            let Some(key)=head else {break};
+@@ -301,0 +381,6 @@
++        if self.linear && self.signs.is_none() {
++            for s in Bits(new_buyers) {
++                self.add_block(s,self.supply_by_slot[s] & !bit,bit,true);
++            }
++            return;
++        }
+@@ -303,1 +388,2 @@
+-            for x in Bits(self.supply_by_slot[s] & !bit) {
++            let possible = self.signs.as_ref().map_or(u128::MAX,|m|m.filter(s,g));
++            for x in Bits(self.supply_by_slot[s] & !bit & possible) {
+diff --git a/native/legacy_search/src/signals.rs b/native/legacy_search/src/signals.rs
+--- a/native/legacy_search/src/signals.rs
++++ b/native/legacy_search/src/signals.rs
+@@ -5,0 +6,1 @@
++include!("close_lanes.rs");
+@@ -8,2 +9,2 @@
+-    scale: Vec<f64>,
+-    table: Vec<f64>,
++    pub(super) scale: Vec<f64>,
++    pub(super) table: Vec<f64>,
+@@ -9,0 +11,2 @@
++    lanes:bool,
++    frozen:bool,
+@@ -43,1 +46,2 @@
+-        Some(Self { scale, table })
++        Some(Self {scale,table,lanes:std::env::var_os("EM_LAB_CLOSE").is_some(),
++            frozen:std::env::var_os("EM_LAB_NEWS").is_some()})
+@@ -78,1 +82,8 @@
+-            for g in 0..n {
++            let mut first=0;
++            #[cfg(target_arch="x86_64")]
++            if self.lanes && std::is_x86_feature_detected!("avx2") {
++                // SAFETY: dispatch tests the CPU; all loads are from checked subslices.
++                first=unsafe { close_lanes(purchases,deliveries,talent,target,peer,
++                    familiar,product_scale,strength) };
++            }
++            for g in first..n {
+@@ -108,1 +119,2 @@
+-            out[g] = endogenous_standardization_signal(
++            if self.frozen {continue;}
++            out[g] = endogenous_standardization_signal(
+diff --git a/native/legacy_search/src/personal_prices.rs b/native/legacy_search/src/personal_prices.rs
+--- a/native/legacy_search/src/personal_prices.rs
++++ b/native/legacy_search/src/personal_prices.rs
+@@ -5,1 +5,1 @@
+-    data: PyReadwriteArray3<'py, f64>,
++    pub(super) data: PyReadwriteArray3<'py, f64>,
+@@ -18,0 +19,4 @@
++    pub(super) fn probe_supported(&self) -> bool {
++        self.window==4 && !self.replacement && !self.step && self.gross_outflow
++            && self.producer_deliveries && self.complete && self.data.as_array().dim().2>=9
++    }
