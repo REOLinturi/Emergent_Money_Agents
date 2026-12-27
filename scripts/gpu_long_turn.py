@@ -14,6 +14,7 @@ import numpy as np
 
 G = 100
 CAP = G * G
+KEEP_AT = 1500
 EPS = float(np.float32(1.e-6))
 
 
@@ -45,14 +46,41 @@ def patterns(fills):
                 suffix_edges=[list(edge) for edge in edges[-period:]] if period else [])
 
 
-def same_peer_bridges(fills, own, fields):
+def prior_refusals(rows, first, second):
+    """Only explicit codes 1..5 close a pair after a failed settlement.
+
+    A freshness miss (7) is retried and a successful, exhausted gift can
+    also close a pair. Neither counts as a prior rejection here.
+    """
+    failed = {}
+    causes = np.zeros(len(first), dtype=np.int8)
+    pos = 0
+    for k, (start, end) in enumerate(zip(first, second, strict=True)):
+        while pos < start:
+            row = rows[pos]
+            if 1 <= row[6] <= 5:
+                failed[int(row[3]), int(row[5])] = (int(row[2]), int(row[6]))
+            pos += 1
+        # A refusal after the first leg cannot explain that leg's selection.
+        pair = int(rows[end, 3]), int(rows[start, 5])
+        if pair in failed:
+            peer, reason = failed[pair]
+            causes[k] = reason if peer != rows[start, 2] else -reason
+    return causes
+
+
+def same_peer_bridges(rows, own, fields):
     """Z -> Y -> X. Test price overlap only, not stocks or a counterfactual choice."""
+    accepted = np.flatnonzero(rows[:, 6] == 0)
+    fills = rows[accepted]
     first, second = fills[:-1], fills[1:]
     match = ((first[:, 3] == second[:, 5]) & (first[:, 5] != second[:, 3])
              & (first[:, 2] == second[:, 2]))
     if not match.any():
-        return dict(count=0, price_overlap=0, leading=[])
+        return dict(count=0, price_overlap=0, prior_same=0, prior_other=0,
+                    prior_other_capacity=0, prior_other_capacity_overlap=0, leading=[])
     u, v = first[match], second[match]
+    causes = prior_refusals(rows, accepted[:-1][match], accepted[1:][match])
     slot, z, y = u[:, [4, 5, 3]].astype(int).T
     x = v[:, 3].astype(int)
     # Both segments involve the same counterparty. Use the actual slot of each
@@ -61,6 +89,7 @@ def same_peer_bridges(fills, own, fields):
     lower = fields[s2, 2, x] / np.maximum(fields[slot, 1, z] * v[:, 11], EPS)
     upper = own[1, x] * u[:, 12] / np.maximum(own[2, z], EPS)
     overlap = lower < upper
+    capacity = (causes == 3) | (causes == 4)
     leaders = []
     for good, n in Counter(y.tolist()).most_common(5):
         ix = y == good
@@ -71,11 +100,15 @@ def same_peer_bridges(fills, own, fields):
         debit = back / np.maximum(v[ix, 12], EPS)
         loss = (out - u[ix, 9]) + (debit - back)
         leaders.append(dict(good=good, count=n, price_overlap=int(overlap[ix].sum()),
+                            prior_other_capacity=int(capacity[ix].sum()),
                             pairs=len(set(zip(z[ix].tolist(), x[ix].tolist()))),
                             peers=len(set(u[ix, 2])), received=float(u[ix, 9].sum()),
                             returned_gross=float(debit.sum()), fee=float(loss.sum()),
                             fee_fraction=float(loss.sum() / (out.sum() + debit.sum()))))
-    return dict(count=len(y), price_overlap=int(overlap.sum()), leading=leaders)
+    return dict(count=len(y), price_overlap=int(overlap.sum()),
+                prior_same=int((causes < 0).sum()), prior_other=int((causes > 0).sum()),
+                prior_other_capacity=int(capacity.sum()),
+                prior_other_capacity_overlap=int((capacity & overlap).sum()), leading=leaders)
 
 
 def inspect_turn(rows, status, actor, stage, opening, closing, info):
@@ -132,7 +165,7 @@ def inspect_turn(rows, status, actor, stage, opening, closing, info):
                   codes=np.bincount(code, minlength=8).tolist(), wallet_verified=True,
                   sequence=patterns(fills), tail=patterns(fills[-500:]))
     if stage:
-        result['bridges'] = same_peer_bridges(fills, own, fields)
+        result['bridges'] = same_peer_bridges(rows, own, fields)
     if settled:
         gain = own[1, x]*q - own[2, y]*debit
         their_gain = fields[slot, 1, y]*(q*rate) - fields[slot, 2, x]*sent
@@ -148,6 +181,58 @@ def inspect_turn(rows, status, actor, stage, opening, closing, info):
     return result
 
 
+def source_plan(t, args):
+    if bool(args.from_run) != (args.from_day is not None):
+        raise ValueError("Both --from-run and --from-day are required for replay")
+    if not args.from_run:
+        return t.requirements(args.population, args.days, args.days, money=True), None, None
+    root = t.restricted(args.from_run)
+    if args.output.resolve().is_relative_to(root.resolve()):
+        raise ValueError("Never write into the original run")
+    folder, meta = t.latest(root, args.from_day)
+    cfg = meta['config']
+    if (cfg['population'], cfg['seed'], meta['cycle'], meta['pages'], meta['width']) != (
+            args.population, args.seed, args.from_day, 8, 512):
+        raise ValueError("Checkpoint does not match planned run")
+    plan = t.requirements(args.population, args.from_day + args.days, args.days,
+                          begin=args.from_day, money=True)
+    return plan, folder, meta['sha256']
+
+
+def group_receipts(cp, book, lengths):
+    """Local tickets are issued inside each counterparty's lock, before release."""
+    if np.any((lengths < -1) | (lengths > CAP)):
+        raise ValueError("Unsafe settlement in captured group")
+    sizes = np.where(lengths == -1, CAP, lengths)
+    span = int(sizes.max())
+    keep = cp.arange(span)[None, :] < cp.asarray(sizes)[:, None]
+    tickets = book.tickets[:len(sizes), :span][keep].get()
+    rows = book.trace[:len(sizes), :span][keep].get()
+    order = np.argsort(tickets)
+    if (len(tickets) != sizes.sum() or len(tickets) == 0 or
+            tickets[order[0]] < 0 or not np.all(np.diff(tickets[order]) == 1)):
+        raise ValueError("Gap or duplicate in settlement tickets")
+    return rows[order]
+
+
+def receipt_context(dev, j, rows, info, actor):
+    slots = info[9*G:].reshape(G, 1+8*G)[:, 0].astype(int)
+    ids = slots[slots >= 0]
+    active = rows[:, 0].astype(int)
+    if (not len(ids) or len(np.unique(ids)) != len(ids) or
+            np.any(ids >= dev.p) or np.any(np.isin(ids, active)) or
+            np.any(rows[:, 2] == actor)):
+        raise ValueError("Overlapping owners or repeated partner")
+    # Other sessions affect this comparison only if they changed these peers.
+    mine = active == actor
+    effects = (~mine) & (rows[:, 6] == 0) & np.isin(rows[:, 2], ids)
+    after = np.zeros((G, G), dtype=np.float64)
+    after[slots >= 0] = dev.wallet[dev.cp.asarray(ids)].get()
+    return dict(image=dev.image[j].get(), cfg=dev.cfg.get(), after=after,
+                own_order=np.flatnonzero(mine), external_order=np.flatnonzero(effects),
+                external=rows[effects])
+
+
 def diagnose(t, cp, args):
     env = t.environment(cp)
     proof = t.read(t.VERIFY)
@@ -155,20 +240,28 @@ def diagnose(t, cp, args):
     if not proof.get("money"):
         raise RuntimeError("Verify the money observer first")
     n, days = args.population, args.days
-    plan = t.requirements(n, days, days, money=True)
+    plan, folder, body = source_plan(t, args)
     t.preflight(cp, plan)
     kernels = t.day.Kernels(cp, plan["pages"], True, True)
-    e = t.resident.fresh(t.scaled_config(args.seed, "retail", n, G, G))
-    dev = t.day.Day(cp, kernels, e, width=plan["width"], both=True,
-                    fast_schedule=True, device_report=True)
+    if folder is not None:
+        e, dev = t.resident.Archive(cp).restore(folder, kernels)
+    else:
+        e = t.resident.fresh(t.scaled_config(args.seed, "retail", n, G, G))
+        dev = t.day.Day(cp, kernels, e, width=plan["width"], both=True,
+                        fast_schedule=True, device_report=True)
+    start, end = plan["from_day"], plan["target"]
+    if e.cycle != start or dev.cycle != start or int(dev.p) != n:
+        raise ValueError("Unexpected restored state")
     book = t.money_flow.MoneyBook(dev)
     args.output.mkdir()
     with (args.output / "turns.jsonl").open("x", encoding="utf-8") as log:
         def log_row(**fields):
             print(json.dumps(fields, allow_nan=False, separators=(",", ":")), file=log, flush=True)
 
-        log_row(kind="diagnostic", schema=1, population=n, seed=args.seed, days=days,
-                threshold=args.threshold, code=env["code"], kernel=kernels.sha256,
+        log_row(kind="diagnostic", schema=3, population=n, seed=args.seed, days=days,
+                first=start+1, target=end, predecessor=body,
+                threshold=args.threshold, keep_at=max(args.threshold, KEEP_AT),
+                code=env["code"], kernel=kernels.sha256,
                 observer=book.sha, start=t.now(), gpu=env["gpu"])
         capture = book.capture
         checked = 0
@@ -178,6 +271,7 @@ def diagnose(t, cp, args):
             capture(grid, block, packet)
             lengths = dev.idle[:grid[0]].get()
             stage = int(packet[25])
+            ordered = None
             for j in np.flatnonzero((lengths >= args.threshold) | (lengths == -1)):
                 j = int(j)
                 actor = int(packet[4][j].get())
@@ -188,9 +282,14 @@ def diagnose(t, cp, args):
                 data = dict(rows=book.trace[j, :length].get(), status=status, actor=actor,
                             stage=stage, opening=dev.image[j, :G].get(),
                             closing=dev.local[j, :G].get(), info=dev.info[j].get())
-                if length >= 4000:
+                if length >= KEEP_AT:
+                    if ordered is None:
+                        ordered = group_receipts(cp, book, lengths)
+                    extra = receipt_context(dev, j, ordered, data["info"], actor)
+                    if not np.array_equal(ordered[extra["own_order"]], data["rows"]):
+                        raise ValueError("Own settlement ticket order disagrees with trace")
                     with (args.output / f"day{cycle}-{actor}-{stage}.npz").open("xb") as file:
-                        np.savez_compressed(file, **data)
+                        np.savez_compressed(file, **data, **extra)
                 result = inspect_turn(**data)
                 log_row(kind="turn", cycle=cycle, **result)
                 checked += 1
@@ -198,7 +297,7 @@ def diagnose(t, cp, args):
                     raise RuntimeError(f"Limit reached on day {cycle}; diagnostic turn saved")
 
         dev.fun.inventory = observe
-        for cycle in range(1, days+1):
+        for cycle in range(start+1, end+1):
             before = checked
             book.begin(e)
             snap, stat = dev.step(e, full=False)
@@ -207,7 +306,7 @@ def diagnose(t, cp, args):
                 raise ValueError("Wrong day or contact coverage")
             record = dev.readout.record(e, snap)
             book.end(e, record, stat)
-            if cycle % 10 == 0 or cycle == days:
+            if (cycle-start) % 10 == 0 or cycle == end:
                 book.close_window()
             totals = dev.counts[:, :, 0]
             line = dict(kind="day", cycle=cycle, peak=int(totals.max()), checked=checked,
@@ -216,16 +315,18 @@ def diagnose(t, cp, args):
             if line["over_threshold"] != checked - before:
                 raise ValueError("Missing or repeated inspected turn")
             log_row(**line)
-            if cycle % 25 == 0 or cycle == days:
+            if (cycle-start) % 25 == 0 or cycle == end:
                 t.say(line)
-        log_row(kind="done", through=days, end=t.now(), checked=checked)
+        log_row(kind="done", through=end, end=t.now(), checked=checked)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--population", type=int, required=True)
     parser.add_argument("--seed", type=int, required=True)
-    parser.add_argument("--days", type=int, required=True)
+    parser.add_argument("--days", type=int, required=True, help="Additional diagnostic days")
+    parser.add_argument("--from-run", help="Local verified G60 run id; never modified")
+    parser.add_argument("--from-day", type=int)
     parser.add_argument("--threshold", type=int, default=1200)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()

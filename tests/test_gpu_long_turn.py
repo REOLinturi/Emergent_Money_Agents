@@ -1,9 +1,11 @@
 """Synthetic owner turns; no CUDA import, credentials or hardware."""
 
+from types import SimpleNamespace
+
 import numpy as np
 import pytest
 
-from scripts.gpu_long_turn import CAP, G, inspect_turn, patterns, same_peer_bridges
+from scripts.gpu_long_turn import CAP, G, inspect_turn, patterns, same_peer_bridges, source_plan
 
 
 def turn(stage=1):
@@ -124,3 +126,63 @@ def test_bridge_price_is_not_a_guarantee_of_available_stock():
     a[1, 2] -= 1
     a[1, 3] = 0
     assert not same_peer_bridges(a, own, contacts)["count"]
+
+
+@pytest.mark.parametrize("code, peer, before, same, other, cap", [
+    (3, 10, True, 0, 1, 1), (4, 10, True, 0, 1, 1), (5, 10, True, 0, 1, 0),
+    (3, 20, True, 1, 0, 0), (3, 10, False, 0, 0, 0), (7, 10, True, 0, 0, 0),
+])
+def test_prior_capacity_refusal_is_time_ordered_and_peer_specific(code, peer, before, same, other, cap):
+    a = np.zeros((3, 13))
+    a[:, 2:7] = [[peer, 3, 3, 0, code], [20, 1, 2, 0, 0], [20, 3, 2, 1, 0]]
+    a[:, 9:13] = 1
+    own = np.ones((9, G))
+    own[1, 3] = 2.
+    contacts = np.ones((G, 8, G))
+    b = same_peer_bridges(a if before else a[[1, 0, 2]], own, contacts)
+    assert b["count"] == b["price_overlap"] == 1
+    assert (b["prior_same"], b["prior_other"]) == (same, other)
+    assert b["prior_other_capacity"] == b["prior_other_capacity_overlap"] == cap
+    a[0, 5] = 4
+    assert same_peer_bridges(a, own, contacts)["prior_other"] == 0
+
+
+def replay_plan(tmp_path):
+    cfg = dict(population=20000, seed=2163)
+    meta = dict(config=cfg, cycle=2500, pages=8, width=512, sha256="d"*64)
+    src = tmp_path / "source"
+    t = SimpleNamespace(
+        restricted=lambda name: tmp_path / name,
+        latest=lambda root, day: (root / str(day), meta),
+        requirements=lambda n, target, days, **kw: dict(n=n, target=target, days=days, **kw),
+    )
+    args = SimpleNamespace(from_run=src.name, from_day=2500, output=tmp_path / "diag",
+                           population=cfg["population"], seed=cfg["seed"], days=130)
+    return t, args, meta
+
+
+def test_diagnostic_restore_has_absolute_target_and_cannot_replace_input(tmp_path):
+    t, args, meta = replay_plan(tmp_path)
+    plan, folder, digest = source_plan(t, args)
+    assert plan == dict(n=20000, target=2630, days=130, begin=2500, money=True)
+    assert folder == tmp_path / "source" / "2500" and digest == meta["sha256"]
+    args.output = folder / "test"
+    with pytest.raises(ValueError, match="Never write"):
+        source_plan(t, args)
+    args.from_run = args.from_day = None
+    args.output = tmp_path / "other"
+    assert source_plan(t, args) == (dict(n=20000, target=130, days=130, money=True), None, None)
+
+
+@pytest.mark.parametrize("key, value", [
+    ("seed", 2162), ("population", 10000), ("from_day", 2400), ("from_day", None),
+    ("from_run", None), ("pages", 7), ("width", 511),
+])
+def test_replay_rejects_mismatched_metadata(tmp_path, key, value):
+    t, args, meta = replay_plan(tmp_path)
+    if key in meta:
+        meta[key] = value
+    else:
+        setattr(args, key, value)
+    with pytest.raises(ValueError):
+        source_plan(t, args)

@@ -1,6 +1,7 @@
 # Montako vaihtoa, montako käyttäjää? | 27.12.2026
 
-[Vuodenvaihteen vertailu](GPU_YEAR_END.md) | [Rahareitit](GPU_MONEY.md)
+[Vuodenvaihteen vertailu](GPU_YEAR_END.md) | [Rahareitit](GPU_MONEY.md) |
+[Vaihtosarjan jäljitys ja kontrollikoe](GPU_SETTLEMENT_DIAGNOSIS.md)
 
 Tämä on jälkikäteinen vianetsintä ja lisäanalyysi. Se ei ole uusi peruste valita
 siemeniä, muuttaa kokeiden sääntöjä tai tulkita kaikkia pitkiä vuoroja virheiksi.
@@ -102,9 +103,11 @@ Ei mittaa nopeutta, ei jatka vanhaa ajoa eikä kelpaa koepariin.
 Tarkistin käyttää jo kerättävää maksuhavainnoijan lokia. Se lukee ryhmän
 jälkeen yritysmäärät, täsmäyttää hyväksynnät ja vanhentuneet tiedot sekä
 kokoaa aloitteentekijän 100 saldoa täsmällisessä kauppajärjestyksessä.
-Suoraan kulutettu erä ei tule varastoon. Ei rekonstruoi samaan aikaan muille
-myyvien kumppanien kaikkia saldoja. Isot vuorot (vähintään 4 000 yritystä)
-tallentuvat myös paikalliseen NPZ-tiedostoon. Älä julkaise näitä tai
+Suoraan kulutettu erä ei tule varastoon. Ensimmäinen versio ei rekonstruoinut
+kumppanien saldoja ja tallensi vain vähintään 4 000 yrityksen vuorot. Versio 3
+tallentaa valituista vähintään 1 500 yrityksen vuoroista myös ryhmän niiden
+muiden ostajien toteutumat, jotka muuttavat tarkasteltavien kumppanien saldoja.
+Aineisto on paikallisessa NPZ-tiedostossa. Älä julkaise näitä tai
 vuorokohtaisia lokeja. Epäonnistuneen vuoron jälkeen laskenta keskeytetään.
 Ensimmäisessä pienessä tarkistuksessa 1 966 vuorosta löytyi 84 722 toteumaa;
 saldot täsmäsivät. Sama siemen ei takaa samoja lukumääriä.
