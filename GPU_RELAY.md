@@ -301,7 +301,9 @@ ennen uuden mittauksen julkaisua. Julkaise vastaus ja sent yhdessä.
   Ennen varausta myös duplicate tai time. Varauksen jälkeen vain failed tai
   interrupted ja vasta todetun päättymisen jälkeen. Pysäytysviestiä tai
   samaa tilannetta toistavia viestejä ei lähetetä. Tarkista turvarajan syy
-  paikallisesti. Ilmoita käyttäjälle päätöstä vaativasta rajasta.
+  paikallisesti. Käytä tarvittaessa [erillistä paikallista tarkistusta](GPU_SETTLEMENT_DIAGNOSIS.md#keskeytyksen-paikallinen-tarkistus)
+  laskennan päätyttyä. Älä liitä tulostetta, lokeja tai agentteja postiin.
+  Ilmoita käyttäjälle päätöstä vaativasta rajasta.
 - Tiivisteet yhdistävät viestiketjun ja koko tuloksen. Ne eivät todista
   lähettäjää. GitHubin käyttöoikeudet ja käyttäjän hyväksymä paikallinen
   tehtäväraja ratkaisevat. Tarkista peruuttamattoman työn edellä etähaara

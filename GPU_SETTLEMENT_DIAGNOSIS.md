@@ -153,6 +153,56 @@ muuttuu. Vaikutus välikaupan pistejärjestykseen on eri kysymys. Älä tee
 muutosta kesken G60-verrokkien, kierrä turvarajaa tai valitse onnistuneita
 uusintoja keskeytyneiden tilalle.
 
+## Näkyikö ennen keskeytystä varoitusmerkki?
+
+Jälkikäteen valittu raja, ei päätössääntö. Kierroksesta 101 alkaen
+tarkastetaan päivän pisin vuoro molemmista vaiheista. Yksi päivä voi antaa
+enintään yhden merkin kullekin rajalle. Aineisto: kannettava, täydet
+10k-siemenet 2161–2164, täysi 20k/2161 ja 20k/2162–2163 vain hyväksytyn
+etuliitteen osalta. Yhteensä 17 160 päivää. Ei muita uusintoja eikä
+tornihavaintoja. Nämä eivät ole toisistaan riippumattomia koetilanteita.
+
+| Vuoron yrityksiä vähintään | Merkkipäiviä | Katkos seuraavana päivänä | Katkos 1–2 päivässä | Ei katkosta 1–2 päivässä |
+|---|---:|---:|---:|---:|
+| 1 500 | 160 | 1 | 2 | 158 |
+| 3 000 | 34 | 1 | 2 | 32 |
+| 5 000 | 8 | 0 | 0 | 8 |
+
+Kaksi tapausta: 3 319 yritystä päivänä 246, katkos 247. Toisessa ajossa
+3 427 yritystä päivänä 2613, seuraavan päivän huippu **770**, katkos 2615.
+Yhdestäkään näistä huippuluvuista ei tiedetä, oliko kyse myöhemmin
+rajan saavuttaneesta agentista, samasta tuotteesta tai edes samasta
+päätösvaiheesta. Viimeistä puutteellista päivää ei lasketa tavalliseksi
+päiväksi. Jos jatkoa ei tunneta koko määräajalta eikä yritysrajan
+ylitystä havaittu, merkkiä ei luokitella vääräksi hälytykseksi.
+Yhden ja viiden päivän ikkunoissa suunta on sama. **Rajoja ei pidä käyttää
+automaattipysäytykseen.** Halvempi diagnostinen vaihtoehto on säilyttää
+itse vikatapahtuman tiedot suojatusti niiden syntyhetkellä.
+
+### Keskeytyksen paikallinen tarkistus
+
+Uusi [lukija](scripts/gpu_turn_risk.py) on erillinen, vain päättyneille
+G60 Money -kokeille tarkoitettu tarkistin. Python 3.11:n vakiokirjasto;
+ei GPU:ta, verkkoa tai laskentakoodin päivitystä. Käytä tarkistettua
+tutkimushaaran työkopiota, ei käynnissä olevaa laskentakansiota.
+Anna omalta levyltä valittujen ajojen absoluuttiset kansiot ja uusi
+tulosnimi. Esimerkiksi:
+
+~~~powershell
+python -m scripts.gpu_turn_risk --run $runA --run $runB --out tmp/paikallinen-vuorotarkistus.json
+~~~
+
+Käytä yhdelle ajolle vain yhtä --run-valintaa. Tulos **ei ole postivastaus**
+eikä oikeuta uusintaan. Pidä se paikallisena. Työkalu vertaa progress.json-,
+days.jsonl- ja money.jsonl-kirjauksia. Jos ne eivät täsmää, se pysähtyy.
+Pelkkä interruption tai huippuluku ei ole syy. Käytä keskeytyksen
+luokittelussa vain kenttää settlement_rejection: -1 on yritysraja, -2
+kirjausongelma, -3 lukon aikakatkaisu, -10 suorittamatta jäänyt vaihe
+(ei itsessään aiheuttaja). Näyte sisältää enintään kymmenen negatiivista
+tilaa; truncated kertoo, jos osaa ei tunneta. Puuttuva näyttö tai pelkät
+suorittamattomat vaiheet jättävät syyn avoimeksi. Tuloste ei sisällä
+aloittajien tunnuksia, lähdepolkuja, ajon nimiä tai vapaata virhetekstiä.
+
 ## Toisto
 
 Käytä [tarkistettua GPU-ympäristöä](GPU_TOWER_START.md), vain yhtä
