@@ -1,0 +1,9 @@
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/requests/
+!/requests/*.json
+!/responses/
+!/responses/*/
+!/responses/*/*.json
