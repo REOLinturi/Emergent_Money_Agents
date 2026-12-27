@@ -725,3 +725,27 @@ def test_first_changed_actor_requires_a_shared_counter():
     links[0]=3
     with pytest.raises(ValueError,match="outside shared"):
         compare_first(a,(g,links,y,a[-1]))
+
+
+def test_private_reuse_separates_same_partner_new_recipient_and_return():
+    from scripts.parallel_lab.directed_receipts import bridges, pool_bridges
+    from scripts.trace_inventory_circulation import TRADE
+
+    r=np.zeros(8,dtype=TRADE)
+    r["actor"]=[0,0,1,1,2,2,3,3]
+    r["peer"]=[1,1,0,0,0,1,1,2]
+    r["inventory"]=True
+    r["x"]=[0,7,0,3,0,7,0,3]
+    r["y"]=[7,0,7,0,7,0,7,0]
+    r["x_net"]=3.
+    r["y_gross"]=4.
+    data=bridges(r)
+    q=pool_bridges([data])
+    assert q["g0"]==q["rare"]
+    assert q["g0"]["eligible"]==q["g0"]["reused"]==4
+    for label in ("same_two","same_three","other_two","other_three"):
+        assert q["g0"][label]==1
+    assert q["other"]["eligible"]==0
+    r["inventory"][3]=False
+    with pytest.raises(ValueError,match="Consumption"):
+        bridges(r)

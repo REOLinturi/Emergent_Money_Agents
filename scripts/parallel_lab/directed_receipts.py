@@ -86,6 +86,51 @@ def weighted(series):
                 reverse_present=sum(r["reverse_present"] for r in series))
 
 
+def bridges(rows):
+    """Eligible = a stored receipt followed by another personal agreement.
+
+    This is only an overlap of fungible flows. It does not allocate lots or
+    make either leg of a bilateral agreement a designated means of payment.
+    """
+    if np.any(np.diff(rows["actor"])<0):
+        raise ValueError("Outgoing rows must be sorted by owner")
+    u=rows[:-1]
+    v=rows[1:]
+    eligible=u["inventory"] & (u["actor"]==v["actor"])
+    if np.any(eligible & ~v["inventory"]):
+        raise ValueError("Consumption must precede the inventory session")
+    product=u["x"]
+    used=eligible & (product==v["y"])
+    same=u["peer"]==v["peer"]
+    reverse=u["y"]==v["x"]
+    overlap=np.minimum(u["x_net"],v["y_gross"])
+    if not np.all(np.isfinite(overlap[used])) or np.any(overlap[used]<=0.):
+        raise ValueError("Invalid overlap")
+    selections=dict(eligible=eligible, reused=used, same_two=used&same&reverse,
+                    same_three=used&same&~reverse, other_two=used&~same&reverse,
+                    other_three=used&~same&~reverse)
+    result={name:np.bincount(product[selected],minlength=100).tolist()
+            for name,selected in selections.items()}
+    for key in ("same_three","other_three"):
+        selected=selections[key]
+        # Distinct centres, including at most one observation per good,
+        # centre and day. Count separately even if both patterns occur.
+        centres=np.unique(u["actor"][selected].astype(np.int64)*100+product[selected])
+        result[key+"_centres"]=np.bincount(centres%100,minlength=100).tolist()
+    return result
+
+
+def pool_bridges(items):
+    result={}
+    for name,ids in (("rare",slice(0,25)), ("other",slice(25,None)), ("g0",slice(0,1))):
+        counts={key:sum(sum(entry[key][ids]) for entry in items) for key in items[0]}
+        total=sum(counts[k] for k in ("same_two","same_three","other_two","other_three"))
+        if total!=counts["reused"] or total>counts["eligible"]:
+            raise ValueError("Unbalanced consecutive receipts")
+        result[name]=counts
+    return result
+
+
 def chain(rows, n):
     """Inspect one owner's largest same-inventory-order series.
 
@@ -119,6 +164,7 @@ def chain(rows, n):
     # received good or replenishes the just paid good.
     gap_one = r[indexes[:-1][intervals==2]+1]
     return dict(actor=int(a[j]), peer=int(b[j]), want=int(x[j]), give=int(y[j]),
+        same_peer_spends=int(np.sum((gap_one["y"]==x[j]) & (gap_one["peer"]==b[j]))),
         count=len(deals), distinct_others=len(np.unique(gap["peer"])), intervening=len(gap),
         max_intervening=main, consecutive=int(np.sum(intervals==1)),
         alternating=len(gap_one), spends_received=int(np.sum(gap_one["y"]==x[j])),
@@ -204,15 +250,22 @@ def compare_first(left, right):
     shared=np.flatnonzero(group==first)
     frequency=np.bincount(links[shared],minlength=len(links))
     peer=int(links[changed[0]])
+    def attempts(log):
+        return log[(group[log[:,0].astype(int)]==first)&(log[:,2]==peer)]
+    sa,sb=attempts(a),attempts(b)
+    limit=min(len(sa),len(sb))
+    delta=np.flatnonzero(np.any(sa[:limit]!=sb[:limit],axis=1))
+    pos=int(delta[0]) if delta.size else limit
     def passage(log):
-        chain=log[(group[log[:,0].astype(int)]==first)&(log[:,2]==peer)]
-        return dict(first_actors=chain[:12,0].astype(int).tolist(),
-                    first_outcomes=chain[:12,6].astype(int).tolist(),
-                    first_actor=int(chain[0,0]) if len(chain) else None)
+        section=log[max(0,pos-2):pos+3]
+        return dict(first_actor=int(log[0,0]) if len(log) else None, attempts=len(log),
+                    context=section[:,[0,1,3,5,6]].astype(int).tolist())
     if np.any(frequency[links[changed]]<2):
         raise ValueError("First change outside shared service: inspect before transfer")
     return dict(**result,first_group=int(first),changed_here=len(changed),peer=peer,
-                owners_in_group=int(frequency[peer]),first=passage(a),second=passage(b))
+                owners_in_group=int(frequency[peer]),first_distinct_ticket=pos,
+                different_next_actor=bool(pos<limit and sa[pos,0]!=sb[pos,0]),
+                first=passage(sa),second=passage(sb))
 
 
 def episode(cp,folder,length):
@@ -228,7 +281,7 @@ def episode(cp,folder,length):
     samples=[]
     for i in range(length):
         rows,check=scan(cp,e,dev)
-        check.update(receipts=receipt_groups(rows,n), busiest=chain(rows,n))
+        check.update(receipts=receipt_groups(rows,n), busiest=chain(rows,n), bridge=bridges(rows))
         samples.append(check)
         print(check["day"],check["trades"],(check["busiest"] or {}).get("count",0),flush=True)
     return dict(from_day=data["cycle"],sha256=data["sha256"],n=n,samples=samples)
@@ -270,6 +323,7 @@ def main():
         samples=[s for panel in doc["samples"] for s in panel["samples"]]
         if samples:
             doc["pooled"]=weighted([item["receipts"] for item in samples])
+            doc["bridges"]=pool_bridges([s["bridge"] for s in samples])
             doc["losses"]=sum(item["losses"] for item in samples)
         doc["complete"]=True
         _atomic_write_json(args.out,doc)

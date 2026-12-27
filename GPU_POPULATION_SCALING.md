@@ -1,5 +1,39 @@
 # Väestön koko, suunnatut tuttavuudet ja GPU:n rajat
 
+**Aloita tästä:** [siirto ja tarkistukset RTX PRO -koneella](GPU_TOWER_START.md).
+Kokeen tunnus on R / Both, 100 tuotetta ja 100 aktiivista tuttavapaikkaa.
+Työn jakaminen GPU:lle ei tarkoita yhtä fyysistä korttia henkilöä kohti.
+Yksi kortti palvelee useita samanaikaisia omistajia. Vain henkilökohtaisen
+päätöksen sisäinen haku on hänen omansa. Jaetun vastapuolen tilaa ei voi
+kopioida lupaukseksi usealle ilman sitovaa tarkistusta. Alla erotetaan
+tehdyt kokeet ja tulevien koneiden arviot.
+
+| Henkilöitä | Mitatut kierrokset | s/kierros 101–210 | Oma GPU-varaus, GB | 3 000 kierrosta |
+|---:|---:|---:|---:|---|
+| 10 000 | [211](experiment_results/parallel_g58mid.json) | 0,622 | 1,19 | arvio 0,52 h |
+| 20 000 | [3 000](experiment_results/parallel_g60main.json) | 1,162 | 2,41 | **mitattu 1 h 00 min 42 s** |
+| 50 000 | [216](experiment_results/parallel_g59fresh50.json) | 2,665 | 4,72 | arvio 2,22 h |
+| 100 000 | [226](experiment_results/parallel_g58fresh100.json) | 4,991 | 9,12 | arvio 4,16 h |
+| 1 000 000 | ei koko kierrosta | ei mitattu | laskennallinen 88,43 tai 105,23 | suuruusluokka 42 h, jos mahtuisi |
+
+Lähtökone on yksi RTX 4090 Laptop. Samat täydet listat, eri kokoiset
+taloudet. Vertailuikkuna sisältää isäntäkoneen järjestelyt, kaupankäynnin,
+markkinan ja mittaririvin, ei käynnistystä, erillistä verkkoanalyysia eikä
+tilatiedoston kirjoitusta. [Laskelma](experiment_results/parallel_g61budget.json)
+käyttää mitattua alkua, sen jälkeen vakiona päivien 101–210 vauhtia ja
+kuutta tallennusta. Vain 20 000:n toteuma sisältää myös alustuksen,
+laajan verkkomittauksen ja välipalautuksen. GPU-varaukset ovat
+sovelluksen puskureita, eivät koko laitteelta vaadittavaa vapaata
+muistia. Muut lyhyet kokeet käyttivät kuuden sivun varausta, pitkä koe
+ja tornikoneen oletus kahdeksaa. Mittaukset eivät ole identtisten
+kauppojen kellotuksia tai lupaus pitkän ajon muistin riittävyydestä.
+
+20 000:sta 100 000:een väkimäärä kasvoi viisinkertaiseksi mutta
+vertailuaika 4,29-kertaiseksi. GPU sai aluksi lisää rinnakkaisia
+töitä. Tästä ei voi päätellä, että miljoona käyttäytyisi samoin.
+Kohdat G60–G66 lopussa sisältävät pitkän kokeen, kuittitarkistukset,
+verkostoaseman, usean laitteen rajat ja menetelmän toiselle koneelle.
+
 ## Mitä tarkoittaa sata tuttua?
 
 Kullakin ihmisellä on enintään sata **omaa valintaa**. Jos A valitsee
@@ -759,3 +793,408 @@ Kuuden sivun varauksella miljoonan teoriahyöty on 4,8 GB pienempi
 tunnistepuskuri miinus 0,384 GB suurempi poikkeusvaraus = 4,416 GB.
 Tämä on **valinnainen kapasiteettikoe**, ei oletus eikä lupaus mahtumisesta.
 Pitkän kokeen tavalliseen 8 bitin versioon ei ole siirretty tätä riskiä.
+
+## G60: 20 000 henkilöä, 100 tuotetta, 100 omaa osoitetta, 3 000 päivää
+
+[Ajopäiväkirja](experiment_results/parallel_g60main.json),
+[ohjaus](scripts/parallel_lab/resident_long.py),
+[mittausversion lähdekoodi](https://github.com/REOLinturi/Emergent_Money_Agents/tree/542d20c40d335cb7497c6a73fd73e3b525ec04f1).
+Uusi talous, siemen 2161. Suunnatut osoitteet, oma hyöty molemmissa
+rooleissa (Both), R-hinnoittelu, 512 omistajan enimmäisryhmä, kahdeksan
+historiasivun varaus osoitetta kohti keskimäärin. Ei neljän bitin
+poikkeuskoetta. Yksi RTX 4090 Laptop, kahdeksan Rayon-työntekijää,
+Idle-prioriteetti. Päivät 101–3 000: ryhmässä keskimäärin 349,4
+omistajaa, ei 20 000 henkilöä yhtä aikaa.
+
+- 4 781 851 348 toteutunutta vaihtoa. Koko työn seinäkello 3 641,936 s.
+  Päivien summana 3 483,90 s (sis. kuusi tilatallennusta), erillinen
+  verkon ja henkilöiden tarkkailu 137,82 s. Loput sisältävät mm.
+  alustuksen, välituloksia ja palautuksen. Päivän 1 500 jälkeen tila
+  purettiin ja palautettiin levyltä (2,31 s), ei aloitettu alusta.
+- Täysillä osoitelistoilla 1,165 s/päivä ilman tilatallennusta
+  (p10 / p50 / p90 = 1,043 / 1,171 / 1,265 s), josta GPU-vaihe
+  ohjauksineen 1,073 s. Samassa ajossa 101–210 antoi 1,162 s, vain
+  0,18 % pienemmän ajan. Tämä on yhden polun sisäinen vertailu, ei
+  riippumaton toisto eikä ennusteväli.
+- Historiasivujen käytön huippu päivän lopussa oli 4,782 sivua osoitetta
+  kohti. Päivän sisäinen varaus voi olla suurempi. Puskuriraja ei saa johtaa
+  havaintojen pudottamiseen.
+
+Päiväkohtaisten tunnuslukujen aritmeettiset keskiarvot. Elintaso LS on
+toteutunut elastinen kulutus jaettuna alkuperäisellä perustarpeella, ei
+rahamääräinen tulo eikä jokaisen hyödykkeen yhtä suuri kerroin.
+Kiinteä kori esitetään rinnalla. Gini koskee toteutunutta LS:ää.
+Harv. = vähäisen alkuperäiskysynnän neljänneksen osuus vaihtovälineiden
+kierto- ja kitkaindikaattorista, ei osuus kaikista kaupoista.
+
+| Päivät | LS keskiarvo | LS mediaani | LS Gini | Kiinteä kori, mediaani | Kitka / tuotanto | Harv. |
+|---|---:|---:|---:|---:|---:|---:|
+| 101–500 | 29,56 | 25,70 | 0,306 | 3,32 | 29,09 % | 13,58 % |
+| 501–1 000 | 32,46 | 27,31 | 0,326 | 2,42 | 31,54 % | 9,76 % |
+| 1 001–1 500 | 34,07 | 28,67 | 0,332 | 2,37 | 32,36 % | 9,52 % |
+| 1 501–2 000 | 34,27 | 28,66 | 0,336 | 2,39 | 32,15 % | 9,60 % |
+| 2 001–2 500 | 33,77 | 28,29 | 0,334 | 2,58 | 32,19 % | 9,65 % |
+| 2 501–3 000 | 34,63 | 29,05 | 0,332 | 2,34 | 32,43 % | 9,49 % |
+| 101–3 000 | 33,25 | 28,02 | 0,328 | 2,54 | 31,71 % | 10,15 % |
+
+Täyden verkon päivinä kitkan osista 26,33 % tuotannon aika-arvosta meni
+vaihtokustannuksiin ja 5,38 % pilaantumiseen. Elintason p10 ja p90
+keskimäärin 12,62 ja 60,37. Ylimmän kymmenyksen osuus saavutetusta
+kulutuksesta 24,32 %, varastoarvon Gini 0,262. Odotuksista jäi keskimäärin
+6,89 %. Harvinaisten osuus kauppiaiden määrämittarissa 3,31 % ja
+arvopainotettuna 2,34 %. Tässä ajossa elintaso nousi ensimmäisen vaiheen
+jälkeen ja jäi korkealle, mutta **alkuperäisen korin kattavuus ei seurannut
+mukana**. Käyttöä maksamiseen syntyy, mutta tulos ei osoita harvinaisen
+rahan hallitsevan eikä kerro toimijan aikomusta.
+
+[Suhdannemittaus](scripts/parallel_lab/phenomena.py): jätä ensimmäiset
+100 päivää pois. Laske peräkkäisten kymmenen päivän keskiarvot.
+Laske vähintään 5 %:n pudotus huipusta pohjaan kerran, kunnes entinen
+huippu saavutetaan uudelleen. Myös keskeneräinen lasku lasketaan.
+Elintaso 9 laskua / 8 palautumista, mediaani 7/6, tuotanto 10/9,
+kauppavolyymi 9/8. Suurimmat laskut 41,3 %, 45,1 %, 45,2 % ja 43,5 %.
+Elintason pudotus päivistä 1 671–1 680 päiviin 1 801–1 810 palautui vasta
+2 911–2 920. Lopussa oli uusi 39,2 %:n pudotus, päivän 3 000 LS oli
+29,94. Viiden päivän lohkoilla LS-laskuja oli 10, kymmenen päivän lohkoilla
+viisi päivää siirretyllä alulla 9 ja 20 päivän lohkoilla 8. Notkahdukset aiemman
+huipun alla jäävät määritelmän ulkopuolelle. Ei testi säännöllisestä
+periodista, kriisin syystä tai parametririippumattomuudesta.
+
+## G61: kuka saa kutsua kenet?
+
+[Tuttavuusvalinnat ja kuitit](experiment_results/parallel_g61report.json),
+[kalenterit ja kahtiajaot](experiment_results/parallel_g61held.json),
+[saavutettavuus](experiment_results/parallel_g61reach.json).
+Suunnat kuvaavat kutsuja, **eivät maksun suuntaa**. Erota toisistaan
+valittu osoite, toteutunut käynti ja sillä vaihdettu tavara.
+
+1. Pitkän ajon lopussa 2 000 000 omaa osoitetta: 180 310 yksisuuntaista
+   (9,02 %) ja 909 845 molemmin puolin valittua paria. Tarkistus:
+   180 310 + 2 × 909 845 = 2 000 000. Kukaan ei jäänyt vaille valintoja.
+   Mediaanihenkilö oli 97, 95. prosenttipiste 136, 99. prosenttipiste 175
+   ja suosituin 306 listalla. **8 284** henkilöä oli yli sadalla listalla.
+   Tasaisessa riippumattomassa valinnassa odotettu vastavuoroisuus on
+   vain 100/19 999 eli 0,50 %. Nyt tavattu asiakas voi osoittautua hyväksi
+   tuttavaksi. Valinnan säännöt, erityisesti mahdollisuus valita asiakas,
+   vaikuttavat tulokseen. Vastavuoroisuus ei edellytä pakkoa, mutta ei
+   synny tässä mallissa myöskään tyhjästä.
+2. Henkilö valitsi 3 000 päivässä keskimäärin 2 108 eri henkilöä
+   (1 101–2 743). Edellisenä päivänä valittu tulee käyttöön vasta seuraavana.
+   Oman listan rajat eivät sido sisään tulevia yhteydenottoja. Kahdella
+   suunnatulla askeleella lopussa saavutettavissa keskimäärin 7 786
+   eri muuta henkilöä, henkilön mukaan 7 524–7 977. Käänteissuunnassa
+   vaihtelu oli 2 973–15 418. Kaikista 128 satunnaisesta lähtöpisteestä
+   kolmas askel riitti muihin 19 999 henkilöön. Kahden askeleen lasku
+   on kattava, kolmen otos. Tämä on staattinen reittimahdollisuus, ei
+   toimitusketju, käytettävissä oleva tieto eikä lupaus kaupan syntymisestä.
+3. Täysien listojen 58 miljoonasta paikanvaihdosta 39,57 % oli oman kokemuksen
+   perusteella valittuja aiempia asiakkaita. Muut olivat satunnaista
+   etsintää; mukaan mahtuu aiemmin poistuneita. Valituista asiakkaista
+   82,6 % ja kokeiluista 20,3 % pysyi listalla seuraavan päivän loppuun.
+   Sadaksi päiväksi vastaavasti 37,0 % ja 14,7 %, viideksisadaksi 8,2 %
+   ja 4,3 %. Mukana vain kokonaiset seurantaikkunat; poistuminen katkaisee
+   jakson. Vanhat pisteet painavat seuraavana päivänä 0,8. Asiakas
+   aloittaa jo positiivisella näytöllä, satunnaisella ei ole tällaista
+   etumatkaa. Tämä **ei** ole satunnaistettu koe hyödyistä.
+4. Satunnainen kokeilu syrjäytti positiivisen hyötypistemäärän 31,07 %:ssa
+   kaikista paikanvaihdoista. Pistettä ei voi tulkita tulonmenetykseksi.
+   Tarkistin lisäksi [henkilökohtaisen valinnan](scripts/parallel_lab/directed_cuts.py)
+   kolmesta tallenteesta. Jokaisen päivän heikoin suhde jäljitettiin
+   kuiteista, ja sitä verrattiin saman henkilön omien sadan suhteen
+   pisteiden keskiarvoon. Jos keskiarvo ei ollut positiivinen, käytettiin
+   suhdelukua nolla. Satunnaisessa etsinnässä 109 947 poistuneen suhteen
+   suhteellinen pistemäärä oli keskimäärin 1,13 % ja 2,00 % niistä ylitti
+   kymmenesosan oman listan keskiarvosta. Jo tunnetun asiakkaan tieltä
+   väistyneillä 70 053 suhteella 2,51 % ja 4,39 %. Heikosta luopuminen
+   ei yleensä merkitse vahvan asiakkuuden uhraamista. Testaa jatkossa
+   erikseen päivittäisen pakollisen kokeilun hyöty ja syrjäytymiskustannus.
+
+### Kutsut, vastaukset ja monen GPU:n raja
+
+Aloitukset päivien 500, 1 500 ja 3 000 tallennuksista, kussakin yksi
+jaon muodostava päivä ja **kolme erillistä jatkopäivää** (502–504,
+1 502–1 504 ja 3 002–3 004). Nämä ovat haaroja, eivät alkuperäisen ajon
+yhdeksän päivän tapahtumaloki. Siemenet 2282 ja 2283 koskevat jakoa,
+eivät talouden riippumattomia uusintoja. Samat yhdeksän päivää laskettiin
+kuittianalyysiin vain kerran.
+
+- [Kuitit ja ainevirrat](scripts/parallel_lab/dated_receipts.py):
+  14 484 535 toteutunutta sopimusta, ei tila- tai oman hyväksymisrajan
+  rikkomuksia tarkistetussa otoksessa. Vertailussa molempien
+  omat hinnat juuri silloin, kun vastapuoli oli tai ei ollut vielä sulkenut
+  päiväänsä. Tavarataseen sallittu absoluuttinen poikkeama solua kohti
+  on 0,00001 + 0,000002 × (valmistus + pilaantuminen). Tämä tarkistus
+  ei takaa monen kaupan ketjun hyödyllisyyttä.
+- 8 242 669 molemmin puolin nimetystä paripäivästä molemmat aloittivat
+  toteutuneen vaihdon 18,66 %:ssa, ainakin toinen 64,50 %:ssa.
+  Kaikista kuiteista 42,80 % kuului molempien aloittamien käyntien pareihin.
+  Yksisuuntaisista 1 514 662 osoitepäivästä 29,48 % johti ainakin
+  yhteen vaihtoon, kaikkiaan 919 485 kuittiin (6,35 %). Henkilö aloitti
+  kaupan keskimäärin 40,56 eri tuttunsa kanssa päivässä. Nämä eivät
+  ole 100 tutun sijasta haussa käytettyjä määriä.
+- Vähintään kymmenen kertaa toistuneisiin sama aloittaja, kumppani,
+  pyydetty ja tarjottu tuote sekä vaihe -sarjoihin kuului 53 193
+  vaihtoa (0,367 %). Jos jommallakummalla puolella oli g0–g24,
+  osuus 0,511 %, muulloin 0,310 %. Jatkopäivän 1 504 suurin sarja
+  oli 1 003 g1:n varastohankintaa g7:ää vastaan samalta kumppanilta.
+  Välissä saman henkilön 1 053 muuta vaihtoa yhden toisen kanssa;
+  ei yhtään välitöntä toistoa eikä g7:n ostoa g1:llä tässä välissä.
+  Yhden tuotteen läpinäkyvyyttä ei siksi pidä tulkita hyväksyjien määräksi.
+
+| Laitteita | Satunnainen jako | Listojen mukaan | Edellisten kauppojen mukaan |
+|---:|---:|---:|---:|
+| 2 | 50,01 % | 32,31 % | 31,57 % |
+| 4 | 75,00 % | 64,96 % | 66,53 % |
+| 8 | 87,51 % | 80,86 % | 82,43 % |
+
+Osuus **kuiteista**, joiden osapuolet olisivat eri laitteilla.
+[Ositus](scripts/parallel_lab/partitions.py) ei ole usean GPU:n nopeustesti.
+Kahdellakin laitteella edellispäivän mukaan jaettaessa 99,46 % henkilöpäivistä
+sisälsi laiterajan ylittävän käynnin; yksisuuntaisista kaupoista rajan
+ylittäisi 56,48 %. Jo tämä jättää hyvin vähän kokonaan paikallisia koreja.
+Ensin yksi talous yhdellä GPU:lla. Eri siemenet eri koneille. Jos joskus
+jaetaan sama talous, kullakin osapuolella on oltava yksi auktoritatiivinen
+tila ja molemmat puolet sitova yhteinen vahvistus. Ei myöhäistä myyntien
+yhdistämistä eikä lisätietoa agentille osituksen perusteella.
+
+## G62: tilan koko ja verkostohistorian kustannus
+
+[Muistilaskelma](scripts/parallel_lab/budget.py) ja
+[tallennuksen testi](experiment_results/parallel_g62case.json).
+G60:n kuusi tilatiedostoa veivät keskimäärin noin 1,13 GB kappaleelta.
+Tavanomainen täysi GPU-päivä **ei tarvitse koko väestön neliömatriisia**.
+Pitkän kokeen erillinen tutkimuskysymys oli, kuinka monta eri henkilöä
+kukin on koskaan itse valinnut. G60:ssa tätä seurasi 50 MB:n bittitaulu;
+miljoonalla sama seuranta maksaisi 125 GB. Sitä ei pidä varata.
+
+[Erillinen valintapäiväkirja](scripts/parallel_lab/contact_journal.py)
+kirjaa yhden 32-bittisen tunnisteen henkilöä ja päivää kohden. Käytössä
+vain tutkimusajurin valitsimella `--journal`, ei tornin tavallisessa
+ajossa. Ryhmittele ja poista uusinnat henkilölohkoissa ajon jälkeen.
+Silloin saadaan myös eri lähettäjien määrä. Ei uusia tietoja toimijoille.
+512 henkilön ja 120 päivän koe, tallennus ja palautus päivän 100 kohdalla:
+245 760 tavua, 60 038 eri suunnattua yhteyttä. Regressiotestissä tarkka
+vertailu pienen verkon bittitauluun. Miljoonalla 3 000 päivää tarkoittaisi
+12 GB valintatiedostoa levyllä, ei GPU-muistissa. Tämä ei nosta laskennan
+nykyistä henkilörajaa.
+
+Miljoonalla henkilöllä olisi 100 miljoonaa suunnattua paikkaa ja 10 miljardia
+paikan ja tuotteen yhdistelmää. G42 oli **osavaihe**, ei koko miljoonan
+henkilön talouden kierros. Tiheiden
+taulukoiden 143,26 GB ei mahdu kumpaankaan näytönohjaimeen. Nykyisen
+tiiviin rakenteen arvio, GB desimaalina:
+
+| Miljoona henkilöä | GPU-puskurit | Esitarkistuksessa vapaata vähintään |
+|---|---:|---:|
+| 8 tavallista historiasivua | 105,23 | 117,28 |
+| 6 tavallista historiasivua | 88,43 | 98,80 |
+| 6 sivua ja kokeellinen neljän bitin lisäys | 84,01 | 93,94 |
+
+Tarkista aidosti vapaat tavut, ei pelkkää mallimerkintää tai GB/GiB-
+nimikettä. Isäntäkoneen pysyviä taulukoita olisi noin 23,26 GB, **ei**
+koko ohjelman kulutus. 64 GB:n koneella myös Windowsin sitoumusvara,
+valmistelun ja palautuksen väliaikaiset taulukot ja kirjoitusmahdollisuus
+on mitattava. Suoraviivainen 100 000:n aikojen kertominen kymmenellä
+antaisi noin 49,9 s/päivä ja 41,6 h, kuusi kirjoitusta yhteensä noin
+341 GB. Ei toteutettu nopeus eikä lupaus riittävästä muistista.
+Kolmen tunnin vaade olisi 3,6 s/päivä eli lähes 14-kertainen läpimeno.
+Tuo ei tarkoita 14 kortin hankintasuositusta.
+
+## G63: siirtokoe Windowsissa
+
+[Ohje ja komennot](GPU_TOWER_START.md), [Blackwell-käännös](experiment_results/parallel_g63blackwell.json),
+[tuoreen Git-kopion ajo](experiment_results/parallel_g63clone20.json).
+Lähdekoodista rakennettu erillinen MSVC/Rust-kirjasto. Toisen hakemiston
+DLL:n tunniste erosi alkuperäisestä. Pythonissa käytettiin tämän koneen
+valmiiksi asennettua 3.11-ympäristöä, ei uutta verkkoasennusta.
+CUDA 12.9 NVRTC käänsi päivän, tilatiedoston ja raportoinnin ytimet
+SM 12.0:lle. **Ei fyysisen Blackwell-kortin ajotesti.** Molemmat
+mittaukset tässä tehtiin samalla RTX 4090 Laptopilla.
+
+- Ensimmäinen 20 000 henkilön vertailuikkuna: 1,1625 s/päivä, uusi klooni
+  1,1250 s/päivä. Saman siemenen toinen toteuma, ei sama kuittijono.
+  Uusinnassa 1,98 % vähemmän kauppoja, LS 23,65 vs. 25,53, LS-Gini
+  0,288 vs. 0,276 ja harvinaisten kiertoindikaattori 18,51 % vs.
+  16,99 %. Jo toisena päivänä 327 987 vs. 327 995 vaihtoa.
+  **3,3 %:n nopeussuhdetta ei pidetä optimointina.**
+- Hallittu pysäytys päivään 109 (normaali tallennusväli 100),
+  jatko uuteen hakemistoon päiville 110–114. Lisäksi alkuperäisen pitkän
+  ajon mittarihistoria ja **vain** päivän 1 500 tilahakemisto kopioitiin
+  puhtaaseen klooniin. Sieltä palautettu historia oli 1 500 riviin asti
+  tavuittain sama. Päivä 1 501: 1 620 552 vs. alkuperäiset 1 620 644
+  kauppaa, LS 31,678 vs. 31,683. Uuden suorituksen eroa ei pidä
+  sekoittaa palautuneen lähtötilan eroon.
+- Tarvitaan yhä todellinen mittaus kohteessa. Jos pelkkä GPU-vaihe
+  ohjauksineen nopeutuisi 1,5- tai 2-kertaiseksi **ja muu aika ei
+  muuttuisi**, 100 000:n ehdolliset ajat olisivat 2,91 tai 2,28 h.
+  Miljoonalle vastaavat kertolaskut olisivat 29,1 tai 22,8 h.
+  Eri CPU, muistiväylä, kortin kuormitus, tiedostot ja kauppojen
+  lukumäärä voivat muuttaa tulosta. Vertaile ensin 20 000 / 210
+  kierrosta, sitten 100 000 / 225. Ei automaattista pitkää jatkoa.
+
+## G64: ennustaako verkostoasema myöhempää elintasoa?
+
+[Menetelmä](scripts/parallel_lab/directed_mobility.py),
+[laskelma](experiment_results/parallel_g64mobility.json).
+Suosio tarkoittaa muiden meille kohdistamien valintojen määrää, ei
+varallisuutta, kaverilistan kokoa tai verkoston välittäjäasemaa.
+Kuudesta aidosta tallennuksesta laskettiin henkilökohtainen LS uudestaan
+perustarpeen, tavoitetason, yhteisen lisäkorin ja jäljelle jääneen
+puutteen avulla. Tarkistukset alkuperäiseen keskiarvoon, mediaaniin,
+Giniin ja ylimmän kymmenyksen osuuteen. Kukaan ei saanut näitä
+havaintoja päätöksentekoonsa.
+
+Ennusteessa 16 000 opetus- ja samat 4 000 erillistä testihenkilöä joka
+välillä. Selittäjinä kaikki 100 alkuperäistä lahjakkuutta ja ennustettavan
+suureen oma lähtötaso sekä sen neliö. Lisäsarakkeeksi toinen suure
+vakioituna opetusaineistossa. Taulukossa erillisen testijoukon selitysasteen
+**lisäys prosenttiyksikköinä**, ei LS:n prosenttimuutos. Ryhmävertailun
+kymmenyksien rajalle osuvat tasapelit painotettu murto-osin.
+
+| Lähtö → loppu | Suosio ennustaa LS:ää | LS ennustaa suosiota | Myöhempi LS, alussa suosituin / vähiten suosittu kymmenys |
+|---|---:|---:|---:|
+| 500 → 1 000 | +0,96 | +1,08 | 45,4 / 30,9 |
+| 1 000 → 1 500 | +0,22 | +0,85 | 41,6 / 28,4 |
+| 1 500 → 2 000 | +1,48 | +0,46 | 42,2 / 27,5 |
+| 2 000 → 2 500 | +3,02 | +0,96 | 55,4 / 33,7 |
+| 2 500 → 3 000 | +0,84 | +0,76 | 41,4 / 26,6 |
+| 500 → 3 000 | +0,11 | +0,06 | 33,9 / 27,2 |
+
+Molempiin suuntiin ennustearvo oli positiivinen kaikilla viidellä
+500 päivän välillä. Sekoitettu lisämuuttuja muutti selitysastetta
+alle 0,07 prosenttiyksikköä kumpaankin suuntaan. Lahjakkuudet yksin
+selittivät myöhemmästä LS-vaihtelusta 6,4–10,2 %. Yksi lisähajonta
+suosiossa liittyi mallin mukaan noin 1,8–4,5 LS-yksikköä korkeampaan
+tulevaan tasoon. Näillä muuttujilla ei selitetä suurinta osaa eroista.
+Etu heikkeni pitkällä välillä: päivänä 500 suosituimmasta kymmenyksestä
+22,7 % ylsi LS:n yläkymmenykseen päivänä 1 000 mutta 13,4 % päivänä
+3 000. Vähiten valituista vastaavasti 6,8 % ja 7,5 %.
+
+Havainto sopii kaksisuuntaiseen valikoitumiseen. Se ei ole osoitus siitä,
+että tunnetuksi tekeminen nostaisi elintasoa tai että vauraus valuisi
+kumppaneille. Henkilöt ovat toistensa naapureita, ainoastaan yksi
+taloussiemen ja samat henkilöt eri aikoina. Alue, varastot, erikoistuminen
+ja koetut hinnat voivat vaikuttaa molempiin. Seuraava testi olisi
+ennalta lukittu usean siemenen ennuste ja erillinen parivertailu uusien
+asiakkuuksien syntyhetkestä, eikä pelkän tasaisemman tai epätasaisemman
+jakauman pitäminen onnistumiskriteerinä.
+
+## G65–G66: sama lähtötilanne, eri kuittijono
+
+[Kaksi mittausta](experiment_results/parallel_g65replay.json) ja
+[tarkennettu uusinta](experiment_results/parallel_g66bridges.json),
+[analyysiohjelma](scripts/parallel_lab/directed_receipts.py).
+Ei muutoksia agenttien päätöksiin. Kuittien ajoitusmittaus lisää
+synkronointia, joten näitä kokeita ei käytetä nopeusvertailuna.
+
+- Toistettiin päivät 1–2 kummassakin tarkistuksessa neljästi. Päivän
+  1 jälkeen ei kauppoja, kukin valitsi yhden henkilön. Tarkistettujen
+  tilataulukoiden, ryhmäjaon ja suorituskalenterin tiivisteet täsmäsivät.
+  Päivän 2 toteutumat 327 971–327 999. G66:ssa muuttui 232–257
+  henkilön oma yritysloki 20 000:sta verrattuna saman sarjan ensimmäiseen.
+  Ensimmäisen eron ryhmässä kukin ero koski kahden tai useamman samaa
+  henkilöä tavoitelleen asiakkaan ryhmää. Tarkastetun vastapuolen
+  ensimmäisessä eroavassa tapahtumassa seuraava asioija oli eri
+  kaikissa kolmessa vertailussa. Esimerkiksi molemmat halusivat g80:aa
+  henkilöltä 19 832. Sitoutumisjärjestys oli toinen. Vähäinenkin ero voi
+  kasvaa talouden kehittyessä. Tämä osoittaa yhden toistettavan eron
+  lähteen, ei takaa kaikkien myöhempien erojen syytä.
+- Molemmissa mittauksissa palautettiin erikseen päivät 500, 1 500 ja
+  3 000. Jatkettiin neljä päivää kussakin. Ei riippumattomia siemeniä.
+  G65: 19 277 291 ja G66: 19 296 195 sopimusta, tarkistetuissa kuiteissa
+  ei oman hyväksymisrajan tappioita eikä sallittua suurempia tasevirheitä.
+
+Kumpikin luovutettu tuote lasketaan, ei oleteta kumpaakaan rahaksi.
+Osuudet eivät ole varaston tai hintojen painottamia. Nimittäjä vaihtelee
+kuten taulukossa, laskenta kootaan vasta päivittäisen ryhmittelyn jälkeen.
+
+| Harvinaisten g0–g24 osuus | G65 | G66 |
+|---|---:|---:|
+| Kaikki luovutukset, 2 per sopimus | 14,64 % | 14,72 % |
+| Sama henkilöpari ja samat kaksi tavaravirtaa kerran päivässä | 14,71 % | 14,78 % |
+| Sama henkilöpari ja sama hyödyke vain kerran päivässä vastikkeista riippumatta | 18,03 % | 18,12 % |
+
+Aloittajan vaihtuminen ei itsessään tarkoita tavaravirran kääntymistä.
+G65:ssä vain 675 ja G66:ssa 661 kuittia kuului pareihin, joissa samat
+kaksi tavaraa kulkivat saman päivän kuluessa myös täsmälleen toisin päin.
+Ei edellytetä määrien yhtäsuuruutta, joten tämäkään ei ole 675 peruttua
+kauppaa. Tavallisten tuotteiden luovutuksia oli noin 1,48 ja harvinaisten
+1,16 per tuote, pari ja päivä. Ääritapausten perusteella muodostuva käsitys
+harvinaisten yleisestä liikakierrosta ei tämän mittarin mukaan pidä paikkaansa.
+
+**Vaihtuuko kumppani?** G66:ssa valittiin kunkin aloittajan omalta
+varastointivuorolta jokainen hyväksytty kauppa, jota seurasi samana
+päivänä samalla vuorolla toinen hyväksytty kauppa. Katsottiin, antoiko
+hän juuri hankittua lajia seuraavassa sopimuksessa. Eriä ei yksilöidä.
+Sama henkilö voi osallistua useaan havaintoon. Tässä kysytään aidosti
+eri asiaa kuin edellä: oma aloitteellinen toiminta, ei maksusuunta.
+
+| Hankittu laji | Mahdollisia jatkoja | Käytti seuraavassa | Sama kumppani, kolmas laji | Eri kumppani, kolmas laji | Eri kumppani, alkuperäinen laji |
+|---|---:|---:|---:|---:|---:|
+| g0 | 152 280 | 6 872 | 1 868 | 4 668 | 336 |
+| g0–g24 | 4 150 717 | 120 587 | 7 819 | 101 813 | 10 955 |
+| g25–g99 | 14 131 596 | 655 932 | 7 634 | 487 264 | 161 034 |
+
+Saman henkilön kanssa ei näissä välittömissä jatkoissa kertaakaan
+palattu samaan alkuperäiseen lajiin. Mutta 27,2 % g0:n välittömistä
+uudelleenkäytöistä meni samalle vastapuolelle **kolmatta lajia** vastaan.
+Kaikki nämä 1 868 tapausta tulivat vain 43 aloittaja-päivältä. Kun
+kumppani ja vastike molemmat vaihtuvat, g0:lla oli 2 753 aloittaja-päivää.
+Esimerkiksi G66:n päivänä 1 504 yksi henkilö hankki g0:aa g75:llä
+169 kertaa. Väleissä oli 168 hankintaa g72:ta g0:lla saman toisen
+henkilön kanssa. Se vastaa hinnan ja eräkoon jakamaa vaihtoa kolmen
+lajin välillä; se ei yksin ole näyttöä verkostoa yhdistävästä rahasta.
+
+Eri kumppanin ja kolmannen tavaran saanti per mahdollinen jatko:
+g0 3,07 %, harvinaiset 2,45 %, muut 3,45 %. Ei välitöntä
+harvinaisten ylivoimaa tässä ikkunassa. Tähän eivät sisälly seuraavat
+päivät, muut aloitteentekijät eivätkä myöhemmät saman vuoron käytöt.
+Saman ihmisen, saman päivän ja saman kumppaniparin toisto voi silti
+kasvattaa paikallista tuttavuutta. Ennen mitään sääntömuutosta tutki
+erikseen, mikä osa käytöstä **mahdollistaa** korin, jota samat osapuolet
+eivät muuten saisi. Vakioi tarjottu määrä, vaihtoehtoinen vastike ja
+kitka, eikä tulkita kahta peräkkäistä kuittia todisteeksi rahasta.
+
+## Mittausten toistaminen
+
+Tulosten tarkistus ilman uusia ajoja: [tornikoneohjeen](GPU_TOWER_START.md)
+`Evidence`. Myös vanhempia historiakokeita on dokumentoitu, eikä kaikkea
+raakadataa ole Gitissä. Uusien koetulosten nimiä ei saa käyttää uudestaan.
+Pitkä tutkimusajo alla vaatii suoritettua `Setup`- ja `Verify`-vaihetta,
+tilaa, noin tunnin lähtökoneella ja yksin käytettävän GPU:n. Aja tämä
+vain haluttaessa uusi tutkimusotos, **ei** tavallisena asennustestinä.
+Alkuperäinen G60-ajuri on linkitetty edellä. Uudempi ajuri lisää
+valinnaisen G62-päiväkirjan ja levyn esitarkistuksen.
+
+```powershell
+$env:PYTHONPATH="$PWD\tmp\tower_native;$PWD\src"
+$env:EM_TOWER_NATIVE="$PWD\tmp\tower_native"
+$env:CUDA_PATH="$PWD\.venv\Lib\site-packages\nvidia\cuda_runtime"
+$env:CUPY_CACHE_DIR="$PWD\tmp\cupy_tower_cache"
+$env:EM_NATIVE_BASKET_SEARCH='optimized'
+$env:EM_PRICE_LIVE='1'
+$env:RAYON_NUM_THREADS='8'
+$env:OPENBLAS_NUM_THREADS='1'
+$py='.\.venv\Scripts\python.exe'
+$base='runs/recheck20'
+$long='experiment_results/recheck20.json'
+& $py -u -m scripts.parallel_lab.resident_long --out $long --root $base --population 20000 --seed 2161 --days 3000 --sample 50 --save 500 --restart 1500 --width 512 --pages 8
+```
+
+Saman talouden tallenteista, yksi komento kerrallaan:
+
+```powershell
+$frames=@("$base/gpu_0000500","$base/gpu_0001500","$base/gpu_0003000")
+$cuts='experiment_results/recheck_cuts.json'
+& $py -u -m scripts.parallel_lab.directed_cuts --folders @frames --seeds 2282 2283 --follow 3 --out $cuts
+& $py -u -m scripts.parallel_lab.directed_report --long $long --cuts $cuts --out experiment_results/recheck_report.json
+& $py -u -m scripts.parallel_lab.directed_reach --long $long --seed 2417 --sample 128 --out experiment_results/recheck_reach.json
+& $py -u -m scripts.parallel_lab.directed_mobility --long $long --seed 22489 --out experiment_results/recheck_mobility.json
+& $py -u -m scripts.parallel_lab.directed_receipts --folders @frames --replays 4 --days 4 --out experiment_results/recheck_receipts.json
+```
+
+G65:n ensimmäisen version tunniste on [6900054](https://github.com/REOLinturi/Emergent_Money_Agents/tree/6900054f983e554e87e7649b16984eafaf07822a).
+G66 lisää siihen välittömät jatkot ja ensimmäisen yhteisen vastapuolen
+eroavan palvelujärjestyksen. Mittareiden analyysi ei muuta taloutta.
+Suurille tuotantokokeille käytä erillistä käynnistintä; yksityiskohtaisia
+kuittikokeita ei ole mitoitettu yli 20 000 henkilölle.

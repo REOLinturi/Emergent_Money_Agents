@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-from scripts.parallel_lab import budget, directed_report, tower
+from scripts.parallel_lab import budget, directed_receipts, directed_report, tower
 
 
 def document(directory, tag):
@@ -17,6 +17,47 @@ def document(directory, tag):
                 sha256((directory/name).read_bytes()).hexdigest()!=digest):
             raise ValueError(f"{tag}: missing or changed input {name}")
     return value
+
+
+def receipts(trace, by_day, source):
+    if (trace["kernel"]!=source["device"] or trace["seed"]!=source["seed"] or
+            trace["population"]!=source["panels"][0]["config"]["population"]):
+        raise ValueError("This is not the measured economy")
+    checks=trace["second_days"]
+    if (len(checks)!=4 or len(trace["comparisons"])!=len(checks)-1 or
+            len({(x["opening"],x["calendar"]) for x in checks})!=1 or
+            any(t["day"]!=2 or t["losses"] for t in checks)):
+        raise ValueError("Different initial conditions on replay")
+    if ({p["from_day"] for p in trace["samples"]}!={500,1500,3000} or len(trace["samples"])!=3):
+        raise ValueError("Incorrect receipt panels")
+    sessions=[]
+    for panel in trace["samples"]:
+        first=panel["from_day"]
+        if (panel["sha256"]!=by_day[first] or panel["n"]!=trace["population"] or
+                [s["day"] for s in panel["samples"]]!=list(range(first+1,first+5))):
+            raise ValueError("Mismatched receipt checkpoint")
+        sessions.extend(panel["samples"])
+    for item in sessions:
+        events=item["receipts"]
+        if (item["losses"] or item["balance"]["max_balance_share"]>1 or
+                events["trades"]!=item["trades"] or sum(events["legs"])!=2*item["trades"] or
+                sum(events["reverse_legs"])!=2*events["reverse_present"] or
+                sum(events["bundles"])!=2*events["distinct_bundles"] or
+                not all(len(events[k])==100 for k in ("legs","bundles","pairs","reverse_legs"))):
+            raise ValueError("Inconsistent two-sided receipt counts")
+    pooled=directed_receipts.weighted([s["receipts"] for s in sessions])
+    if pooled!=trace["pooled"] or trace["losses"]:
+        raise ValueError("Incorrect pooled shares")
+    if "bridges" in trace:
+        if any(c["changed_owners"] and not c["different_next_actor"] for c in trace["comparisons"]):
+            raise ValueError("Check first counterparty service order")
+        if directed_receipts.pool_bridges([s["bridge"] for s in sessions])!=trace["bridges"]:
+            raise ValueError("Incorrect consecutive exchange counts")
+    return dict(trades=pooled["trades"],rare_by_leg=pooled["legs"]["rare_fraction"],
+                rare_by_pair_good=pooled["pairs"]["rare_fraction"],
+                day_2_trades=[t["trades"] for t in checks],
+                changed_owner_counts=[x["changed_owners"] for x in trace["comparisons"]],
+                same_peer_g0=trace.get("bridges",{}).get("g0",{}).get("same_three"))
 
 
 def check(directory):
@@ -42,6 +83,14 @@ def check(directory):
             {m["cycle"]:m["archive"] for m in mobility["dates"]}!=by_day or
             len(by_day)!=6 or p["checks"][0]["day"]!=1500):
         raise ValueError("Different checkpoint cohorts")
+    replays={tag:receipts(document(directory,tag),by_day,run)
+             for tag in ("g65replay","g66bridges")}
+    compiled=document(directory,"g63blackwell")
+    if (compiled["target"]!="sm_120" or any(
+            compiled["modules"][kind]["source"]!=value or not compiled["modules"][kind]["bytes"]
+            for kind,value in kernels.items())):
+        raise ValueError("Unexpected Blackwell source")
+    clone=tower.compare(run, json.loads((directory/"parallel_g63clone20.json").read_bytes()))
     origin = {10000:"g58mid", 20000:"g60main", 50000:"g59fresh50", 100000:"g58fresh100"}
     seconds = {}
     for n,tag in origin.items():
@@ -64,7 +113,9 @@ def check(directory):
                 seconds_per_day_101_210=seconds, seconds_20k_101_3000=seconds_all,
                 seconds_20k_including_startup=run["total_with_startup"],
                 directed_arcs=p["final"]["directed_arcs"], one_way=p["final"]["one_way"],
-                replayed_receipts=traffic["trades"], rejected_gain_checks=traffic["losses"])
+                replayed_receipts=traffic["trades"], rejected_gain_checks=traffic["losses"],
+                contact_checks=traffic["contacts"], same_seed_replays=replays,
+                fresh_checkout_seconds=clone["seconds_after"], blackwell_compile_only=True)
 
 
 if __name__=="__main__":
