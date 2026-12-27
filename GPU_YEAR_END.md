@@ -85,6 +85,36 @@ ei riippumaton ensimmäisen hypoteesin keksimistesti tai julkinen ennakkorekiste
 Kaikki luvut ovat simulaation sisäisiä. Mittaus ei muuta agentin tietoja
 eikä ratkaise, mikä kauppiaan tarkoitus oli.
 
+## Lisähavainnot alkuperäisen tornituloksen saavuttua 27.12.
+
+Nämä ovat kuvailevia lisämittareita, eivät muutoksia päätulosmittariin.
+Pidä erillään seuraavat kolme kysymystä:
+
+1. **Kenet valittiin?** Täydellä listalla omistaja vaihtaa yhden paikan
+   kierroksessa. Ulkopuolinen asiakas, joka aloitti kaupan omalta listaltaan,
+   voi ylittää heikoimman paikan omistajalle antaman hyödyn. Muussa tapauksessa
+   valitaan uusi satunnainen tuttava. Omistaja ei näe muiden listoja tai
+   kokemuksia. Sama saapunut asiakas kirjataan vain kerran kierroksessa;
+   saman asiakkaan arvoon kootaan saman kierroksen kauppojen oma hyöty.
+   Vastavuoroisuus ei ole ehto eikä automaattinen seuraus valinnasta.
+2. **Keitä listalla on?** Jakson viimeisen kierroksen päätteeksi
+   yksisuuntaisten osoitteiden osuus kaikista suunnatuista osoitteista,
+   tunnetuimman prosentin osuus saapuvista osoitteista ja suurin saapuvien
+   osoitteiden määrä. Sama agentti voi olla useamman kuin sadan listalla.
+   Puuttuva kuva ei tarkoita nollaa eikä sitä korvata viereisellä ajankohdalla.
+3. **Kenen kanssa käytiin kauppaa?** Yksisuuntaiset toteutuneet kaupat
+   suhteessa jakson kaikkiin toteutuneisiin kauppoihin ennen osoitekirjan
+   päivän lopun muutosta. Yhteyksien ja kauppojen osuudet eivät ole sama luku.
+
+Ensimmäinen torniajo (100 000, 2161): 3 000. kierroksen 10 000 000 osoitteesta
+941 126 yksisuuntaista, 4 529 437 vastavuoroista paria. Tunnetuimman prosentin
+osuus 2,02 %, tunnetuimman henkilön saapuvat osoitteet 372. Kierrosten
+101–3 000 kaupoista 6,82 % yksisuuntaista yhteyttä pitkin, tuttavavalinnoista
+39,85 % saapuneista asiakkaista. Tämän vanhan ajon rahareittejä ei mitattu.
+Muilla koneilla tai toisilla satunnaissiemenillä syntyneistä eroista ei voi
+eristää pelkkää populaation vaikutusta. [Toistomittareiden nimittäjät](GPU_TURN_BREADTH.md)
+ovat puolestaan eri asia kuin uusia tuttavia koskevat tiedot.
+
 ## Tee vertailu postista
 
 Käytä puhdasta, tarkistettua erilliskopiota, ei käynnissä olevan simulaation

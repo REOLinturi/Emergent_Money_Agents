@@ -94,6 +94,7 @@ Verrataan saman koneen erikokoisia talouksia yksi satunnaissiemen kerrallaan.</p
 <p class="guide">Pyyntö ei tarkoita, että koe on käynnissä. Aineiston puuttuminen ei tarkoita nollaa. Luvut eivät päivity tästä tiedostosta verkkoon.</p>
 <p id="initial" class="guide"></p>
 <div class="scroll"><table id="previous"></table></div>
+<p id="oldNetwork" class="guide"></p>
 </section>
 <section>
 <small>02 &nbsp; / &nbsp; Erotukset</small>
@@ -119,6 +120,13 @@ Verrataan saman koneen erikokoisia talouksia yksi satunnaissiemen kerrallaan.</p
 <p class="guide">Palkit esittävät osuutta tunnistetun maksureitin aika-arvosta asteikolla 0–100 %. Vihreä ryhmä on määritelty jo kokeen alussa. Ruskea ryhmä vaihtuu kymmenen kierroksen välein aiemman toteutuneen kulutuksen perusteella.</p>
 <div class="scroll"><table id="groups"></table></div>
 <p class="guide">Maksukerrat koskevat suoran kulutusoston vastikkeita. Maksureitti ja jakelu ovat eri suuntiin pääteltyjä virtoja. Viimeinen sarake suhteuttaa ryhmän maksureitin kaikkiin luovutuksiin, ei vain tunnistettuun reittiin.</p>
+<h3>Toistot vai laaja käyttö?</h3>
+<p class="guide">Kaksi varastokauppaa peräkkäin: Z vaihtuu Y:hyn, sitten Y vaihtuu X:ään. Kaikki kolme ovat eri tuotteita. Kenen kanssa toinen kauppa tehdään?</p>
+<div class="scroll"><table id="breadth"></table></div>
+<p class="guide">Osuus sarjoista laskee kaikki toistot. Osuus käyttäjäpäivistä laskee saman aloittajan vain kerran per välituote, päivä ja sarjatyyppi. Jakajana on saman sarjatyypin määrä kaikilla tuotteilla. g0 sisältyy ryhmään g0–g24. Kyse ei ole saman tavaraerän seurannasta.</p>
+<h3>Kenet otetaan tuttavaksi?</h3>
+<div class="scroll"><table id="contacts"></table></div>
+<p class="guide">Yksisuuntaisessa yhteydessä A tuntee B:n, mutta B ei ole valinnut A:ta. Verkon tilanne kuvaa jakson päätöskierrosta. Kaupat ja uusien tuttavien valinta kattavat koko jakson. Saapunut asiakas voidaan valita aiemman kaupan hyödyn perusteella, mutta valinta ei ole pakollinen.</p>
 <h3>Elintaso ja työnjako</h3>
 <div class="scroll"><table id="econ"></table></div>
 </div>
@@ -151,6 +159,12 @@ const measures=[
  m('stock_value_gini','Varastoarvon Gini','',4),m('aspiration_shortfall_share','Alle tavoitteen jäävät'),
  m('top_specialty','Päätuotteen määräosuus'),m('mean_leader_share','Suurimman tuottajan osuus'),
  m('per_capita_trades','Kauppoja henkilöä kohti',''),m('one_way','Yksisuuntaiset tuttavuudet kaupoissa'),
+ m('last_directed','Yksisuuntaisten yhteyksien osuus lopussa'),m('last_hubs','Tunnetuimman 1 %:n osuus yhteyksistä lopussa'),
+ m('last_max_incoming','Eniten saapuvia yhteyksiä lopussa','',0),
+ m('from_visitors','Uusi tuttava omista asiakkaista'),m('random_contact','Uusi satunnainen tuttava'),
+ m('visitors','Ulkopuolisia asiakkaita henkilöä ja kierrosta kohti',''),
+ m('g0_same_three','g0 saman kumppanin sarjoista'),m('g0_same_centres','g0 saman kumppanin käyttäjäpäivistä'),
+ m('g0_other_three','g0 eri kumppanien sarjoista'),m('g0_other_centres','g0 eri kumppanien käyttäjäpäivistä'),
  m('tce','TCE / tuotannon aika-arvo'),m('spoil','Pilaantuminen / tuotannon aika-arvo'),
  m('confirmed','Vahvistetut laskut','',0),m('median_fall','Laskujen syvyys, mediaani'),
  m('seconds','Kierrosaika ilman tallennusta',' s',3)
@@ -200,7 +214,9 @@ function cell(machine,k,seed) {
  const key=machine+'-'+String(k).padStart(3,'0')+'k-m'+seed;
  const j=data.jobs[machine==='laptop' && k===10 && seed===2161?'laptop-10k-01':key]||{};
  if(['blocked','skipped','hold'].includes(j.state)) return [states[j.state],'alert'];
- if(['interrupted','summary_failed','paused'].includes(j.status)) return ['Kesken: '+j.through,'alert'];
+ if(j.status==='interrupted') return ['Keskeytyi: '+fmt(j.through,0),'alert'];
+ if(j.status==='summary_failed') return ['Koontivirhe','alert'];
+ if(j.status==='paused') return ['Tauolla: '+fmt(j.through,0),'alert'];
  if(j.status==='running') return [fmt(j.through,0)+' / 3 000','idle'];
  return [states[j.state]||'Suunniteltu','idle']
 }
@@ -212,8 +228,10 @@ $('initial').textContent=old?'Tornin alkuperäinen 100 000: '+(states[old.state]
 const original=data.existing_tower;
 if(original){
  const o=original.mean;
- tab('previous',['Vanha torni','Elintaso','Mediaani','Gini','Laskuja','TCE','Pilaantuminen'],
+ tab('previous',['Siemen','Elintaso','Mediaani','Gini','Laskuja','TCE','Pilaantuminen'],
  [[original.seed,fmt(o.living_standard_mean),fmt(o.living_standard_median),fmt(o.living_standard_gini,4),original.cycles,pc(o.tce),pc(o.spoil)]]);
+ const c=original.contacts;
+ if(c) $('oldNetwork').textContent='Alkuperäinen torni: yksisuuntaisia yhteyksiä lopussa '+pc(c.last_directed)+', niiden kautta sovittuja kauppoja '+pc(c.one_way)+' (101–3 000). Asiakkaan valinta uudeksi tuttavaksi: '+pc(c.from_visitors)+'.';
 }
 for(const [id,p] of Object.entries(pairs)) option('pair',id,p[0]);
 measures.forEach((s,i)=>option('metric',i,s.label));
@@ -248,7 +266,13 @@ function detail(){
  });
  function pcWidth(x){return (Number.isFinite(x)?Math.max(0,Math.min(x,1))*100:0)+'%'}
  tab('groups',['Ryhmä','Maksukerrat','Maksun arvo','Jakelusta','Maksureitti kaikesta'],groups.map(([g,label])=>[label,pc(s[g+'_pay']),pc(s[g+'_pay_value']),pc(s[g+'_distribution']),pc(s[g+'_contribution'],g==='rare'?6:2)]));
- tab('econ',['Mittari','Havainto'],measures.filter(q=>['living_standard_mean','living_standard_median','fixed_basket_living_standard_median','living_standard_gini','stock_value_gini','top_specialty','mean_leader_share','tce','spoil'].includes(q.k)).map(q=>[q.label,value(s[q.k],q)]))
+ tab('breadth',['Välituote','Sama: sarjat','Sama: käyttäjäpäivät','Eri: sarjat','Eri: käyttäjäpäivät'],
+  [['g0','g0'],...groups].map(([g,label])=>[label,...['same_three','same_centres','other_three','other_centres'].map(k=>pc(s[g+'_'+k]))]));
+ function readings(id,keys) {
+  tab(id,['Mittari','Havainto'],measures.filter(q=>keys.includes(q.k)).map(q=>[q.label,value(s[q.k],q)]))
+ }
+ readings('contacts',['one_way','last_directed','last_hubs','last_max_incoming','from_visitors','random_contact','visitors']);
+ readings('econ',['living_standard_mean','living_standard_median','fixed_basket_living_standard_median','living_standard_gini','stock_value_gini','top_specialty','mean_leader_share','tce','spoil']);
 }
 $('run').onchange=$('phase').onchange=detail;
 detail();

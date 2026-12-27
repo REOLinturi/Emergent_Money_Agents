@@ -40,6 +40,47 @@ def laptop_job(key):
                      money=True, seed=seed, target=3000)
 
 
+def network_stats(doc, start, end):
+    """Graph stock at the end of the block, trading and selection flows over it."""
+    data, n = doc['data'], doc['population']
+    clocks = data['clocks']
+    offset = start-doc['start']
+    count = end-start+1
+    g.need(start >= 101 and offset >= 0 and count > 0 and end <= doc['through'],
+           'Need a complete interval with a full address book')
+    accepted = data['columns'].index('accepted_trade_count')
+    out = dict(last_directed=None, last_hubs=None, last_max_incoming=None,
+               last_no_incoming=None, last_effective_fraction=None)
+    totals = [0]*7
+    for i in range(offset, offset+count):
+        row = clocks['choices'][i]
+        direct, reciprocal, random, earned, positive, replaced, visitors = row
+        g.need(direct == clocks['unilateral_trades'][i] and
+               direct+reciprocal == data['rows'][i][accepted], 'Wrong trade counts by direction')
+        g.need(random+earned == n and earned == replaced and positive <= n and
+               earned <= visitors <= direct, 'Wrong directed contact choices')
+        for j, value in enumerate(row):
+            totals[j] += value
+    direct, reciprocal, random, earned, positive, _, visitors = totals
+    out.update(one_way=report.divide(direct, direct+reciprocal),
+               from_visitors=earned/(n*count), random_contact=random/(n*count),
+               positive_removed=positive/(n*count), visitors=visitors/(n*count))
+    graphs = [v for v in data['networks'] if v['day'] == end]
+    g.need(len(graphs) <= 1, 'Multiple graph snapshots for the same day')
+    if graphs:
+        v = graphs[0]
+        arcs = n*100
+        g.need(v['population'] == n and v['directed_arcs'] == arcs and
+               2*v['mutual_pairs'] + v['one_way'] == arcs and
+               1.-1.e-10 <= v['contact_hhi']*n <= n and
+               100 <= v['max_incoming'] < n and 0 <= v['no_incoming'] < n and
+               0 <= v['top_one_pct_share'] <= 1, 'Inconsistent contact coverage')
+        out.update(last_directed=v['one_way']/arcs, last_hubs=v['top_one_pct_share'],
+                   last_max_incoming=v['max_incoming'], last_no_incoming=v['no_incoming']/n,
+                   last_effective_fraction=1./(v['contact_hhi']*n))
+    return out
+
+
 def money_stats(item):
     """Distinguish a share of the identified flow from its absolute coverage."""
     out = {k: item[k] for k in ('medium', 'net', 'private', 'distribution', 'broad', 'prior')}
@@ -51,7 +92,8 @@ def money_stats(item):
                if winners['days_of_ten'] >= 2 else None)
     for group in ('g0', 'rare', 'new', 'small', 'last10'):
         for metric in ('pay', 'pay_value', 'medium', 'medium_net', 'distribution', 'issued',
-                       'pay_both', 'consumed', 'coverage'):
+                       'pay_both', 'consumed', 'coverage', 'same_three', 'other_three',
+                       'same_centres', 'other_centres'):
             out[f'{group}_{metric}'] = item['shares'][group][metric]
         relative = out[group+'_medium']
         # If issued > 0 and no medium was identified, the contribution is 0,
@@ -74,7 +116,8 @@ def describe(doc, machine):
     mean = summary['mature']['mean']
     stats = {k: mean[k] for k in MEASURES}
     cycles = summary['mature']['cycles']
-    stats.update(one_way=summary['one_way'], confirmed=cycles['confirmed'],
+    stats.update(network_stats(doc, 101, 3000))
+    stats.update(confirmed=cycles['confirmed'],
                  median_fall=cycles['median_fall'],
                  seconds=summary['time']['mature_without_saves'],
                  all_seconds=summary['time']['all'])
@@ -84,6 +127,7 @@ def describe(doc, machine):
     for end, half in summary['halves'].items():
         phases[end] = {k: half['mean'][k] for k in MEASURES}
         phases[end].update(money_stats(half['money']))
+        phases[end].update(network_stats(doc, max(101, int(end)-499), int(end)))
     for k in ('medium', 'rare_contribution', 'new_contribution', report.MED, report.GINI):
         x, y = phases['500'][k], phases['3000'][k]
         stats['change_'+k] = None if x is None or y is None else y-x
@@ -179,7 +223,8 @@ def read_campaign(base):
                             source=doc['runtime'], native=doc['native'], money=doc['money'],
                             series=relay.digest(doc['data']), mean=summary['mature']['mean'],
                             cycles=summary['mature']['cycles']['confirmed'],
-                            time=summary['time'], one_way=summary['one_way'])
+                            time=summary['time'], one_way=summary['one_way'],
+                            contacts=network_stats(doc, 101, 3000))
             if not doc['money']:
                 current['exclude'] = 'macroeconomy only'
                 continue

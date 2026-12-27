@@ -35,7 +35,7 @@ def fake_run(job, start=1, end=3000, seed=2161, money=False):
     for row in rows:
         row[g.METRICS.index('living_standard_median')] = 1.
     clocks = {k: [{'seconds': 1, 'saved_seconds': 0, 'unilateral_trades': 0,
-                   'choices': [0]*7}[k]] * len(rows) for k in g.CLOCKS}
+                   'choices': [0, 0, job['population'], 0, 0, 0, 0]}[k]] * len(rows) for k in g.CLOCKS}
     data = dict(columns=list(g.METRICS), rows=rows, clocks=clocks, networks=[],
                 checkpoints=[[end, 'e'*64]], products=[], windows=[])
     if money:
@@ -114,6 +114,9 @@ def test_legacy_split_is_a_macro_observation_not_a_payment_control(box):
     assert outcome['existing_tower']['money'] is False
     assert outcome['existing_tower']['mean']['start'] == 101
     assert outcome['existing_tower']['mean']['through'] == 3000
+    contacts = outcome['existing_tower']['contacts']
+    assert contacts['random_contact'] == 1 and contacts['from_visitors'] == 0
+    assert contacts['one_way'] is None and contacts['last_directed'] is None
     assert outcome['jobs'][r.EXISTING]['exclude'] == 'macroeconomy only'
     assert outcome['contrasts']['tower100_20']['matched'] == 0
 

@@ -75,6 +75,56 @@ def test_require_known_observer_architecture_and_complete_calendar():
             p.describe(dict(doc, **change), 'laptop')
 
 
+def network_sample():
+    return dict(population=1000, start=1, through=102, data=dict(
+        columns=['accepted_trade_count'], rows=[[0]]*100+[[30], [20]],
+        clocks={'choices':[[0]*7]*100+[[10,20,996,4,50,4,9],[2,18,999,1,1,1,1]],
+                'unilateral_trades':[0]*100+[10,2]},
+        networks=[dict(day=102, population=1000, directed_arcs=100000,
+                       one_way=20000, mutual_pairs=40000, top_one_pct_share=.02,
+                       contact_hhi=.0012, max_incoming=212, no_incoming=0)]))
+
+
+def test_directed_contact_stock_is_not_the_share_of_one_way_sales():
+    sample = network_sample()
+    view = p.network_stats(sample, 101, 102)
+    assert view['last_directed'] == .20 and view['one_way'] == 12/50
+    assert view['last_hubs'] == .02 and view['last_max_incoming'] == 212
+    assert view['last_effective_fraction'] == pytest.approx(1/1.2)
+    assert view['from_visitors'] == 5/2000 and view['random_contact'] == 1995/2000
+    assert view['visitors'] == 10/2000
+    assert view['positive_removed'] == 51/2000
+    earlier = p.network_stats(sample, 101, 101)
+    assert earlier['one_way'] == 10/30 and earlier['last_directed'] is None
+
+
+@pytest.mark.parametrize('bad', ['partial', 'contacts', 'direction', 'duplicate', 'missing', 'limit'])
+def test_network_warnings_are_not_replaced_with_plausible_values(bad):
+    doc = network_sample()
+    data = doc['data']
+    if bad == 'contacts':
+        data['clocks']['choices'][-1][2] = 1000
+    if bad == 'direction':
+        data['clocks']['unilateral_trades'][-1] += 1
+    if bad == 'duplicate':
+        data['networks'] *= 2
+    if bad == 'missing':
+        data['networks'][0]['directed_arcs'] -= 2
+    if bad == 'limit':
+        data['networks'][0]['max_incoming'] = 1000
+    with pytest.raises(ValueError):
+        p.network_stats(doc, 100 if bad == 'partial' else 101, 102)
+
+
+def test_intermediate_shares_deduplicate_by_day():
+    v = window(101, 100, 10, 30)
+    v['products']['same_three'][:2] = [999, 1]
+    v['products']['same_centres'][:2] = [1, 1]
+    s = p.money_stats(report.collapse([v]))
+    assert s['g0_same_three'] == .999 and s['g0_same_centres'] == .5
+    assert s['new_other_centres'] is None
+
+
 def test_record_status_without_treating_it_as_result(tmp_path):
     key = 'laptop-020k-m2161'
     job = p.laptop_job(key)
