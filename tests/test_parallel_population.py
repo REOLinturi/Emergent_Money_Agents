@@ -626,3 +626,34 @@ def test_same_identity_and_held_out_signal_for_next_period():
     assert abs(result["forecast_incoming"]["extra_r2"])<1.e-10
     with pytest.raises(ValueError,match="identities"):
         link(before,(in_degree,outcome,1-gifts,dict(cycle=2)),test,rng.permutation(n))
+
+
+def test_private_choice_journal_matches_dense_including_revisits(tmp_path):
+    from scripts.parallel_lab.contact_journal import Journal
+    from scripts.parallel_lab.resident_long import AddressStudy, complete_from_journal
+    n,k,days=128,100,150
+    links=np.full((n,k),-1,np.int32)
+    living=np.arange(n,dtype=float)+1.
+    dense=AddressStudy(n,k)
+    panel={"clocks":[],"samples":[]}
+    root=tmp_path/"choices"
+    expected=[]
+    with Journal(root,n,days,batch=11) as journal:
+        sparse=AddressStudy(n,k,writer=journal)
+        assert sparse.ever is None
+        for i in range(days):
+            links[:,i%k]=(np.arange(n)+1+i%(n-1))%n
+            picked=np.zeros(n,dtype=bool)
+            reference=dense.revise(links,picked)
+            record=sparse.revise(links,picked)
+            expected.append(reference)
+            panel["clocks"].append({"contacts":record})
+        panel["samples"].append(sparse.snapshot(living))
+    complete_from_journal(root,panel,living)
+    actual=panel["samples"][0]
+    assert actual["unique_outgoing"]==dense.snapshot(living)["unique_outgoing"]
+    assert actual["unique_incoming"]["mean"]==n-1
+    assert panel["journal"]["distinct_pairs"]==n*(n-1)
+    for check,event in zip(expected,panel["clocks"]):
+        assert all(check[k]==v for k,v in event["contacts"].items())
+    assert sparse.retention.finish()==dense.retention.finish()

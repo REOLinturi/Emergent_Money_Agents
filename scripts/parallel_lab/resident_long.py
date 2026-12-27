@@ -7,6 +7,7 @@ is not automatically on their supplier's list. No voluntary cancellation
 of low-frequency contacts or global stock/price input.
 """
 import argparse
+from contextlib import nullcontext
 from dataclasses import asdict
 import json
 from pathlib import Path
@@ -21,7 +22,7 @@ from emergent_money.power_guard import AwakeGuard
 from scripts.acceptance_history import digest
 from scripts.benchmark_price_search import priority
 from scripts.measure_price_cycles import scaled_config
-from scripts.parallel_lab import day, network, resident
+from scripts.parallel_lab import contact_journal, day, network, resident
 from scripts.parallel_lab.ensembles import memory_windows
 from scripts.parallel_lab.phenomena import observe, describe
 from scripts.parallel_lab.private_nvrtc import options
@@ -105,9 +106,10 @@ class Retention:
 
 class AddressStudy:
     """Up to one individual change per day; no inbound/outbound symmetry."""
-    def __init__(self,n,k):
+    def __init__(self,n,k,*,writer=None):
         self.prev = np.full((n,k),-1,np.int32)
-        self.ever = np.zeros((n,(n+7)//8),np.uint8)
+        self.writer = writer
+        self.ever = np.zeros((n,(n+7)//8),np.uint8) if writer is None else None
         self.owners = np.arange(n)
         self.days = 0
         self.retention = Retention(n,k)
@@ -127,11 +129,6 @@ class AddressStudy:
             raise ValueError("Not a new valid contact")
         if np.any((ids>=0).sum(axis=1)!=min(k,self.days+1)):
             raise ValueError("Contacts were not filled before replacement")
-        selected = self.owners, current>>3
-        tag = np.left_shift(np.uint8(1), (current&7).astype(np.uint8))
-        new = (self.ever[selected]&tag)==0
-        self.ever[selected] |= tag
-        self.original += new
         # A new return address may already have this person on its list.
         # This is measured BEFORE simultaneous changes by either end.
         mutual = np.any(self.prev[current]==self.owners[:,None],axis=1)
@@ -140,24 +137,53 @@ class AddressStudy:
             if nominations.shape!=(n,) or np.any(nominations & ~mutual):
                 raise ValueError("Claimed a customer who could not contact the owner")
             self.retention.observe(slot,nominations)
+        event = dict(selected_by_prior_contact=int(mutual.sum()), filling=int(started.sum()))
+        if self.writer is None:
+            selected = self.owners, current>>3
+            tag = np.left_shift(np.uint8(1), (current&7).astype(np.uint8))
+            new = (self.ever[selected]&tag)==0
+            self.ever[selected] |= tag
+            self.original += new
+            event.update(first_time=int(new.sum()),return_visit=int((~new).sum()),
+                         new_as_reply=int((new&mutual).sum()))
+        else:
+            self.writer.append(current)
         self.days += 1
         self.prev[:] = ids
-        return dict(first_time=int(new.sum()), return_visit=int((~new).sum()),
-                    selected_by_prior_contact=int(mutual.sum()),
-                    new_as_reply=int((new&mutual).sum()), filling=int(started.sum()))
+        return event
 
     def snapshot(self, living):
         graph = network.graph_stats(self.prev)
         active = self.prev[self.prev>=0]
         degree = np.bincount(active,minlength=len(living))
+        graph.update(cycle=self.days,in_vs_living=corr(degree,living))
+        if self.writer is not None:
+            return graph
         if self.days>=self.prev.shape[1] and np.any(self.original<self.prev.shape[1]):
             raise ValueError("Too few distinct contacts in accounting")
-        graph.update(cycle=self.days, unique_outgoing=summary(self.original),
+        graph.update(unique_outgoing=summary(self.original),
                      unique_outgoing_share=float(self.original.mean()/(len(living)-1)),
-                     in_vs_living=corr(degree,living),
                      distinct_out_vs_living=corr(self.original,living),
                      in_vs_out_breadth=corr(degree,self.original))
         return graph
+
+
+def complete_from_journal(folder, panel, living):
+    outgoing,incoming,daily=contact_journal.counts(folder)
+    n=len(outgoing)
+    if len(daily)!=len(panel["clocks"]) or len(living)!=n:
+        raise ValueError("Wrong number of choices")
+    for day_index,(first,info) in enumerate(zip(daily,panel["clocks"]),1):
+        info["contacts"].update(first_time=int(first),return_visit=int(n-first))
+        if day_index<=100 and int(first)!=n:
+            raise ValueError("Revisited a contact before the book had filled")
+    panel["samples"][-1].update(
+        unique_outgoing=summary(outgoing), unique_incoming=summary(incoming),
+        unique_outgoing_share=float(outgoing.mean()/(n-1)),
+        distinct_in_vs_living=corr(incoming,living),
+        distinct_out_vs_living=corr(outgoing,living))
+    panel["journal"]=dict(bytes=4*len(daily)*n, distinct_pairs=int(outgoing.sum()),
+                          digest=digest(folder/"metadata.json"))
 
 
 def execute(cp, args):
@@ -167,21 +193,24 @@ def execute(cp, args):
     codec=resident.Archive(cp,args.half)
     e=resident.fresh(c)
     dev=day.Day(cp,kernels,e,width=args.width,both=True,fast_schedule=True,device_report=True)
-    stats=AddressStudy(c.population,c.acquaintances)
+    choices=args.root/"choices"
+    writer=contact_journal.Journal(choices,c.population,args.days) if args.journal else None
+    stats=AddressStudy(c.population,c.acquaintances,writer=writer)
     name=cp.cuda.runtime.getDeviceProperties(cp.cuda.Device().id)["name"].decode()
     panel=dict(config=asdict(c),allocation=dev.allocated, width=args.width, mode=dev.mode,
                host=sum(x.nbytes for _,x in array_fields(e.state)),
-               used_by_observer=(stats.ever.nbytes+stats.prev.nbytes+stats.original.nbytes+
+               used_by_observer=((stats.ever.nbytes if writer is None else 0)+stats.prev.nbytes+stats.original.nbytes+
                                  stats.retention.born.nbytes+stats.retention.customer.nbytes),
                readout=dev.readout.sha256, rows=[], clocks=[], checks=[], samples=[], archives=[])
     report=dict(scope=__doc__, script=digest(Path(__file__)), runtime=digest(Path(day.__file__)),
                 storage=digest(Path(resident.__file__)), device=kernels.sha256, archive=codec.digest,
                 flags=options(cp), gpu=name, pages=args.pages, half=args.half, seed=args.seed,
                 sample=args.sample, days=args.days, priority=priority(), restart=args.restart,
-                library=digest(native_binary_path()), save=args.save, path=str(args.root), panels=[panel])
+                library=digest(native_binary_path()), save=args.save, path=str(args.root), panels=[panel],
+                journal_source=digest(Path(contact_journal.__file__)) if writer is not None else None)
     first=perf_counter()
     panel["startup"]=first-t0
-    with (args.root/"metrics.jsonl").open("x", encoding="utf-8") as file:
+    with (writer if writer is not None else nullcontext()), (args.root/"metrics.jsonl").open("x", encoding="utf-8") as file:
         for i in range(1,args.days+1):
             t=perf_counter()
             snap, info = dev.step(e,full=False)
@@ -248,6 +277,8 @@ def execute(cp, args):
     panel["means"]={k:float(np.mean([x[k] for x in panel["clocks"]])) for k in (
         "wall","step","device","setup","export","market","report","save","observation","accepted",
         "proposed","stale","directed_trades")}
+    if writer is not None:
+        complete_from_journal(choices,panel,dev.readout.last[2][:,1])
     panel["final"]=panel["samples"][-1]
     panel["retention"]=stats.retention.finish()
     panel["peak_pages"]=max(t["page_count"] for t in panel["clocks"])/(args.population*100)
@@ -272,13 +303,20 @@ def main():
     parser.add_argument("--width",type=int,default=512)
     parser.add_argument("--pages",type=int,default=8)
     parser.add_argument("--half",action="store_true")
+    parser.add_argument("--journal",action="store_true",help="Stream outgoing choices to disk instead of N squared bits")
     args=parser.parse_args()
-    if (args.out.exists() or args.root.exists() or not 102<args.population<=50000 or
+    if (args.out.exists() or args.root.exists() or not 102<args.population<=(100000 if args.journal else 50000) or
             min(args.days,args.save,args.sample,args.width,args.pages)<1 or args.seed<0 or
+            args.days>65535 or args.pages>13 or args.width>4096 or
             not 0<=args.restart<args.days or args.restart%args.save or
             args.save%args.sample or not args.root.parent.is_dir()):
         parser.error("Provide fresh destinations and valid measurement intervals")
-    expected=((args.days+args.save-1)//args.save)*args.population*110000+2_000_000_000
+    # Each live page stores 16 counts, a bit per increment and up to
+    # 16 uint32 deltas. Reserve all pages plus the manifest and base.
+    generation=(26_000+28*100+132*100*args.pages)*args.population+24_000_000
+    expected=((args.days+args.save-1)//args.save)*generation+2_000_000_000
+    if args.journal:
+        expected+=4*args.days*args.population
     if shutil.disk_usage(args.root.parent).free<expected:
         parser.error("Not enough disk headroom for this run")
     _worker_setup(8)
