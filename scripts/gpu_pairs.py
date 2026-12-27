@@ -101,6 +101,10 @@ def money_stats(item):
         # but the group's share within the missing medium remains undefined.
         out[group+'_contribution'] = (None if item['medium'] is None else
                                       (relative or 0.) * item['medium'])
+    for group in ('g0', 'rare', 'new', 'rest'):
+        for metric in ('outside_rate', 'different_rate', 'coverage', 'distribution_rate',
+                       'net_rate', 'payment_floor', 'issued'):
+            out[f'{group}_{metric}'] = item['shares'][group][metric]
     return out
 
 

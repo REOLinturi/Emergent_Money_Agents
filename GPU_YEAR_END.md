@@ -269,3 +269,47 @@ Saat vertailun tämän tiedoston yllä olevalla komennolla. JSON-kenttä
 mediaanin ja rajat mittarikohtaisesti. Yksi siemen saa yhden äänen.
 Parittaiset erot käyttävät edelleen vain kumpaankin soluun valmistuneita
 siemeniä. Näitä kahta laskutapaa ei saa sekoittaa.
+
+## Ryhmän sisäinen kierto ja varastosta maksaminen
+
+Miten paljon vähän kulutetun tavaran vähäisestä maksukierrosta johtuu
+sen pienestä volyymista? Taulukon ensimmäinen prosentti on osuus kaikesta
+luovutetusta aika-arvosta. Sen jälkeen jaetaan kunkin ryhmän **omalla**
+luovutusarvolla. Viimeinen sarake on eri lasku: siitä alla. Jokainen
+luku on viiden 10k-ajon mittarikohtainen mediaani, joten eri mediaanien
+ei pidä odottaa summautuvan sataan. Kunkin ajon sisällä ryhmäjako on
+kattava, kun g0:aa ei lasketa toista kertaa.
+
+| Tuotteet | Luovutuksista | Muualta saatu | Eri suuntaan | Maksureitti | Jakelu | Päivän alkuvarastosta |
+|---|---:|---:|---:|---:|---:|---:|
+| g0 erikseen | 0,000486 % | 30,02 % | 8,65 % | 0,0195 % | 1,238 % | 91,71 % |
+| g0–g24 | 1,77 % | 13,47 % | 6,60 % | 0,0184 % | 1,049 % | 84,68 % |
+| Uusi pienikulutuksinen ryhmä | 43,13 % | 59,84 % | 19,70 % | 9,0113 % | 0,036 % | 23,56 % |
+| Loput g25–g99 | 55,08 % | 32,93 % | 11,85 % | 2,0981 % | 0,278 % | 52,30 % |
+
+Tulkinta portaittain: kymmenen päivän alun varastolla ja omalla tuotannolla
+ei voi selittää kaikkia luovutuksia (muualta saatu). Kun vielä hyvitetään
+mahdolliset paluut samalle ihmiselle tai samaa vastiketta vastaan, jää
+sarake *eri suuntaan*. Siitä on tunnistettavissa kaksi erilaista
+aloitejärjestystä: saadaan toisen aloitteesta ja annetaan oman ostoksen
+vastikkeena, tai hankitaan oman aloitteen perusteella ja toimitetaan
+toisen ostokseen. Nämä ovat eri alarajoja. Jäljelle jäävää osaa ei voi
+jakaa maksamiseen ja jakeluun. Ryhmän suhteellinen pienuus ei siis yksin
+selitä sitä, miksi varmistettua maksureittiä havaitaan vähän.
+
+**Päivän alkuvarastosta** on alaraja siitä, kuinka suuri osa välittömien
+kulutusostojen vastikkeiden omasta arvosta edellytti avaavaa saldoa.
+Vähennetään kaikki ennen omaa ostosvuoroa saapuneet erät ja pyöristysvara.
+Henkilön oma tuotanto tulee vasta tämän ostosvaiheen jälkeen. Käytetään
+maksajan yksityistä myyntirajaa, ei kymmenen päivän avauksen aikahintaa.
+Tämä ei kerro, oliko varasto alun perin itse tehty, saatu vaihdossa,
+tarkoitettu puskuriksi vai sattumalta jäänyt käyttämättä. Alkuvarastoa
+käyttävä maksu voi olla tunnistamaton myös siksi, että mittaus hyvittää
+koko kymmenen päivän alkuvaraston. Päivän ja kymmenen päivän avaavat
+varastot eivät ole sama suure. Niitä ei voi vähentää toisistaan.
+
+Siksi vertailu ei ratkaise, syntyikö pitkäaikainen arvonsäilyttäjä.
+Seuraava mittaus tarvitsee hankinnan alkuperää ja ikää koskevan tiedon
+useamman jakson yli. Älä oleta, että jokainen aiempi hankinta oli tarkoitettu
+maksamiseen. Mittaa ensin, kuinka suuri osa on selitettävissä omalla
+tuotannolla ja suorilla palautuksilla myös pidemmässä seurannassa.

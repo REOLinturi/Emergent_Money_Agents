@@ -82,6 +82,38 @@ def test_weighted_route_denominators_and_undefined_shares():
     assert missing['medium'] is None and missing['new_contribution'] is None
 
 
+def test_exclusion_rates_do_not_mix_routes_daily_payment_value_or_moving_groups():
+    a = window(101, 100, 0, 0)
+    b = window(111, 100, 0, 0)
+    b['low'] = [*range(24), 98]
+    for w in (a, b):
+        for key in ('issued', 'outside', 'different_goods', 'medium', 'medium_net',
+                    'distribution', 'pay_value', 'prior_value'):
+            w['products'][key] = [0]*100
+    for w, g_id, amounts in (
+            (a, 99, [120, 110, 30, 12, 4, 8, 1, 0]),
+            (b, 98, [80, 60, 25, 4, 2, 1, 9, 8]),
+            (b, 99, [300, 240, 14, 1, 0, 13, 0, 0]),
+            (a, 0, [500, 300, 100, 50, 25, 10, 2, 1])):
+        for key, amount in zip(('issued', 'outside', 'different_goods', 'medium', 'medium_net',
+                                'distribution', 'pay_value', 'prior_value'), amounts, strict=True):
+            w['products'][key][g_id] = amount
+    x = p.money_stats(report.collapse([a, b]))
+    assert x['new_issued'] == .2
+    assert x['new_outside_rate'] == .85 and x['new_different_rate'] == .275
+    assert x['new_coverage'] == .08 and x['new_distribution_rate'] == .045
+    assert x['new_net_rate'] == .03 and x['new_payment_floor'] == .8
+    assert x['rest_coverage'] == pytest.approx(1/300)
+    assert x['rest_payment_floor'] is None
+    assert x['rare_payment_floor'] == x['g0_payment_floor'] == .5
+    assert x['g0_coverage'] == x['rare_coverage'] == .1
+    assert sum(x[k+'_issued'] for k in ('rare','new','rest')) == pytest.approx(1.)
+    a['low'] = None
+    known = p.money_stats(report.collapse([a, b]))
+    assert known['new_issued'] == pytest.approx(80/380)
+    assert known['new_payment_floor'] == pytest.approx(8/9)
+
+
 def test_require_known_observer_architecture_and_complete_calendar():
     doc = dict(status='complete', through=3000, target=3000, start=1,
                runtime=p.SOURCE, observer=g.OBSERVER, money=True, sm=89, data={'windows': []})

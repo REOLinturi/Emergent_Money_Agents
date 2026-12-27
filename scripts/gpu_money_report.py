@@ -125,7 +125,8 @@ def collapse(windows):
         groups={'rare':ORIGINAL,'g0':{0},'last10':LAST10}
         if w['low'] is not None:
             small=set(w['low'])
-            groups.update(small=small,new=small-ORIGINAL,retained=small&ORIGINAL)
+            groups.update(small=small,new=small-ORIGINAL,retained=small&ORIGINAL,
+                          rest=set(range(100))-ORIGINAL-small)
         return groups
     known=[w for w in windows if w['low'] is not None]
     total={k:[0.]*100 for k in keys}
@@ -146,6 +147,16 @@ def collapse(windows):
         relative[name]={k:divide(v,den[k]) for k,v in sub.items()}
         relative[name].update(coverage=divide(sub['medium'],sub['issued']),
                               broad=divide(sub['pay_both'],sub['pay_people']))
+        # Preserve the same group and exposure through each exclusion.
+        # Daily prior payments have a different valuation and denominator.
+        if {'outside','different_goods','distribution','medium_net',
+                'prior_value','pay_value'} <= keys:
+            relative[name].update(
+                outside_rate=divide(sub['outside'],sub['issued']),
+                different_rate=divide(sub['different_goods'],sub['issued']),
+                distribution_rate=divide(sub['distribution'],sub['issued']),
+                net_rate=divide(sub['medium_net'],sub['issued']),
+                payment_floor=divide(sub['prior_value'],sub['pay_value']))
         if all(side+'_'+key in keys for side in ('same','other') for key in ('three','centres')):
             # One owner can appear on both sides on the same day. Count
             # owner/product/day/type, never represent the sum as people.

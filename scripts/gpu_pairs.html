@@ -124,6 +124,12 @@ Verrataan saman koneen erikokoisia talouksia yksi satunnaissiemen kerrallaan.</p
 <p class="guide">Palkit esittävät osuutta tunnistetun maksureitin aika-arvosta asteikolla 0–100 %. Vihreä ryhmä on määritelty jo kokeen alussa. Ruskea ryhmä vaihtuu kymmenen kierroksen välein aiemman toteutuneen kulutuksen perusteella.</p>
 <div class="scroll"><table id="groups"></table></div>
 <p class="guide">Maksukerrat koskevat suoran kulutusoston vastikkeita. Maksureitti ja jakelu ovat eri suuntiin pääteltyjä virtoja. Viimeinen sarake suhteuttaa ryhmän maksureitin kaikkiin luovutuksiin, ei vain tunnistettuun reittiin.</p>
+<h3>Miten suuri osa ryhmän omista luovutuksista tunnistetaan?</h3>
+<p class="guide">Yksi rivi kerrallaan: jos ryhmän tavaraa annetaan sadan aikayksikön arvosta, kuinka paljon on vähintään saatu muilta, siirretty eri suuntaan ja annettu edelleen maksuna tai jakelussa? Nämä ovat alarajoja, eivät yhteenlaskettavia eriä.</p>
+<div class="scroll"><table id="evidence"></table></div>
+<p class="guide">Ensimmäinen sarake kertoo ryhmän koon kaikista luovutuksista. Loput käyttävät nimittäjänä ryhmän omaa luovutusarvoa. Muualta: jakson alkuvarasto ja oma tuotanto eivät riitä. Eri suuntaan: mahdolliset palautukset samalle kumppanille tai samaa vastiketta vastaan on lisäksi hyvitetty. Maksu ja jakelu erottavat sen, kumpi teki ostoksen aloitteen. Muut = g25–g99 ilman uutta ryhmää. g0 sisältyy g0–g24:ään.</p>
+<p id="reserved" class="note"></p>
+<p class="guide">Erillinen päivämittari: maksajan aiemmin samana päivänä saamat erät hyvitetään ensin. Osuus lasketaan ryhmän omien kulutusostojen vastikkeiden arvosta maksajan myyntirajalla. Varastosta maksaminen ei vielä osoita tietoista ennakointia.</p>
 <h3>Toistot vai laaja käyttö?</h3>
 <p class="guide">Kaksi varastokauppaa peräkkäin: Z vaihtuu Y:hyn, sitten Y vaihtuu X:ään. Kaikki kolme ovat eri tuotteita. Kenen kanssa toinen kauppa tehdään?</p>
 <div class="scroll"><table id="breadth"></table></div>
@@ -179,6 +185,10 @@ const measures=[
  m('rare_contribution','g0–g24 maksureitti kaikista luovutuksista','%',6),m('new_contribution','Uusi ryhmä kaikista luovutuksista'),
  m('rare_medium','g0–g24 maksureitistä','%',5),m('new_medium','Uusi ryhmä maksureitistä'),
  m('rare_pay','g0–g24 maksukerroista'),m('new_pay','Uusi ryhmä maksukerroista'),
+ m('rare_coverage','g0–g24 maksureitti omista luovutuksista','%',4),
+ m('new_coverage','Uuden ryhmän maksureitti omista luovutuksista'),
+ m('rare_payment_floor','g0–g24 maksuista päivän alkuvarastosta, vähintään'),
+ m('new_payment_floor','Uuden ryhmän maksuista päivän alkuvarastosta, vähintään'),
  m('living_standard_median','Mediaanielintaso','×'),m('living_standard_mean','Keskielintaso','×'),
  m('fixed_basket_living_standard_median','Kiinteän korin mediaani','×'),m('living_standard_gini','Elintason Gini','',4),
  m('stock_value_gini','Varastoarvon Gini','',4),m('aspiration_shortfall_share','Alle tavoitteen jäävät'),
@@ -327,6 +337,12 @@ function detail(){
  tab('intensity',['Välituote','Kaikista sarjoista','Käyttäjäpäivistä','Sama: kpl/pv','Eri: kpl/pv','Maksuyhteyksistä'],
   [['g0','g0'],...groups].map(([g,label])=>[label,pc(s[g+'_combined_three']),pc(s[g+'_combined_centres']),
     fmt(s[g+'_same_intensity']),fmt(s[g+'_other_intensity']),pc(s[g+'_pay_edges'])]));
+ const roles=[['g0','g0'],...groups,['rest','Muut']];
+ tab('evidence',['Ryhmä','Kaikista','Muualta','Eri suuntaan','Maksureitti','Maksu kitkan jälkeen','Jakelu'],
+  roles.map(([g,label])=>[label,...['issued','outside_rate','different_rate','coverage','net_rate','distribution_rate']
+     .map(k=>pc(s[g+'_'+k],g==='g0'&&k==='issued'?6:s[g+'_'+k]<.001?4:2))]));
+ $('reserved').textContent='Päivän alkuvarastosta tarvittiin vähintään: '+
+  roles.map(([g,label])=>label+' '+pc(s[g+'_payment_floor'],1)).join(' · ');
  function readings(id,keys) {
   tab(id,['Mittari','Havainto'],measures.filter(q=>keys.includes(q.k)).map(q=>[q.label,value(s[q.k],q)]))
  }
