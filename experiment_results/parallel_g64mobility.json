@@ -1,0 +1,438 @@
+{
+  "complete": true,
+  "dates": [
+    {
+      "above_capacity": 9175,
+      "archive": "72889e2a72110ef7468ae13819445a946690a7043130addeb69b9db26ea3f0ff",
+      "cycle": 500,
+      "gini": 0.32571352552503385,
+      "incoming_vs_initial_count": -0.018151664208913582,
+      "living_mean": 29.18601844654457,
+      "living_vs_incoming": 0.3330775012291278,
+      "living_vs_initial_count": 0.18044642948623432,
+      "max_incoming": 209,
+      "zero_incoming": 0
+    },
+    {
+      "above_capacity": 8763,
+      "archive": "13ba1b8e4ab15e7ea56915989f7cb4137f9a6d28225fe271e28b1f7c8e646c3b",
+      "cycle": 1000,
+      "gini": 0.3117823426621069,
+      "incoming_vs_initial_count": 0.04684876920537576,
+      "living_mean": 34.39741398291491,
+      "living_vs_incoming": 0.5382132332839624,
+      "living_vs_initial_count": 0.11930177180949317,
+      "max_incoming": 250,
+      "zero_incoming": 0
+    },
+    {
+      "above_capacity": 8372,
+      "archive": "fdb857becf887fede9ae31031f1f7899109b0e5376594a6a768610c83a0e6925",
+      "cycle": 1500,
+      "gini": 0.3314334000505734,
+      "incoming_vs_initial_count": 0.05452258995531212,
+      "living_mean": 31.613410147330118,
+      "living_vs_incoming": 0.4378249491498195,
+      "living_vs_initial_count": 0.14875183859483532,
+      "max_incoming": 271,
+      "zero_incoming": 0
+    },
+    {
+      "above_capacity": 8954,
+      "archive": "ce972cb4397fce9afe83d097d4eb83d53e914e20e2728fd2125333acb97c8576",
+      "cycle": 2000,
+      "gini": 0.3317273181304816,
+      "incoming_vs_initial_count": 0.03749501295933702,
+      "living_mean": 31.09233673192056,
+      "living_vs_incoming": 0.4805740483882916,
+      "living_vs_initial_count": 0.14135302019099114,
+      "max_incoming": 309,
+      "zero_incoming": 0
+    },
+    {
+      "above_capacity": 9127,
+      "archive": "cd51c2000b561d00713a2badabcb644f36b3a80632ab2bb0afb7ef6690b968cc",
+      "cycle": 2500,
+      "gini": 0.33273488306644317,
+      "incoming_vs_initial_count": 0.034028533093026,
+      "living_mean": 38.13644223349125,
+      "living_vs_incoming": 0.5884384670195059,
+      "living_vs_initial_count": 0.10364069818440272,
+      "max_incoming": 297,
+      "zero_incoming": 0
+    },
+    {
+      "above_capacity": 8284,
+      "archive": "5982f55c104e63d8e2a1da36ca5c03551692288d0c4437860efebbbd68777b21",
+      "cycle": 3000,
+      "gini": 0.35238055596667484,
+      "incoming_vs_initial_count": 0.059130293105134096,
+      "living_mean": 29.935251488007115,
+      "living_vs_incoming": 0.45640275449462536,
+      "living_vs_initial_count": 0.1553051801799519,
+      "max_incoming": 306,
+      "zero_incoming": 0
+    }
+  ],
+  "deps": {
+    "experiment_results\\parallel_g60main.json": "6d4ae1c1b35bbc814691f1804cfbe10546504b5fd2d10df886939997c043dadd"
+  },
+  "holdout": 4000,
+  "intervals": [
+    {
+      "deciles": {
+        "few_incoming": {
+          "after_incoming": 93.42324576271186,
+          "after_living": 30.89318976329312,
+          "before_incoming": 73.877,
+          "before_living": 20.02606724388375,
+          "later_incoming_top10": 0.026426958634585752,
+          "later_living_top10": 0.06772881355932205
+        },
+        "high_living": {
+          "after_incoming": 106.8605,
+          "after_living": 40.15456016236003,
+          "before_incoming": 107.9735,
+          "before_living": 70.99759630145084,
+          "later_incoming_top10": 0.1913881118881119,
+          "later_living_top10": 0.1675
+        },
+        "low_living": {
+          "after_incoming": 93.519,
+          "after_living": 30.361785913808752,
+          "before_incoming": 84.65,
+          "before_living": 8.842904448164147,
+          "later_incoming_top10": 0.029426573426573427,
+          "later_living_top10": 0.066
+        },
+        "many_incoming": {
+          "after_incoming": 115.12341379310345,
+          "after_living": 45.36540680069415,
+          "before_incoming": 132.8945,
+          "before_living": 44.66186103411489,
+          "later_incoming_top10": 0.3404065348444659,
+          "later_living_top10": 0.22686896551724137
+        }
+      },
+      "end": 1000,
+      "forecast_incoming": {
+        "change_per_sd": 1.736656527566786,
+        "extra_r2": 0.0108306918932346,
+        "r2_initial_abilities": 0.11230332704293455,
+        "r2_with_both": 0.2241804244897041,
+        "r2_with_prior": 0.2133497325964695,
+        "shuffled_extra_r2": -5.0993127861054255e-05
+      },
+      "forecast_living": {
+        "change_per_sd": 2.241933272941766,
+        "extra_r2": 0.00964699850897821,
+        "r2_initial_abilities": 0.08910089539888044,
+        "r2_with_both": 0.10604311794276666,
+        "r2_with_prior": 0.09639611943378845,
+        "shuffled_extra_r2": -0.0006783115040999155
+      },
+      "incoming_to_living": 0.19296165513205832,
+      "living_to_incoming": 0.21858180308127406,
+      "same_incoming": 0.3574603815136813,
+      "same_living": 0.13883170625463298,
+      "start": 500
+    },
+    {
+      "deciles": {
+        "few_incoming": {
+          "after_incoming": 92.96693023255814,
+          "after_living": 28.42188839046316,
+          "before_incoming": 74.83,
+          "before_living": 20.92467530718824,
+          "later_incoming_top10": 0.028209302325581394,
+          "later_living_top10": 0.07793023255813952
+        },
+        "high_living": {
+          "after_incoming": 114.2715,
+          "after_living": 40.16164682953701,
+          "before_incoming": 119.423,
+          "before_living": 80.26102917175668,
+          "later_incoming_top10": 0.2863037383177571,
+          "later_living_top10": 0.2
+        },
+        "low_living": {
+          "after_incoming": 92.6975,
+          "after_living": 29.096522297494907,
+          "before_incoming": 85.0655,
+          "before_living": 10.458291332965427,
+          "later_incoming_top10": 0.0215,
+          "later_living_top10": 0.081
+        },
+        "many_incoming": {
+          "after_incoming": 119.92797902097902,
+          "after_living": 41.63871392981915,
+          "before_incoming": 135.988,
+          "before_living": 61.363389500191595,
+          "later_incoming_top10": 0.38980638520358146,
+          "later_living_top10": 0.21435314685314685
+        }
+      },
+      "end": 1500,
+      "forecast_incoming": {
+        "change_per_sd": 2.3490444440114397,
+        "extra_r2": 0.008525258948486103,
+        "r2_initial_abilities": 0.1472235172814932,
+        "r2_with_both": 0.30171363152953434,
+        "r2_with_prior": 0.29318837258104824,
+        "shuffled_extra_r2": -4.4132493962179e-05
+      },
+      "forecast_living": {
+        "change_per_sd": 1.8163628524780675,
+        "extra_r2": 0.00220895273534083,
+        "r2_initial_abilities": 0.07368755805540916,
+        "r2_with_both": 0.08861467858655714,
+        "r2_with_prior": 0.08640572585121631,
+        "shuffled_extra_r2": 6.797578538986215e-05
+      },
+      "incoming_to_living": 0.17270533415484815,
+      "living_to_incoming": 0.3470306691929842,
+      "same_incoming": 0.4304441001775547,
+      "same_living": 0.17290597196682428,
+      "start": 1000
+    },
+    {
+      "deciles": {
+        "few_incoming": {
+          "after_incoming": 92.22052409638556,
+          "after_living": 27.52401567532465,
+          "before_incoming": 74.29100000000001,
+          "before_living": 21.33738272193519,
+          "later_incoming_top10": 0.023779361721695945,
+          "later_living_top10": 0.06810843373493976
+        },
+        "high_living": {
+          "after_incoming": 113.0055,
+          "after_living": 39.48315612973428,
+          "before_incoming": 116.5815,
+          "before_living": 78.31775341593652,
+          "later_incoming_top10": 0.26091221374045803,
+          "later_living_top10": 0.2045
+        },
+        "low_living": {
+          "after_incoming": 92.291,
+          "after_living": 27.855715889410217,
+          "before_incoming": 85.77,
+          "before_living": 9.313306007304538,
+          "later_incoming_top10": 0.02680534351145038,
+          "later_living_top10": 0.065
+        },
+        "many_incoming": {
+          "after_incoming": 122.12432242990654,
+          "after_living": 42.20368760679448,
+          "before_incoming": 140.199,
+          "before_living": 53.93157081367028,
+          "later_incoming_top10": 0.4035382749518442,
+          "later_living_top10": 0.22560280373831773
+        }
+      },
+      "end": 2000,
+      "forecast_incoming": {
+        "change_per_sd": 1.7379336112042276,
+        "extra_r2": 0.0046435014265830965,
+        "r2_initial_abilities": 0.14996105645590696,
+        "r2_with_both": 0.3482547508983481,
+        "r2_with_prior": 0.343611249471765,
+        "shuffled_extra_r2": 0.00015907249427760117
+      },
+      "forecast_living": {
+        "change_per_sd": 2.562870506723053,
+        "extra_r2": 0.01484312079735628,
+        "r2_initial_abilities": 0.08534103863320053,
+        "r2_with_both": 0.11411442493735124,
+        "r2_with_prior": 0.09927130413999496,
+        "shuffled_extra_r2": -0.0003275409100029769
+      },
+      "incoming_to_living": 0.21696115884946449,
+      "living_to_incoming": 0.29772681641721715,
+      "same_incoming": 0.46087372901235324,
+      "same_living": 0.17500884306370812,
+      "start": 1500
+    },
+    {
+      "deciles": {
+        "few_incoming": {
+          "after_incoming": 92.53203266331658,
+          "after_living": 33.74825291780036,
+          "before_incoming": 70.481,
+          "before_living": 18.187316309805436,
+          "later_incoming_top10": 0.02705044961650357,
+          "later_living_top10": 0.0625251256281407
+        },
+        "high_living": {
+          "after_incoming": 113.1625,
+          "after_living": 49.97865370452883,
+          "before_incoming": 118.883,
+          "before_living": 75.3729124313354,
+          "later_incoming_top10": 0.26303947368421055,
+          "later_living_top10": 0.217
+        },
+        "low_living": {
+          "after_incoming": 92.401,
+          "after_living": 34.326142477203916,
+          "before_incoming": 79.6905,
+          "before_living": 8.206750274271567,
+          "later_incoming_top10": 0.03250986842105263,
+          "later_living_top10": 0.0665
+        },
+        "many_incoming": {
+          "after_incoming": 121.67191603053433,
+          "after_living": 55.438806294112624,
+          "before_incoming": 140.993,
+          "before_living": 53.933482320029256,
+          "later_incoming_top10": 0.4043987796303737,
+          "later_living_top10": 0.27410687022900765
+        }
+      },
+      "end": 2500,
+      "forecast_incoming": {
+        "change_per_sd": 1.7936071901959008,
+        "extra_r2": 0.009588289423283047,
+        "r2_initial_abilities": 0.1775598785231811,
+        "r2_with_both": 0.34049408638145384,
+        "r2_with_prior": 0.3309057969581708,
+        "shuffled_extra_r2": 4.629949922008159e-06
+      },
+      "forecast_living": {
+        "change_per_sd": 4.481560693311139,
+        "extra_r2": 0.03022383347985169,
+        "r2_initial_abilities": 0.10244701888971552,
+        "r2_with_both": 0.15866750422294795,
+        "r2_with_prior": 0.12844367074309626,
+        "shuffled_extra_r2": 1.1170853808639691e-07
+      },
+      "incoming_to_living": 0.2755979644212929,
+      "living_to_incoming": 0.3063910964364024,
+      "same_incoming": 0.4539747444450364,
+      "same_living": 0.20257652732209783,
+      "start": 2000
+    },
+    {
+      "deciles": {
+        "few_incoming": {
+          "after_incoming": 92.42526470588236,
+          "after_living": 26.61106318291294,
+          "before_incoming": 71.117,
+          "before_living": 22.026847679480813,
+          "later_incoming_top10": 0.028858182448237023,
+          "later_living_top10": 0.07860504201680672
+        },
+        "high_living": {
+          "after_incoming": 119.494,
+          "after_living": 40.14822767185748,
+          "before_incoming": 125.0015,
+          "before_living": 93.28461858786336,
+          "later_incoming_top10": 0.33665463917525773,
+          "later_living_top10": 0.2195
+        },
+        "low_living": {
+          "after_incoming": 92.693,
+          "after_living": 27.469735998178212,
+          "before_incoming": 82.1685,
+          "before_living": 10.076461975690854,
+          "later_incoming_top10": 0.03200515463917526,
+          "later_living_top10": 0.08
+        },
+        "many_incoming": {
+          "after_incoming": 125.60835526315789,
+          "after_living": 41.3960563113959,
+          "before_incoming": 140.5605,
+          "before_living": 73.87859831645802,
+          "later_incoming_top10": 0.448357297883885,
+          "later_living_top10": 0.22273355263157896
+        }
+      },
+      "end": 3000,
+      "forecast_incoming": {
+        "change_per_sd": 2.7507741523771494,
+        "extra_r2": 0.007565802256574106,
+        "r2_initial_abilities": 0.15331945511767342,
+        "r2_with_both": 0.36616907180429326,
+        "r2_with_prior": 0.35860326954771915,
+        "shuffled_extra_r2": 0.00020174789507132473
+      },
+      "forecast_living": {
+        "change_per_sd": 2.32360658710345,
+        "extra_r2": 0.008390091943133116,
+        "r2_initial_abilities": 0.06387107445189555,
+        "r2_with_both": 0.09801587370218723,
+        "r2_with_prior": 0.08962578175905411,
+        "shuffled_extra_r2": 0.00040088872573640355
+      },
+      "incoming_to_living": 0.2020089342276261,
+      "living_to_incoming": 0.40893561631194036,
+      "same_incoming": 0.4906808844964314,
+      "same_living": 0.19144440067775317,
+      "start": 2500
+    }
+  ],
+  "n": 20000,
+  "priority": 64,
+  "scope": "Does being chosen precede prosperity or vice versa? Descriptive, not causal.\n\nUse completed GPU snapshots only. B's number of incoming nominations counts\nowners who selected B, never the number of people B selected or traded with.\nThe same individual IDs are held out at each date. No ID or individual wealth\ntable leaves the machine. None of this is available to an agent.\n",
+  "script": "b78e0ae0d15828634e4d13c6a045fcf569f62f2be2fa4e47a15efa8676bde3fb",
+  "seed": 22489,
+  "simulation_seed": 2161,
+  "whole": {
+    "deciles": {
+      "few_incoming": {
+        "after_incoming": 95.63215466101694,
+        "after_living": 27.209144877718938,
+        "before_incoming": 73.877,
+        "before_living": 20.02606724388375,
+        "later_incoming_top10": 0.05559254324654901,
+        "later_living_top10": 0.07460593220338985
+      },
+      "high_living": {
+        "after_incoming": 102.816,
+        "after_living": 34.13072483369405,
+        "before_incoming": 107.9735,
+        "before_living": 70.99759630145084,
+        "later_incoming_top10": 0.12808247422680413,
+        "later_living_top10": 0.152
+      },
+      "low_living": {
+        "after_incoming": 96.6465,
+        "after_living": 28.18818725128634,
+        "before_incoming": 84.65,
+        "before_living": 8.842904448164147,
+        "later_incoming_top10": 0.06393298969072164,
+        "later_living_top10": 0.0825
+      },
+      "many_incoming": {
+        "after_incoming": 107.80839655172413,
+        "after_living": 33.927537996103624,
+        "before_incoming": 132.8945,
+        "before_living": 44.66186103411489,
+        "later_incoming_top10": 0.1878110913615357,
+        "later_living_top10": 0.1341758620689655
+      }
+    },
+    "end": 3000,
+    "forecast_incoming": {
+      "change_per_sd": 0.22159018389230345,
+      "extra_r2": 0.0005909954905336523,
+      "r2_initial_abilities": 0.15331945511767342,
+      "r2_with_both": 0.15740405584436867,
+      "r2_with_prior": 0.15681306035383502,
+      "shuffled_extra_r2": -0.00015351888936987468
+    },
+    "forecast_living": {
+      "change_per_sd": 0.44808816173304167,
+      "extra_r2": 0.0010468541189121439,
+      "r2_initial_abilities": 0.06387107445189555,
+      "r2_with_both": 0.06685992019707987,
+      "r2_with_prior": 0.06581306607816773,
+      "shuffled_extra_r2": -0.0002721960894530584
+    },
+    "incoming_to_living": 0.07865204278395455,
+    "living_to_incoming": 0.07631402215345641,
+    "same_incoming": 0.16094408847572464,
+    "same_living": 0.08830157417282683,
+    "start": 500
+  },
+  "workers": 8
+}

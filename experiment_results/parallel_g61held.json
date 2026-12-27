@@ -1,0 +1,4626 @@
+{
+  "binary": "96f71b1f700b4b54f6f549db0d9dcb9936155b37465e13fa8dac6102edbe0f86",
+  "complete": true,
+  "half": false,
+  "iterations": 12,
+  "panels": [
+    {
+      "following": [
+        {
+          "activity": {
+            "active_outgoing": 39.91025,
+            "both_initiated": 169213,
+            "neither_initiated": 334456,
+            "one_initiated": 417535,
+            "pairs_listed": 921204,
+            "peak_incoming": 155,
+            "peak_outgoing": 79,
+            "trades_on_two_initiator_pairs": 690025,
+            "unilateral_initiated": 42244,
+            "unilateral_listed": 157592
+          },
+          "cycle": 502,
+          "one_way": 86731,
+          "peak": 869,
+          "private_gain": {
+            "broad_positions": 7841,
+            "consumption_payments": 58411,
+            "losses": 0,
+            "multiple_receivers_goods": 33893,
+            "paying_positions": 29162,
+            "rare_multiple": 3048,
+            "trades": 1595557,
+            "worst_amount": 0.0,
+            "worst_fraction": 0.0
+          },
+          "repetition": {
+            "buyer_median": 84.0,
+            "largest": {
+              "adjacent": 0,
+              "agent": 3850,
+              "different_reverse": 0,
+              "distinct_peers": 47,
+              "inventory": true,
+              "median_gap": 2.0,
+              "other_clients": 22,
+              "other_steps": 389,
+              "own": 810,
+              "pay": 91,
+              "peer": 8411,
+              "repeats": 349,
+              "same_reverse": 0,
+              "want": 0
+            },
+            "pairs": 1522840,
+            "rare": 443993,
+            "repeat10": 7047,
+            "repeat10_rare": 2658,
+            "same_pair_redundant_count": 72717
+          },
+          "replaced": {
+            "caller": {
+              "average_relative": 0.025997022329644556,
+              "fractions_over_10pct": 292,
+              "fractions_over_1pct": 4104,
+              "max_relative": 0.23797247658368684,
+              "p50_p95_p99": [
+                0.011669847015154534,
+                0.09191169969114549,
+                0.12956581896722055
+              ],
+              "positive": 4952,
+              "total": 8000
+            },
+            "explore": {
+              "average_relative": 0.011634235383326327,
+              "fractions_over_10pct": 190,
+              "fractions_over_1pct": 3212,
+              "max_relative": 0.2033202284331961,
+              "p50_p95_p99": [
+                0.0,
+                0.0626195324364437,
+                0.11155866181731385
+              ],
+              "positive": 5834,
+              "total": 12000
+            }
+          },
+          "stale": 136000,
+          "trades": 1595557,
+          "verified": {
+            "after": 918904,
+            "balance": {
+              "max_balance": 1.9948984682559967,
+              "max_balance_share": 0.029542480175606622
+            },
+            "before": 676653,
+            "calendar_sha": "1d640ad2989a5376eb031c3f3620139bb78beee0a2211e7fc62ca67ba786ebba",
+            "delivered": {
+              "both": 9,
+              "fixed": 2.330379559480877,
+              "hidden_by_volume": 9,
+              "mean": 28.806470277059912,
+              "median": 24.107267686432206,
+              "missing": 9,
+              "p10": 11.573522588750595,
+              "target": 91
+            },
+            "order_sha": "ac92a39e05e6adb2683b732a6619f103f65c378a56ab1699b7ca5fc8a9f3cde0",
+            "ordered": 0
+          }
+        },
+        {
+          "activity": {
+            "active_outgoing": 40.01285,
+            "both_initiated": 168938,
+            "neither_initiated": 332454,
+            "one_initiated": 420086,
+            "pairs_listed": 921478,
+            "peak_incoming": 156,
+            "peak_outgoing": 81,
+            "trades_on_two_initiator_pairs": 686942,
+            "unilateral_initiated": 42295,
+            "unilateral_listed": 157044
+          },
+          "cycle": 503,
+          "one_way": 87079,
+          "peak": 817,
+          "private_gain": {
+            "broad_positions": 8079,
+            "consumption_payments": 59014,
+            "losses": 0,
+            "multiple_receivers_goods": 34360,
+            "paying_positions": 29537,
+            "rare_multiple": 2986,
+            "trades": 1598377,
+            "worst_amount": 0.0,
+            "worst_fraction": 0.0
+          },
+          "repetition": {
+            "buyer_median": 84.0,
+            "largest": {
+              "adjacent": 0,
+              "agent": 18897,
+              "different_reverse": 0,
+              "distinct_peers": 62,
+              "inventory": true,
+              "median_gap": 2.0,
+              "other_clients": 10,
+              "other_steps": 127,
+              "own": 399,
+              "pay": 69,
+              "peer": 4096,
+              "repeats": 117,
+              "same_reverse": 0,
+              "want": 1
+            },
+            "pairs": 1527418,
+            "rare": 441591,
+            "repeat10": 4536,
+            "repeat10_rare": 1470,
+            "same_pair_redundant_count": 70959
+          },
+          "replaced": {
+            "caller": {
+              "average_relative": 0.025852387547707693,
+              "fractions_over_10pct": 298,
+              "fractions_over_1pct": 4062,
+              "max_relative": 0.21581777855552628,
+              "p50_p95_p99": [
+                0.01109810126499904,
+                0.09372538281483012,
+                0.1295183994512021
+              ],
+              "positive": 4959,
+              "total": 7974
+            },
+            "explore": {
+              "average_relative": 0.011912744687947707,
+              "fractions_over_10pct": 222,
+              "fractions_over_1pct": 3219,
+              "max_relative": 0.21396502315954272,
+              "p50_p95_p99": [
+                0.0,
+                0.06457099615213023,
+                0.11942758363500874
+              ],
+              "positive": 5861,
+              "total": 12026
+            }
+          },
+          "stale": 141152,
+          "trades": 1598377,
+          "verified": {
+            "after": 913823,
+            "balance": {
+              "max_balance": 1.978394016623497,
+              "max_balance_share": 0.029751059819959753
+            },
+            "before": 684554,
+            "calendar_sha": "6df078ca111029b083c87dbb7301daa7d98a3219a552347e16868e6ae1b8ec41",
+            "delivered": {
+              "both": 12,
+              "fixed": 2.348303202724394,
+              "hidden_by_volume": 12,
+              "mean": 28.815095460721512,
+              "median": 24.032922723551877,
+              "missing": 12,
+              "p10": 11.54868639398952,
+              "target": 110
+            },
+            "order_sha": "f20caa836a75907002bd5816f0ea4176e4e0cbf0d1f2e26d7f7d65657b0ef71a",
+            "ordered": 0
+          }
+        },
+        {
+          "activity": {
+            "active_outgoing": 39.9826,
+            "both_initiated": 168415,
+            "neither_initiated": 332717,
+            "one_initiated": 420549,
+            "pairs_listed": 921681,
+            "peak_incoming": 152,
+            "peak_outgoing": 82,
+            "trades_on_two_initiator_pairs": 682381,
+            "unilateral_initiated": 42273,
+            "unilateral_listed": 156638
+          },
+          "cycle": 504,
+          "one_way": 88416,
+          "peak": 872,
+          "private_gain": {
+            "broad_positions": 7996,
+            "consumption_payments": 58983,
+            "losses": 0,
+            "multiple_receivers_goods": 33904,
+            "paying_positions": 29714,
+            "rare_multiple": 2387,
+            "trades": 1596088,
+            "worst_amount": 0.0,
+            "worst_fraction": 0.0
+          },
+          "repetition": {
+            "buyer_median": 84.0,
+            "largest": {
+              "adjacent": 0,
+              "agent": 2088,
+              "different_reverse": 0,
+              "distinct_peers": 46,
+              "inventory": true,
+              "median_gap": 2.0,
+              "other_clients": 2,
+              "other_steps": 79,
+              "own": 250,
+              "pay": 45,
+              "peer": 15354,
+              "repeats": 71,
+              "same_reverse": 0,
+              "want": 3
+            },
+            "pairs": 1523511,
+            "rare": 433974,
+            "repeat10": 5342,
+            "repeat10_rare": 1318,
+            "same_pair_redundant_count": 72577
+          },
+          "replaced": {
+            "caller": {
+              "average_relative": 0.02547916529264543,
+              "fractions_over_10pct": 292,
+              "fractions_over_1pct": 4032,
+              "max_relative": 0.19842075932319017,
+              "p50_p95_p99": [
+                0.010836323092776866,
+                0.09212107309773343,
+                0.12878142563002498
+              ],
+              "positive": 4890,
+              "total": 7951
+            },
+            "explore": {
+              "average_relative": 0.011785175660501477,
+              "fractions_over_10pct": 223,
+              "fractions_over_1pct": 3140,
+              "max_relative": 0.26915083428130104,
+              "p50_p95_p99": [
+                0.0,
+                0.06575277909406337,
+                0.11817016427509777
+              ],
+              "positive": 5885,
+              "total": 12049
+            }
+          },
+          "stale": 143083,
+          "trades": 1596088,
+          "verified": {
+            "after": 926466,
+            "balance": {
+              "max_balance": 2.328125026979251,
+              "max_balance_share": 0.029723420009996587
+            },
+            "before": 669622,
+            "calendar_sha": "8297f0ee7958d23fda8c6b76d93e4f571bb5a28bf831ac34cdaf16c3f4ecd0c7",
+            "delivered": {
+              "both": 10,
+              "fixed": 2.34707734375,
+              "hidden_by_volume": 10,
+              "mean": 28.845328985339957,
+              "median": 24.30518533956834,
+              "missing": 10,
+              "p10": 11.547109900065145,
+              "target": 92
+            },
+            "order_sha": "45433d18f7b57c7f2b6266fdd65080446da2038aeb52924feff56f512f79cb2b",
+            "ordered": 1
+          }
+        }
+      ],
+      "graph": {
+        "avg_overlap": 0.5084632681634081,
+        "contact_hhi": 5.13437845e-05,
+        "directed_arcs": 2000000,
+        "max_incoming": 208,
+        "mutual_pairs": 921204,
+        "no_incoming": 0,
+        "one_way": 157592,
+        "out_slots": 100,
+        "overlap_vs_uniform": 1.0169265388693869,
+        "p50_p95_p99_incoming": [
+          99.0,
+          129.0,
+          151.0
+        ],
+        "population": 20000,
+        "top_one_pct_share": 0.0162075,
+        "uniform_overlap": 0.499999998749875
+      },
+      "path": "runs\\g60_full_20000_100_100_s2161\\gpu_0000500",
+      "population": 20000,
+      "source": "72889e2a72110ef7468ae13819445a946690a7043130addeb69b9db26ea3f0ff",
+      "splits": [
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.000558,
+            "maximum_link": 500520,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1000482,
+            "remote_fraction": 0.500241
+          },
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 19984,
+              "maximum_counter_load": 1.003748534210937,
+              "maximum_link": 401606,
+              "maximum_shopper_load": 1.00237973322169,
+              "observed": 1595557,
+              "one_way_crossings": 43428,
+              "peak_per_owner": 373,
+              "remote": 798323,
+              "remote_fraction": 0.5003412601367422,
+              "stale_crossings": 68460
+            },
+            {
+              "active_with_remote": 19982,
+              "maximum_counter_load": 1.0034291033967582,
+              "maximum_link": 399856,
+              "maximum_shopper_load": 1.0016422908988305,
+              "observed": 1598377,
+              "one_way_crossings": 42867,
+              "peak_per_owner": 321,
+              "remote": 798284,
+              "remote_fraction": 0.49943411347886013,
+              "stale_crossings": 70314
+            },
+            {
+              "active_with_remote": 19985,
+              "maximum_counter_load": 1.005162622612287,
+              "maximum_link": 402205,
+              "maximum_shopper_load": 1.0020700612998783,
+              "observed": 1596088,
+              "one_way_crossings": 44959,
+              "peak_per_owner": 306,
+              "remote": 798638,
+              "remote_fraction": 0.5003721599310313,
+              "stale_crossings": 72103
+            }
+          ],
+          "mode": "shuffle",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19987,
+            "maximum_counter_load": 1.0033124710158785,
+            "maximum_link": 402209,
+            "maximum_shopper_load": 1.001187489609466,
+            "observed": 1600014,
+            "remote": 800818,
+            "remote_fraction": 0.5005068705648825
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.038216,
+            "maximum_link": 370186,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 702156,
+            "remote_fraction": 0.351078
+          },
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 19908,
+              "maximum_counter_load": 1.0019234662252743,
+              "maximum_link": 285600,
+              "maximum_shopper_load": 1.0555624148808223,
+              "observed": 1595557,
+              "one_way_crossings": 41527,
+              "peak_per_owner": 740,
+              "remote": 528408,
+              "remote_fraction": 0.3311746305522147,
+              "stale_crossings": 51413
+            },
+            {
+              "active_with_remote": 19904,
+              "maximum_counter_load": 1.0007088440336667,
+              "maximum_link": 287292,
+              "maximum_shopper_load": 1.0545084169754695,
+              "observed": 1598377,
+              "one_way_crossings": 41403,
+              "peak_per_owner": 306,
+              "remote": 531588,
+              "remote_fraction": 0.3325798606961937,
+              "stale_crossings": 52671
+            },
+            {
+              "active_with_remote": 19920,
+              "maximum_counter_load": 1.009707484800337,
+              "maximum_link": 289622,
+              "maximum_shopper_load": 1.0471803559703474,
+              "observed": 1596088,
+              "one_way_crossings": 42657,
+              "peak_per_owner": 288,
+              "remote": 533845,
+              "remote_fraction": 0.334470906366065,
+              "stale_crossings": 55690
+            }
+          ],
+          "mode": "links",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19909,
+            "maximum_counter_load": 1.006498693136435,
+            "maximum_link": 285002,
+            "maximum_shopper_load": 1.0556832627714507,
+            "observed": 1600014,
+            "remote": 530656,
+            "remote_fraction": 0.3316570980003925
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.04409,
+            "maximum_link": 441703,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 839316,
+            "remote_fraction": 0.419658
+          },
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 19906,
+              "maximum_counter_load": 1.038634157225345,
+              "maximum_link": 300979,
+              "maximum_shopper_load": 1.122245084318517,
+              "observed": 1595557,
+              "one_way_crossings": 48614,
+              "peak_per_owner": 761,
+              "remote": 535255,
+              "remote_fraction": 0.33546592193196484,
+              "stale_crossings": 66253
+            },
+            {
+              "active_with_remote": 19923,
+              "maximum_counter_load": 1.0307217884141227,
+              "maximum_link": 282879,
+              "maximum_shopper_load": 1.0789744847429612,
+              "observed": 1598377,
+              "one_way_crossings": 49154,
+              "peak_per_owner": 318,
+              "remote": 527195,
+              "remote_fraction": 0.3298314477748366,
+              "stale_crossings": 66275
+            },
+            {
+              "active_with_remote": 19914,
+              "maximum_counter_load": 1.0104543107898813,
+              "maximum_link": 309987,
+              "maximum_shopper_load": 1.1031735092300674,
+              "observed": 1596088,
+              "one_way_crossings": 51230,
+              "peak_per_owner": 263,
+              "remote": 545980,
+              "remote_fraction": 0.34207387061365035,
+              "stale_crossings": 71583
+            }
+          ],
+          "mode": "previous",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19910,
+            "maximum_counter_load": 1.0867992405066456,
+            "maximum_link": 233487,
+            "maximum_shopper_load": 1.0733968577774944,
+            "observed": 1600014,
+            "remote": 456252,
+            "remote_fraction": 0.28515500489370715
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.001776,
+            "maximum_link": 501426,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1001076,
+            "remote_fraction": 0.500538
+          },
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 19984,
+              "maximum_counter_load": 1.00309171029302,
+              "maximum_link": 399432,
+              "maximum_shopper_load": 1.002147839281204,
+              "observed": 1595557,
+              "one_way_crossings": 43349,
+              "peak_per_owner": 740,
+              "remote": 798111,
+              "remote_fraction": 0.5002083911762475,
+              "stale_crossings": 68507
+            },
+            {
+              "active_with_remote": 19970,
+              "maximum_counter_load": 1.0065322511522625,
+              "maximum_link": 403704,
+              "maximum_shopper_load": 1.0032964688555954,
+              "observed": 1598377,
+              "one_way_crossings": 43916,
+              "peak_per_owner": 300,
+              "remote": 799553,
+              "remote_fraction": 0.5002280438219519,
+              "stale_crossings": 71171
+            },
+            {
+              "active_with_remote": 19984,
+              "maximum_counter_load": 1.0010412959686434,
+              "maximum_link": 401975,
+              "maximum_shopper_load": 1.0030048468505497,
+              "observed": 1596088,
+              "one_way_crossings": 44420,
+              "peak_per_owner": 271,
+              "remote": 802383,
+              "remote_fraction": 0.5027185217857661,
+              "stale_crossings": 72182
+            }
+          ],
+          "mode": "shuffle",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19983,
+            "maximum_counter_load": 1.0011337400797744,
+            "maximum_link": 401404,
+            "maximum_shopper_load": 1.0044262112706515,
+            "observed": 1600014,
+            "remote": 800174,
+            "remote_fraction": 0.5001043740867267
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.038396,
+            "maximum_link": 367414,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 696432,
+            "remote_fraction": 0.348216
+          },
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 19907,
+              "maximum_counter_load": 1.0005007655633738,
+              "maximum_link": 284313,
+              "maximum_shopper_load": 1.0539629734318485,
+              "observed": 1595557,
+              "one_way_crossings": 41433,
+              "peak_per_owner": 747,
+              "remote": 525975,
+              "remote_fraction": 0.32964977120842437,
+              "stale_crossings": 51378
+            },
+            {
+              "active_with_remote": 19912,
+              "maximum_counter_load": 1.0000857119440532,
+              "maximum_link": 284369,
+              "maximum_shopper_load": 1.0521773023510723,
+              "observed": 1598377,
+              "one_way_crossings": 40960,
+              "peak_per_owner": 305,
+              "remote": 527107,
+              "remote_fraction": 0.32977639192756153,
+              "stale_crossings": 50916
+            },
+            {
+              "active_with_remote": 19910,
+              "maximum_counter_load": 1.0135581496759578,
+              "maximum_link": 289720,
+              "maximum_shopper_load": 1.0460325495837322,
+              "observed": 1596088,
+              "one_way_crossings": 42562,
+              "peak_per_owner": 286,
+              "remote": 531884,
+              "remote_fraction": 0.33324227736816514,
+              "stale_crossings": 54357
+            }
+          ],
+          "mode": "links",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19904,
+            "maximum_counter_load": 1.0028637249424068,
+            "maximum_link": 282965,
+            "maximum_shopper_load": 1.0525670400383997,
+            "observed": 1600014,
+            "remote": 526167,
+            "remote_fraction": 0.32885149754939647
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.046987,
+            "maximum_link": 439266,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 831545,
+            "remote_fraction": 0.4157725
+          },
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 19880,
+              "maximum_counter_load": 1.0384060237271373,
+              "maximum_link": 296282,
+              "maximum_shopper_load": 1.1347147109128661,
+              "observed": 1595557,
+              "one_way_crossings": 49038,
+              "peak_per_owner": 762,
+              "remote": 515731,
+              "remote_fraction": 0.323229442758861,
+              "stale_crossings": 66060
+            },
+            {
+              "active_with_remote": 19908,
+              "maximum_counter_load": 1.0304815447169222,
+              "maximum_link": 272730,
+              "maximum_shopper_load": 1.081120411517433,
+              "observed": 1598377,
+              "one_way_crossings": 50051,
+              "peak_per_owner": 386,
+              "remote": 504990,
+              "remote_fraction": 0.31593923085730086,
+              "stale_crossings": 66906
+            },
+            {
+              "active_with_remote": 19900,
+              "maximum_counter_load": 1.0065146783886603,
+              "maximum_link": 304894,
+              "maximum_shopper_load": 1.1113058929081605,
+              "observed": 1596088,
+              "one_way_crossings": 52524,
+              "peak_per_owner": 283,
+              "remote": 526160,
+              "remote_fraction": 0.32965600894186287,
+              "stale_crossings": 72071
+            }
+          ],
+          "mode": "previous",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19893,
+            "maximum_counter_load": 1.0917816969101521,
+            "maximum_link": 222931,
+            "maximum_shopper_load": 1.072928111879021,
+            "observed": 1600014,
+            "remote": 430779,
+            "remote_fraction": 0.26923451919795705
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.001146,
+            "maximum_link": 125521,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1500978,
+            "remote_fraction": 0.750489
+          },
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 19995,
+              "maximum_counter_load": 1.0068609269364868,
+              "maximum_link": 100975,
+              "maximum_shopper_load": 1.0045043831088454,
+              "observed": 1595557,
+              "one_way_crossings": 64919,
+              "peak_per_owner": 750,
+              "remote": 1197926,
+              "remote_fraction": 0.7507885960827473,
+              "stale_crossings": 101993
+            },
+            {
+              "active_with_remote": 19991,
+              "maximum_counter_load": 1.0083353301505213,
+              "maximum_link": 101920,
+              "maximum_shopper_load": 1.0041435781420778,
+              "observed": 1598377,
+              "one_way_crossings": 65686,
+              "peak_per_owner": 427,
+              "remote": 1200014,
+              "remote_fraction": 0.75077031263588,
+              "stale_crossings": 106366
+            },
+            {
+              "active_with_remote": 19993,
+              "maximum_counter_load": 1.0101172366435935,
+              "maximum_link": 102022,
+              "maximum_shopper_load": 1.0103853922841348,
+              "observed": 1596088,
+              "one_way_crossings": 67001,
+              "peak_per_owner": 373,
+              "remote": 1198870,
+              "remote_fraction": 0.7511302634942434,
+              "stale_crossings": 107277
+            }
+          ],
+          "mode": "shuffle",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19992,
+            "maximum_counter_load": 1.0044762108331553,
+            "maximum_link": 101343,
+            "maximum_shopper_load": 1.0089211719397455,
+            "observed": 1600014,
+            "remote": 1202680,
+            "remote_fraction": 0.7516684229012996
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.0247,
+            "maximum_link": 125552,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1328432,
+            "remote_fraction": 0.664216
+          },
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 19991,
+              "maximum_counter_load": 1.0172773520469653,
+              "maximum_link": 103667,
+              "maximum_shopper_load": 1.0527032252686679,
+              "observed": 1595557,
+              "one_way_crossings": 61893,
+              "peak_per_owner": 785,
+              "remote": 1050472,
+              "remote_fraction": 0.6583732201356642,
+              "stale_crossings": 90981
+            },
+            {
+              "active_with_remote": 19986,
+              "maximum_counter_load": 1.0198194793844007,
+              "maximum_link": 102201,
+              "maximum_shopper_load": 1.0548750388675512,
+              "observed": 1598377,
+              "one_way_crossings": 62351,
+              "peak_per_owner": 412,
+              "remote": 1053383,
+              "remote_fraction": 0.6590328814791504,
+              "stale_crossings": 94513
+            },
+            {
+              "active_with_remote": 19992,
+              "maximum_counter_load": 1.0142348040960147,
+              "maximum_link": 100420,
+              "maximum_shopper_load": 1.0406468816255745,
+              "observed": 1596088,
+              "one_way_crossings": 63383,
+              "peak_per_owner": 350,
+              "remote": 1053194,
+              "remote_fraction": 0.6598596067384755,
+              "stale_crossings": 94803
+            }
+          ],
+          "mode": "links",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19993,
+            "maximum_counter_load": 1.0212910637031927,
+            "maximum_link": 102349,
+            "maximum_shopper_load": 1.0528757873368608,
+            "observed": 1600014,
+            "remote": 1052890,
+            "remote_fraction": 0.6580504920581944
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.022074,
+            "maximum_link": 121721,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1418182,
+            "remote_fraction": 0.709091
+          },
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 19992,
+              "maximum_counter_load": 1.0087612037677125,
+              "maximum_link": 98505,
+              "maximum_shopper_load": 1.0450469647903522,
+              "observed": 1595557,
+              "one_way_crossings": 64225,
+              "peak_per_owner": 465,
+              "remote": 1102418,
+              "remote_fraction": 0.6909298758991375,
+              "stale_crossings": 96928
+            },
+            {
+              "active_with_remote": 19992,
+              "maximum_counter_load": 1.0116962393728137,
+              "maximum_link": 97799,
+              "maximum_shopper_load": 1.0322971364077436,
+              "observed": 1598377,
+              "one_way_crossings": 63977,
+              "peak_per_owner": 380,
+              "remote": 1094122,
+              "remote_fraction": 0.6845206105943716,
+              "stale_crossings": 100747
+            },
+            {
+              "active_with_remote": 19992,
+              "maximum_counter_load": 1.005864338307161,
+              "maximum_link": 97941,
+              "maximum_shopper_load": 1.0374916671261234,
+              "observed": 1596088,
+              "one_way_crossings": 65001,
+              "peak_per_owner": 340,
+              "remote": 1103078,
+              "remote_fraction": 0.6911135225626657,
+              "stale_crossings": 102787
+            }
+          ],
+          "mode": "previous",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19993,
+            "maximum_counter_load": 1.0292884937256799,
+            "maximum_link": 91477,
+            "maximum_shopper_load": 1.0296984901382114,
+            "observed": 1600014,
+            "remote": 1004270,
+            "remote_fraction": 0.6276632579464929
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.00183,
+            "maximum_link": 125534,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1500794,
+            "remote_fraction": 0.750397
+          },
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 19995,
+              "maximum_counter_load": 1.0069060522438247,
+              "maximum_link": 101153,
+              "maximum_shopper_load": 1.002343382279668,
+              "observed": 1595557,
+              "one_way_crossings": 65133,
+              "peak_per_owner": 788,
+              "remote": 1196110,
+              "remote_fraction": 0.7496504355532269,
+              "stale_crossings": 102584
+            },
+            {
+              "active_with_remote": 19987,
+              "maximum_counter_load": 1.0077422285230582,
+              "maximum_link": 101639,
+              "maximum_shopper_load": 1.0033928165883268,
+              "observed": 1598377,
+              "one_way_crossings": 65552,
+              "peak_per_owner": 415,
+              "remote": 1198894,
+              "remote_fraction": 0.750069601852379,
+              "stale_crossings": 105699
+            },
+            {
+              "active_with_remote": 19992,
+              "maximum_counter_load": 1.006638731699004,
+              "maximum_link": 101222,
+              "maximum_shopper_load": 1.0046112745663147,
+              "observed": 1596088,
+              "one_way_crossings": 66137,
+              "peak_per_owner": 366,
+              "remote": 1199441,
+              "remote_fraction": 0.7514880131922551,
+              "stale_crossings": 107488
+            }
+          ],
+          "mode": "shuffle",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19993,
+            "maximum_counter_load": 1.011486149496192,
+            "maximum_link": 103241,
+            "maximum_shopper_load": 1.0187685857748745,
+            "observed": 1600014,
+            "remote": 1200323,
+            "remote_fraction": 0.7501953107910306
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.028138,
+            "maximum_link": 118446,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1337388,
+            "remote_fraction": 0.668694
+          },
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 19990,
+              "maximum_counter_load": 1.003787392114478,
+              "maximum_link": 95933,
+              "maximum_shopper_load": 1.0214088246298942,
+              "observed": 1595557,
+              "one_way_crossings": 62451,
+              "peak_per_owner": 781,
+              "remote": 1062681,
+              "remote_fraction": 0.6660250934313221,
+              "stale_crossings": 91958
+            },
+            {
+              "active_with_remote": 19989,
+              "maximum_counter_load": 1.0064359034195312,
+              "maximum_link": 96204,
+              "maximum_shopper_load": 1.019731890536463,
+              "observed": 1598377,
+              "one_way_crossings": 62727,
+              "peak_per_owner": 394,
+              "remote": 1064310,
+              "remote_fraction": 0.6658691910606822,
+              "stale_crossings": 94924
+            },
+            {
+              "active_with_remote": 19992,
+              "maximum_counter_load": 1.0050047365809405,
+              "maximum_link": 97445,
+              "maximum_shopper_load": 1.0213847858012841,
+              "observed": 1596088,
+              "one_way_crossings": 63619,
+              "peak_per_owner": 378,
+              "remote": 1066159,
+              "remote_fraction": 0.6679825924385122,
+              "stale_crossings": 97288
+            }
+          ],
+          "mode": "links",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19992,
+            "maximum_counter_load": 1.013786129371368,
+            "maximum_link": 97642,
+            "maximum_shopper_load": 1.0297484897007152,
+            "observed": 1600014,
+            "remote": 1062338,
+            "remote_fraction": 0.6639554403898966
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.035572,
+            "maximum_link": 123399,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1410511,
+            "remote_fraction": 0.7052555
+          },
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 19993,
+              "maximum_counter_load": 1.023792945034242,
+              "maximum_link": 101888,
+              "maximum_shopper_load": 1.0440291384137326,
+              "observed": 1595557,
+              "one_way_crossings": 64919,
+              "peak_per_owner": 778,
+              "remote": 1091413,
+              "remote_fraction": 0.6840325980206285,
+              "stale_crossings": 96834
+            },
+            {
+              "active_with_remote": 19986,
+              "maximum_counter_load": 1.0165161285478959,
+              "maximum_link": 99150,
+              "maximum_shopper_load": 1.0319793140166555,
+              "observed": 1598377,
+              "one_way_crossings": 63773,
+              "peak_per_owner": 375,
+              "remote": 1083843,
+              "remote_fraction": 0.6780897122518655,
+              "stale_crossings": 100374
+            },
+            {
+              "active_with_remote": 19992,
+              "maximum_counter_load": 1.007495827297743,
+              "maximum_link": 100819,
+              "maximum_shopper_load": 1.0363513791219532,
+              "observed": 1596088,
+              "one_way_crossings": 65702,
+              "peak_per_owner": 333,
+              "remote": 1093103,
+              "remote_fraction": 0.6848638671551944,
+              "stale_crossings": 102189
+            }
+          ],
+          "mode": "previous",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19994,
+            "maximum_counter_load": 1.0395134042577128,
+            "maximum_link": 91753,
+            "maximum_shopper_load": 1.0324059664477936,
+            "observed": 1600014,
+            "remote": 991232,
+            "remote_fraction": 0.6195145792474316
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.00276,
+            "maximum_link": 31622,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1751549,
+            "remote_fraction": 0.8757745
+          },
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 19995,
+              "maximum_counter_load": 1.0085155215388732,
+              "maximum_link": 25724,
+              "maximum_shopper_load": 1.0107968565209515,
+              "observed": 1595557,
+              "one_way_crossings": 75677,
+              "peak_per_owner": 775,
+              "remote": 1396716,
+              "remote_fraction": 0.8753783161616915,
+              "stale_crossings": 119385
+            },
+            {
+              "active_with_remote": 19992,
+              "maximum_counter_load": 1.0161357426939952,
+              "maximum_link": 26276,
+              "maximum_shopper_load": 1.0137383107990168,
+              "observed": 1598377,
+              "one_way_crossings": 76223,
+              "peak_per_owner": 483,
+              "remote": 1399053,
+              "remote_fraction": 0.875296003383432,
+              "stale_crossings": 124090
+            },
+            {
+              "active_with_remote": 19994,
+              "maximum_counter_load": 1.0115883334753473,
+              "maximum_link": 26049,
+              "maximum_shopper_load": 1.0191518262150958,
+              "observed": 1596088,
+              "one_way_crossings": 77872,
+              "peak_per_owner": 400,
+              "remote": 1397426,
+              "remote_fraction": 0.8755319255579893,
+              "stale_crossings": 124975
+            }
+          ],
+          "mode": "shuffle",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19995,
+            "maximum_counter_load": 1.0078461813459132,
+            "maximum_link": 26143,
+            "maximum_shopper_load": 1.0135411315150993,
+            "observed": 1600014,
+            "remote": 1401511,
+            "remote_fraction": 0.8759367105537826
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.008368,
+            "maximum_link": 29946,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1623336,
+            "remote_fraction": 0.811668
+          },
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 19995,
+              "maximum_counter_load": 1.0191751219166723,
+              "maximum_link": 24666,
+              "maximum_shopper_load": 1.0212208025159866,
+              "observed": 1595557,
+              "one_way_crossings": 73050,
+              "peak_per_owner": 779,
+              "remote": 1295019,
+              "remote_fraction": 0.8116406997681688,
+              "stale_crossings": 110644
+            },
+            {
+              "active_with_remote": 19992,
+              "maximum_counter_load": 1.015289884676769,
+              "maximum_link": 24400,
+              "maximum_shopper_load": 1.0206853577097268,
+              "observed": 1598377,
+              "one_way_crossings": 73212,
+              "peak_per_owner": 470,
+              "remote": 1294749,
+              "remote_fraction": 0.8100398091313876,
+              "stale_crossings": 114500
+            },
+            {
+              "active_with_remote": 19993,
+              "maximum_counter_load": 1.0188661276821829,
+              "maximum_link": 24619,
+              "maximum_shopper_load": 1.0297276841878393,
+              "observed": 1596088,
+              "one_way_crossings": 75144,
+              "peak_per_owner": 381,
+              "remote": 1295993,
+              "remote_fraction": 0.8119809183453544,
+              "stale_crossings": 116399
+            }
+          ],
+          "mode": "links",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19993,
+            "maximum_counter_load": 1.0263460194723295,
+            "maximum_link": 24625,
+            "maximum_shopper_load": 1.0426958764110814,
+            "observed": 1600014,
+            "remote": 1296681,
+            "remote_fraction": 0.8104185338378289
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.009212,
+            "maximum_link": 30716,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1682600,
+            "remote_fraction": 0.8413
+          },
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 19995,
+              "maximum_counter_load": 1.0345277542576041,
+              "maximum_link": 25448,
+              "maximum_shopper_load": 1.0215116100521635,
+              "observed": 1595557,
+              "one_way_crossings": 74899,
+              "peak_per_owner": 774,
+              "remote": 1318751,
+              "remote_fraction": 0.8265145024590159,
+              "stale_crossings": 114252
+            },
+            {
+              "active_with_remote": 19992,
+              "maximum_counter_load": 1.02296767283313,
+              "maximum_link": 25109,
+              "maximum_shopper_load": 1.0249697036431331,
+              "observed": 1598377,
+              "one_way_crossings": 74681,
+              "peak_per_owner": 490,
+              "remote": 1315216,
+              "remote_fraction": 0.8228446730652406,
+              "stale_crossings": 118892
+            },
+            {
+              "active_with_remote": 19994,
+              "maximum_counter_load": 1.0156883580353966,
+              "maximum_link": 25105,
+              "maximum_shopper_load": 1.0178987624742495,
+              "observed": 1596088,
+              "one_way_crossings": 76537,
+              "peak_per_owner": 387,
+              "remote": 1321825,
+              "remote_fraction": 0.8281654896221261,
+              "stale_crossings": 120251
+            }
+          ],
+          "mode": "previous",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19995,
+            "maximum_counter_load": 1.0310409783914392,
+            "maximum_link": 23973,
+            "maximum_shopper_load": 1.0227260511470524,
+            "observed": 1600014,
+            "remote": 1240023,
+            "remote_fraction": 0.7750075936835553
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.00488,
+            "maximum_link": 31656,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1749949,
+            "remote_fraction": 0.8749745
+          },
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 19995,
+              "maximum_counter_load": 1.017249775470259,
+              "maximum_link": 25934,
+              "maximum_shopper_load": 1.0076982520837552,
+              "observed": 1595557,
+              "one_way_crossings": 75847,
+              "peak_per_owner": 801,
+              "remote": 1394691,
+              "remote_fraction": 0.8741091668928155,
+              "stale_crossings": 119420
+            },
+            {
+              "active_with_remote": 19990,
+              "maximum_counter_load": 1.0178624942676227,
+              "maximum_link": 26253,
+              "maximum_shopper_load": 1.0162558645425954,
+              "observed": 1598377,
+              "one_way_crossings": 76342,
+              "peak_per_owner": 489,
+              "remote": 1398310,
+              "remote_fraction": 0.8748311568547346,
+              "stale_crossings": 123684
+            },
+            {
+              "active_with_remote": 19994,
+              "maximum_counter_load": 1.0242192159830785,
+              "maximum_link": 25994,
+              "maximum_shopper_load": 1.0134228187919463,
+              "observed": 1596088,
+              "one_way_crossings": 77285,
+              "peak_per_owner": 426,
+              "remote": 1396491,
+              "remote_fraction": 0.8749461182591436,
+              "stale_crossings": 125295
+            }
+          ],
+          "mode": "shuffle",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19994,
+            "maximum_counter_load": 1.0255460264722684,
+            "maximum_link": 26918,
+            "maximum_shopper_load": 1.0339109532791588,
+            "observed": 1600014,
+            "remote": 1398913,
+            "remote_fraction": 0.8743129747614709
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.016828,
+            "maximum_link": 31357,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1618033,
+            "remote_fraction": 0.8090165
+          },
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 19994,
+              "maximum_counter_load": 1.0262999065530094,
+              "maximum_link": 26176,
+              "maximum_shopper_load": 1.0380725978451413,
+              "observed": 1595557,
+              "one_way_crossings": 73602,
+              "peak_per_owner": 413,
+              "remote": 1287035,
+              "remote_fraction": 0.8066368045767089,
+              "stale_crossings": 110406
+            },
+            {
+              "active_with_remote": 19991,
+              "maximum_counter_load": 1.0237484648490311,
+              "maximum_link": 26563,
+              "maximum_shopper_load": 1.0357456344779736,
+              "observed": 1598377,
+              "one_way_crossings": 74203,
+              "peak_per_owner": 410,
+              "remote": 1291624,
+              "remote_fraction": 0.8080847009184942,
+              "stale_crossings": 115380
+            },
+            {
+              "active_with_remote": 19994,
+              "maximum_counter_load": 1.0099342893374301,
+              "maximum_link": 26277,
+              "maximum_shopper_load": 1.0316674268586694,
+              "observed": 1596088,
+              "one_way_crossings": 74126,
+              "peak_per_owner": 389,
+              "remote": 1287870,
+              "remote_fraction": 0.8068915999619068,
+              "stale_crossings": 116180
+            }
+          ],
+          "mode": "links",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19994,
+            "maximum_counter_load": 1.0225260528970372,
+            "maximum_link": 26177,
+            "maximum_shopper_load": 1.0280310047287087,
+            "observed": 1600014,
+            "remote": 1290106,
+            "remote_fraction": 0.8063091947945455
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.034356,
+            "maximum_link": 32197,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1679627,
+            "remote_fraction": 0.8398135
+          },
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 19995,
+              "maximum_counter_load": 1.0305968385961768,
+              "maximum_link": 27842,
+              "maximum_shopper_load": 1.0699661622869003,
+              "observed": 1595557,
+              "one_way_crossings": 75353,
+              "peak_per_owner": 789,
+              "remote": 1312492,
+              "remote_fraction": 0.8225917344225245,
+              "stale_crossings": 115243
+            },
+            {
+              "active_with_remote": 19992,
+              "maximum_counter_load": 1.0357306192468985,
+              "maximum_link": 27628,
+              "maximum_shopper_load": 1.0410059704312562,
+              "observed": 1598377,
+              "one_way_crossings": 75315,
+              "peak_per_owner": 432,
+              "remote": 1309520,
+              "remote_fraction": 0.8192810582234354,
+              "stale_crossings": 119534
+            },
+            {
+              "active_with_remote": 19994,
+              "maximum_counter_load": 1.0286199758409311,
+              "maximum_link": 26876,
+              "maximum_shopper_load": 1.06184120173825,
+              "observed": 1596088,
+              "one_way_crossings": 76186,
+              "peak_per_owner": 379,
+              "remote": 1313486,
+              "remote_fraction": 0.8229408403546672,
+              "stale_crossings": 121510
+            }
+          ],
+          "mode": "previous",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19995,
+            "maximum_counter_load": 1.0544207738182292,
+            "maximum_link": 27320,
+            "maximum_shopper_load": 1.0377309198544513,
+            "observed": 1600014,
+            "remote": 1230866,
+            "remote_fraction": 0.7692845187604609
+          }
+        }
+      ],
+      "training": {
+        "activity": {
+          "active_outgoing": 39.78645,
+          "both_initiated": 169065,
+          "neither_initiated": 336329,
+          "one_initiated": 415560,
+          "pairs_listed": 920954,
+          "peak_incoming": 161,
+          "peak_outgoing": 82,
+          "trades_on_two_initiator_pairs": 694208,
+          "unilateral_initiated": 42039,
+          "unilateral_listed": 158092
+        },
+        "cycle": 501,
+        "one_way": 88684,
+        "peak": 766,
+        "private_gain": {
+          "broad_positions": 8190,
+          "consumption_payments": 60921,
+          "losses": 0,
+          "multiple_receivers_goods": 35914,
+          "paying_positions": 29764,
+          "rare_multiple": 3109,
+          "trades": 1600014,
+          "worst_amount": 0.0,
+          "worst_fraction": 0.0
+        },
+        "repetition": {
+          "buyer_median": 84.0,
+          "largest": {
+            "adjacent": 0,
+            "agent": 17422,
+            "different_reverse": 0,
+            "distinct_peers": 21,
+            "inventory": true,
+            "median_gap": 2.0,
+            "other_clients": 1,
+            "other_steps": 303,
+            "own": 636,
+            "pay": 86,
+            "peer": 9752,
+            "repeats": 304,
+            "same_reverse": 0,
+            "want": 0
+          },
+          "pairs": 1527211,
+          "rare": 445665,
+          "repeat10": 5935,
+          "repeat10_rare": 2200,
+          "same_pair_redundant_count": 72803
+        },
+        "replaced": {
+          "caller": {
+            "average_relative": 0.0263422835169754,
+            "fractions_over_10pct": 275,
+            "fractions_over_1pct": 4169,
+            "max_relative": 0.23454848305923012,
+            "p50_p95_p99": [
+              0.012850808636984658,
+              0.09166021315226187,
+              0.12535606690377943
+            ],
+            "positive": 5033,
+            "total": 7955
+          },
+          "explore": {
+            "average_relative": 0.011700334579457773,
+            "fractions_over_10pct": 219,
+            "fractions_over_1pct": 3134,
+            "max_relative": 0.1904575346978246,
+            "p50_p95_p99": [
+              0.0,
+              0.06475454236540566,
+              0.11687526153904777
+            ],
+            "positive": 5747,
+            "total": 12045
+          }
+        },
+        "stale": 139063,
+        "trades": 1600014,
+        "verified": {
+          "after": 917347,
+          "balance": {
+            "max_balance": 1.9900665283203125,
+            "max_balance_share": 0.029738651968318104
+          },
+          "before": 682667,
+          "calendar_sha": "70cee57db074d9a9e0cc374759ad753966848bef3b9acb7035849721815892fb",
+          "delivered": {
+            "both": 9,
+            "fixed": 2.34901875,
+            "hidden_by_volume": 9,
+            "mean": 28.98004828566134,
+            "median": 24.09316169061431,
+            "missing": 9,
+            "p10": 11.433502194988193,
+            "target": 137
+          },
+          "order_sha": "5ceeb979b1e57f4c1ecbef48b9f41151f05670651e51e98c2b1482114d434f55",
+          "ordered": 2
+        }
+      }
+    },
+    {
+      "following": [
+        {
+          "activity": {
+            "active_outgoing": 41.28955,
+            "both_initiated": 174320,
+            "neither_initiated": 315560,
+            "one_initiated": 425809,
+            "pairs_listed": 915689,
+            "peak_incoming": 206,
+            "peak_outgoing": 80,
+            "trades_on_two_initiator_pairs": 682965,
+            "unilateral_initiated": 51342,
+            "unilateral_listed": 168622
+          },
+          "cycle": 1502,
+          "one_way": 111045,
+          "peak": 700,
+          "private_gain": {
+            "broad_positions": 9526,
+            "consumption_payments": 68010,
+            "losses": 0,
+            "multiple_receivers_goods": 39669,
+            "paying_positions": 33786,
+            "rare_multiple": 6007,
+            "trades": 1612593,
+            "worst_amount": 0.0,
+            "worst_fraction": 0.0
+          },
+          "repetition": {
+            "buyer_median": 85.0,
+            "largest": {
+              "adjacent": 0,
+              "agent": 14364,
+              "different_reverse": 0,
+              "distinct_peers": 45,
+              "inventory": true,
+              "median_gap": 2.0,
+              "other_clients": 1,
+              "other_steps": 222,
+              "own": 504,
+              "pay": 57,
+              "peer": 18326,
+              "repeats": 223,
+              "same_reverse": 0,
+              "want": 0
+            },
+            "pairs": 1543224,
+            "rare": 470168,
+            "repeat10": 5198,
+            "repeat10_rare": 2288,
+            "same_pair_redundant_count": 69369
+          },
+          "replaced": {
+            "caller": {
+              "average_relative": 0.02419406119267843,
+              "fractions_over_10pct": 383,
+              "fractions_over_1pct": 3418,
+              "max_relative": 0.20002057100206044,
+              "p50_p95_p99": [
+                0.005638135464389852,
+                0.10071545679205558,
+                0.1453358074337718
+              ],
+              "positive": 4414,
+              "total": 7511
+            },
+            "explore": {
+              "average_relative": 0.011098480812533573,
+              "fractions_over_10pct": 277,
+              "fractions_over_1pct": 2926,
+              "max_relative": 0.23603122694853193,
+              "p50_p95_p99": [
+                0.0,
+                0.06563832805021379,
+                0.12997581171481096
+              ],
+              "positive": 5963,
+              "total": 12489
+            }
+          },
+          "stale": 138498,
+          "trades": 1612593,
+          "verified": {
+            "after": 910988,
+            "balance": {
+              "max_balance": 3.9083867371082306,
+              "max_balance_share": 0.029770757962824985
+            },
+            "before": 701605,
+            "calendar_sha": "c9d65a5868fc884ccb10b797a7ff5a7184f0e6fadc00a14a5c39e2a63cd7b0d1",
+            "delivered": {
+              "both": 6,
+              "fixed": 2.462535704360845,
+              "hidden_by_volume": 6,
+              "mean": 31.759823624547344,
+              "median": 26.51705455132314,
+              "missing": 6,
+              "p10": 12.358840543331768,
+              "target": 336
+            },
+            "order_sha": "9d6bf12917303406a024accd01bdc19049fa0b07226ef8cb07e98f186c909512",
+            "ordered": 1
+          }
+        },
+        {
+          "activity": {
+            "active_outgoing": 41.41085,
+            "both_initiated": 175921,
+            "neither_initiated": 314631,
+            "one_initiated": 425112,
+            "pairs_listed": 915664,
+            "peak_incoming": 190,
+            "peak_outgoing": 82,
+            "trades_on_two_initiator_pairs": 689836,
+            "unilateral_initiated": 51263,
+            "unilateral_listed": 168672
+          },
+          "cycle": 1503,
+          "one_way": 107486,
+          "peak": 1172,
+          "private_gain": {
+            "broad_positions": 9103,
+            "consumption_payments": 67386,
+            "losses": 0,
+            "multiple_receivers_goods": 38477,
+            "paying_positions": 33942,
+            "rare_multiple": 6181,
+            "trades": 1616139,
+            "worst_amount": 0.0,
+            "worst_fraction": 0.0
+          },
+          "repetition": {
+            "buyer_median": 84.0,
+            "largest": {
+              "adjacent": 0,
+              "agent": 10771,
+              "different_reverse": 0,
+              "distinct_peers": 53,
+              "inventory": true,
+              "median_gap": 2.0,
+              "other_clients": 3,
+              "other_steps": 540,
+              "own": 1105,
+              "pay": 7,
+              "peer": 14989,
+              "repeats": 458,
+              "same_reverse": 0,
+              "want": 1
+            },
+            "pairs": 1548146,
+            "rare": 480424,
+            "repeat10": 6657,
+            "repeat10_rare": 3048,
+            "same_pair_redundant_count": 67993
+          },
+          "replaced": {
+            "caller": {
+              "average_relative": 0.024459280645592184,
+              "fractions_over_10pct": 391,
+              "fractions_over_1pct": 3342,
+              "max_relative": 0.21604138941585635,
+              "p50_p95_p99": [
+                0.005650718723449453,
+                0.10277536309196561,
+                0.1414823358764779
+              ],
+              "positive": 4350,
+              "total": 7367
+            },
+            "explore": {
+              "average_relative": 0.011750345224069944,
+              "fractions_over_10pct": 345,
+              "fractions_over_1pct": 3023,
+              "max_relative": 0.21340044861538102,
+              "p50_p95_p99": [
+                0.0,
+                0.07130878445590949,
+                0.13582346843716012
+              ],
+              "positive": 5991,
+              "total": 12633
+            }
+          },
+          "stale": 138823,
+          "trades": 1616139,
+          "verified": {
+            "after": 910243,
+            "balance": {
+              "max_balance": 3.0781250075087883,
+              "max_balance_share": 0.029707970634691154
+            },
+            "before": 705896,
+            "calendar_sha": "6e885a3d5cec4ef1181edb03341297959d23cb27cb4e10bd922211baa78d9494",
+            "delivered": {
+              "both": 8,
+              "fixed": 2.4990918700866827,
+              "hidden_by_volume": 8,
+              "mean": 31.87000589682071,
+              "median": 26.81011648699824,
+              "missing": 8,
+              "p10": 12.445791940602557,
+              "target": 388
+            },
+            "order_sha": "218b9202169a6d96aef64ae04df41b5f6067b2a9a11fee519c269a4acb471ac6",
+            "ordered": 2
+          }
+        },
+        {
+          "activity": {
+            "active_outgoing": 41.3862,
+            "both_initiated": 174230,
+            "neither_initiated": 313778,
+            "one_initiated": 427559,
+            "pairs_listed": 915567,
+            "peak_incoming": 190,
+            "peak_outgoing": 82,
+            "trades_on_two_initiator_pairs": 685654,
+            "unilateral_initiated": 51705,
+            "unilateral_listed": 168866
+          },
+          "cycle": 1504,
+          "one_way": 110831,
+          "peak": 2146,
+          "private_gain": {
+            "broad_positions": 9001,
+            "consumption_payments": 65978,
+            "losses": 0,
+            "multiple_receivers_goods": 37460,
+            "paying_positions": 33605,
+            "rare_multiple": 6120,
+            "trades": 1624164,
+            "worst_amount": 0.0,
+            "worst_fraction": 0.0
+          },
+          "repetition": {
+            "buyer_median": 85.0,
+            "largest": {
+              "adjacent": 0,
+              "agent": 10771,
+              "different_reverse": 0,
+              "distinct_peers": 32,
+              "inventory": true,
+              "median_gap": 2.0,
+              "other_clients": 1,
+              "other_steps": 1053,
+              "own": 2124,
+              "pay": 7,
+              "peer": 14989,
+              "repeats": 1003,
+              "same_reverse": 0,
+              "want": 1
+            },
+            "pairs": 1551418,
+            "rare": 483762,
+            "repeat10": 7691,
+            "repeat10_rare": 4551,
+            "same_pair_redundant_count": 72746
+          },
+          "replaced": {
+            "caller": {
+              "average_relative": 0.023972650603058764,
+              "fractions_over_10pct": 397,
+              "fractions_over_1pct": 3344,
+              "max_relative": 0.2203437103703878,
+              "p50_p95_p99": [
+                0.004515480063581223,
+                0.10168113302460101,
+                0.14603456740797435
+              ],
+              "positive": 4320,
+              "total": 7567
+            },
+            "explore": {
+              "average_relative": 0.011291811662647588,
+              "fractions_over_10pct": 290,
+              "fractions_over_1pct": 2993,
+              "max_relative": 0.24077835282732715,
+              "p50_p95_p99": [
+                0.0,
+                0.0662354571970951,
+                0.1290657525670916
+              ],
+              "positive": 5936,
+              "total": 12433
+            }
+          },
+          "stale": 138945,
+          "trades": 1624164,
+          "verified": {
+            "after": 920271,
+            "balance": {
+              "max_balance": 1.9955002814531326,
+              "max_balance_share": 0.029728191608175594
+            },
+            "before": 703893,
+            "calendar_sha": "2dd5e1756e1146c6b59f61a406590af33ef3d41795d65446c4c3eb83c7a765c2",
+            "delivered": {
+              "both": 7,
+              "fixed": 2.5254211298677633,
+              "hidden_by_volume": 7,
+              "mean": 31.966936624835082,
+              "median": 26.914326682019592,
+              "missing": 7,
+              "p10": 12.483080660562848,
+              "target": 322
+            },
+            "order_sha": "90974d41f071d22c88ec01487fee5da46c975224fd4d450a4ac23d071801b286",
+            "ordered": 1
+          }
+        }
+      ],
+      "graph": {
+        "avg_overlap": 0.5124712685634282,
+        "contact_hhi": 5.17445645e-05,
+        "directed_arcs": 2000000,
+        "max_incoming": 272,
+        "mutual_pairs": 915689,
+        "no_incoming": 0,
+        "one_way": 168622,
+        "out_slots": 100,
+        "overlap_vs_uniform": 1.024942539689469,
+        "p50_p95_p99_incoming": [
+          98.0,
+          133.0,
+          168.0
+        ],
+        "population": 20000,
+        "top_one_pct_share": 0.01886,
+        "uniform_overlap": 0.499999998749875
+      },
+      "path": "runs\\g60_full_20000_100_100_s2161\\gpu_0001500",
+      "population": 20000,
+      "source": "fdb857becf887fede9ae31031f1f7899109b0e5376594a6a768610c83a0e6925",
+      "splits": [
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.001619,
+            "maximum_link": 500899,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1000179,
+            "remote_fraction": 0.5000895
+          },
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 19988,
+              "maximum_counter_load": 1.0056809126667423,
+              "maximum_link": 407730,
+              "maximum_shopper_load": 1.004931808584063,
+              "observed": 1612593,
+              "one_way_crossings": 55885,
+              "peak_per_owner": 472,
+              "remote": 806903,
+              "remote_fraction": 0.500376102339524,
+              "stale_crossings": 70093
+            },
+            {
+              "active_with_remote": 19993,
+              "maximum_counter_load": 1.0070990180918844,
+              "maximum_link": 404233,
+              "maximum_shopper_load": 1.0039557241054142,
+              "observed": 1616139,
+              "one_way_crossings": 53050,
+              "peak_per_owner": 1048,
+              "remote": 805926,
+              "remote_fraction": 0.4986736908149608,
+              "stale_crossings": 69350
+            },
+            {
+              "active_with_remote": 19993,
+              "maximum_counter_load": 1.003483638351792,
+              "maximum_link": 410476,
+              "maximum_shopper_load": 1.006253063114316,
+              "observed": 1624164,
+              "one_way_crossings": 55799,
+              "peak_per_owner": 2093,
+              "remote": 813045,
+              "remote_fraction": 0.5005929204193665,
+              "stale_crossings": 70486
+            }
+          ],
+          "mode": "shuffle",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19990,
+            "maximum_counter_load": 1.003456872400558,
+            "maximum_link": 406433,
+            "maximum_shopper_load": 1.001710540930801,
+            "observed": 1620540,
+            "remote": 811451,
+            "remote_fraction": 0.5007287694225382
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.053116,
+            "maximum_link": 365263,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 677410,
+            "remote_fraction": 0.338705
+          },
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 19891,
+              "maximum_counter_load": 1.037024221238713,
+              "maximum_link": 288764,
+              "maximum_shopper_load": 1.0627901770626562,
+              "observed": 1612593,
+              "one_way_crossings": 60601,
+              "peak_per_owner": 296,
+              "remote": 497048,
+              "remote_fraction": 0.30822904477447194,
+              "stale_crossings": 55505
+            },
+            {
+              "active_with_remote": 19897,
+              "maximum_counter_load": 1.0405317859416796,
+              "maximum_link": 285041,
+              "maximum_shopper_load": 1.0558893758519534,
+              "observed": 1616139,
+              "one_way_crossings": 57172,
+              "peak_per_owner": 440,
+              "remote": 492167,
+              "remote_fraction": 0.3045325928029705,
+              "stale_crossings": 55078
+            },
+            {
+              "active_with_remote": 19892,
+              "maximum_counter_load": 1.0397028871468645,
+              "maximum_link": 290476,
+              "maximum_shopper_load": 1.062222780458131,
+              "observed": 1624164,
+              "one_way_crossings": 60110,
+              "peak_per_owner": 571,
+              "remote": 498180,
+              "remote_fraction": 0.3067301085358375,
+              "stale_crossings": 54580
+            }
+          ],
+          "mode": "links",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19879,
+            "maximum_counter_load": 1.0415540498846063,
+            "maximum_link": 285335,
+            "maximum_shopper_load": 1.0548051883939922,
+            "observed": 1620540,
+            "remote": 492593,
+            "remote_fraction": 0.30396843027632764
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.057894,
+            "maximum_link": 410393,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 762892,
+            "remote_fraction": 0.381446
+          },
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 19875,
+              "maximum_counter_load": 1.0300726841800751,
+              "maximum_link": 303708,
+              "maximum_shopper_load": 1.128311979526142,
+              "observed": 1612593,
+              "one_way_crossings": 69047,
+              "peak_per_owner": 460,
+              "remote": 479711,
+              "remote_fraction": 0.29747803692562225,
+              "stale_crossings": 67165
+            },
+            {
+              "active_with_remote": 19877,
+              "maximum_counter_load": 1.0386123965822247,
+              "maximum_link": 271090,
+              "maximum_shopper_load": 1.060812219741,
+              "observed": 1616139,
+              "one_way_crossings": 65405,
+              "peak_per_owner": 373,
+              "remote": 461838,
+              "remote_fraction": 0.28576626144162104,
+              "stale_crossings": 64020
+            },
+            {
+              "active_with_remote": 19863,
+              "maximum_counter_load": 1.0486071603606533,
+              "maximum_link": 301697,
+              "maximum_shopper_load": 1.1006979590730985,
+              "observed": 1624164,
+              "one_way_crossings": 69497,
+              "peak_per_owner": 571,
+              "remote": 482146,
+              "remote_fraction": 0.2968579527683165,
+              "stale_crossings": 66441
+            }
+          ],
+          "mode": "previous",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19885,
+            "maximum_counter_load": 1.0058350920063683,
+            "maximum_link": 208414,
+            "maximum_shopper_load": 1.0332469423772324,
+            "observed": 1620540,
+            "remote": 394617,
+            "remote_fraction": 0.24350957088377947
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.000817,
+            "maximum_link": 501201,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1001585,
+            "remote_fraction": 0.5007925
+          },
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 19990,
+              "maximum_counter_load": 1.0010014926270918,
+              "maximum_link": 405121,
+              "maximum_shopper_load": 1.0000613918081003,
+              "observed": 1612593,
+              "one_way_crossings": 55922,
+              "peak_per_owner": 279,
+              "remote": 809385,
+              "remote_fraction": 0.5019152383769494,
+              "stale_crossings": 67891
+            },
+            {
+              "active_with_remote": 19994,
+              "maximum_counter_load": 1.0016527043775318,
+              "maximum_link": 407986,
+              "maximum_shopper_load": 1.008211546160324,
+              "observed": 1616139,
+              "one_way_crossings": 53377,
+              "peak_per_owner": 459,
+              "remote": 810672,
+              "remote_fraction": 0.5016103194094073,
+              "stale_crossings": 69799
+            },
+            {
+              "active_with_remote": 19993,
+              "maximum_counter_load": 1.0038321253272453,
+              "maximum_link": 407425,
+              "maximum_shopper_load": 1.0019074428444419,
+              "observed": 1624164,
+              "one_way_crossings": 55031,
+              "peak_per_owner": 587,
+              "remote": 813287,
+              "remote_fraction": 0.5007419201509207,
+              "stale_crossings": 70300
+            }
+          ],
+          "mode": "shuffle",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19988,
+            "maximum_counter_load": 1.0001332889036987,
+            "maximum_link": 406028,
+            "maximum_shopper_load": 1.0001036691473213,
+            "observed": 1620540,
+            "remote": 812032,
+            "remote_fraction": 0.5010872918903575
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.051521,
+            "maximum_link": 365887,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 680253,
+            "remote_fraction": 0.3401265
+          },
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 19891,
+              "maximum_counter_load": 1.0366682727755856,
+              "maximum_link": 290286,
+              "maximum_shopper_load": 1.0598954602928328,
+              "observed": 1612593,
+              "one_way_crossings": 59188,
+              "peak_per_owner": 352,
+              "remote": 502713,
+              "remote_fraction": 0.3117420204602153,
+              "stale_crossings": 55463
+            },
+            {
+              "active_with_remote": 19905,
+              "maximum_counter_load": 1.0391234912343554,
+              "maximum_link": 285733,
+              "maximum_shopper_load": 1.0522238495574947,
+              "observed": 1616139,
+              "one_way_crossings": 56040,
+              "peak_per_owner": 308,
+              "remote": 497651,
+              "remote_fraction": 0.30792586528757737,
+              "stale_crossings": 54809
+            },
+            {
+              "active_with_remote": 19900,
+              "maximum_counter_load": 1.0390009875849975,
+              "maximum_link": 293542,
+              "maximum_shopper_load": 1.0626266805568896,
+              "observed": 1624164,
+              "one_way_crossings": 59076,
+              "peak_per_owner": 325,
+              "remote": 504554,
+              "remote_fraction": 0.3106545890685916,
+              "stale_crossings": 54530
+            }
+          ],
+          "mode": "links",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19891,
+            "maximum_counter_load": 1.0397595863107358,
+            "maximum_link": 286802,
+            "maximum_shopper_load": 1.0533723326792304,
+            "observed": 1620540,
+            "remote": 498142,
+            "remote_fraction": 0.30739259752921866
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.0521,
+            "maximum_link": 417093,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 782086,
+            "remote_fraction": 0.391043
+          },
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 19929,
+              "maximum_counter_load": 1.024866162757745,
+              "maximum_link": 320887,
+              "maximum_shopper_load": 1.0980365163435535,
+              "observed": 1612593,
+              "one_way_crossings": 62407,
+              "peak_per_owner": 458,
+              "remote": 542678,
+              "remote_fraction": 0.33652508723527885,
+              "stale_crossings": 64204
+            },
+            {
+              "active_with_remote": 19933,
+              "maximum_counter_load": 1.0287790839773063,
+              "maximum_link": 293220,
+              "maximum_shopper_load": 1.0456885206037352,
+              "observed": 1616139,
+              "one_way_crossings": 59708,
+              "peak_per_owner": 360,
+              "remote": 526265,
+              "remote_fraction": 0.3256310255491638,
+              "stale_crossings": 61022
+            },
+            {
+              "active_with_remote": 19935,
+              "maximum_counter_load": 1.0361650670745073,
+              "maximum_link": 318294,
+              "maximum_shopper_load": 1.082939900157866,
+              "observed": 1624164,
+              "one_way_crossings": 62947,
+              "peak_per_owner": 421,
+              "remote": 539865,
+              "remote_fraction": 0.33239562014673396,
+              "stale_crossings": 62495
+            }
+          ],
+          "mode": "previous",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19923,
+            "maximum_counter_load": 1.0047700149332939,
+            "maximum_link": 234849,
+            "maximum_shopper_load": 1.0158971700791095,
+            "observed": 1620540,
+            "remote": 460682,
+            "remote_fraction": 0.2842768459896084
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.00214,
+            "maximum_link": 125414,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1500663,
+            "remote_fraction": 0.7503315
+          },
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 19994,
+              "maximum_counter_load": 1.0107249628393524,
+              "maximum_link": 102927,
+              "maximum_shopper_load": 1.0065453589343374,
+              "observed": 1612593,
+              "one_way_crossings": 83853,
+              "peak_per_owner": 495,
+              "remote": 1211263,
+              "remote_fraction": 0.7511275318694798,
+              "stale_crossings": 104560
+            },
+            {
+              "active_with_remote": 19999,
+              "maximum_counter_load": 1.0104007142949956,
+              "maximum_link": 104105,
+              "maximum_shopper_load": 1.011690207339839,
+              "observed": 1616139,
+              "one_way_crossings": 79882,
+              "peak_per_owner": 1076,
+              "remote": 1210867,
+              "remote_fraction": 0.7492344408494567,
+              "stale_crossings": 105342
+            },
+            {
+              "active_with_remote": 19998,
+              "maximum_counter_load": 1.0040857942917094,
+              "maximum_link": 104079,
+              "maximum_shopper_load": 1.0127130018889718,
+              "observed": 1624164,
+              "one_way_crossings": 82958,
+              "peak_per_owner": 2109,
+              "remote": 1219339,
+              "remote_fraction": 0.7507486928659913,
+              "stale_crossings": 105429
+            }
+          ],
+          "mode": "shuffle",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19995,
+            "maximum_counter_load": 1.0068421637232035,
+            "maximum_link": 102009,
+            "maximum_shopper_load": 1.0040653115628124,
+            "observed": 1620540,
+            "remote": 1214218,
+            "remote_fraction": 0.7492675281079146
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.05349,
+            "maximum_link": 145084,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1272019,
+            "remote_fraction": 0.6360095
+          },
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 19991,
+              "maximum_counter_load": 1.032319996428113,
+              "maximum_link": 118610,
+              "maximum_shopper_load": 1.0686490639609623,
+              "observed": 1612593,
+              "one_way_crossings": 83206,
+              "peak_per_owner": 375,
+              "remote": 999243,
+              "remote_fraction": 0.6196498434508894,
+              "stale_crossings": 93564
+            },
+            {
+              "active_with_remote": 19995,
+              "maximum_counter_load": 1.0405540612533946,
+              "maximum_link": 118942,
+              "maximum_shopper_load": 1.0625100935006209,
+              "observed": 1616139,
+              "one_way_crossings": 80265,
+              "peak_per_owner": 1063,
+              "remote": 1003419,
+              "remote_fraction": 0.6208741946082608,
+              "stale_crossings": 92766
+            },
+            {
+              "active_with_remote": 19995,
+              "maximum_counter_load": 1.04280355924648,
+              "maximum_link": 122850,
+              "maximum_shopper_load": 1.0790215766388123,
+              "observed": 1624164,
+              "one_way_crossings": 82663,
+              "peak_per_owner": 2098,
+              "remote": 1008404,
+              "remote_fraction": 0.6208757243726619,
+              "stale_crossings": 92186
+            }
+          ],
+          "mode": "links",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19993,
+            "maximum_counter_load": 1.0448319695903834,
+            "maximum_link": 119630,
+            "maximum_shopper_load": 1.0596764041615758,
+            "observed": 1620540,
+            "remote": 1002499,
+            "remote_fraction": 0.6186203364310662
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.047988,
+            "maximum_link": 140934,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1360081,
+            "remote_fraction": 0.6800405
+          },
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 19996,
+              "maximum_counter_load": 1.0130690136940939,
+              "maximum_link": 123517,
+              "maximum_shopper_load": 1.100121357341871,
+              "observed": 1612593,
+              "one_way_crossings": 85551,
+              "peak_per_owner": 338,
+              "remote": 1040643,
+              "remote_fraction": 0.6453227813837713,
+              "stale_crossings": 99492
+            },
+            {
+              "active_with_remote": 19997,
+              "maximum_counter_load": 1.0286912202477634,
+              "maximum_link": 119645,
+              "maximum_shopper_load": 1.0528475582855188,
+              "observed": 1616139,
+              "one_way_crossings": 82914,
+              "peak_per_owner": 1058,
+              "remote": 1034835,
+              "remote_fraction": 0.6403131166316759,
+              "stale_crossings": 98467
+            },
+            {
+              "active_with_remote": 19997,
+              "maximum_counter_load": 1.034136946761534,
+              "maximum_link": 123653,
+              "maximum_shopper_load": 1.0864001418575957,
+              "observed": 1624164,
+              "one_way_crossings": 85041,
+              "peak_per_owner": 2093,
+              "remote": 1048669,
+              "remote_fraction": 0.645666940038075,
+              "stale_crossings": 99386
+            }
+          ],
+          "mode": "previous",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19991,
+            "maximum_counter_load": 1.0331864687079615,
+            "maximum_link": 113095,
+            "maximum_shopper_load": 1.0294963407259308,
+            "observed": 1620540,
+            "remote": 944752,
+            "remote_fraction": 0.5829859182741556
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.003346,
+            "maximum_link": 125632,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1499922,
+            "remote_fraction": 0.749961
+          },
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 19997,
+              "maximum_counter_load": 1.0146813238058208,
+              "maximum_link": 102950,
+              "maximum_shopper_load": 1.0055432461879719,
+              "observed": 1612593,
+              "one_way_crossings": 83636,
+              "peak_per_owner": 379,
+              "remote": 1210238,
+              "remote_fraction": 0.7504919096138951,
+              "stale_crossings": 103623
+            },
+            {
+              "active_with_remote": 20000,
+              "maximum_counter_load": 1.0158457904920306,
+              "maximum_link": 103657,
+              "maximum_shopper_load": 1.0128831740339166,
+              "observed": 1616139,
+              "one_way_crossings": 79988,
+              "peak_per_owner": 1088,
+              "remote": 1213347,
+              "remote_fraction": 0.7507689623231665,
+              "stale_crossings": 103322
+            },
+            {
+              "active_with_remote": 19998,
+              "maximum_counter_load": 1.0139394790181286,
+              "maximum_link": 103823,
+              "maximum_shopper_load": 1.010314229351223,
+              "observed": 1624164,
+              "one_way_crossings": 82907,
+              "peak_per_owner": 2119,
+              "remote": 1218956,
+              "remote_fraction": 0.7505128792412589,
+              "stale_crossings": 104873
+            }
+          ],
+          "mode": "shuffle",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19994,
+            "maximum_counter_load": 1.0114159477704963,
+            "maximum_link": 103344,
+            "maximum_shopper_load": 1.00879953595715,
+            "observed": 1620540,
+            "remote": 1213898,
+            "remote_fraction": 0.7490700630653979
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.047478,
+            "maximum_link": 133105,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1306504,
+            "remote_fraction": 0.653252
+          },
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 19993,
+              "maximum_counter_load": 1.0258657950270156,
+              "maximum_link": 110443,
+              "maximum_shopper_load": 1.0518264683029135,
+              "observed": 1612593,
+              "one_way_crossings": 81165,
+              "peak_per_owner": 498,
+              "remote": 1037635,
+              "remote_fraction": 0.6434574626083581,
+              "stale_crossings": 93704
+            },
+            {
+              "active_with_remote": 19998,
+              "maximum_counter_load": 1.0302480170331885,
+              "maximum_link": 109115,
+              "maximum_shopper_load": 1.0414302235141903,
+              "observed": 1616139,
+              "one_way_crossings": 77858,
+              "peak_per_owner": 502,
+              "remote": 1035814,
+              "remote_fraction": 0.640918881358596,
+              "stale_crossings": 91662
+            },
+            {
+              "active_with_remote": 19996,
+              "maximum_counter_load": 1.0289872205023631,
+              "maximum_link": 112955,
+              "maximum_shopper_load": 1.0534650441704163,
+              "observed": 1624164,
+              "one_way_crossings": 81822,
+              "peak_per_owner": 608,
+              "remote": 1045245,
+              "remote_fraction": 0.6435587785469941,
+              "stale_crossings": 93715
+            }
+          ],
+          "mode": "links",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19992,
+            "maximum_counter_load": 1.0287410369383045,
+            "maximum_link": 111336,
+            "maximum_shopper_load": 1.0454761992915942,
+            "observed": 1620540,
+            "remote": 1040605,
+            "remote_fraction": 0.642134720525257
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.050788,
+            "maximum_link": 129042,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1387622,
+            "remote_fraction": 0.693811
+          },
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 19997,
+              "maximum_counter_load": 1.0358373129487726,
+              "maximum_link": 107931,
+              "maximum_shopper_load": 1.0651069426693531,
+              "observed": 1612593,
+              "one_way_crossings": 83793,
+              "peak_per_owner": 481,
+              "remote": 1082615,
+              "remote_fraction": 0.6713504275412333,
+              "stale_crossings": 98194
+            },
+            {
+              "active_with_remote": 19999,
+              "maximum_counter_load": 1.032534949035943,
+              "maximum_link": 104407,
+              "maximum_shopper_load": 1.0333715107425785,
+              "observed": 1616139,
+              "one_way_crossings": 80283,
+              "peak_per_owner": 1060,
+              "remote": 1073875,
+              "remote_fraction": 0.6644694546694313,
+              "stale_crossings": 98499
+            },
+            {
+              "active_with_remote": 19996,
+              "maximum_counter_load": 1.0434931447809457,
+              "maximum_link": 107789,
+              "maximum_shopper_load": 1.061717905334683,
+              "observed": 1624164,
+              "one_way_crossings": 82596,
+              "peak_per_owner": 2100,
+              "remote": 1087274,
+              "remote_fraction": 0.6694360914291907,
+              "stale_crossings": 98643
+            }
+          ],
+          "mode": "previous",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19994,
+            "maximum_counter_load": 1.0172979377244622,
+            "maximum_link": 97942,
+            "maximum_shopper_load": 1.0178286250262258,
+            "observed": 1620540,
+            "remote": 982861,
+            "remote_fraction": 0.60650215360312
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.003888,
+            "maximum_link": 31544,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1750555,
+            "remote_fraction": 0.8752775
+          },
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 19996,
+              "maximum_counter_load": 1.0296410811655514,
+              "maximum_link": 26564,
+              "maximum_shopper_load": 1.0089340583767883,
+              "observed": 1612593,
+              "one_way_crossings": 97857,
+              "peak_per_owner": 498,
+              "remote": 1412431,
+              "remote_fraction": 0.8758756859294317,
+              "stale_crossings": 121402
+            },
+            {
+              "active_with_remote": 20000,
+              "maximum_counter_load": 1.018224298776281,
+              "maximum_link": 26664,
+              "maximum_shopper_load": 1.0185163528632128,
+              "observed": 1616139,
+              "one_way_crossings": 94018,
+              "peak_per_owner": 1087,
+              "remote": 1415255,
+              "remote_fraction": 0.8757012855948653,
+              "stale_crossings": 122343
+            },
+            {
+              "active_with_remote": 19998,
+              "maximum_counter_load": 1.018842924729276,
+              "maximum_link": 27400,
+              "maximum_shopper_load": 1.0146118249142329,
+              "observed": 1624164,
+              "one_way_crossings": 97338,
+              "peak_per_owner": 2113,
+              "remote": 1423293,
+              "remote_fraction": 0.8763234500949412,
+              "stale_crossings": 122008
+            }
+          ],
+          "mode": "shuffle",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19996,
+            "maximum_counter_load": 1.0190430350377035,
+            "maximum_link": 26650,
+            "maximum_shopper_load": 1.0138546410455773,
+            "observed": 1620540,
+            "remote": 1416918,
+            "remote_fraction": 0.8743492909770817
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.01866,
+            "maximum_link": 30425,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1620912,
+            "remote_fraction": 0.810456
+          },
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 19997,
+              "maximum_counter_load": 1.0237127409085864,
+              "maximum_link": 25107,
+              "maximum_shopper_load": 1.034210119974476,
+              "observed": 1612593,
+              "one_way_crossings": 93830,
+              "peak_per_owner": 399,
+              "remote": 1303773,
+              "remote_fraction": 0.80849476588327,
+              "stale_crossings": 112579
+            },
+            {
+              "active_with_remote": 19999,
+              "maximum_counter_load": 1.0146255984169679,
+              "maximum_link": 24884,
+              "maximum_shopper_load": 1.029267903317722,
+              "observed": 1616139,
+              "one_way_crossings": 90396,
+              "peak_per_owner": 1072,
+              "remote": 1309279,
+              "remote_fraction": 0.8101277179747534,
+              "stale_crossings": 114032
+            },
+            {
+              "active_with_remote": 19998,
+              "maximum_counter_load": 1.0263150765563083,
+              "maximum_link": 25660,
+              "maximum_shopper_load": 1.0435005331973866,
+              "observed": 1624164,
+              "one_way_crossings": 93634,
+              "peak_per_owner": 2100,
+              "remote": 1315083,
+              "remote_fraction": 0.8096984048408905,
+              "stale_crossings": 112954
+            }
+          ],
+          "mode": "links",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19995,
+            "maximum_counter_load": 1.012679724042603,
+            "maximum_link": 25091,
+            "maximum_shopper_load": 1.037155516062547,
+            "observed": 1620540,
+            "remote": 1309866,
+            "remote_fraction": 0.8082898293161539
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.016656,
+            "maximum_link": 31121,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1679534,
+            "remote_fraction": 0.839767
+          },
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 19997,
+              "maximum_counter_load": 1.0234398884281404,
+              "maximum_link": 26345,
+              "maximum_shopper_load": 1.0500851733822483,
+              "observed": 1612593,
+              "one_way_crossings": 96158,
+              "peak_per_owner": 496,
+              "remote": 1334308,
+              "remote_fraction": 0.8274301079069548,
+              "stale_crossings": 116423
+            },
+            {
+              "active_with_remote": 19999,
+              "maximum_counter_load": 1.0140563404509142,
+              "maximum_link": 25501,
+              "maximum_shopper_load": 1.0233179200551439,
+              "observed": 1616139,
+              "one_way_crossings": 91865,
+              "peak_per_owner": 1079,
+              "remote": 1329935,
+              "remote_fraction": 0.8229087968299756,
+              "stale_crossings": 117008
+            },
+            {
+              "active_with_remote": 19997,
+              "maximum_counter_load": 1.0273297524141651,
+              "maximum_link": 25703,
+              "maximum_shopper_load": 1.0339596247669571,
+              "observed": 1624164,
+              "one_way_crossings": 95547,
+              "peak_per_owner": 2105,
+              "remote": 1342377,
+              "remote_fraction": 0.8265033580352723,
+              "stale_crossings": 117635
+            }
+          ],
+          "mode": "previous",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19995,
+            "maximum_counter_load": 1.0192256902020314,
+            "maximum_link": 24993,
+            "maximum_shopper_load": 1.0404038160119466,
+            "observed": 1620540,
+            "remote": 1256505,
+            "remote_fraction": 0.7753619163982376
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.004308,
+            "maximum_link": 31783,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1750132,
+            "remote_fraction": 0.875066
+          },
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 19998,
+              "maximum_counter_load": 1.0326325365420785,
+              "maximum_link": 26478,
+              "maximum_shopper_load": 1.0179828388192185,
+              "observed": 1612593,
+              "one_way_crossings": 97187,
+              "peak_per_owner": 421,
+              "remote": 1410678,
+              "remote_fraction": 0.8747886168425635,
+              "stale_crossings": 120889
+            },
+            {
+              "active_with_remote": 20000,
+              "maximum_counter_load": 1.0332230086644776,
+              "maximum_link": 26594,
+              "maximum_shopper_load": 1.0144176955076265,
+              "observed": 1616139,
+              "one_way_crossings": 93805,
+              "peak_per_owner": 1103,
+              "remote": 1414123,
+              "remote_fraction": 0.8750008507931558,
+              "stale_crossings": 120496
+            },
+            {
+              "active_with_remote": 19998,
+              "maximum_counter_load": 1.024832467657207,
+              "maximum_link": 27183,
+              "maximum_shopper_load": 1.0239015271856784,
+              "observed": 1624164,
+              "one_way_crossings": 97278,
+              "peak_per_owner": 2124,
+              "remote": 1421738,
+              "remote_fraction": 0.8753660344644999,
+              "stale_crossings": 121984
+            }
+          ],
+          "mode": "shuffle",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19995,
+            "maximum_counter_load": 1.0347217594135287,
+            "maximum_link": 26649,
+            "maximum_shopper_load": 1.0184703864144051,
+            "observed": 1620540,
+            "remote": 1415691,
+            "remote_fraction": 0.8735921359546818
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.023796,
+            "maximum_link": 31903,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1616082,
+            "remote_fraction": 0.808041
+          },
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 19998,
+              "maximum_counter_load": 1.0186029580929596,
+              "maximum_link": 28459,
+              "maximum_shopper_load": 1.0395877943163587,
+              "observed": 1612593,
+              "one_way_crossings": 94301,
+              "peak_per_owner": 427,
+              "remote": 1300651,
+              "remote_fraction": 0.8065587535106502,
+              "stale_crossings": 113661
+            },
+            {
+              "active_with_remote": 19999,
+              "maximum_counter_load": 1.0125416192542844,
+              "maximum_link": 28061,
+              "maximum_shopper_load": 1.0434795521919835,
+              "observed": 1616139,
+              "one_way_crossings": 90971,
+              "peak_per_owner": 1089,
+              "remote": 1301341,
+              "remote_fraction": 0.8052160117415643,
+              "stale_crossings": 112413
+            },
+            {
+              "active_with_remote": 19998,
+              "maximum_counter_load": 1.021872175469965,
+              "maximum_link": 28017,
+              "maximum_shopper_load": 1.0382055014148817,
+              "observed": 1624164,
+              "one_way_crossings": 94510,
+              "peak_per_owner": 2112,
+              "remote": 1309992,
+              "remote_fraction": 0.8065638691659217,
+              "stale_crossings": 112769
+            }
+          ],
+          "mode": "links",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19996,
+            "maximum_counter_load": 1.0148715860145383,
+            "maximum_link": 27937,
+            "maximum_shopper_load": 1.0479766003924618,
+            "observed": 1620540,
+            "remote": 1303253,
+            "remote_fraction": 0.8042090907968948
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.029028,
+            "maximum_link": 32377,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1676444,
+            "remote_fraction": 0.838222
+          },
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 19998,
+              "maximum_counter_load": 1.0113252382963338,
+              "maximum_link": 27037,
+              "maximum_shopper_load": 1.0539795224213426,
+              "observed": 1612593,
+              "one_way_crossings": 95969,
+              "peak_per_owner": 493,
+              "remote": 1328829,
+              "remote_fraction": 0.8240324744061273,
+              "stale_crossings": 115820
+            },
+            {
+              "active_with_remote": 19999,
+              "maximum_counter_load": 1.0078885541404545,
+              "maximum_link": 27257,
+              "maximum_shopper_load": 1.0397571001009196,
+              "observed": 1616139,
+              "one_way_crossings": 93157,
+              "peak_per_owner": 1082,
+              "remote": 1325097,
+              "remote_fraction": 0.8199152424389239,
+              "stale_crossings": 116925
+            },
+            {
+              "active_with_remote": 19997,
+              "maximum_counter_load": 1.015473806832315,
+              "maximum_link": 29050,
+              "maximum_shopper_load": 1.063867934518928,
+              "observed": 1624164,
+              "one_way_crossings": 95852,
+              "peak_per_owner": 2107,
+              "remote": 1337368,
+              "remote_fraction": 0.8234193098726483,
+              "stale_crossings": 117355
+            }
+          ],
+          "mode": "previous",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19996,
+            "maximum_counter_load": 1.0179224209214213,
+            "maximum_link": 25684,
+            "maximum_shopper_load": 1.0299776617670653,
+            "observed": 1620540,
+            "remote": 1250470,
+            "remote_fraction": 0.7716378491120244
+          }
+        }
+      ],
+      "training": {
+        "activity": {
+          "active_outgoing": 41.4389,
+          "both_initiated": 175985,
+          "neither_initiated": 314656,
+          "one_initiated": 425010,
+          "pairs_listed": 915651,
+          "peak_incoming": 196,
+          "peak_outgoing": 79,
+          "trades_on_two_initiator_pairs": 690763,
+          "unilateral_initiated": 51798,
+          "unilateral_listed": 168698
+        },
+        "cycle": 1501,
+        "one_way": 107978,
+        "peak": 727,
+        "private_gain": {
+          "broad_positions": 8965,
+          "consumption_payments": 66206,
+          "losses": 0,
+          "multiple_receivers_goods": 37584,
+          "paying_positions": 33604,
+          "rare_multiple": 5643,
+          "trades": 1620540,
+          "worst_amount": 0.0,
+          "worst_fraction": 0.0
+        },
+        "repetition": {
+          "buyer_median": 85.0,
+          "largest": {
+            "adjacent": 0,
+            "agent": 7228,
+            "different_reverse": 0,
+            "distinct_peers": 64,
+            "inventory": true,
+            "median_gap": 2.0,
+            "other_clients": 6,
+            "other_steps": 170,
+            "own": 444,
+            "pay": 97,
+            "peer": 19651,
+            "repeats": 162,
+            "same_reverse": 0,
+            "want": 0
+          },
+          "pairs": 1552443,
+          "rare": 475915,
+          "repeat10": 4298,
+          "repeat10_rare": 1846,
+          "same_pair_redundant_count": 68097
+        },
+        "replaced": {
+          "caller": {
+            "average_relative": 0.023712113649734655,
+            "fractions_over_10pct": 375,
+            "fractions_over_1pct": 3362,
+            "max_relative": 0.22366799266467735,
+            "p50_p95_p99": [
+              0.004926375902566109,
+              0.09981959329894619,
+              0.1396170682621218
+            ],
+            "positive": 4391,
+            "total": 7534
+          },
+          "explore": {
+            "average_relative": 0.011177392206293537,
+            "fractions_over_10pct": 277,
+            "fractions_over_1pct": 2949,
+            "max_relative": 0.2453111079582533,
+            "p50_p95_p99": [
+              0.0,
+              0.0657356050287889,
+              0.1271063296038121
+            ],
+            "positive": 5958,
+            "total": 12466
+          }
+        },
+        "stale": 137624,
+        "trades": 1620540,
+        "verified": {
+          "after": 923795,
+          "balance": {
+            "max_balance": 1.987945556640625,
+            "max_balance_share": 0.029629053728614935
+          },
+          "before": 696745,
+          "calendar_sha": "ea0b1584f1876dd4306b56c83fba6716b2d2c7d8f714919adace828a0c5838c4",
+          "delivered": {
+            "both": 5,
+            "fixed": 2.438881246798303,
+            "hidden_by_volume": 5,
+            "mean": 31.68203506077057,
+            "median": 26.371150304313293,
+            "missing": 5,
+            "p10": 12.288150512683597,
+            "target": 344
+          },
+          "order_sha": "bc9828db3d0584c7298dbafec8b4c9c1412e1b2d88f0b969cc925f4da5016737",
+          "ordered": 2
+        }
+      }
+    },
+    {
+      "following": [
+        {
+          "activity": {
+            "active_outgoing": 40.2331,
+            "both_initiated": 168385,
+            "neither_initiated": 328184,
+            "one_initiated": 413456,
+            "pairs_listed": 910025,
+            "peak_incoming": 183,
+            "peak_outgoing": 77,
+            "trades_on_two_initiator_pairs": 689460,
+            "unilateral_initiated": 54436,
+            "unilateral_listed": 179950
+          },
+          "cycle": 3002,
+          "one_way": 106206,
+          "peak": 844,
+          "private_gain": {
+            "broad_positions": 8730,
+            "consumption_payments": 65738,
+            "losses": 0,
+            "multiple_receivers_goods": 38518,
+            "paying_positions": 32054,
+            "rare_multiple": 3802,
+            "trades": 1600777,
+            "worst_amount": 0.0,
+            "worst_fraction": 0.0
+          },
+          "repetition": {
+            "buyer_median": 84.0,
+            "largest": {
+              "adjacent": 0,
+              "agent": 18039,
+              "different_reverse": 0,
+              "distinct_peers": 40,
+              "inventory": true,
+              "median_gap": 2.0,
+              "other_clients": 2,
+              "other_steps": 120,
+              "own": 319,
+              "pay": 84,
+              "peer": 11260,
+              "repeats": 116,
+              "same_reverse": 0,
+              "want": 17
+            },
+            "pairs": 1529981,
+            "rare": 458407,
+            "repeat10": 5498,
+            "repeat10_rare": 2144,
+            "same_pair_redundant_count": 70796
+          },
+          "replaced": {
+            "caller": {
+              "average_relative": 0.024984512715592985,
+              "fractions_over_10pct": 336,
+              "fractions_over_1pct": 3808,
+              "max_relative": 0.19990208931911996,
+              "p50_p95_p99": [
+                0.008573513969352565,
+                0.09580411042004619,
+                0.13641534184347084
+              ],
+              "positive": 4743,
+              "total": 7832
+            },
+            "explore": {
+              "average_relative": 0.010982644198672993,
+              "fractions_over_10pct": 211,
+              "fractions_over_1pct": 3037,
+              "max_relative": 0.2458421474434523,
+              "p50_p95_p99": [
+                0.0,
+                0.06265047246574565,
+                0.11554608182857962
+              ],
+              "positive": 5887,
+              "total": 12168
+            }
+          },
+          "stale": 133849,
+          "trades": 1600777,
+          "verified": {
+            "after": 908458,
+            "balance": {
+              "max_balance": 2.8069619834423065,
+              "max_balance_share": 0.029762124545600527
+            },
+            "before": 692319,
+            "calendar_sha": "b9558eade18663c8f728ec64a1033873d2feb9acbd11175610bb4a35f8680f4e",
+            "delivered": {
+              "both": 10,
+              "fixed": 2.3738417968750003,
+              "hidden_by_volume": 10,
+              "mean": 30.122436253477645,
+              "median": 24.37500777648051,
+              "missing": 10,
+              "p10": 10.836773557220724,
+              "target": 140
+            },
+            "order_sha": "ba545c74fa0fb8d1de8ac4b656ed4a0f70d26a0f35070ca57c3aa78ede3535e2",
+            "ordered": 2
+          }
+        },
+        {
+          "activity": {
+            "active_outgoing": 40.2774,
+            "both_initiated": 168446,
+            "neither_initiated": 328594,
+            "one_initiated": 413399,
+            "pairs_listed": 910439,
+            "peak_incoming": 187,
+            "peak_outgoing": 81,
+            "trades_on_two_initiator_pairs": 689985,
+            "unilateral_initiated": 55257,
+            "unilateral_listed": 179122
+          },
+          "cycle": 3003,
+          "one_way": 110267,
+          "peak": 822,
+          "private_gain": {
+            "broad_positions": 8941,
+            "consumption_payments": 67270,
+            "losses": 0,
+            "multiple_receivers_goods": 39188,
+            "paying_positions": 32979,
+            "rare_multiple": 4012,
+            "trades": 1610100,
+            "worst_amount": 0.0,
+            "worst_fraction": 0.0
+          },
+          "repetition": {
+            "buyer_median": 84.0,
+            "largest": {
+              "adjacent": 0,
+              "agent": 7932,
+              "different_reverse": 0,
+              "distinct_peers": 56,
+              "inventory": true,
+              "median_gap": 2.0,
+              "other_clients": 1,
+              "other_steps": 104,
+              "own": 363,
+              "pay": 47,
+              "peer": 18728,
+              "repeats": 105,
+              "same_reverse": 0,
+              "want": 0
+            },
+            "pairs": 1537435,
+            "rare": 460590,
+            "repeat10": 5716,
+            "repeat10_rare": 1813,
+            "same_pair_redundant_count": 72665
+          },
+          "replaced": {
+            "caller": {
+              "average_relative": 0.024942713400342643,
+              "fractions_over_10pct": 339,
+              "fractions_over_1pct": 3866,
+              "max_relative": 0.1963006484604811,
+              "p50_p95_p99": [
+                0.008755504369500443,
+                0.09625153174824015,
+                0.13718275327366256
+              ],
+              "positive": 4872,
+              "total": 7977
+            },
+            "explore": {
+              "average_relative": 0.010800844815154148,
+              "fractions_over_10pct": 222,
+              "fractions_over_1pct": 2869,
+              "max_relative": 0.22636386239246065,
+              "p50_p95_p99": [
+                0.0,
+                0.06230018789461632,
+                0.12254953002336025
+              ],
+              "positive": 5811,
+              "total": 12023
+            }
+          },
+          "stale": 146561,
+          "trades": 1610100,
+          "verified": {
+            "after": 920141,
+            "balance": {
+              "max_balance": 2.5834111869335175,
+              "max_balance_share": 0.0296099422735179
+            },
+            "before": 689959,
+            "calendar_sha": "0c7592ce8e743affc6f7e911621e84562af720b58920d30c9a269c71b6d49cdf",
+            "delivered": {
+              "both": 9,
+              "fixed": 2.413223046875,
+              "hidden_by_volume": 9,
+              "mean": 30.392187988806317,
+              "median": 24.72748228799312,
+              "missing": 9,
+              "p10": 10.926572151856172,
+              "target": 137
+            },
+            "order_sha": "3f2d81b94b33242b981216e7cf6844330b677413e4e70a697d6f05807d56e869",
+            "ordered": 0
+          }
+        },
+        {
+          "activity": {
+            "active_outgoing": 40.5703,
+            "both_initiated": 170486,
+            "neither_initiated": 325774,
+            "one_initiated": 414662,
+            "pairs_listed": 910922,
+            "peak_incoming": 188,
+            "peak_outgoing": 80,
+            "trades_on_two_initiator_pairs": 702466,
+            "unilateral_initiated": 55772,
+            "unilateral_listed": 178156
+          },
+          "cycle": 3004,
+          "one_way": 111424,
+          "peak": 830,
+          "private_gain": {
+            "broad_positions": 9174,
+            "consumption_payments": 68089,
+            "losses": 0,
+            "multiple_receivers_goods": 39494,
+            "paying_positions": 33571,
+            "rare_multiple": 4043,
+            "trades": 1630740,
+            "worst_amount": 0.0,
+            "worst_fraction": 0.0
+          },
+          "repetition": {
+            "buyer_median": 85.0,
+            "largest": {
+              "adjacent": 0,
+              "agent": 6658,
+              "different_reverse": 0,
+              "distinct_peers": 65,
+              "inventory": true,
+              "median_gap": 2.0,
+              "other_clients": 1,
+              "other_steps": 82,
+              "own": 278,
+              "pay": 59,
+              "peer": 7386,
+              "repeats": 83,
+              "same_reverse": 0,
+              "want": 0
+            },
+            "pairs": 1556402,
+            "rare": 467396,
+            "repeat10": 5508,
+            "repeat10_rare": 1872,
+            "same_pair_redundant_count": 74338
+          },
+          "replaced": {
+            "caller": {
+              "average_relative": 0.025567001331992065,
+              "fractions_over_10pct": 344,
+              "fractions_over_1pct": 3876,
+              "max_relative": 0.19755781009123122,
+              "p50_p95_p99": [
+                0.009322126889243275,
+                0.09602699080258077,
+                0.13670266808303563
+              ],
+              "positive": 4867,
+              "total": 7874
+            },
+            "explore": {
+              "average_relative": 0.010809294602289016,
+              "fractions_over_10pct": 217,
+              "fractions_over_1pct": 2963,
+              "max_relative": 0.2219996924081109,
+              "p50_p95_p99": [
+                0.0,
+                0.060896464304983404,
+                0.11894146155449714
+              ],
+              "positive": 5935,
+              "total": 12126
+            }
+          },
+          "stale": 147664,
+          "trades": 1630740,
+          "verified": {
+            "after": 928396,
+            "balance": {
+              "max_balance": 1.999999999126885,
+              "max_balance_share": 0.029756506136941505
+            },
+            "before": 702344,
+            "calendar_sha": "eaf3c4c74e059a952ad1c5a8ce10a2858eac4f69ee300eb65e6d88cc84426cfc",
+            "delivered": {
+              "both": 14,
+              "fixed": 2.44080947265625,
+              "hidden_by_volume": 14,
+              "mean": 30.705201718265528,
+              "median": 24.92169340115546,
+              "missing": 14,
+              "p10": 11.058447915788767,
+              "target": 142
+            },
+            "order_sha": "45efbe72494a2483a471db4142e7ed60461fbb53e21903757df63674060c5478",
+            "ordered": 1
+          }
+        }
+      ],
+      "graph": {
+        "avg_overlap": 0.5160233611680584,
+        "contact_hhi": 5.2099756e-05,
+        "directed_arcs": 2000000,
+        "max_incoming": 305,
+        "mutual_pairs": 910025,
+        "no_incoming": 0,
+        "one_way": 179950,
+        "out_slots": 100,
+        "overlap_vs_uniform": 1.0320467249164915,
+        "p50_p95_p99_incoming": [
+          97.0,
+          136.0,
+          175.0
+        ],
+        "population": 20000,
+        "top_one_pct_share": 0.020125,
+        "uniform_overlap": 0.499999998749875
+      },
+      "path": "runs\\g60_full_20000_100_100_s2161\\gpu_0003000",
+      "population": 20000,
+      "source": "5982f55c104e63d8e2a1da36ca5c03551692288d0c4437860efebbbd68777b21",
+      "splits": [
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.000486,
+            "maximum_link": 499733,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 998980,
+            "remote_fraction": 0.49949
+          },
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 19971,
+              "maximum_counter_load": 1.0043147796351397,
+              "maximum_link": 400218,
+              "maximum_shopper_load": 1.0017135428607482,
+              "observed": 1600777,
+              "one_way_crossings": 52175,
+              "peak_per_owner": 322,
+              "remote": 798354,
+              "remote_fraction": 0.4987290547028099,
+              "stale_crossings": 65973
+            },
+            {
+              "active_with_remote": 19980,
+              "maximum_counter_load": 1.000736600211167,
+              "maximum_link": 401649,
+              "maximum_shopper_load": 1.002136513260046,
+              "observed": 1610100,
+              "one_way_crossings": 55010,
+              "peak_per_owner": 298,
+              "remote": 802171,
+              "remote_fraction": 0.49821191230358364,
+              "stale_crossings": 72075
+            },
+            {
+              "active_with_remote": 19985,
+              "maximum_counter_load": 1.001762390080577,
+              "maximum_link": 410218,
+              "maximum_shopper_load": 1.0048272563376135,
+              "observed": 1630740,
+              "one_way_crossings": 56336,
+              "peak_per_owner": 271,
+              "remote": 815063,
+              "remote_fraction": 0.49981174190858135,
+              "stale_crossings": 74913
+            }
+          ],
+          "mode": "shuffle",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19965,
+            "maximum_counter_load": 1.001234666017523,
+            "maximum_link": 400292,
+            "maximum_shopper_load": 1.0047590649078881,
+            "observed": 1598003,
+            "remote": 797768,
+            "remote_fraction": 0.4992280990711532
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.045771,
+            "maximum_link": 373563,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 701355,
+            "remote_fraction": 0.3506775
+          },
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 19855,
+              "maximum_counter_load": 1.0123533758918326,
+              "maximum_link": 286589,
+              "maximum_shopper_load": 1.0702465115378343,
+              "observed": 1600777,
+              "one_way_crossings": 48541,
+              "peak_per_owner": 289,
+              "remote": 526841,
+              "remote_fraction": 0.329115798140528,
+              "stale_crossings": 51636
+            },
+            {
+              "active_with_remote": 19888,
+              "maximum_counter_load": 1.0034395379168997,
+              "maximum_link": 289262,
+              "maximum_shopper_load": 1.0633662505434445,
+              "observed": 1610100,
+              "one_way_crossings": 50568,
+              "peak_per_owner": 289,
+              "remote": 530280,
+              "remote_fraction": 0.32934600335382896,
+              "stale_crossings": 55850
+            },
+            {
+              "active_with_remote": 19895,
+              "maximum_counter_load": 1.0008670910138955,
+              "maximum_link": 297137,
+              "maximum_shopper_load": 1.0681273532261428,
+              "observed": 1630740,
+              "one_way_crossings": 51790,
+              "peak_per_owner": 278,
+              "remote": 539432,
+              "remote_fraction": 0.3307897028342961,
+              "stale_crossings": 57895
+            }
+          ],
+          "mode": "links",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19879,
+            "maximum_counter_load": 1.0118016048780885,
+            "maximum_link": 283571,
+            "maximum_shopper_load": 1.0667602000747183,
+            "observed": 1598003,
+            "remote": 523230,
+            "remote_fraction": 0.3274274203490231
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.046297,
+            "maximum_link": 428100,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 809903,
+            "remote_fraction": 0.4049515
+          },
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 19817,
+              "maximum_counter_load": 1.0828516401722414,
+              "maximum_link": 259067,
+              "maximum_shopper_load": 1.1477951020035895,
+              "observed": 1600777,
+              "one_way_crossings": 55903,
+              "peak_per_owner": 270,
+              "remote": 466154,
+              "remote_fraction": 0.2912048336526574,
+              "stale_crossings": 63622
+            },
+            {
+              "active_with_remote": 19887,
+              "maximum_counter_load": 1.0678690764548786,
+              "maximum_link": 256216,
+              "maximum_shopper_load": 1.1284988510030434,
+              "observed": 1610100,
+              "one_way_crossings": 59110,
+              "peak_per_owner": 329,
+              "remote": 463622,
+              "remote_fraction": 0.28794609030495,
+              "stale_crossings": 70235
+            },
+            {
+              "active_with_remote": 19875,
+              "maximum_counter_load": 1.0568907367207525,
+              "maximum_link": 274151,
+              "maximum_shopper_load": 1.1369930215730282,
+              "observed": 1630740,
+              "one_way_crossings": 61534,
+              "peak_per_owner": 329,
+              "remote": 482989,
+              "remote_fraction": 0.2961778088475171,
+              "stale_crossings": 72995
+            }
+          ],
+          "mode": "previous",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19846,
+            "maximum_counter_load": 1.1179816308229709,
+            "maximum_link": 203294,
+            "maximum_shopper_load": 1.1119440952238513,
+            "observed": 1598003,
+            "remote": 401764,
+            "remote_fraction": 0.2514162989681496
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.001604,
+            "maximum_link": 500410,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 999216,
+            "remote_fraction": 0.499608
+          },
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 19976,
+              "maximum_counter_load": 1.0007502606546697,
+              "maximum_link": 401408,
+              "maximum_shopper_load": 1.006291319777833,
+              "observed": 1600777,
+              "one_way_crossings": 52658,
+              "peak_per_owner": 301,
+              "remote": 798381,
+              "remote_fraction": 0.4987459215118658,
+              "stale_crossings": 66752
+            },
+            {
+              "active_with_remote": 19972,
+              "maximum_counter_load": 1.0033625240668282,
+              "maximum_link": 405483,
+              "maximum_shopper_load": 1.0038357865971057,
+              "observed": 1610100,
+              "one_way_crossings": 54714,
+              "peak_per_owner": 309,
+              "remote": 805171,
+              "remote_fraction": 0.5000751506117632,
+              "stale_crossings": 71729
+            },
+            {
+              "active_with_remote": 19974,
+              "maximum_counter_load": 1.0043072470166918,
+              "maximum_link": 408421,
+              "maximum_shopper_load": 1.000356893189595,
+              "observed": 1630740,
+              "one_way_crossings": 54499,
+              "peak_per_owner": 327,
+              "remote": 813039,
+              "remote_fraction": 0.4985705875860039,
+              "stale_crossings": 73858
+            }
+          ],
+          "mode": "shuffle",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19975,
+            "maximum_counter_load": 1.0037252746083705,
+            "maximum_link": 399733,
+            "maximum_shopper_load": 1.0009743410994847,
+            "observed": 1598003,
+            "remote": 797268,
+            "remote_fraction": 0.4989152085446648
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.045168,
+            "maximum_link": 371815,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 698462,
+            "remote_fraction": 0.349231
+          },
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 19858,
+              "maximum_counter_load": 1.0156242874554045,
+              "maximum_link": 285074,
+              "maximum_shopper_load": 1.070493891403987,
+              "observed": 1600777,
+              "one_way_crossings": 48433,
+              "peak_per_owner": 279,
+              "remote": 526231,
+              "remote_fraction": 0.3287347331951921,
+              "stale_crossings": 52002
+            },
+            {
+              "active_with_remote": 19877,
+              "maximum_counter_load": 1.0061561393702254,
+              "maximum_link": 285370,
+              "maximum_shopper_load": 1.0602484317744238,
+              "observed": 1610100,
+              "one_way_crossings": 49991,
+              "peak_per_owner": 285,
+              "remote": 527193,
+              "remote_fraction": 0.3274287311347121,
+              "stale_crossings": 54251
+            },
+            {
+              "active_with_remote": 19898,
+              "maximum_counter_load": 1.0002379287930632,
+              "maximum_link": 297423,
+              "maximum_shopper_load": 1.0699056869887291,
+              "observed": 1630740,
+              "one_way_crossings": 51521,
+              "peak_per_owner": 256,
+              "remote": 538041,
+              "remote_fraction": 0.32993671584679346,
+              "stale_crossings": 57317
+            }
+          ],
+          "mode": "links",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19874,
+            "maximum_counter_load": 1.0137039792791378,
+            "maximum_link": 280050,
+            "maximum_shopper_load": 1.0632558261780485,
+            "observed": 1598003,
+            "remote": 520508,
+            "remote_fraction": 0.3257240443228204
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.045722,
+            "maximum_link": 430195,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 814668,
+            "remote_fraction": 0.407334
+          },
+          "devices": 2,
+          "following": [
+            {
+              "active_with_remote": 19857,
+              "maximum_counter_load": 1.0679926060906673,
+              "maximum_link": 284137,
+              "maximum_shopper_load": 1.1374613703220373,
+              "observed": 1600777,
+              "one_way_crossings": 54473,
+              "peak_per_owner": 262,
+              "remote": 512672,
+              "remote_fraction": 0.32026447156599575,
+              "stale_crossings": 61746
+            },
+            {
+              "active_with_remote": 19903,
+              "maximum_counter_load": 1.054014036395255,
+              "maximum_link": 271584,
+              "maximum_shopper_load": 1.102239612446432,
+              "observed": 1610100,
+              "one_way_crossings": 57593,
+              "peak_per_owner": 329,
+              "remote": 504344,
+              "remote_fraction": 0.31323768710018013,
+              "stale_crossings": 67442
+            },
+            {
+              "active_with_remote": 19884,
+              "maximum_counter_load": 1.0441713577884886,
+              "maximum_link": 297083,
+              "maximum_shopper_load": 1.1259685786820708,
+              "observed": 1630740,
+              "one_way_crossings": 60321,
+              "peak_per_owner": 341,
+              "remote": 527471,
+              "remote_fraction": 0.3234549958914358,
+              "stale_crossings": 70896
+            }
+          ],
+          "mode": "previous",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19875,
+            "maximum_counter_load": 1.1055573737971707,
+            "maximum_link": 228651,
+            "maximum_shopper_load": 1.0831143621132127,
+            "observed": 1598003,
+            "remote": 439370,
+            "remote_fraction": 0.27494942124639316
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.00179,
+            "maximum_link": 125363,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1498865,
+            "remote_fraction": 0.7494325
+          },
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 19992,
+              "maximum_counter_load": 1.0075357154681757,
+              "maximum_link": 100919,
+              "maximum_shopper_load": 1.0018634700523559,
+              "observed": 1600777,
+              "one_way_crossings": 78938,
+              "peak_per_owner": 393,
+              "remote": 1198178,
+              "remote_fraction": 0.7484977607749237,
+              "stale_crossings": 99022
+            },
+            {
+              "active_with_remote": 19993,
+              "maximum_counter_load": 1.011877523135209,
+              "maximum_link": 102030,
+              "maximum_shopper_load": 1.0085460530401837,
+              "observed": 1610100,
+              "one_way_crossings": 82684,
+              "peak_per_owner": 389,
+              "remote": 1204069,
+              "remote_fraction": 0.7478224954971741,
+              "stale_crossings": 108296
+            },
+            {
+              "active_with_remote": 19998,
+              "maximum_counter_load": 1.0093062045451757,
+              "maximum_link": 103611,
+              "maximum_shopper_load": 1.0126028674098875,
+              "observed": 1630740,
+              "one_way_crossings": 84267,
+              "peak_per_owner": 379,
+              "remote": 1222798,
+              "remote_fraction": 0.7498424028355225,
+              "stale_crossings": 110871
+            }
+          ],
+          "mode": "shuffle",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19992,
+            "maximum_counter_load": 1.0103885912604669,
+            "maximum_link": 101460,
+            "maximum_shopper_load": 1.0061608144665561,
+            "observed": 1598003,
+            "remote": 1196533,
+            "remote_fraction": 0.7487676806614255
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.029808,
+            "maximum_link": 125908,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1324331,
+            "remote_fraction": 0.6621655
+          },
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 19986,
+              "maximum_counter_load": 1.0400474269682785,
+              "maximum_link": 104447,
+              "maximum_shopper_load": 1.069015859173389,
+              "observed": 1600777,
+              "one_way_crossings": 74969,
+              "peak_per_owner": 395,
+              "remote": 1049160,
+              "remote_fraction": 0.6554067181125166,
+              "stale_crossings": 88777
+            },
+            {
+              "active_with_remote": 19988,
+              "maximum_counter_load": 1.0335333209117445,
+              "maximum_link": 102224,
+              "maximum_shopper_load": 1.0637202658219986,
+              "observed": 1610100,
+              "one_way_crossings": 78100,
+              "peak_per_owner": 393,
+              "remote": 1055051,
+              "remote_fraction": 0.655270480094404,
+              "stale_crossings": 99219
+            },
+            {
+              "active_with_remote": 19992,
+              "maximum_counter_load": 1.0351791211351902,
+              "maximum_link": 104071,
+              "maximum_shopper_load": 1.0640715258103683,
+              "observed": 1630740,
+              "one_way_crossings": 79387,
+              "peak_per_owner": 370,
+              "remote": 1070254,
+              "remote_fraction": 0.6562995940493273,
+              "stale_crossings": 99437
+            }
+          ],
+          "mode": "links",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19986,
+            "maximum_counter_load": 1.0444360867908258,
+            "maximum_link": 102982,
+            "maximum_shopper_load": 1.064370968014453,
+            "observed": 1598003,
+            "remote": 1047467,
+            "remote_fraction": 0.6554850022183938
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.046548,
+            "maximum_link": 138246,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1372092,
+            "remote_fraction": 0.686046
+          },
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 19986,
+              "maximum_counter_load": 1.072296765883068,
+              "maximum_link": 133587,
+              "maximum_shopper_load": 1.123714296244886,
+              "observed": 1600777,
+              "one_way_crossings": 78916,
+              "peak_per_owner": 419,
+              "remote": 1024707,
+              "remote_fraction": 0.6401310113775998,
+              "stale_crossings": 94101
+            },
+            {
+              "active_with_remote": 19993,
+              "maximum_counter_load": 1.0592062604807155,
+              "maximum_link": 129114,
+              "maximum_shopper_load": 1.1010744674243835,
+              "observed": 1610100,
+              "one_way_crossings": 82362,
+              "peak_per_owner": 397,
+              "remote": 1022025,
+              "remote_fraction": 0.6347587106390907,
+              "stale_crossings": 104498
+            },
+            {
+              "active_with_remote": 19994,
+              "maximum_counter_load": 1.0513656376859586,
+              "maximum_link": 131007,
+              "maximum_shopper_load": 1.1129990065859672,
+              "observed": 1630740,
+              "one_way_crossings": 83997,
+              "peak_per_owner": 379,
+              "remote": 1045172,
+              "remote_fraction": 0.6409188466585721,
+              "stale_crossings": 104855
+            }
+          ],
+          "mode": "previous",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19991,
+            "maximum_counter_load": 1.1100004192733055,
+            "maximum_link": 123265,
+            "maximum_shopper_load": 1.0943709116941582,
+            "observed": 1598003,
+            "remote": 926947,
+            "remote_fraction": 0.5800658697136364
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.003014,
+            "maximum_link": 125442,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1498806,
+            "remote_fraction": 0.749403
+          },
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 19989,
+              "maximum_counter_load": 1.0074132749283629,
+              "maximum_link": 101958,
+              "maximum_shopper_load": 1.011406335798178,
+              "observed": 1600777,
+              "one_way_crossings": 79631,
+              "peak_per_owner": 398,
+              "remote": 1198353,
+              "remote_fraction": 0.7486070826854708,
+              "stale_crossings": 100283
+            },
+            {
+              "active_with_remote": 19992,
+              "maximum_counter_load": 1.0136463573691075,
+              "maximum_link": 102646,
+              "maximum_shopper_load": 1.0070976957952922,
+              "observed": 1610100,
+              "one_way_crossings": 82850,
+              "peak_per_owner": 429,
+              "remote": 1207246,
+              "remote_fraction": 0.7497956648655363,
+              "stale_crossings": 109108
+            },
+            {
+              "active_with_remote": 19998,
+              "maximum_counter_load": 1.0096103609404319,
+              "maximum_link": 103710,
+              "maximum_shopper_load": 1.0061542612556262,
+              "observed": 1630740,
+              "one_way_crossings": 82529,
+              "peak_per_owner": 410,
+              "remote": 1221801,
+              "remote_fraction": 0.7492310239523161,
+              "stale_crossings": 111329
+            }
+          ],
+          "mode": "shuffle",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19993,
+            "maximum_counter_load": 1.0059880988959344,
+            "maximum_link": 101508,
+            "maximum_shopper_load": 1.0022183938328026,
+            "observed": 1598003,
+            "remote": 1197350,
+            "remote_fraction": 0.7492789437817076
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.040542,
+            "maximum_link": 123267,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1319042,
+            "remote_fraction": 0.659521
+          },
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 19986,
+              "maximum_counter_load": 1.0436206917015924,
+              "maximum_link": 98312,
+              "maximum_shopper_load": 1.0721718265567284,
+              "observed": 1600777,
+              "one_way_crossings": 75485,
+              "peak_per_owner": 421,
+              "remote": 1045323,
+              "remote_fraction": 0.6530097571366905,
+              "stale_crossings": 90024
+            },
+            {
+              "active_with_remote": 19993,
+              "maximum_counter_load": 1.034025215825104,
+              "maximum_link": 98982,
+              "maximum_shopper_load": 1.0607266629401901,
+              "observed": 1610100,
+              "one_way_crossings": 78654,
+              "peak_per_owner": 390,
+              "remote": 1050669,
+              "remote_fraction": 0.6525489100055897,
+              "stale_crossings": 98641
+            },
+            {
+              "active_with_remote": 19993,
+              "maximum_counter_load": 1.0354464844181168,
+              "maximum_link": 99972,
+              "maximum_shopper_load": 1.067821970393809,
+              "observed": 1630740,
+              "one_way_crossings": 79207,
+              "peak_per_owner": 381,
+              "remote": 1066750,
+              "remote_fraction": 0.654150876289292,
+              "stale_crossings": 98358
+            }
+          ],
+          "mode": "links",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19990,
+            "maximum_counter_load": 1.047877882582198,
+            "maximum_link": 98734,
+            "maximum_shopper_load": 1.0593997633296057,
+            "observed": 1598003,
+            "remote": 1040975,
+            "remote_fraction": 0.6514224316224688
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.039214,
+            "maximum_link": 128482,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1398678,
+            "remote_fraction": 0.699339
+          },
+          "devices": 4,
+          "following": [
+            {
+              "active_with_remote": 19989,
+              "maximum_counter_load": 1.046496794993931,
+              "maximum_link": 110803,
+              "maximum_shopper_load": 1.0887837593868477,
+              "observed": 1600777,
+              "one_way_crossings": 78347,
+              "peak_per_owner": 371,
+              "remote": 1074545,
+              "remote_fraction": 0.6712646421081763,
+              "stale_crossings": 93898
+            },
+            {
+              "active_with_remote": 19990,
+              "maximum_counter_load": 1.0382237128128688,
+              "maximum_link": 110312,
+              "maximum_shopper_load": 1.066172287435563,
+              "observed": 1610100,
+              "one_way_crossings": 80970,
+              "peak_per_owner": 361,
+              "remote": 1073833,
+              "remote_fraction": 0.6669355940624806,
+              "stale_crossings": 103280
+            },
+            {
+              "active_with_remote": 19993,
+              "maximum_counter_load": 1.0352576131081594,
+              "maximum_link": 112732,
+              "maximum_shopper_load": 1.0836896133043894,
+              "observed": 1630740,
+              "one_way_crossings": 82694,
+              "peak_per_owner": 380,
+              "remote": 1096502,
+              "remote_fraction": 0.6723953542563499,
+              "stale_crossings": 104994
+            }
+          ],
+          "mode": "previous",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19988,
+            "maximum_counter_load": 1.0854622926239814,
+            "maximum_link": 100879,
+            "maximum_shopper_load": 1.0584610917501407,
+            "observed": 1598003,
+            "remote": 970686,
+            "remote_fraction": 0.6074369071897863
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.005892,
+            "maximum_link": 31697,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1748827,
+            "remote_fraction": 0.8744135
+          },
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 19993,
+              "maximum_counter_load": 1.0253020876736734,
+              "maximum_link": 26416,
+              "maximum_shopper_load": 1.0135378007055325,
+              "observed": 1600777,
+              "one_way_crossings": 92662,
+              "peak_per_owner": 455,
+              "remote": 1400063,
+              "remote_fraction": 0.8746146402653212,
+              "stale_crossings": 115777
+            },
+            {
+              "active_with_remote": 19995,
+              "maximum_counter_load": 1.0275485994658717,
+              "maximum_link": 26258,
+              "maximum_shopper_load": 1.0193404136389044,
+              "observed": 1610100,
+              "one_way_crossings": 96102,
+              "peak_per_owner": 417,
+              "remote": 1406784,
+              "remote_fraction": 0.8737246133780511,
+              "stale_crossings": 127810
+            },
+            {
+              "active_with_remote": 19998,
+              "maximum_counter_load": 1.0178054134932608,
+              "maximum_link": 26433,
+              "maximum_shopper_load": 1.020871506187375,
+              "observed": 1630740,
+              "one_way_crossings": 97634,
+              "peak_per_owner": 460,
+              "remote": 1425806,
+              "remote_fraction": 0.8743306719648748,
+              "stale_crossings": 128737
+            }
+          ],
+          "mode": "shuffle",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19993,
+            "maximum_counter_load": 1.027532488987818,
+            "maximum_link": 26351,
+            "maximum_shopper_load": 1.016253411288965,
+            "observed": 1598003,
+            "remote": 1397708,
+            "remote_fraction": 0.8746591839940225
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.0184,
+            "maximum_link": 30957,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1619688,
+            "remote_fraction": 0.809844
+          },
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 19992,
+              "maximum_counter_load": 1.0416041709744706,
+              "maximum_link": 27228,
+              "maximum_shopper_load": 1.0460819964304835,
+              "observed": 1600777,
+              "one_way_crossings": 89633,
+              "peak_per_owner": 455,
+              "remote": 1293160,
+              "remote_fraction": 0.8078326962468851,
+              "stale_crossings": 108798
+            },
+            {
+              "active_with_remote": 19995,
+              "maximum_counter_load": 1.043060679460903,
+              "maximum_link": 26794,
+              "maximum_shopper_load": 1.0417141792435252,
+              "observed": 1610100,
+              "one_way_crossings": 92780,
+              "peak_per_owner": 394,
+              "remote": 1301124,
+              "remote_fraction": 0.8081013601639649,
+              "stale_crossings": 119918
+            },
+            {
+              "active_with_remote": 19996,
+              "maximum_counter_load": 1.0458859168230374,
+              "maximum_link": 27822,
+              "maximum_shopper_load": 1.040950734022591,
+              "observed": 1630740,
+              "one_way_crossings": 94095,
+              "peak_per_owner": 429,
+              "remote": 1319955,
+              "remote_fraction": 0.8094208764119357,
+              "stale_crossings": 120644
+            }
+          ],
+          "mode": "links",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19994,
+            "maximum_counter_load": 1.0503810067941048,
+            "maximum_link": 26988,
+            "maximum_shopper_load": 1.0329842935213513,
+            "observed": 1598003,
+            "remote": 1291836,
+            "remote_fraction": 0.8084064923532684
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.009884,
+            "maximum_link": 30973,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1680901,
+            "remote_fraction": 0.8404505
+          },
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 19990,
+              "maximum_counter_load": 1.0517442467001963,
+              "maximum_link": 25874,
+              "maximum_shopper_load": 1.0431634137671892,
+              "observed": 1600777,
+              "one_way_crossings": 91498,
+              "peak_per_owner": 423,
+              "remote": 1322387,
+              "remote_fraction": 0.8260907047015293,
+              "stale_crossings": 112580
+            },
+            {
+              "active_with_remote": 19995,
+              "maximum_counter_load": 1.0411378175268617,
+              "maximum_link": 25814,
+              "maximum_shopper_load": 1.0448096391528476,
+              "observed": 1610100,
+              "one_way_crossings": 94611,
+              "peak_per_owner": 435,
+              "remote": 1321379,
+              "remote_fraction": 0.8206813241413576,
+              "stale_crossings": 123481
+            },
+            {
+              "active_with_remote": 19997,
+              "maximum_counter_load": 1.035623091357298,
+              "maximum_link": 26828,
+              "maximum_shopper_load": 1.0581797220893583,
+              "observed": 1630740,
+              "one_way_crossings": 95985,
+              "peak_per_owner": 410,
+              "remote": 1347391,
+              "remote_fraction": 0.8262451402430798,
+              "stale_crossings": 124526
+            }
+          ],
+          "mode": "previous",
+          "seed": 2282,
+          "train": {
+            "active_with_remote": 19991,
+            "maximum_counter_load": 1.0590267978220316,
+            "maximum_link": 25266,
+            "maximum_shopper_load": 1.0553522114789522,
+            "observed": 1598003,
+            "remote": 1236453,
+            "remote_fraction": 0.7737488602962572
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.005392,
+            "maximum_link": 31756,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1749494,
+            "remote_fraction": 0.874747
+          },
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 19991,
+              "maximum_counter_load": 1.0128431380510838,
+              "maximum_link": 25955,
+              "maximum_shopper_load": 1.0163264464694333,
+              "observed": 1600777,
+              "one_way_crossings": 93017,
+              "peak_per_owner": 491,
+              "remote": 1399241,
+              "remote_fraction": 0.8741011396340652,
+              "stale_crossings": 117386
+            },
+            {
+              "active_with_remote": 19997,
+              "maximum_counter_load": 1.0163343891683747,
+              "maximum_link": 26250,
+              "maximum_shopper_load": 1.016960437239923,
+              "observed": 1610100,
+              "one_way_crossings": 96787,
+              "peak_per_owner": 449,
+              "remote": 1410433,
+              "remote_fraction": 0.8759909322402335,
+              "stale_crossings": 127491
+            },
+            {
+              "active_with_remote": 19998,
+              "maximum_counter_load": 1.0135766584495383,
+              "maximum_link": 26514,
+              "maximum_shopper_load": 1.0170989857365367,
+              "observed": 1630740,
+              "one_way_crossings": 97110,
+              "peak_per_owner": 462,
+              "remote": 1427173,
+              "remote_fraction": 0.8751689417074457,
+              "stale_crossings": 129297
+            }
+          ],
+          "mode": "shuffle",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19994,
+            "maximum_counter_load": 1.0159730613772315,
+            "maximum_link": 25899,
+            "maximum_shopper_load": 1.0159480301351125,
+            "observed": 1598003,
+            "remote": 1397082,
+            "remote_fraction": 0.8742674450548591
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.01916,
+            "maximum_link": 31830,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1621199,
+            "remote_fraction": 0.8105995
+          },
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 19990,
+              "maximum_counter_load": 1.0301047553781695,
+              "maximum_link": 25619,
+              "maximum_shopper_load": 1.030484570930242,
+              "observed": 1600777,
+              "one_way_crossings": 89923,
+              "peak_per_owner": 416,
+              "remote": 1294805,
+              "remote_fraction": 0.8088603222060287,
+              "stale_crossings": 108518
+            },
+            {
+              "active_with_remote": 19996,
+              "maximum_counter_load": 1.0302863176200237,
+              "maximum_link": 25200,
+              "maximum_shopper_load": 1.0300875722004845,
+              "observed": 1610100,
+              "one_way_crossings": 93341,
+              "peak_per_owner": 432,
+              "remote": 1303869,
+              "remote_fraction": 0.8098062232159493,
+              "stale_crossings": 118485
+            },
+            {
+              "active_with_remote": 19998,
+              "maximum_counter_load": 1.0244772311956536,
+              "maximum_link": 25918,
+              "maximum_shopper_load": 1.0258312177293745,
+              "observed": 1630740,
+              "one_way_crossings": 93873,
+              "peak_per_owner": 440,
+              "remote": 1318820,
+              "remote_fraction": 0.8087248733703717,
+              "stale_crossings": 119365
+            }
+          ],
+          "mode": "links",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19992,
+            "maximum_counter_load": 1.0261958206586597,
+            "maximum_link": 25311,
+            "maximum_shopper_load": 1.0390518666110138,
+            "observed": 1598003,
+            "remote": 1293336,
+            "remote_fraction": 0.8093451639327336
+          }
+        },
+        {
+          "address": {
+            "active_with_remote": 20000,
+            "maximum_counter_load": 1.017076,
+            "maximum_link": 30942,
+            "maximum_shopper_load": 1.0,
+            "observed": 2000000,
+            "remote": 1681744,
+            "remote_fraction": 0.840872
+          },
+          "devices": 8,
+          "following": [
+            {
+              "active_with_remote": 19991,
+              "maximum_counter_load": 1.0308743816284216,
+              "maximum_link": 26692,
+              "maximum_shopper_load": 1.0603850505098462,
+              "observed": 1600777,
+              "one_way_crossings": 91029,
+              "peak_per_owner": 471,
+              "remote": 1324418,
+              "remote_fraction": 0.8273594635605084,
+              "stale_crossings": 114087
+            },
+            {
+              "active_with_remote": 19996,
+              "maximum_counter_load": 1.0206521334078629,
+              "maximum_link": 25460,
+              "maximum_shopper_load": 1.0349021799888205,
+              "observed": 1610100,
+              "one_way_crossings": 94095,
+              "peak_per_owner": 421,
+              "remote": 1325608,
+              "remote_fraction": 0.8233078690764549,
+              "stale_crossings": 123334
+            },
+            {
+              "active_with_remote": 19996,
+              "maximum_counter_load": 1.0284557930755363,
+              "maximum_link": 26762,
+              "maximum_shopper_load": 1.0564283699424801,
+              "observed": 1630740,
+              "one_way_crossings": 95306,
+              "peak_per_owner": 451,
+              "remote": 1348675,
+              "remote_fraction": 0.8270325128469284,
+              "stale_crossings": 124461
+            }
+          ],
+          "mode": "previous",
+          "seed": 2283,
+          "train": {
+            "active_with_remote": 19994,
+            "maximum_counter_load": 1.0576300545117876,
+            "maximum_link": 25292,
+            "maximum_shopper_load": 1.0355274677206487,
+            "observed": 1598003,
+            "remote": 1237374,
+            "remote_fraction": 0.7743252046460488
+          }
+        }
+      ],
+      "training": {
+        "activity": {
+          "active_outgoing": 40.20645,
+          "both_initiated": 168355,
+          "neither_initiated": 329150,
+          "one_initiated": 412340,
+          "pairs_listed": 909845,
+          "peak_incoming": 183,
+          "peak_outgoing": 78,
+          "trades_on_two_initiator_pairs": 686998,
+          "unilateral_initiated": 55079,
+          "unilateral_listed": 180310
+        },
+        "cycle": 3001,
+        "one_way": 108083,
+        "peak": 708,
+        "private_gain": {
+          "broad_positions": 9045,
+          "consumption_payments": 67360,
+          "losses": 0,
+          "multiple_receivers_goods": 40404,
+          "paying_positions": 32160,
+          "rare_multiple": 3464,
+          "trades": 1598003,
+          "worst_amount": 0.0,
+          "worst_fraction": 0.0
+        },
+        "repetition": {
+          "buyer_median": 84.0,
+          "largest": {
+            "adjacent": 0,
+            "agent": 9836,
+            "different_reverse": 0,
+            "distinct_peers": 25,
+            "inventory": true,
+            "median_gap": 2.0,
+            "other_clients": 8,
+            "other_steps": 146,
+            "own": 318,
+            "pay": 78,
+            "peer": 8628,
+            "repeats": 140,
+            "same_reverse": 0,
+            "want": 19
+          },
+          "pairs": 1527933,
+          "rare": 453504,
+          "repeat10": 5515,
+          "repeat10_rare": 2199,
+          "same_pair_redundant_count": 70070
+        },
+        "replaced": {
+          "caller": {
+            "average_relative": 0.02596044483980912,
+            "fractions_over_10pct": 332,
+            "fractions_over_1pct": 3954,
+            "max_relative": 0.22062903713112408,
+            "p50_p95_p99": [
+              0.010629395356584312,
+              0.09620098688122458,
+              0.131236410381721
+            ],
+            "positive": 4868,
+            "total": 7806
+          },
+          "explore": {
+            "average_relative": 0.011382117025517476,
+            "fractions_over_10pct": 219,
+            "fractions_over_1pct": 3108,
+            "max_relative": 0.2469775833332507,
+            "p50_p95_p99": [
+              0.0,
+              0.06242839486661167,
+              0.1184293018594531
+            ],
+            "positive": 5985,
+            "total": 12194
+          }
+        },
+        "stale": 133236,
+        "trades": 1598003,
+        "verified": {
+          "after": 908740,
+          "balance": {
+            "max_balance": 3.2498808205127716,
+            "max_balance_share": 0.02959533665512233
+          },
+          "before": 689263,
+          "calendar_sha": "0ff70d1c96b50b922a171eb69b6581f8b4f96fe1bc43943a0af70b4f837e980e",
+          "delivered": {
+            "both": 9,
+            "fixed": 2.34894833984375,
+            "hidden_by_volume": 9,
+            "mean": 29.973298277459254,
+            "median": 24.2636491032105,
+            "missing": 9,
+            "p10": 10.756561718975641,
+            "target": 128
+          },
+          "order_sha": "9c9e016f8352fe79fa6aebc2b8d8332b1a6891e9d42cd3307017a8467d43f7e5",
+          "ordered": 2
+        }
+      }
+    }
+  ],
+  "priority": 64,
+  "scope": "Cross-device traffic from an actual saved economy with private selections.\n\nOffline only, R/Both. Device count is hypothetical. Fit a balanced partition\nusing at most the first observed date, never any of the later sales. Preserve\ndirection even if the initiating buyer was never in the supplier's own book.\nUse the same observed transaction logs for all assignments.\n",
+  "script": "d2c4102248e8aad300bc212f3e136e8fe6f64ad97db53ded04462fa031f9d255",
+  "source": "39b287e3156ed453846aa9477b0053b4951acc0cf2bbafa1a8565274358c9215"
+}

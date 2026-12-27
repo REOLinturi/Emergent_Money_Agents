@@ -1,0 +1,649 @@
+{
+  "complete": true,
+  "deps": {
+    "experiment_results\\parallel_g60main.json": "6d4ae1c1b35bbc814691f1804cfbe10546504b5fd2d10df886939997c043dadd"
+  },
+  "priority": 64,
+  "requested": 128,
+  "samples": [
+    {
+      "day": 500,
+      "incoming": {
+        "max": 12880,
+        "mean": 7824.05885,
+        "min": 3693,
+        "quantiles": [
+          5496.97,
+          6558.0,
+          7845.0,
+          9013.0,
+          10486.019999999997
+        ]
+      },
+      "network": {
+        "avg_overlap": 0.5084842592129607,
+        "contact_hhi": 5.13458835e-05,
+        "directed_arcs": 2000000,
+        "max_incoming": 209,
+        "mutual_pairs": 920954,
+        "no_incoming": 0,
+        "one_way": 158092,
+        "out_slots": 100,
+        "overlap_vs_uniform": 1.016968520968597,
+        "p50_p95_p99_incoming": [
+          99.0,
+          129.0,
+          151.0
+        ],
+        "population": 20000,
+        "top_one_pct_share": 0.0161975,
+        "uniform_overlap": 0.499999998749875
+      },
+      "outgoing": {
+        "max": 7991,
+        "mean": 7824.05885,
+        "min": 7592,
+        "quantiles": [
+          7699.0,
+          7758.0,
+          7827.0,
+          7886.0,
+          7929.0
+        ]
+      },
+      "sample_all_in_3": 128,
+      "sample_by_step": [
+        {
+          "max": 100,
+          "mean": 100.0,
+          "min": 100,
+          "quantiles": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "max": 7943,
+          "mean": 7824.3125,
+          "min": 7700,
+          "quantiles": [
+            7710.89,
+            7754.4,
+            7828.5,
+            7891.2,
+            7928.65
+          ]
+        },
+        {
+          "max": 19999,
+          "mean": 19999.0,
+          "min": 19999,
+          "quantiles": [
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0
+          ]
+        },
+        {
+          "max": 19999,
+          "mean": 19999.0,
+          "min": 19999,
+          "quantiles": [
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0
+          ]
+        }
+      ],
+      "sampled_count": 128,
+      "share_2": 0.3912225036251813,
+      "share_by_step": [
+        0.005000250012500625,
+        0.391235186759338,
+        1.0,
+        1.0
+      ],
+      "source": "72889e2a72110ef7468ae13819445a946690a7043130addeb69b9db26ea3f0ff"
+    },
+    {
+      "day": 1000,
+      "incoming": {
+        "max": 13910,
+        "mean": 7779.83605,
+        "min": 3745,
+        "quantiles": [
+          5577.0,
+          6510.0,
+          7796.0,
+          8944.0,
+          10791.05999999999
+        ]
+      },
+      "network": {
+        "avg_overlap": 0.5097892494624732,
+        "contact_hhi": 5.1476376e-05,
+        "directed_arcs": 2000000,
+        "max_incoming": 250,
+        "mutual_pairs": 921338,
+        "no_incoming": 0,
+        "one_way": 157324,
+        "out_slots": 100,
+        "overlap_vs_uniform": 1.0195785014741474,
+        "p50_p95_p99_incoming": [
+          99.0,
+          130.0,
+          158.0
+        ],
+        "population": 20000,
+        "top_one_pct_share": 0.017855,
+        "uniform_overlap": 0.499999998749875
+      },
+      "outgoing": {
+        "max": 7998,
+        "mean": 7779.83605,
+        "min": 7431,
+        "quantiles": [
+          7580.0,
+          7670.0,
+          7790.0,
+          7874.0,
+          7921.0
+        ]
+      },
+      "sample_all_in_3": 128,
+      "sample_by_step": [
+        {
+          "max": 100,
+          "mean": 100.0,
+          "min": 100,
+          "quantiles": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "max": 7946,
+          "mean": 7773.703125,
+          "min": 7517,
+          "quantiles": [
+            7568.43,
+            7667.0,
+            7786.0,
+            7862.3,
+            7895.73
+          ]
+        },
+        {
+          "max": 19999,
+          "mean": 19999.0,
+          "min": 19999,
+          "quantiles": [
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0
+          ]
+        },
+        {
+          "max": 19999,
+          "mean": 19999.0,
+          "min": 19999,
+          "quantiles": [
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0
+          ]
+        }
+      ],
+      "sampled_count": 128,
+      "share_2": 0.3890112530626531,
+      "share_by_step": [
+        0.005000250012500625,
+        0.388704591479574,
+        1.0,
+        1.0
+      ],
+      "source": "13ba1b8e4ab15e7ea56915989f7cb4137f9a6d28225fe271e28b1f7c8e646c3b"
+    },
+    {
+      "day": 1500,
+      "incoming": {
+        "max": 14563,
+        "mean": 7784.50385,
+        "min": 3571,
+        "quantiles": [
+          5530.98,
+          6453.0,
+          7759.0,
+          9057.0,
+          11220.029999999995
+        ]
+      },
+      "network": {
+        "avg_overlap": 0.5124467173358668,
+        "contact_hhi": 5.17421095e-05,
+        "directed_arcs": 2000000,
+        "max_incoming": 271,
+        "mutual_pairs": 915651,
+        "no_incoming": 0,
+        "one_way": 168698,
+        "out_slots": 100,
+        "overlap_vs_uniform": 1.0248934372342233,
+        "p50_p95_p99_incoming": [
+          98.0,
+          133.04999999999927,
+          168.0
+        ],
+        "population": 20000,
+        "top_one_pct_share": 0.0188515,
+        "uniform_overlap": 0.499999998749875
+      },
+      "outgoing": {
+        "max": 7968,
+        "mean": 7784.50385,
+        "min": 7446,
+        "quantiles": [
+          7603.0,
+          7687.0,
+          7793.0,
+          7869.0,
+          7915.0
+        ]
+      },
+      "sample_all_in_3": 128,
+      "sample_by_step": [
+        {
+          "max": 100,
+          "mean": 100.0,
+          "min": 100,
+          "quantiles": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "max": 7898,
+          "mean": 7783.84375,
+          "min": 7585,
+          "quantiles": [
+            7603.81,
+            7674.4,
+            7801.0,
+            7866.9,
+            7895.46
+          ]
+        },
+        {
+          "max": 19999,
+          "mean": 19999.0,
+          "min": 19999,
+          "quantiles": [
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0
+          ]
+        },
+        {
+          "max": 19999,
+          "mean": 19999.0,
+          "min": 19999,
+          "quantiles": [
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0
+          ]
+        }
+      ],
+      "sampled_count": 128,
+      "share_2": 0.3892446547327366,
+      "share_by_step": [
+        0.005000250012500625,
+        0.3892116480824041,
+        1.0,
+        1.0
+      ],
+      "source": "fdb857becf887fede9ae31031f1f7899109b0e5376594a6a768610c83a0e6925"
+    },
+    {
+      "day": 2000,
+      "incoming": {
+        "max": 15604,
+        "mean": 7775.01595,
+        "min": 3365,
+        "quantiles": [
+          5164.97,
+          6338.9,
+          7778.0,
+          9082.100000000002,
+          11272.0
+        ]
+      },
+      "network": {
+        "avg_overlap": 0.5151391819590979,
+        "contact_hhi": 5.20113425e-05,
+        "directed_arcs": 2000000,
+        "max_incoming": 309,
+        "mutual_pairs": 910133,
+        "no_incoming": 0,
+        "one_way": 179734,
+        "out_slots": 100,
+        "overlap_vs_uniform": 1.0302783664941493,
+        "p50_p95_p99_incoming": [
+          99.0,
+          133.0,
+          169.0
+        ],
+        "population": 20000,
+        "top_one_pct_share": 0.019733,
+        "uniform_overlap": 0.499999998749875
+      },
+      "outgoing": {
+        "max": 7976,
+        "mean": 7775.01595,
+        "min": 7474,
+        "quantiles": [
+          7600.0,
+          7678.0,
+          7782.0,
+          7861.0,
+          7909.0
+        ]
+      },
+      "sample_all_in_3": 128,
+      "sample_by_step": [
+        {
+          "max": 100,
+          "mean": 100.0,
+          "min": 100,
+          "quantiles": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "max": 7912,
+          "mean": 7783.484375,
+          "min": 7586,
+          "quantiles": [
+            7617.94,
+            7698.0,
+            7792.0,
+            7857.3,
+            7909.65
+          ]
+        },
+        {
+          "max": 19999,
+          "mean": 19999.0,
+          "min": 19999,
+          "quantiles": [
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0
+          ]
+        },
+        {
+          "max": 19999,
+          "mean": 19999.0,
+          "min": 19999,
+          "quantiles": [
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0
+          ]
+        }
+      ],
+      "sampled_count": 128,
+      "share_2": 0.3887702360118006,
+      "share_by_step": [
+        0.005000250012500625,
+        0.3891936784339217,
+        1.0,
+        1.0
+      ],
+      "source": "ce972cb4397fce9afe83d097d4eb83d53e914e20e2728fd2125333acb97c8576"
+    },
+    {
+      "day": 2500,
+      "incoming": {
+        "max": 15168,
+        "mean": 7780.2954,
+        "min": 3602,
+        "quantiles": [
+          5210.96,
+          6242.0,
+          7838.0,
+          9093.0,
+          11375.009999999998
+        ]
+      },
+      "network": {
+        "avg_overlap": 0.5145251662583129,
+        "contact_hhi": 5.1949944e-05,
+        "directed_arcs": 2000000,
+        "max_incoming": 297,
+        "mutual_pairs": 911202,
+        "no_incoming": 0,
+        "one_way": 177596,
+        "out_slots": 100,
+        "overlap_vs_uniform": 1.0290503350895088,
+        "p50_p95_p99_incoming": [
+          99.0,
+          133.0,
+          171.0
+        ],
+        "population": 20000,
+        "top_one_pct_share": 0.019357,
+        "uniform_overlap": 0.499999998749875
+      },
+      "outgoing": {
+        "max": 7971,
+        "mean": 7780.2954,
+        "min": 7443,
+        "quantiles": [
+          7592.0,
+          7681.0,
+          7788.0,
+          7866.0,
+          7910.0
+        ]
+      },
+      "sample_all_in_3": 128,
+      "sample_by_step": [
+        {
+          "max": 100,
+          "mean": 100.0,
+          "min": 100,
+          "quantiles": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "max": 7894,
+          "mean": 7772.9296875,
+          "min": 7571,
+          "quantiles": [
+            7609.27,
+            7665.2,
+            7779.0,
+            7855.9,
+            7889.92
+          ]
+        },
+        {
+          "max": 19999,
+          "mean": 19999.0,
+          "min": 19999,
+          "quantiles": [
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0
+          ]
+        },
+        {
+          "max": 19999,
+          "mean": 19999.0,
+          "min": 19999,
+          "quantiles": [
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0
+          ]
+        }
+      ],
+      "sampled_count": 128,
+      "share_2": 0.38903422171108554,
+      "share_by_step": [
+        0.005000250012500625,
+        0.38866591767088354,
+        1.0,
+        1.0
+      ],
+      "source": "cd51c2000b561d00713a2badabcb644f36b3a80632ab2bb0afb7ef6690b968cc"
+    },
+    {
+      "day": 3000,
+      "incoming": {
+        "max": 15418,
+        "mean": 7786.41675,
+        "min": 2973,
+        "quantiles": [
+          5293.0,
+          6442.9,
+          7708.0,
+          9164.0,
+          11469.049999999992
+        ]
+      },
+      "network": {
+        "avg_overlap": 0.5161315365768289,
+        "contact_hhi": 5.2110573e-05,
+        "directed_arcs": 2000000,
+        "max_incoming": 306,
+        "mutual_pairs": 909845,
+        "no_incoming": 0,
+        "one_way": 180310,
+        "out_slots": 100,
+        "overlap_vs_uniform": 1.0322630757345734,
+        "p50_p95_p99_incoming": [
+          97.0,
+          136.0,
+          175.0
+        ],
+        "population": 20000,
+        "top_one_pct_share": 0.0201345,
+        "uniform_overlap": 0.499999998749875
+      },
+      "outgoing": {
+        "max": 7977,
+        "mean": 7786.41675,
+        "min": 7524,
+        "quantiles": [
+          7629.0,
+          7704.0,
+          7793.0,
+          7860.0,
+          7905.0
+        ]
+      },
+      "sample_all_in_3": 128,
+      "sample_by_step": [
+        {
+          "max": 100,
+          "mean": 100.0,
+          "min": 100,
+          "quantiles": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ]
+        },
+        {
+          "max": 7882,
+          "mean": 7776.0390625,
+          "min": 7572,
+          "quantiles": [
+            7620.59,
+            7687.4,
+            7777.5,
+            7854.0,
+            7877.46
+          ]
+        },
+        {
+          "max": 19999,
+          "mean": 19999.0,
+          "min": 19999,
+          "quantiles": [
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0
+          ]
+        },
+        {
+          "max": 19999,
+          "mean": 19999.0,
+          "min": 19999,
+          "quantiles": [
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0,
+            19999.0
+          ]
+        }
+      ],
+      "sampled_count": 128,
+      "share_2": 0.3893403045152258,
+      "share_by_step": [
+        0.005000250012500625,
+        0.38882139419470974,
+        1.0,
+        1.0
+      ],
+      "source": "5982f55c104e63d8e2a1da36ca5c03551692288d0c4437860efebbbd68777b21"
+    }
+  ],
+  "scope": "Descriptive reach of private address choices, never an agent lookup.\n\nFor a fixed snapshot use A -> B iff A chose B. Distances are paths of\npossible invitations, not directed amounts of a barter transaction. A\nrelationship can be useful for goods moving in either direction, and a\npath alone does not establish that any goods moved along it.\n",
+  "script": "a79d790d6f586aa3e4ad6cbae768ff74efbc3dcc93c6f5b29149fe385ffda0ea",
+  "seed": 2417
+}

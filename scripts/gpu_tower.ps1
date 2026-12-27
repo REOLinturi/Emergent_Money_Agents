@@ -1,7 +1,7 @@
 # Windows PowerShell 5.1 / PowerShell 7. Start a new powershell -File process.
 [CmdletBinding()]
 param(
-    [ValidateSet('Setup','Prepare','Check','Verify','Compile','Run','Status','Stop','Compare')]
+    [ValidateSet('Setup','Prepare','Check','Verify','Compile','Run','Status','Stop','Compare','Evidence')]
     [string]$Action = 'Check',
     [ValidatePattern('^[a-z][a-z0-9_]{0,40}$')]
     [string]$NativeName = 'tower',
@@ -19,8 +19,8 @@ $ErrorActionPreference = 'Stop'
 $root = (Get-Item -LiteralPath $PSScriptRoot).Parent.FullName
 $locked = $null
 $original = (Get-Process -Id $PID).PriorityClass
-$passive = $Action -in 'Status','Stop','Compare'
-if (($passive -or $Action -eq 'Run') -and !$RunId) { throw 'Specify -RunId.' }
+$passive = $Action -in 'Status','Stop','Compare','Evidence'
+if ($Action -in 'Status','Stop','Run','Compare' -and !$RunId) { throw 'Specify -RunId.' }
 if ($FromDay -and !$Resume) { throw 'Specify -Resume when using -FromDay.' }
 if ($Action -eq 'Setup' -and $VenvPath -ne '.venv') { throw 'Setup only creates its own .venv.' }
 
@@ -93,6 +93,10 @@ try {
         return
     }
     $env:PYTHONPATH = "$env:EM_TOWER_NATIVE;$root\src"
+    if ($Action -eq 'Evidence') {
+        Call-Python -m scripts.parallel_lab.evidence
+        return
+    }
     if ($passive) {
         Call-Python -m $module ($Action.ToLowerInvariant()) --run $RunId
         return

@@ -1,0 +1,60 @@
+{
+  "complete": true,
+  "environment": {
+    "code": "1e22be9cd822bf98708f0b48a11d6b99b055cd6f7610004b1d56f4318daf6f3b",
+    "compute_capability": "89",
+    "driver_api": 13000,
+    "flags": [
+      "--std=c++14",
+      "--fmad=false",
+      "--ftz=false",
+      "--prec-div=true",
+      "--gpu-architecture=sm_89"
+    ],
+    "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+    "machine": "AMD64",
+    "native": "96f71b1f700b4b54f6f549db0d9dcb9936155b37465e13fa8dac6102edbe0f86",
+    "nvrtc": [
+      12,
+      9
+    ],
+    "python": "3.11.3",
+    "runtime": 12090,
+    "runtime_source": "9fb0686d1930de2e6ee1492d502a0a80d87a2999371c8e183ac47a0fa4457bf6",
+    "sm_count": 76,
+    "total_device_bytes": 17170956288,
+    "versions": {
+      "cuda-pathfinder": "1.4.1",
+      "cupy-cuda12x": "14.0.1",
+      "numpy": "2.4.3",
+      "nvidia-cuda-nvrtc-cu12": "12.9.86",
+      "nvidia-cuda-runtime-cu12": "12.9.79"
+    }
+  },
+  "flags": [
+    "--std=c++14",
+    "--fmad=false",
+    "--ftz=false",
+    "--prec-div=true",
+    "--gpu-architecture=sm_120"
+  ],
+  "modules": {
+    "archive": {
+      "bytes": 628135,
+      "cubin": "bc0c1f842374846ea33b342b1963faff97a3675ec65573f83514bd4c4681a885",
+      "source": "a90dc358c59dea755ef4170c6d2ac5c00cd815adfe9c03baa8572121eb936d52"
+    },
+    "day": {
+      "bytes": 604047,
+      "cubin": "325bcfeade1780611bb874b5c983a78c9366996856995125f85af38b33e13028",
+      "source": "5c2184051d280ff0c174f4248de810052ec1484e24909949926fbd31fd2dc29f"
+    },
+    "report": {
+      "bytes": 549191,
+      "cubin": "35c2313292e1bba28339292f2e0742c54e4a7f72e83e60061fbd445f1a39a1a6",
+      "source": "d1f3627ab43ccc1f9d0e5e608467efa03a0270ef2cd07b4e52b05e59db0ff29a"
+    }
+  },
+  "scope": "NVRTC compile only; no Blackwell execution or performance measurement",
+  "target": "sm_120"
+}

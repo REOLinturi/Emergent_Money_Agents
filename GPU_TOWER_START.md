@@ -71,6 +71,7 @@ ympäristömuuttujat jää omaan PowerShelliin. Älä pura toisen koneen
 
 ```powershell
 powershell -NoProfile -File .\scripts\gpu_tower.ps1 -Action Setup
+powershell -NoProfile -File .\scripts\gpu_tower.ps1 -Action Evidence
 powershell -NoProfile -File .\scripts\gpu_tower.ps1 -Action Check -Population 20000 -Target 210 -SaveEvery 210
 powershell -NoProfile -File .\scripts\gpu_tower.ps1 -Action Verify
 ```
@@ -85,7 +86,8 @@ vanhan ZIP:n kirjastoa uuden haaran kanssa.** Asetukset `Prepare` ja
 `-VenvPath` ovat kehittäjän kertakäyttöisen kopion testaamiseen ilman
 asennusta, eivät tavallinen asennuspolku.
 
-`Check` kertoo valitun GPU:n nimen, SM-määrän, ajurin CUDA-rajapinnan,
+`Evidence` laskee julkaistun vertailun kierrosajat ja tarkistaa lähteiden
+sekä koosteiden tunnisteet ilman uutta GPU-ajoa. `Check` kertoo valitun GPU:n nimen, SM-määrän, ajurin CUDA-rajapinnan,
 kirjastoversiot ja muistibudjetin. Jos koneessa on useita NVIDIA-kortteja,
 lisää `-Device 1` tms. **kaikkiin GPU-käskyihin** ja varmista nimi.
 Laitejärjestys on PCI-väyläjärjestys. `Verify` ajaa rajatestit, laskurien
@@ -132,7 +134,7 @@ populaatioksi `50000`. Mikään näistä ei käynnisty automaattisesti.
 Pidä sama kone vapaana muista isoista GPU-töistä. Lukko on
 **projektikopiokohtainen**, ei koneiden tai eri kloonien yhteinen.
 Python sekä rakentaja käyttävät Idle-prioriteettia, Rayon kahdeksaa
-työntekijää. Windowsin `AwakeGuard` estää vain ajon aikaisen joutokäynnistä johtuvan lepotilan,
+työntekijää. Windowsin `AwakeGuard` estää vain automaattisen lepotilan joutokäynnin vuoksi,
 ei kannen sulkemista, käyttäjän pyytämää unta, virran loppumista tai
 käyttöjärjestelmän uudelleenkäynnistystä.
 
@@ -195,8 +197,9 @@ jatkoa vielä käynnissä olevasta toisesta kopiosta.
 - **Laskennan jatkoa varten toisella koneella:** käytä samaa lähdekoodia.
   Siirrä valmiin ajon `runs/<nimi>/metrics.jsonl` ja vähintään yksi kokonainen
   `runs/<nimi>/gpu_0000225/` (sisältää `body.bin` ja `manifest.json`)
-  säilyttäen nimet. Käytä luotettua paikallista siirtotapaa. Tarkistussumma
-  suojaa vioittumiselta mutta ei todista lähettäjän aitoutta. Tee kohteessa
+  säilyttäen nimet. Käytä luotettua paikallista siirtotapaa. Historiasta verrataan kierrosten
+  lisäksi tuotantoa, varastoja ja kauppoja valitun tallennuksen tietoihin.
+  Tarkistussumma suojaa vioittumiselta mutta ei todista lähettäjän aitoutta. Tee kohteessa
   `Verify`, sitten `Check` ja `Run` valitsimella `-Resume <nimi>`.
   Toisen koneen palvelujärjestys saa poiketa, joten jatko ei takaa samaa
   polkua. Tuotannon NPZ-tallennukset ja nämä GPU-tallennukset eivät ole
@@ -208,3 +211,12 @@ Kokeen lähdekoodi: [käynnistin](scripts/gpu_tower.ps1),
 [regressiotestit](tests/test_gpu_tower.py). Historialliset muistiot
 sisältävät myös viittauksia vanhoihin paikallisiin aineistoihin. Tämä
 haara sisältää valitut väestövertailut, ei koko aiempaa ajohakemistoa.
+
+Kehittäjän [paketointikomento](scripts/package_gpu_tower.ps1) vaatii
+puhtaan Git-version, luetellut koetulokset sekä juuri testatun paikallisen
+Windows-wheelin. Se ei lähde etsimään muita tiedostoja eikä julkaise
+pakettia verkkoon:
+
+```powershell
+powershell -NoProfile -File .\scripts\package_gpu_tower.ps1 -Wheel .\tmp\labwin50_wheel\legacy_native_search-0.1.0-cp311-abi3-win_amd64.whl
+```

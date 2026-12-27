@@ -1,0 +1,1754 @@
+{
+  "complete": true,
+  "deps": {
+    "experiment_results\\parallel_g60main.json": "6d4ae1c1b35bbc814691f1804cfbe10546504b5fd2d10df886939997c043dadd",
+    "experiment_results\\parallel_g61held.json": "9330105999ef90bc501b20c25bd91073f9d459b38369139fe071973cf9c06248"
+  },
+  "network": {
+    "checkpoints": [
+      {
+        "base": 513225600,
+        "bytes": 1126221445,
+        "cells": 133805585,
+        "changed": 1261943,
+        "day": 500,
+        "exceptional": 4,
+        "meta": 1698934,
+        "sha256": "72889e2a72110ef7468ae13819445a946690a7043130addeb69b9db26ea3f0ff"
+      },
+      {
+        "base": 513225600,
+        "bytes": 1127724402,
+        "cells": 134138133,
+        "changed": 1294742,
+        "day": 1000,
+        "exceptional": 0,
+        "meta": 3388900,
+        "sha256": "13ba1b8e4ab15e7ea56915989f7cb4137f9a6d28225fe271e28b1f7c8e646c3b"
+      },
+      {
+        "base": 513225600,
+        "bytes": 1128846899,
+        "cells": 134441163,
+        "changed": 1262868,
+        "day": 1500,
+        "exceptional": 0,
+        "meta": 5079129,
+        "sha256": "fdb857becf887fede9ae31031f1f7899109b0e5376594a6a768610c83a0e6925"
+      },
+      {
+        "base": 513225600,
+        "bytes": 1129911394,
+        "cells": 134786328,
+        "changed": 1173039,
+        "day": 2000,
+        "exceptional": 0,
+        "meta": 6769446,
+        "sha256": "ce972cb4397fce9afe83d097d4eb83d53e914e20e2728fd2125333acb97c8576"
+      },
+      {
+        "base": 513225600,
+        "bytes": 1127223575,
+        "cells": 134022735,
+        "changed": 1288539,
+        "day": 2500,
+        "exceptional": 0,
+        "meta": 8459826,
+        "sha256": "cd51c2000b561d00713a2badabcb644f36b3a80632ab2bb0afb7ef6690b968cc"
+      },
+      {
+        "base": 513225600,
+        "bytes": 1126591274,
+        "cells": 133927808,
+        "changed": 1228358,
+        "day": 3000,
+        "exceptional": 0,
+        "meta": 10150178,
+        "sha256": "5982f55c104e63d8e2a1da36ca5c03551692288d0c4437860efebbbd68777b21"
+      }
+    ],
+    "compared_to_uniform": 0.7533005129021514,
+    "distinct_outgoing_pairs": 42164459,
+    "draws": {
+      "accepted_trade_volume": {
+        "10/0": {
+          "count": 9,
+          "events": [
+            {
+              "back": 20,
+              "drop": 0.10403998113684432,
+              "low": 10,
+              "peak": 0
+            },
+            {
+              "back": 170,
+              "drop": 0.2766469716165154,
+              "low": 130,
+              "peak": 40
+            },
+            {
+              "back": 230,
+              "drop": 0.23990474652560578,
+              "low": 190,
+              "peak": 170
+            },
+            {
+              "back": 290,
+              "drop": 0.22605618021496898,
+              "low": 250,
+              "peak": 230
+            },
+            {
+              "back": 500,
+              "drop": 0.29406316692065293,
+              "low": 440,
+              "peak": 310
+            },
+            {
+              "back": 640,
+              "drop": 0.33635959903513435,
+              "low": 570,
+              "peak": 510
+            },
+            {
+              "back": 1100,
+              "drop": 0.3650253247319255,
+              "low": 860,
+              "peak": 640
+            },
+            {
+              "back": 2800,
+              "drop": 0.4349808358081415,
+              "low": 1690,
+              "peak": 1150
+            },
+            {
+              "back": null,
+              "drop": 0.4023205479943217,
+              "low": 2880,
+              "peak": 2810
+            }
+          ],
+          "recovered": 8,
+          "worst": 0.4349808358081415
+        },
+        "10/5": {
+          "count": 9,
+          "events": [
+            {
+              "back": 225,
+              "drop": 0.2674264242269234,
+              "low": 75,
+              "peak": 45
+            },
+            {
+              "back": 285,
+              "drop": 0.2205028279618113,
+              "low": 245,
+              "peak": 225
+            },
+            {
+              "back": 505,
+              "drop": 0.3277824421824178,
+              "low": 435,
+              "peak": 305
+            },
+            {
+              "back": 635,
+              "drop": 0.3434143740209331,
+              "low": 575,
+              "peak": 505
+            },
+            {
+              "back": 1105,
+              "drop": 0.36103941796009575,
+              "low": 855,
+              "peak": 645
+            },
+            {
+              "back": 1135,
+              "drop": 0.05323163144897902,
+              "low": 1115,
+              "peak": 1105
+            },
+            {
+              "back": 1545,
+              "drop": 0.4017756617556302,
+              "low": 1425,
+              "peak": 1145
+            },
+            {
+              "back": 2805,
+              "drop": 0.4214644428796813,
+              "low": 2605,
+              "peak": 1565
+            },
+            {
+              "back": null,
+              "drop": 0.4084624010805019,
+              "low": 2885,
+              "peak": 2805
+            }
+          ],
+          "recovered": 8,
+          "worst": 0.4214644428796813
+        },
+        "20/0": {
+          "count": 8,
+          "events": [
+            {
+              "back": 160,
+              "drop": 0.20914114233116643,
+              "low": 120,
+              "peak": 40
+            },
+            {
+              "back": 280,
+              "drop": 0.20970593526667725,
+              "low": 180,
+              "peak": 160
+            },
+            {
+              "back": 500,
+              "drop": 0.27226902054863966,
+              "low": 440,
+              "peak": 300
+            },
+            {
+              "back": 640,
+              "drop": 0.2822327760147795,
+              "low": 580,
+              "peak": 500
+            },
+            {
+              "back": 1100,
+              "drop": 0.30996738260715384,
+              "low": 840,
+              "peak": 640
+            },
+            {
+              "back": 1560,
+              "drop": 0.3763054034175387,
+              "low": 1240,
+              "peak": 1140
+            },
+            {
+              "back": 2800,
+              "drop": 0.3837721360070714,
+              "low": 2600,
+              "peak": 1560
+            },
+            {
+              "back": null,
+              "drop": 0.3885037727365733,
+              "low": 2880,
+              "peak": 2800
+            }
+          ],
+          "recovered": 7,
+          "worst": 0.3885037727365733
+        },
+        "5/0": {
+          "count": 9,
+          "events": [
+            {
+              "back": 20,
+              "drop": 0.2179307175872509,
+              "low": 10,
+              "peak": 0
+            },
+            {
+              "back": 230,
+              "drop": 0.3008549546047009,
+              "low": 130,
+              "peak": 45
+            },
+            {
+              "back": 285,
+              "drop": 0.27392526600335587,
+              "low": 245,
+              "peak": 235
+            },
+            {
+              "back": 510,
+              "drop": 0.3418123666373205,
+              "low": 435,
+              "peak": 310
+            },
+            {
+              "back": 640,
+              "drop": 0.35257297830928436,
+              "low": 580,
+              "peak": 510
+            },
+            {
+              "back": 1105,
+              "drop": 0.38228761202464545,
+              "low": 860,
+              "peak": 645
+            },
+            {
+              "back": 1135,
+              "drop": 0.06827062866580069,
+              "low": 1120,
+              "peak": 1105
+            },
+            {
+              "back": 2805,
+              "drop": 0.4458189305231096,
+              "low": 2605,
+              "peak": 1155
+            },
+            {
+              "back": null,
+              "drop": 0.4154676001098242,
+              "low": 2885,
+              "peak": 2810
+            }
+          ],
+          "recovered": 8,
+          "worst": 0.4458189305231096
+        }
+      },
+      "living_standard_mean": {
+        "10/0": {
+          "count": 9,
+          "events": [
+            {
+              "back": 160,
+              "drop": 0.16999203464760182,
+              "low": 130,
+              "peak": 40
+            },
+            {
+              "back": 230,
+              "drop": 0.18882955393760892,
+              "low": 200,
+              "peak": 170
+            },
+            {
+              "back": 280,
+              "drop": 0.13840739632662002,
+              "low": 240,
+              "peak": 230
+            },
+            {
+              "back": 500,
+              "drop": 0.2519432381855927,
+              "low": 450,
+              "peak": 310
+            },
+            {
+              "back": 640,
+              "drop": 0.29513552612838845,
+              "low": 580,
+              "peak": 510
+            },
+            {
+              "back": 1100,
+              "drop": 0.3315550174806531,
+              "low": 850,
+              "peak": 640
+            },
+            {
+              "back": 1570,
+              "drop": 0.39048459712332395,
+              "low": 1240,
+              "peak": 1150
+            },
+            {
+              "back": 2810,
+              "drop": 0.4132916046388784,
+              "low": 1700,
+              "peak": 1570
+            },
+            {
+              "back": null,
+              "drop": 0.39221646741316263,
+              "low": 2890,
+              "peak": 2810
+            }
+          ],
+          "recovered": 8,
+          "worst": 0.4132916046388784
+        },
+        "10/5": {
+          "count": 9,
+          "events": [
+            {
+              "back": 155,
+              "drop": 0.16974430630662196,
+              "low": 75,
+              "peak": 45
+            },
+            {
+              "back": 225,
+              "drop": 0.18250452191049782,
+              "low": 205,
+              "peak": 165
+            },
+            {
+              "back": 285,
+              "drop": 0.14144628477504095,
+              "low": 245,
+              "peak": 225
+            },
+            {
+              "back": 505,
+              "drop": 0.25945943146731265,
+              "low": 455,
+              "peak": 305
+            },
+            {
+              "back": 635,
+              "drop": 0.29011165932469374,
+              "low": 575,
+              "peak": 505
+            },
+            {
+              "back": 1105,
+              "drop": 0.34551968404188826,
+              "low": 855,
+              "peak": 645
+            },
+            {
+              "back": 1555,
+              "drop": 0.3881449125026113,
+              "low": 1245,
+              "peak": 1155
+            },
+            {
+              "back": 2805,
+              "drop": 0.41565056271884215,
+              "low": 1695,
+              "peak": 1565
+            },
+            {
+              "back": null,
+              "drop": 0.39221379552991265,
+              "low": 2885,
+              "peak": 2805
+            }
+          ],
+          "recovered": 8,
+          "worst": 0.41565056271884215
+        },
+        "20/0": {
+          "count": 8,
+          "events": [
+            {
+              "back": 160,
+              "drop": 0.13155040847352872,
+              "low": 120,
+              "peak": 40
+            },
+            {
+              "back": 280,
+              "drop": 0.16202921455973496,
+              "low": 200,
+              "peak": 160
+            },
+            {
+              "back": 500,
+              "drop": 0.2442124333358061,
+              "low": 440,
+              "peak": 300
+            },
+            {
+              "back": 640,
+              "drop": 0.253892020722133,
+              "low": 580,
+              "peak": 500
+            },
+            {
+              "back": 1100,
+              "drop": 0.27805708078902025,
+              "low": 840,
+              "peak": 640
+            },
+            {
+              "back": 1560,
+              "drop": 0.3716089016661538,
+              "low": 1240,
+              "peak": 1140
+            },
+            {
+              "back": 2800,
+              "drop": 0.40316346070772,
+              "low": 1700,
+              "peak": 1560
+            },
+            {
+              "back": null,
+              "drop": 0.3773538141473828,
+              "low": 2880,
+              "peak": 2800
+            }
+          ],
+          "recovered": 7,
+          "worst": 0.40316346070772
+        },
+        "5/0": {
+          "count": 10,
+          "events": [
+            {
+              "back": 20,
+              "drop": 0.18926806831462828,
+              "low": 10,
+              "peak": 0
+            },
+            {
+              "back": 160,
+              "drop": 0.2052087687849593,
+              "low": 130,
+              "peak": 45
+            },
+            {
+              "back": 230,
+              "drop": 0.20095471730788428,
+              "low": 210,
+              "peak": 175
+            },
+            {
+              "back": 285,
+              "drop": 0.1690725585507502,
+              "low": 245,
+              "peak": 230
+            },
+            {
+              "back": 510,
+              "drop": 0.27086840080180663,
+              "low": 455,
+              "peak": 310
+            },
+            {
+              "back": 635,
+              "drop": 0.3047093139116126,
+              "low": 580,
+              "peak": 510
+            },
+            {
+              "back": 1105,
+              "drop": 0.3550858930344153,
+              "low": 855,
+              "peak": 645
+            },
+            {
+              "back": 1570,
+              "drop": 0.41254572158250213,
+              "low": 1245,
+              "peak": 1155
+            },
+            {
+              "back": 2810,
+              "drop": 0.41971671940241795,
+              "low": 1700,
+              "peak": 1570
+            },
+            {
+              "back": null,
+              "drop": 0.40752491602431173,
+              "low": 2890,
+              "peak": 2810
+            }
+          ],
+          "recovered": 9,
+          "worst": 0.41971671940241795
+        }
+      },
+      "living_standard_median": {
+        "10/0": {
+          "count": 7,
+          "events": [
+            {
+              "back": 170,
+              "drop": 0.25533750348241524,
+              "low": 130,
+              "peak": 40
+            },
+            {
+              "back": 280,
+              "drop": 0.25679156536945147,
+              "low": 200,
+              "peak": 170
+            },
+            {
+              "back": 510,
+              "drop": 0.322214736838758,
+              "low": 450,
+              "peak": 310
+            },
+            {
+              "back": 640,
+              "drop": 0.32832065999108917,
+              "low": 570,
+              "peak": 510
+            },
+            {
+              "back": 1100,
+              "drop": 0.39537585362998295,
+              "low": 860,
+              "peak": 640
+            },
+            {
+              "back": 1570,
+              "drop": 0.4361861686683639,
+              "low": 1380,
+              "peak": 1150
+            },
+            {
+              "back": null,
+              "drop": 0.45094274805235557,
+              "low": 2310,
+              "peak": 1570
+            }
+          ],
+          "recovered": 6,
+          "worst": 0.45094274805235557
+        },
+        "10/5": {
+          "count": 7,
+          "events": [
+            {
+              "back": 165,
+              "drop": 0.24386160999905704,
+              "low": 135,
+              "peak": 45
+            },
+            {
+              "back": 285,
+              "drop": 0.24962605760910817,
+              "low": 205,
+              "peak": 165
+            },
+            {
+              "back": 505,
+              "drop": 0.3252456325064649,
+              "low": 455,
+              "peak": 305
+            },
+            {
+              "back": 635,
+              "drop": 0.33372290428675777,
+              "low": 575,
+              "peak": 505
+            },
+            {
+              "back": 1105,
+              "drop": 0.4194496710222182,
+              "low": 855,
+              "peak": 645
+            },
+            {
+              "back": 1555,
+              "drop": 0.43972519647788044,
+              "low": 1375,
+              "peak": 1155
+            },
+            {
+              "back": null,
+              "drop": 0.4534455884344485,
+              "low": 2315,
+              "peak": 1565
+            }
+          ],
+          "recovered": 6,
+          "worst": 0.4534455884344485
+        },
+        "20/0": {
+          "count": 7,
+          "events": [
+            {
+              "back": 160,
+              "drop": 0.19697118637475508,
+              "low": 120,
+              "peak": 40
+            },
+            {
+              "back": 280,
+              "drop": 0.22711349645044376,
+              "low": 200,
+              "peak": 160
+            },
+            {
+              "back": 500,
+              "drop": 0.3120421848916878,
+              "low": 440,
+              "peak": 300
+            },
+            {
+              "back": 640,
+              "drop": 0.2781261271790212,
+              "low": 580,
+              "peak": 500
+            },
+            {
+              "back": 1100,
+              "drop": 0.3378779218591038,
+              "low": 840,
+              "peak": 640
+            },
+            {
+              "back": 1560,
+              "drop": 0.41434740882747745,
+              "low": 1360,
+              "peak": 1140
+            },
+            {
+              "back": null,
+              "drop": 0.4386890845265511,
+              "low": 1700,
+              "peak": 1560
+            }
+          ],
+          "recovered": 6,
+          "worst": 0.4386890845265511
+        },
+        "5/0": {
+          "count": 7,
+          "events": [
+            {
+              "back": 20,
+              "drop": 0.19074540289554753,
+              "low": 5,
+              "peak": 0
+            },
+            {
+              "back": 170,
+              "drop": 0.28543914797753367,
+              "low": 130,
+              "peak": 45
+            },
+            {
+              "back": 285,
+              "drop": 0.2856884625592777,
+              "low": 210,
+              "peak": 175
+            },
+            {
+              "back": 510,
+              "drop": 0.3449443687282705,
+              "low": 455,
+              "peak": 310
+            },
+            {
+              "back": 635,
+              "drop": 0.34301940958085886,
+              "low": 575,
+              "peak": 510
+            },
+            {
+              "back": 1105,
+              "drop": 0.425685192416269,
+              "low": 855,
+              "peak": 645
+            },
+            {
+              "back": null,
+              "drop": 0.4654044158581968,
+              "low": 2315,
+              "peak": 1155
+            }
+          ],
+          "recovered": 6,
+          "worst": 0.4654044158581968
+        }
+      },
+      "production_total": {
+        "10/0": {
+          "count": 10,
+          "events": [
+            {
+              "back": 20,
+              "drop": 0.1804901108943049,
+              "low": 10,
+              "peak": 0
+            },
+            {
+              "back": 170,
+              "drop": 0.3067704208135217,
+              "low": 130,
+              "peak": 50
+            },
+            {
+              "back": 230,
+              "drop": 0.27620524686609005,
+              "low": 190,
+              "peak": 170
+            },
+            {
+              "back": 290,
+              "drop": 0.2422816657264273,
+              "low": 250,
+              "peak": 230
+            },
+            {
+              "back": 500,
+              "drop": 0.3337836784871443,
+              "low": 440,
+              "peak": 310
+            },
+            {
+              "back": 640,
+              "drop": 0.37257345198044345,
+              "low": 570,
+              "peak": 510
+            },
+            {
+              "back": 1100,
+              "drop": 0.38846246657017147,
+              "low": 990,
+              "peak": 640
+            },
+            {
+              "back": 1570,
+              "drop": 0.4420528339655545,
+              "low": 1430,
+              "peak": 1150
+            },
+            {
+              "back": 2800,
+              "drop": 0.45224306772829004,
+              "low": 1690,
+              "peak": 1570
+            },
+            {
+              "back": null,
+              "drop": 0.41782350111445765,
+              "low": 2880,
+              "peak": 2810
+            }
+          ],
+          "recovered": 9,
+          "worst": 0.45224306772829004
+        },
+        "10/5": {
+          "count": 9,
+          "events": [
+            {
+              "back": 165,
+              "drop": 0.30063870926247926,
+              "low": 135,
+              "peak": 45
+            },
+            {
+              "back": 235,
+              "drop": 0.27931112402313174,
+              "low": 185,
+              "peak": 165
+            },
+            {
+              "back": 285,
+              "drop": 0.23541142275828897,
+              "low": 245,
+              "peak": 235
+            },
+            {
+              "back": 505,
+              "drop": 0.33110729933967564,
+              "low": 435,
+              "peak": 305
+            },
+            {
+              "back": 635,
+              "drop": 0.3658144099578965,
+              "low": 575,
+              "peak": 505
+            },
+            {
+              "back": 1105,
+              "drop": 0.35765125117165963,
+              "low": 985,
+              "peak": 645
+            },
+            {
+              "back": 1565,
+              "drop": 0.44894343139101955,
+              "low": 1425,
+              "peak": 1145
+            },
+            {
+              "back": 2805,
+              "drop": 0.45790252878563553,
+              "low": 2605,
+              "peak": 1565
+            },
+            {
+              "back": null,
+              "drop": 0.4347502746614832,
+              "low": 2885,
+              "peak": 2805
+            }
+          ],
+          "recovered": 8,
+          "worst": 0.45790252878563553
+        },
+        "20/0": {
+          "count": 8,
+          "events": [
+            {
+              "back": 160,
+              "drop": 0.20913781383334973,
+              "low": 120,
+              "peak": 40
+            },
+            {
+              "back": 280,
+              "drop": 0.21692786694812782,
+              "low": 180,
+              "peak": 160
+            },
+            {
+              "back": 500,
+              "drop": 0.2922639972362323,
+              "low": 440,
+              "peak": 300
+            },
+            {
+              "back": 640,
+              "drop": 0.289159013637578,
+              "low": 580,
+              "peak": 500
+            },
+            {
+              "back": 1100,
+              "drop": 0.3202141161557648,
+              "low": 840,
+              "peak": 640
+            },
+            {
+              "back": 1560,
+              "drop": 0.3934661004803477,
+              "low": 1240,
+              "peak": 1140
+            },
+            {
+              "back": 2800,
+              "drop": 0.4038897518205897,
+              "low": 1960,
+              "peak": 1560
+            },
+            {
+              "back": null,
+              "drop": 0.4084697108419548,
+              "low": 2880,
+              "peak": 2800
+            }
+          ],
+          "recovered": 7,
+          "worst": 0.4084697108419548
+        },
+        "5/0": {
+          "count": 9,
+          "events": [
+            {
+              "back": 25,
+              "drop": 0.20738453598157147,
+              "low": 15,
+              "peak": 5
+            },
+            {
+              "back": 170,
+              "drop": 0.3342344322090154,
+              "low": 135,
+              "peak": 50
+            },
+            {
+              "back": 230,
+              "drop": 0.30580044866200173,
+              "low": 190,
+              "peak": 175
+            },
+            {
+              "back": 290,
+              "drop": 0.27869372427700256,
+              "low": 250,
+              "peak": 235
+            },
+            {
+              "back": 505,
+              "drop": 0.3645411779158344,
+              "low": 440,
+              "peak": 310
+            },
+            {
+              "back": 640,
+              "drop": 0.37647179421297394,
+              "low": 575,
+              "peak": 515
+            },
+            {
+              "back": 1105,
+              "drop": 0.4071627411684271,
+              "low": 990,
+              "peak": 645
+            },
+            {
+              "back": 2805,
+              "drop": 0.4741684070063381,
+              "low": 1695,
+              "peak": 1155
+            },
+            {
+              "back": null,
+              "drop": 0.44624831455805314,
+              "low": 2885,
+              "peak": 2810
+            }
+          ],
+          "recovered": 8,
+          "worst": 0.4741684070063381
+        }
+      }
+    },
+    "final": {
+      "avg_overlap": 0.5161315365768289,
+      "contact_hhi": 5.2110573e-05,
+      "cycle": 3000,
+      "directed_arcs": 2000000,
+      "distinct_out_vs_living": -0.17835203865196736,
+      "in_vs_living": 0.4564027544946254,
+      "in_vs_out_breadth": -0.4680571294498435,
+      "max_incoming": 306,
+      "mutual_pairs": 909845,
+      "no_incoming": 0,
+      "one_way": 180310,
+      "out_slots": 100,
+      "overlap_vs_uniform": 1.0322630757345734,
+      "p50_p95_p99_incoming": [
+        97.0,
+        136.0,
+        175.0
+      ],
+      "population": 20000,
+      "posted": [
+        107270,
+        1484047,
+        11994,
+        8006,
+        10589,
+        8006,
+        54922
+      ],
+      "top_one_pct_share": 0.0201345,
+      "uniform_overlap": 0.499999998749875,
+      "unique_outgoing": {
+        "maximum": 2743,
+        "mean": 2108.22295,
+        "minimum": 1101,
+        "p10_p50_p90": [
+          1652.9,
+          2151.0,
+          2489.0
+        ]
+      },
+      "unique_outgoing_share": 0.10541641832091604
+    },
+    "limits": {
+      "full_addresses": 2000000,
+      "inbound_callers_can_exceed_k": true,
+      "max_incoming": 19999,
+      "mean_incoming": 100,
+      "outgoing_named_at_most": 3000,
+      "outgoing_used_at_most": 2999,
+      "random_only_expected_distinct": 2798.647968362453,
+      "random_only_share": 0.13993939538789205,
+      "selected_share_limit": 0.15000750037501875,
+      "uniform_reciprocal_fraction": 0.005000250012500625,
+      "uniform_shared": 0.499999998749875
+    },
+    "observed_hours": 1.0097139101388812,
+    "period": {
+      "accepted_per_person_per_day": 78.76534424137931,
+      "caller_share": 0.3957260172413793,
+      "caller_wins_among_candidates": 0.15107752710669262,
+      "chosen": 58000000,
+      "expired_per_success": 0.08134572546690512,
+      "explored_share": 0.6042739827586207,
+      "first": 101,
+      "first_time": 40164459,
+      "indicators": {
+        "accepted_trade_volume": 294794339917.85956,
+        "aspiration_shortfall_share": 0.06894146551724138,
+        "average_efficiency": 2.6749791695331706,
+        "fixed_basket_living_standard_median": 2.5439127549897593,
+        "friction_share_of_output_value": 0.3171381434802809,
+        "living_standard_gini": 0.32841837044849626,
+        "living_standard_mean": 33.251531931681406,
+        "living_standard_median": 28.024407268724566,
+        "living_standard_p10": 12.615672547575176,
+        "living_standard_p90": 60.368902962294065,
+        "production_total": 285807206051.1925,
+        "rare_goods_exchange_media_share": 0.10154937499044485,
+        "retailer_share": 0.15262350431034485,
+        "stock_value_gini": 0.26211556997180374,
+        "value_weighted_rare_goods_monetary_share": 0.023379167094230446
+      },
+      "last": 3000,
+      "max_incoming_at_samples": 326,
+      "mean_living_vs_incoming": 0.4494218925305062,
+      "min_median_incoming_at_samples": 97.0,
+      "observers": 58,
+      "replaced": 58000000,
+      "reply_to_previous": 0.3958655,
+      "return_visit_share": 0.3075093275862069,
+      "unilateral_snapshot_share": 0.08437782758620689,
+      "unilateral_trades": 0.06562751609020585,
+      "unique_per_person": 2008.22295,
+      "useful_given_random": 0.5141359575673183,
+      "useful_replaced": 0.5424694310344828,
+      "useful_to_random_all": 0.3106789827586207
+    },
+    "phases": [
+      {
+        "accepted_per_person_per_day": 106.730691,
+        "caller_share": 0.47929,
+        "caller_wins_among_candidates": 0.6612693380132256,
+        "chosen": 2000000,
+        "expired_per_success": 0.09211889202516266,
+        "explored_share": 0.52071,
+        "first": 1,
+        "first_time": 2000000,
+        "indicators": {
+          "accepted_trade_volume": 51101362858.542336,
+          "aspiration_shortfall_share": 0.05937899999999999,
+          "average_efficiency": 1.7589737248420716,
+          "fixed_basket_living_standard_median": 2.6017273564648593,
+          "friction_share_of_output_value": 0.1466838314528354,
+          "living_standard_gini": 0.1910475784639352,
+          "living_standard_mean": 5.837714613208813,
+          "living_standard_median": 5.526181472816326,
+          "living_standard_p10": 2.989347165477671,
+          "living_standard_p90": 9.043181305704715,
+          "production_total": 62149323945.8592,
+          "rare_goods_exchange_media_share": 0.24765004078706693,
+          "retailer_share": 0.09557151,
+          "stock_value_gini": 0.16379604226655517,
+          "value_weighted_rare_goods_monetary_share": 0.03216078009268536
+        },
+        "last": 100,
+        "max_incoming_at_samples": 125,
+        "mean_living_vs_incoming": -0.13380273089439712,
+        "min_median_incoming_at_samples": 50.0,
+        "observers": 2,
+        "replaced": 0,
+        "reply_to_previous": 0.479336,
+        "return_visit_share": 0.0,
+        "unilateral_snapshot_share": 0.04868666666666667,
+        "unilateral_trades": 0.04726028148735587,
+        "unique_per_person": 100.0,
+        "useful_given_random": null,
+        "useful_replaced": null,
+        "useful_to_random_all": null
+      },
+      {
+        "accepted_per_person_per_day": 80.183148125,
+        "caller_share": 0.39235775,
+        "caller_wins_among_candidates": 0.2157495133565749,
+        "chosen": 8000000,
+        "expired_per_success": 0.08746227279661327,
+        "explored_share": 0.60764225,
+        "first": 101,
+        "first_time": 5880454,
+        "indicators": {
+          "accepted_trade_volume": 266513817588.57257,
+          "aspiration_shortfall_share": 0.06577825000000001,
+          "average_efficiency": 2.4924402797222136,
+          "fixed_basket_living_standard_median": 3.3221482651960277,
+          "friction_share_of_output_value": 0.2909055970829113,
+          "living_standard_gini": 0.3060813665632535,
+          "living_standard_mean": 29.564075717333655,
+          "living_standard_median": 25.698512515120946,
+          "living_standard_p10": 12.025501794100496,
+          "living_standard_p90": 51.78561777685816,
+          "production_total": 258028986594.23532,
+          "rare_goods_exchange_media_share": 0.13584469898508947,
+          "retailer_share": 0.14087367,
+          "stock_value_gini": 0.23961708740299428,
+          "value_weighted_rare_goods_monetary_share": 0.020633303881819717
+        },
+        "last": 500,
+        "max_incoming_at_samples": 209,
+        "mean_living_vs_incoming": 0.3100154893865279,
+        "min_median_incoming_at_samples": 99.0,
+        "observers": 8,
+        "replaced": 8000000,
+        "reply_to_previous": 0.392481,
+        "return_visit_share": 0.26494325,
+        "unilateral_snapshot_share": 0.069497125,
+        "unilateral_trades": 0.046619482552276006,
+        "unique_per_person": 294.0227,
+        "useful_given_random": 0.5180747800206453,
+        "useful_replaced": 0.541070375,
+        "useful_to_random_all": 0.314804125
+      },
+      {
+        "accepted_per_person_per_day": 78.570908,
+        "caller_share": 0.3875747,
+        "caller_wins_among_candidates": 0.16707447253115942,
+        "chosen": 10000000,
+        "expired_per_success": 0.08069720156473183,
+        "explored_share": 0.6124253,
+        "first": 501,
+        "first_time": 7209339,
+        "indicators": {
+          "accepted_trade_volume": 287792342329.7295,
+          "aspiration_shortfall_share": 0.0676253,
+          "average_efficiency": 2.6806696491241455,
+          "fixed_basket_living_standard_median": 2.42245173607733,
+          "friction_share_of_output_value": 0.3153739145997304,
+          "living_standard_gini": 0.3260942736436807,
+          "living_standard_mean": 32.46390631972209,
+          "living_standard_median": 27.3073341318154,
+          "living_standard_p10": 12.681944146378008,
+          "living_standard_p90": 58.7440984422029,
+          "production_total": 278610817493.63513,
+          "rare_goods_exchange_media_share": 0.09763169697157452,
+          "retailer_share": 0.15560981100000001,
+          "stock_value_gini": 0.25832317086436113,
+          "value_weighted_rare_goods_monetary_share": 0.023745298568705678
+        },
+        "last": 1000,
+        "max_incoming_at_samples": 270,
+        "mean_living_vs_incoming": 0.42386978205966186,
+        "min_median_incoming_at_samples": 99.0,
+        "observers": 10,
+        "replaced": 10000000,
+        "reply_to_previous": 0.3877127,
+        "return_visit_share": 0.2790661,
+        "unilateral_snapshot_share": 0.0799972,
+        "unilateral_trades": 0.05956145625808473,
+        "unique_per_person": 360.46695,
+        "useful_given_random": 0.5027019621821632,
+        "useful_replaced": 0.5335824,
+        "useful_to_random_all": 0.3078674
+      },
+      {
+        "accepted_per_person_per_day": 78.4762807,
+        "caller_share": 0.3989567,
+        "caller_wins_among_candidates": 0.1458695266436938,
+        "chosen": 10000000,
+        "expired_per_success": 0.080580437089955,
+        "explored_share": 0.6010433,
+        "first": 1001,
+        "first_time": 6946835,
+        "indicators": {
+          "accepted_trade_volume": 301457324396.6064,
+          "aspiration_shortfall_share": 0.07031819999999998,
+          "average_efficiency": 2.7129579205513,
+          "fixed_basket_living_standard_median": 2.3663979793642254,
+          "friction_share_of_output_value": 0.32361332476023186,
+          "living_standard_gini": 0.3318523841540363,
+          "living_standard_mean": 34.071421467617235,
+          "living_standard_median": 28.671016689902526,
+          "living_standard_p10": 12.684522587077078,
+          "living_standard_p90": 62.152713786618015,
+          "production_total": 291934888337.7899,
+          "rare_goods_exchange_media_share": 0.09521934663404898,
+          "retailer_share": 0.154780531,
+          "stock_value_gini": 0.26540107605166086,
+          "value_weighted_rare_goods_monetary_share": 0.02456712576162329
+        },
+        "last": 1500,
+        "max_incoming_at_samples": 271,
+        "mean_living_vs_incoming": 0.4465335335701296,
+        "min_median_incoming_at_samples": 98.0,
+        "observers": 10,
+        "replaced": 10000000,
+        "reply_to_previous": 0.3990963,
+        "return_visit_share": 0.3053165,
+        "unilateral_snapshot_share": 0.0873934,
+        "unilateral_trades": 0.06866452324109698,
+        "unique_per_person": 347.34175,
+        "useful_given_random": 0.5153156186916983,
+        "useful_replaced": 0.5446458,
+        "useful_to_random_all": 0.309727
+      },
+      {
+        "accepted_per_person_per_day": 78.612306,
+        "caller_share": 0.40224,
+        "caller_wins_among_candidates": 0.13318258466856678,
+        "chosen": 10000000,
+        "expired_per_success": 0.08027077465454327,
+        "explored_share": 0.59776,
+        "first": 1501,
+        "first_time": 6793723,
+        "indicators": {
+          "accepted_trade_volume": 302702534996.3355,
+          "aspiration_shortfall_share": 0.0720163,
+          "average_efficiency": 2.7087535886764527,
+          "fixed_basket_living_standard_median": 2.3861604669209036,
+          "friction_share_of_output_value": 0.32144711132702136,
+          "living_standard_gini": 0.33578767368834916,
+          "living_standard_mean": 34.26688154071496,
+          "living_standard_median": 28.661547951423767,
+          "living_standard_p10": 12.603155952112568,
+          "living_standard_p90": 62.91035496247129,
+          "production_total": 294739831473.89606,
+          "rare_goods_exchange_media_share": 0.09601618762885925,
+          "retailer_share": 0.15190663699999998,
+          "stock_value_gini": 0.2697938046914532,
+          "value_weighted_rare_goods_monetary_share": 0.022988870750672175
+        },
+        "last": 2000,
+        "max_incoming_at_samples": 310,
+        "mean_living_vs_incoming": 0.4961427122063505,
+        "min_median_incoming_at_samples": 98.0,
+        "observers": 10,
+        "replaced": 10000000,
+        "reply_to_previous": 0.4023853,
+        "return_visit_share": 0.3206277,
+        "unilateral_snapshot_share": 0.0912466,
+        "unilateral_trades": 0.0741872156758765,
+        "unique_per_person": 339.68615,
+        "useful_given_random": 0.5212948340471092,
+        "useful_replaced": 0.5492763,
+        "useful_to_random_all": 0.3116092
+      },
+      {
+        "accepted_per_person_per_day": 78.5274053,
+        "caller_share": 0.395057,
+        "caller_wins_among_candidates": 0.14021676300475455,
+        "chosen": 10000000,
+        "expired_per_success": 0.07960041308024729,
+        "explored_share": 0.604943,
+        "first": 2001,
+        "first_time": 6738614,
+        "indicators": {
+          "accepted_trade_volume": 299022945265.72754,
+          "aspiration_shortfall_share": 0.06917709999999999,
+          "average_efficiency": 2.7083999218940735,
+          "fixed_basket_living_standard_median": 2.583959263026253,
+          "friction_share_of_output_value": 0.3219438027866603,
+          "living_standard_gini": 0.33387840426968723,
+          "living_standard_mean": 33.77399127903089,
+          "living_standard_median": 28.293670609221493,
+          "living_standard_p10": 12.611082717030591,
+          "living_standard_p90": 61.73668049623597,
+          "production_total": 289353575136.67163,
+          "rare_goods_exchange_media_share": 0.09651888785897603,
+          "retailer_share": 0.154083658,
+          "stock_value_gini": 0.267159796105914,
+          "value_weighted_rare_goods_monetary_share": 0.024532117246452687
+        },
+        "last": 2500,
+        "max_incoming_at_samples": 326,
+        "mean_living_vs_incoming": 0.49236561042312355,
+        "min_median_incoming_at_samples": 98.0,
+        "observers": 10,
+        "replaced": 10000000,
+        "reply_to_previous": 0.3952046,
+        "return_visit_share": 0.3261386,
+        "unilateral_snapshot_share": 0.088323,
+        "unilateral_trades": 0.07076736941415279,
+        "unique_per_person": 336.9307,
+        "useful_given_random": 0.5102689013675669,
+        "useful_replaced": 0.5407393,
+        "useful_to_random_all": 0.3086836
+      },
+      {
+        "accepted_per_person_per_day": 78.5055781,
+        "caller_share": 0.3974963,
+        "caller_wins_among_candidates": 0.13972125648646594,
+        "chosen": 10000000,
+        "expired_per_success": 0.08058420118811914,
+        "explored_share": 0.6025037,
+        "first": 2501,
+        "first_time": 6595494,
+        "indicators": {
+          "accepted_trade_volume": 305620970464.3285,
+          "aspiration_shortfall_share": 0.068101,
+          "average_efficiency": 2.710145879268646,
+          "fixed_basket_living_standard_median": 2.33800592139507,
+          "friction_share_of_output_value": 0.32429860104565617,
+          "living_standard_gini": 0.3323487195949222,
+          "living_standard_mean": 34.63142402280007,
+          "living_standard_median": 29.049182764142543,
+          "living_standard_p10": 12.969793938057398,
+          "living_standard_p90": 63.16729527229091,
+          "production_total": 296619493379.5354,
+          "rare_goods_exchange_media_share": 0.0949244966630498,
+          "retailer_share": 0.156136752,
+          "stock_value_gini": 0.26789878820067725,
+          "value_weighted_rare_goods_monetary_share": 0.023259113713626964
+        },
+        "last": 3000,
+        "max_incoming_at_samples": 324,
+        "mean_living_vs_incoming": 0.499722946908448,
+        "min_median_incoming_at_samples": 97.0,
+        "observers": 10,
+        "replaced": 10000000,
+        "reply_to_previous": 0.3976362,
+        "return_visit_share": 0.3404506,
+        "unilateral_snapshot_share": 0.0868335,
+        "unilateral_trades": 0.07048150123742608,
+        "unique_per_person": 329.7747,
+        "useful_given_random": 0.5181837057598152,
+        "useful_replaced": 0.5452226,
+        "useful_to_random_all": 0.3122076
+      }
+    ],
+    "policy": "Both",
+    "population": 20000,
+    "restart": [
+      {
+        "day": 1500,
+        "restore": 2.3065291999373585
+      }
+    ],
+    "retention": [
+      {
+        "lag": 1,
+        "period": "filling",
+        "retained": 1038555,
+        "selected": 1041420,
+        "share": 0.9972489485510169,
+        "source": "random"
+      },
+      {
+        "lag": 1,
+        "period": "filling",
+        "retained": 958492,
+        "selected": 958580,
+        "share": 0.9999081975421978,
+        "source": "caller"
+      },
+      {
+        "lag": 1,
+        "period": "replacement",
+        "retained": 7114173,
+        "selected": 35035897,
+        "share": 0.2030538279068465,
+        "source": "random"
+      },
+      {
+        "lag": 1,
+        "period": "replacement",
+        "retained": 18945467,
+        "selected": 22944103,
+        "share": 0.8257227140237298,
+        "source": "caller"
+      },
+      {
+        "lag": 10,
+        "period": "filling",
+        "retained": 1014650,
+        "selected": 1041420,
+        "share": 0.9742947129880356,
+        "source": "random"
+      },
+      {
+        "lag": 10,
+        "period": "filling",
+        "retained": 955852,
+        "selected": 958580,
+        "share": 0.9971541238081328,
+        "source": "caller"
+      },
+      {
+        "lag": 10,
+        "period": "replacement",
+        "retained": 6827927,
+        "selected": 34925678,
+        "share": 0.19549876741118669,
+        "source": "random"
+      },
+      {
+        "lag": 10,
+        "period": "replacement",
+        "retained": 16144785,
+        "selected": 22874322,
+        "share": 0.7058038703835681,
+        "source": "caller"
+      },
+      {
+        "lag": 50,
+        "period": "filling",
+        "retained": 958058,
+        "selected": 1041420,
+        "share": 0.9199535249947187,
+        "source": "random"
+      },
+      {
+        "lag": 50,
+        "period": "filling",
+        "retained": 915747,
+        "selected": 958580,
+        "share": 0.9553161968745436,
+        "source": "caller"
+      },
+      {
+        "lag": 50,
+        "period": "replacement",
+        "retained": 5974186,
+        "selected": 34452635,
+        "share": 0.17340287615156286,
+        "source": "random"
+      },
+      {
+        "lag": 50,
+        "period": "replacement",
+        "retained": 11276821,
+        "selected": 22547365,
+        "share": 0.5001391958661245,
+        "source": "caller"
+      },
+      {
+        "lag": 100,
+        "period": "filling",
+        "retained": 839938,
+        "selected": 1041420,
+        "share": 0.806531466651303,
+        "source": "random"
+      },
+      {
+        "lag": 100,
+        "period": "filling",
+        "retained": 792907,
+        "selected": 958580,
+        "share": 0.8271683114607022,
+        "source": "caller"
+      },
+      {
+        "lag": 100,
+        "period": "replacement",
+        "retained": 4992674,
+        "selected": 33869367,
+        "share": 0.1474097227739745,
+        "source": "random"
+      },
+      {
+        "lag": 100,
+        "period": "replacement",
+        "retained": 8194683,
+        "selected": 22130633,
+        "share": 0.37028687792165726,
+        "source": "caller"
+      },
+      {
+        "lag": 500,
+        "period": "filling",
+        "retained": 203563,
+        "selected": 1041420,
+        "share": 0.1954667665303144,
+        "source": "random"
+      },
+      {
+        "lag": 500,
+        "period": "filling",
+        "retained": 190978,
+        "selected": 958580,
+        "share": 0.1992301112061591,
+        "source": "caller"
+      },
+      {
+        "lag": 500,
+        "period": "replacement",
+        "retained": 1238967,
+        "selected": 29022854,
+        "share": 0.042689357841926914,
+        "source": "random"
+      },
+      {
+        "lag": 500,
+        "period": "replacement",
+        "retained": 1553240,
+        "selected": 18977146,
+        "share": 0.08184792381320141,
+        "source": "caller"
+      }
+    ],
+    "seed": 2161,
+    "total": 3641.93630829989
+  },
+  "scope": "One-way address selections, measured churn and traffic on later trade days.\n\nPostprocessing only. No raw friend IDs or third-party rankings are passed\ninto a decision. A reciprocal relationship is counted as two directed arcs.\nElapsed-time accounting is conditional on the specified device and policy.\n",
+  "script": "da6af208758a572d98fa5303ea6a639f04fa07d5534615ca92f2beec5f6a2d96",
+  "traffic": {
+    "among_neither_rare": 0.0030965088749960123,
+    "among_rare": 0.005111217651839659,
+    "among_sales": 0.003672399562706017,
+    "contacts": {
+      "both": 1538354,
+      "mean_initiated": 40.56367777777777,
+      "neither": 2926148,
+      "one_way_active": 446587,
+      "pairs_listed": 8242669,
+      "peak_incoming": 206,
+      "share_both": 0.18663299472537354,
+      "share_mutual_any": 0.644999938733437,
+      "share_one_way_any": 0.2948426777723347,
+      "single": 3778167,
+      "trades_dual": 0.4280229914180883,
+      "unilateral": 1514662
+    },
+    "days": [
+      502,
+      503,
+      504,
+      1502,
+      1503,
+      1504,
+      3002,
+      3003,
+      3004
+    ],
+    "displaced": {
+      "caller": {
+        "maximum": 0.23797247658368684,
+        "mean_fraction": 0.02506649848405058,
+        "over_10pct": 0.04385251166973577,
+        "over_1pct": 0.48323412273564303,
+        "positive": 0.6047849485389634,
+        "total": 70053
+      },
+      "explore": {
+        "maximum": 0.26915083428130104,
+        "mean_fraction": 0.011340774049360784,
+        "over_10pct": 0.019982355134746742,
+        "over_1pct": 0.24904726822923773,
+        "positive": 0.4829872574967939,
+        "total": 109947
+      }
+    },
+    "losses": 0,
+    "most_repeated": {
+      "adjacent": 0,
+      "agent": 10771,
+      "different_reverse": 0,
+      "distinct_peers": 32,
+      "inventory": true,
+      "median_gap": 2.0,
+      "other_clients": 1,
+      "other_steps": 1053,
+      "own": 2124,
+      "pay": 7,
+      "peer": 14989,
+      "repeats": 1003,
+      "same_reverse": 0,
+      "want": 1
+    },
+    "one_way": 919485,
+    "rare": 4140305,
+    "repeated_10": 53193,
+    "splits": {
+      "2_links": {
+        "initiators": 0.9947444444444444,
+        "mean_posts": 519952.1111111111,
+        "min_max": [
+          0.3045325928029705,
+          0.334470906366065
+        ],
+        "n": 18,
+        "remote": 0.32307347111936974,
+        "remote_mutual": 0.31166729942020116,
+        "remote_one_way": 0.4913473302990261,
+        "remote_stale": 0.3856398394717593
+      },
+      "2_previous": {
+        "initiators": 0.9946277777777778,
+        "mean_posts": 508059.22222222225,
+        "min_max": [
+          0.28576626144162104,
+          0.34207387061365035
+        ],
+        "n": 18,
+        "remote": 0.3156837965457642,
+        "remote_mutual": 0.2988013313625825,
+        "remote_one_way": 0.5647487452215099,
+        "remote_stale": 0.4750335092817745
+      },
+      "2_shuffle": {
+        "initiators": 0.9991611111111112,
+        "mean_posts": 804816.0555555555,
+        "min_max": [
+          0.49821191230358364,
+          0.5027185217857661
+        ],
+        "n": 18,
+        "remote": 0.5000743551656991,
+        "remote_mutual": 0.5001564314175031,
+        "remote_one_way": 0.4988634942386227,
+        "remote_stale": 0.5005460332522784
+      },
+      "4_links": {
+        "initiators": 0.9995722222222222,
+        "mean_posts": 1045398.1111111111,
+        "min_max": [
+          0.6196498434508894,
+          0.6679825924385122
+        ],
+        "n": 18,
+        "remote": 0.6495605830632464,
+        "remote_mutual": 0.6445962602423139,
+        "remote_one_way": 0.7227986318428251,
+        "remote_stale": 0.6707866279184707
+      },
+      "4_previous": {
+        "initiators": 0.99965,
+        "mean_posts": 1070704.0,
+        "min_max": [
+          0.6347587106390907,
+          0.6911135225626657
+        ],
+        "n": 18,
+        "remote": 0.665284456836205,
+        "remote_mutual": 0.6596957254119963,
+        "remote_one_way": 0.7477343295431682,
+        "remote_stale": 0.7109764150010873
+      },
+      "4_shuffle": {
+        "initiators": 0.999725,
+        "mean_posts": 1207095.0,
+        "min_max": [
+          0.7478224954971741,
+          0.7514880131922551
+        ],
+        "n": 18,
+        "remote": 0.7500313265147966,
+        "remote_mutual": 0.7500583853358447,
+        "remote_one_way": 0.74963213102987,
+        "remote_stale": 0.7502382223276595
+      },
+      "8_links": {
+        "initiators": 0.9997638888888889,
+        "mean_posts": 1301341.2222222222,
+        "min_max": [
+          0.8052160117415643,
+          0.8119809183453544
+        ],
+        "n": 18,
+        "remote": 0.8085914390762285,
+        "remote_mutual": 0.8060979502471425,
+        "remote_one_way": 0.8453775754906279,
+        "remote_stale": 0.8135717533558705
+      },
+      "8_previous": {
+        "initiators": 0.9997611111111111,
+        "mean_posts": 1326614.5555555555,
+        "min_max": [
+          0.8192810582234354,
+          0.8281654896221261
+        ],
+        "n": 18,
+        "remote": 0.8242950843779244,
+        "remote_mutual": 0.8217816742289928,
+        "remote_one_way": 0.8613751175930005,
+        "remote_stale": 0.8434916869303917
+      },
+      "8_shuffle": {
+        "initiators": 0.9997833333333334,
+        "mean_posts": 1408316.9444444445,
+        "min_max": [
+          0.8737246133780511,
+          0.8763234500949412
+        ],
+        "n": 18,
+        "remote": 0.8750610564992248,
+        "remote_mutual": 0.8750304643182296,
+        "remote_one_way": 0.8755123792122764,
+        "remote_stale": 0.8747875768538838
+      }
+    },
+    "trades": 14484535
+  }
+}
