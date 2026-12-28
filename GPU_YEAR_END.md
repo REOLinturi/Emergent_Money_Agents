@@ -313,3 +313,85 @@ Seuraava mittaus tarvitsee hankinnan alkuperää ja ikää koskevan tiedon
 useamman jakson yli. Älä oleta, että jokainen aiempi hankinta oli tarkoitettu
 maksamiseen. Mittaa ensin, kuinka suuri osa on selitettävissä omalla
 tuotannolla ja suorilla palautuksilla myös pidemmässä seurannassa.
+
+## Selittääkö hidas varaston kierto pienen osuuden?
+
+Osittain mahdollinen mittausrajoite, mutta ei riitä selittämään pois
+g0–g24-ryhmän pientä osuutta toteutuneiden maksujen aika-arvosta.
+Tässä jälkitarkistuksessa kaupat, roolit ja arvostus pidetään samoina.
+Myös omaan varastoon ostettaessa luovutettu vastike lasketaan mukaan.
+Kaikkia tällaisia luovutuksia ei pidä nimittää rahaksi.
+
+Kannettava, kierrokset 101–3 000. Viiden 10k-siemenen 2161–2165
+mittarikohtaiset mediaanit. Viimeinen rivi on yksi erillinen 20k-ajo
+(2161). Luokka "uusi" tarkoittaa g25–g99-tuotteita, jotka edeltävänä
+päivänä kuuluivat 25 vähiten kulutetun joukkoon. Luokitus on lukittu
+kymmeneksi kierrokseksi ennen jaksoa; se ei tarkoita ensi kertaa
+mukaan tulleita tuotteita.
+
+| Tuotteet | Varasto / luovutukset, kierrosta | Varasto / kulutus, kierrosta | Osuus kulutusmaksuista, brutto | Kaikki vastikkeet, netto | Tunnistetut maksureitit, brutto | Väljä yläraja, brutto |
+|---|---:|---:|---:|---:|---:|---:|
+| g0 erikseen | 6,25 | 15,45 | 0,00180 % | 0,000148 % | 0,00000190 % | 0,00245 % |
+| g0–g24 | 6,21 | 10,28 | 3,20 % | 0,361 % | 0,00645 % | 6,80 % |
+| Uusi | 3,47 | 59,24 | 41,64 % | 59,71 % | 76,74 % | 97,05 % |
+| Loput g25–g99 | 5,01 | 13,17 | 55,16 % | 39,93 % | 23,25 % | 87,73 % |
+| 20k, g0–g24 | 6,20 | 10,44 | 3,13 % | 0,358 % | 0,00582 % | 6,77 % |
+
+Kahden ensimmäisen sarakkeen osoittaja on kierrosten avaavien varastojen
+summa, nimittäjä bruttoluovutusten tai kirjatun kulutuksen summa. Käytetään
+aina samaa tuotekohtaista jakson avaavaa aikahintaa saman jakson molemmille
+puolille. Ensimmäinen saldo on kierroksen 100 lopusta. Mukana on kaikkien
+varasto, myös tavara joka ei liikkunut. Luku ei ole erän ikä, aika ostosta
+myyntiin eikä yhden ihmisen varastopäivien keskiarvo. Uuden ryhmän suuri
+kulutuskate voi osin johtua jo valinnasta vähäisen kulutuksen perusteella.
+Vastaavaa etua ei rakennettu luovutuskertymään. Sama erä voi liikkua
+useita kertoja.
+
+Kolmas sarake ottaa vain suoraan kulutukseen ostettaessa annetut
+vastikkeet ennen kitkaa. Neljäs käyttää **kaikkia vastikkeita** mutta
+vain niiden vastaanottajille todella jäänyttä määrää. Viides on vanha
+tunnistetun reitin osuus. Kaikissa osuuksissa nimittäjä on vastaava
+virta kaikilla tuotteilla. Ne vastaavat eri kysymyksiin.
+
+### Ylärajan lasku
+
+1. Anna tarkasteltavalle ryhmälle G kaikki sen vastikkeet riippumatta
+   alkuperästä ja varastoiästä. Nettomäärä N = pay_net + change_net.
+   Bruttomäärää rajataan ylhäältä arvolla U = N + leg_loss. Jälkimmäinen
+   antaa sille liikaakin: mukana on saman tuotteen hävikki myös silloin,
+   kun sitä pyydettiin vastikkeen sijasta. Pilaantumista ei lisätä.
+2. Jätä **muilla** tuotteilla voimaan vain jo vahvistettu maksureitti M.
+   Käännä suureet jakson avauksen aikahintaan ja summaa ensin tuotteittain
+   ja jaksoittain. G:n suurin mahdollinen osuus on enintään
+   U(G) / [U(G) + M(muut)]. Nettotarkistuksessa U korvataan N:llä ja M
+   vastaavalla medium_net-alarajalla. Kunkin ryhmän yläraja on eri äärikoe.
+   Niitä ei voi laskea yhteen tai pitää piste-ennusteina.
+3. Tarkistus pätee vain maksureitin **laajennukseen**, joka säilyttää
+   muiden ryhmien jo tunnistetut reitit ja saman vastikesuunnan. Se ei
+   sido toista rahamääritelmää, toisen hintajärjestelmän tulosta,
+   uudelleen jaksotettua alarajaa eikä vielä tekemättömiä kauppoja.
+   Erityisesti havainto ei ratkaise, mikä toimii arvonsäilyttäjänä.
+
+10k-ajoissa g0–g24:n bruttoraja oli 6,77–6,97 % ja nettoraja 6,24–6,49 %.
+Nettovastikkeiden havaittu osuus riippumatta alkuperästä oli 0,356–0,363 %.
+Sen mediaani ensimmäisillä täysillä listoilla (101–500) oli 0,423 %,
+lopussa (2 501–3 000) 0,347 %. Jakson pidentäminen ei yksin muuta
+toteutunutta vastikevirtaa. Pitkän varastoinnin todellista osuutta ei voi
+laskea ilman pidempää erien seurantaa.
+
+Yksityisillä hinnoilla kaikki luovutetut vastikkeet voidaan arvostaa
+**päivän** avaavilla myyntirajoilla: g0–g24:n osuus 1,281 % (brutto).
+Sitä ei saa yhdistää reittikirjan **jakson** avaaviin hintoihin.
+Aiempi koelasku (v1, noin 14 %) teki tämän virheen, eikä kelpaa rajaksi.
+Versio 2 käyttää jakson yksityisillä hinnoilla G:lle kaikkia luovutuksia
+molempiin suuntiin (issued_private), muille medium_private. Näin saatu
+väljempi yläraja on 29,18–29,87 %. Ei arvio toteutuneesta rahankäytöstä.
+
+Toisto: [paikallinen tarkistin](scripts/gpu_payment_bounds.py) tarvitsee
+yhden täydellisen, [tarkistetun](GPU_MONEY.md) mittaroidun ajon. Uusi
+tulosnimi, schema=2. Ei laskentakoodin muutosta. Pelkästä tornin
+julkisesta koosteesta ei saa tuotekohtaisia päiväsaldoja eikä tappioita.
+
+~~~powershell
+python -m scripts.gpu_payment_bounds --run runs/gpu10_money_routes_2161 --out tmp/varastokoe-10k-2161.json
+~~~
