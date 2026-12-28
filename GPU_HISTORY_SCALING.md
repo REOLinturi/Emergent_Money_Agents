@@ -416,6 +416,84 @@ voivat muuttaa aikaa. Kahden tai kolmen vuorokauden työvaraus on
 varovaisempi kuin laskennallinen tavoite, jos ensin saadaan
 riittävä muisti ja luotettava jatko.
 
+## Molemmat kauppavaiheet ja oma tuotanto
+
+[Päiväkoe](scripts/gpu_scale_turn.py) käyttää samoja osoitteita,
+käänteisiä yhteyksiä, ryhmiä ja järjestystä kuin yllä oleva varastokoe.
+[Testi](tests/test_gpu_scale_turn.py) vertaa näiden tunnisteita.
+Nyt mitataan myös henkilökohtaisen historian avaaminen, ennen omaa
+vuoroa myytyjen tavaroiden kirjaaminen, valmistautuminen, kulutuskaupat,
+oma tuotanto, varastokaupat, loppuvalmistus, pilaantuminen ja viiden
+muuttuvan tarjoustiedon päivitys ennen seuraavaa ryhmää. Kukin henkilö
+käy koko oman vuoronsa. Ei kaikille yhteistä kulutuskauppojen loppurajaa.
+
+Jokainen myynti muuttaa varastoa heti. Ennen myyjän omaa vuoroa
+saapuneet tapahtumat puretaan myyntijärjestyksessä. Sen jälkeenkin
+saldot muuttuvat, mutta vasta seuraavana päivänä tarvittavaa historiaa
+ei tallenneta. Vain alkuperäiset, muuttumattomat 10k lähtökentät
+voidaan lukea samasta osoitteesta. Siksi suurimman kokeen 10,53 GB:n
+laitevaraus **ei** ole miljoonan jatkuvan simulaation muistitarve.
+Ei mukana: alustus, verkon vaihto, ryhmien kokoaminen, seuraavaa päivää
+varten tarvittava tila, kulttuurikorin päivitys, rahavirtojen seuranta,
+päiväraportit ja tallennus. Eri osakokeiden aikoja ei saa summata.
+
+### Tarkistukset
+
+Kummastakin lähtötilasta ajettiin ensin kaikki 10 000 henkilöä
+kahdella tavalla G60-verrokkia vasten:
+
+1. Toisistaan riippumattomissa ryhmissä ei ollut yhtään yhteistä
+   myyjää tai ostajaa. Alkuperäinen G60 haki kaupat itse. Toteutui
+   795 813 ja 813 135 kauppaa, ei yhtään vanhentunutta tarjousta.
+2. Tavallisissa kilpailevissa ryhmissä [erillinen tarkistin](scripts/gpu_scale_order.cu)
+   sovelsi toteutunutta yritysjärjestystä G60-kirjanpitoon.
+   Toteutui 788 526 ja 806 124 kauppaa. Myös hylkäykset ja
+   vanhentumiset tarkistettiin. Tämä ei ole riippumaton todiste siitä,
+   että valittiin paras kaikista vaihtoehdoista.
+
+Jokaisessa tarkistuksessa 1 822 000 000 tarjouskenttää täsmäsi.
+Lisäksi verrattiin muun muassa saldoja, valmistusta, paikallista muistia
+vuoron vaiheissa, uusia julkisia tarjouksia, kitkaa ja pilaantumista.
+Vertailu koskee saman päivän ratkaisuja, ei seuraavan päivän oppimista.
+100k ja 1M tarkistettiin ilman rinnakkaista verrokkia: ehjät saldot ja
+tarjoukset, laskurit, vapautuneet lukot ja myyntikirja. Yhteinen tila
+80 kuitille henkilöä kohti ei rajoita yksittäistä myyjää. Yritysraja
+10 000 per henkilö per vaihe, huippu 1 333. Rajan tai kirjaustilan
+ylitys hylkää kokeen. Ei vaihtoehtojen karsintaa.
+
+### Aika ja kaupan koostumus
+
+Kolmen toiston mediaanit. [Lähtöpäivä 1 500](experiment_results/gpu_scale_turn_middle1500.json)
+leveimmästä ryhmästä alkaen ja [3 000](experiment_results/gpu_scale_turn_final3000.json)
+kapeimmasta. Yritysten vanhentumiset per sata toteutunutta kauppaa
+molemmista vaiheista yhteensä, laskettu toistojen lukumääristä.
+
+| Päivä | Ryhmäraja | 100k s | 1M s | Aikasuhde | Vanhentumiset 100k → 1M | Kauppoja 1M, milj. |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 500 | 512 | 4,097 | 39,953 | 9,75 | 1,76 → 0,18 | 79,06 |
+| 1 500 | 2 048 | 2,761 | 25,681 | 9,30 | 7,06 → 0,72 | 79,06 |
+| 1 500 | 4 096 | 2,608 | 23,177 | 8,89 | 12,49 → 1,45 | 79,05 |
+| 3 000 | 512 | 4,057 | 38,659 | 9,53 | 1,80 → 0,18 | 80,92 |
+| 3 000 | 2 048 | 2,776 | 25,300 | 9,11 | 6,81 → 0,73 | 80,91 |
+| 3 000 | 4 096 | 2,626 | 23,214 | 8,84 | 12,22 → 1,46 | 80,90 |
+
+Verrattaessa **100k/512 → 1M/4 096** aika kasvoi 5,66- ja
+5,72-kertaiseksi, joten laite käsitteli noin 1,75 kertaa enemmän
+henkilöitä sekunnissa. Edellistä herkkyyslaskua samalla 70,1 %:n
+oletuksella sovellettaessa 31,8–32,0 h verrattuna kiinteän 512:n
+44,2–44,9 tuntiin. Tämä on jakautumisoletus laskenta-ajasta, ei
+mittaus osuuden suuruudesta. Ei suora miljoonan
+kierrosaika tornikoneella.
+
+Saman väkiluvun sisällä 512 → 4 096 muutti kokonaiskauppamäärää
+alle 0,2 %. Silti **kulutusvaiheen** kauppoja syntyi 100k:ssa
+8,60 ja 10,49 % enemmän, miljoonassa vain 1,12 ja 1,38 % enemmän.
+Lukumäärä ei kerro kulutettua tavaramäärää, saavutettua elintasoa
+tai välityskaupan määrää. Muutos koskee koko ryhmittelyä, myös
+aiempia kauppoja ja hintapäivityksiä, ei vain lukituksia.
+Kahdesta toistetusta lähtötilasta ei voi päätellä pitkän aikavälin
+dynamiikkaa. Varmista se erikseen ennen leveyden vaihtoa.
+
 ## Rahakirjan sulkeminen miljoonalle osoitteelle
 
 **Kymmenkertaisessa väestössä raportointi ei saa samanlaista
@@ -548,6 +626,8 @@ $matched = @('--shared','--transit','on','--guarded','--common-buffer','--chunk'
 & $py -m scripts.gpu_scale_pass $x --copies 1 10 --widths 512 --repeats 1 --out tmp/pilot.json
 & $py -m scripts.gpu_scale_pass $x --copies 10 100 --widths 512 2048 4096 --out tmp/pass3000.json
 & $py -m scripts.gpu_scale_pass "$a/gpu_0001500" --copies 100 10 --widths 4096 2048 512 --out tmp/pass1500.json
+& $py -m scripts.gpu_scale_turn $x --copies 10 100 --widths 512 2048 4096 --out tmp/turn3000.json
+& $py -m scripts.gpu_scale_turn "$a/gpu_0001500" --copies 100 10 --widths 4096 2048 512 --out tmp/turn1500.json
 & $py -m scripts.gpu_history_restart $x --out tmp/res10.json
 & $py -m scripts.gpu_history_restart "$b/gpu_0002500" $y --out tmp/res20.json
 & $py -m scripts.gpu_scale_ledger --path $x --copies 10 100 --tile 25600 --repeats 3 --out tmp/ledgerm.json
