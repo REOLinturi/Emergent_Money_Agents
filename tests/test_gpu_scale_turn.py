@@ -13,10 +13,16 @@ from scripts import gpu_scale_turn as lab
 @pytest.mark.parametrize('bad', [
     (10001,512,80), (0,512,80), (1010000,512,80), (10000,0,80),
     (10000,4097,80), (10000,512,31), (10000,512,161),
+    (990000,4097,80), (1000000,8193,80),
 ])
 def test_bounded_case(bad):
     with pytest.raises(ValueError,match='Unsafe shape'):
         lab.safety(*bad)
+
+
+def test_extra_scratch_space_only_for_bounded_single_day():
+    assert 0<lab.safety(1000000,4096,80)<lab.safety(1000000,8192,80)
+    assert lab.safety(1000000,8192,80)==14_069_811_200
 
 
 def test_no_shared_sellers_or_buyers_in_reference_even_for_one_way_edges():
@@ -114,3 +120,33 @@ def test_report_rechecks_source_phase_counts_and_identical_calendar(key):
             assert r['trades']==r['consumption']+r['inventory']
             assert 0<r['stale']<=r['attempts']-r['trades']
     assert not prior
+
+
+@pytest.mark.parametrize('day,trial',[('middle1500','wide'), ('final3000','wide'), ('final3000','repeat')])
+def test_extended_widths_have_same_history_and_4096_control(day,trial):
+    root=Path(__file__).resolve().parents[1]/'experiment_results'
+    def read(prefix=''):
+        return json.loads((root/f'gpu_scale_turn_{prefix}{day}.json').read_text('utf-8'))
+    short, wide = read(), read(trial+'_')
+    for k in ('standard','simulation_seed','seed','day','archive','kernel','oracle','independent','slots'):
+        assert short[k] == wide[k]
+    control=next(r for r in short['rows'] if r['n']==1000000 and r['width']==4096)
+    if trial=='repeat':
+        earlier={r['width']:r for r in read('wide_')['rows']}
+    assert sorted(x['width'] for x in wide['rows'])==[4096,5120,6144,8192]
+    assert wide['competition']['packets']==1822000000
+    for row in wide['rows']:
+        for field in ('n','links','back','unreturned'):
+            assert row[field]==control[field]
+        if row['width']==4096 or trial=='repeat':
+            target=earlier[row['width']] if trial=='repeat' else control
+            for field in ('sizes','order','groups','shared'):
+                assert row[field]==target[field]
+        assert row['maximum']==row['width']
+        assert row['allocated']<lab.safety(row['n'],row['width'],wide['slots'])
+        assert len(row['repeats'])==3
+        assert row['seconds']==median(x['seconds'] for x in row['repeats'])
+        for r in row['repeats']:
+            assert r['trades']==r['consumption']+r['inventory']
+            assert r['attempts']>=r['trades']+r['stale']
+            assert 0<r['peak']<10000 and 0<r['incoming']<=row['n']*wide['slots']

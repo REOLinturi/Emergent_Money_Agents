@@ -72,7 +72,9 @@ Noin vakiona pysyvällä dᵢ:n jakaumalla yhden aloittajan päällekkäisyydet
 ovat likimain verrannollisia ryhmäleveyden ja väestön suhteeseen.
 Jos pieni joukko saa yhä suuremman osan kaikista kontakteista tai kaupoista,
 tämä ei päde. Suunnattu verkko ei takaa riippumattomuutta.
-Rajat yli 4 096 ovat vain kalenterikokeita; päiväydin ei hyväksy niitä.
+Tämän taulukon yli 4 096:n jatkokokeet olivat ensin vain kalentereita.
+[Erillinen yhden päivän kuormituskoe](GPU_HISTORY_SCALING.md#missä-leventäminen-lakkaa-kannattamasta)
+kattaa nyt 8 192 aloittajaa. Se ei ole koko G60:n monipäiväinen laskenta.
 
 ### Oikeat verkot: pysyykö keskittyminen kurissa?
 

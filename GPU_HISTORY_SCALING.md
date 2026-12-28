@@ -494,6 +494,39 @@ aiempia kauppoja ja hintapäivityksiä, ei vain lukituksia.
 Kahdesta toistetusta lähtötilasta ei voi päätellä pitkän aikavälin
 dynamiikkaa. Varmista se erikseen ennen leveyden vaihtoa.
 
+## Missä leventäminen lakkaa kannattamasta?
+
+Toistetaan ylempi koe eri ryhmärajoilla. Sama laite, ohjelmaydin, alkuhistoria,
+henkilöt ja verkko. [Päivästä 1 500](experiment_results/gpu_scale_turn_wide_middle1500.json)
+kasvava ja [päivästä 3 000](experiment_results/gpu_scale_turn_repeat_final3000.json)
+laskeva järjestys. Koko [ensimmäinen laskeva sarja](experiment_results/gpu_scale_turn_wide_final3000.json)
+säilytettiin mutta jätettiin vertailusta pois: yhden 8 192:n toiston
+kello näytti 110,03 s. Windows kirjasi mittausjaksolle valmiustilan.
+Kellosta ei vähennetty mitään. Koko sarjan uusinnassa 8 192:n ajat
+22,320 / 22,336 / 22,345 s. Ei muutoksia virranhallintaan.
+
+| 1M ryhmäraja | Ryhmiä | Jaetut kontaktit | Vanhentumiset / 100 kauppaa | Aika s, 1 500 / 3 000 | Koetaulukot, GB |
+|---:|---:|---:|---:|---:|---:|
+| 4 096 | 261 | 33,81–33,89 % | 1,45–1,46 | 23,181 / 23,214 | 10,53 |
+| 5 120 | 213–214 | 40,09–40,15 % | 1,81–1,82 | 22,770 / 22,797 | 11,25 |
+| 6 144 | 179 | 45,71–45,79 % | 2,16–2,19 | 22,434 / 22,562 | 11,98 |
+| 8 192 | 140 | 55,02–55,12 % | 2,91–2,95 | 22,172 / 22,336 | 13,43 |
+
+5 120 on suhteessa miljoonaan sama kuin 512 suhteessa 100 000:een.
+Molemmilla noin 40 % osoitteista oli ryhmän sisällä yhteisiä ja
+vanhentumisia yhteensä noin 1,8 sataa kauppaa kohti. Tulos **ei**
+ole yleinen vakio: suosituimmat myyjät eivät voi tässä kuormitustavassa
+keskittyä alkuperäistä suuremmiksi. 4 096 → 8 192 vähensi ryhmien
+lukua 46 %, mutta vei ajasta pois vain 3,8–4,4 %, kaksinkertaisti
+vanhentumiset ja vaati 2,90 GB lisää laitetyötilaa. Siksi 4 096 on
+luonteva seuraava vertailupiste, ei väite optimaalisesta ryhmästä.
+
+8 192 vaatisi täydessä rahaseurannassa myös uuden kuittipuskurin.
+Nykyinen tarkistus varaa pahimpaan tilanteeseen 2^22 + leveys ×
+10 000 tapahtumaa: 8 192:lla 86 114 304, mikä ylittää 26 bitin
+osoiterajan. Tätä tarkistusta ei ole lievennetty. Laajennus koskee
+vain miljoonan osoitteen yksittäistä päivää ilman kyseistä havainnoijaa.
+
 ## Rahakirjan sulkeminen miljoonalle osoitteelle
 
 **Kymmenkertaisessa väestössä raportointi ei saa samanlaista
@@ -628,6 +661,8 @@ $matched = @('--shared','--transit','on','--guarded','--common-buffer','--chunk'
 & $py -m scripts.gpu_scale_pass "$a/gpu_0001500" --copies 100 10 --widths 4096 2048 512 --out tmp/pass1500.json
 & $py -m scripts.gpu_scale_turn $x --copies 10 100 --widths 512 2048 4096 --out tmp/turn3000.json
 & $py -m scripts.gpu_scale_turn "$a/gpu_0001500" --copies 100 10 --widths 4096 2048 512 --out tmp/turn1500.json
+& $py -m scripts.gpu_scale_turn $x --copies 100 --widths 8192 6144 5120 4096 --out tmp/wide3000.json
+& $py -m scripts.gpu_scale_turn "$a/gpu_0001500" --copies 100 --widths 4096 5120 6144 8192 --out tmp/wide1500.json
 & $py -m scripts.gpu_history_restart $x --out tmp/res10.json
 & $py -m scripts.gpu_history_restart "$b/gpu_0002500" $y --out tmp/res20.json
 & $py -m scripts.gpu_scale_ledger --path $x --copies 10 100 --tile 25600 --repeats 3 --out tmp/ledgerm.json

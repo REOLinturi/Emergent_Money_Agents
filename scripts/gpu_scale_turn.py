@@ -92,7 +92,11 @@ def seed(cp,ref,engine):
 
 
 def safety(n,width,slots):
-    g.need(B<=n<=100*B and n%B==0 and 1<=width<=4096 and 32<=slots<=160,'Unsafe shape')
+    # Wider probes are only for the million-address one-day fixture. No
+    # multi-day state, trace storage or full G60 cap is enlarged here.
+    max_width=8192 if n==100*B else 4096
+    g.need(B<=n<=100*B and n%B==0 and 1<=width<=max_width and 32<=slots<=160,'Unsafe shape')
+    g.need(max(81000*width,500*n,slots*n)<2**31,'Signed single-day address overflow')
     # One wallet, five current quotes, directed contacts, reverse slots,
     # rank, locks, chronological offsets, checks and two sets of counts.
     total=n*(800+2000+800+64+slots*32)
@@ -394,7 +398,8 @@ def timed(cp,mod,b,k,width,slots,repeats,seed):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('checkpoint',type=Path)
-    parser.add_argument('--widths',type=int,nargs='+',default=[512,2048,4096])
+    parser.add_argument('--widths',type=int,nargs='+',default=[512,2048,4096],
+                        help='256..4096, or up to 8192 only with --copies 100')
     parser.add_argument('--copies',type=int,nargs='+',default=[10,100])
     parser.add_argument('--slots',type=int,default=80)
     parser.add_argument('--repeats',type=int,default=3)
