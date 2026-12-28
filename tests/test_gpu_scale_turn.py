@@ -81,15 +81,7 @@ def test_trace_reassembles_actual_order_not_the_order_of_the_buyers():
         collect()
 
 
-@pytest.mark.parametrize('key',['middle1500','final3000'])
-def test_report_rechecks_source_phase_counts_and_identical_calendar(key):
-    root=Path(__file__).resolve().parents[1]/'experiment_results'
-    def read(name):
-        return json.loads((root/f'gpu_scale_{name}_{key}.json').read_text('utf-8'))
-    result=read('turn')
-    earlier=read('pass')
-    for field in ('archive','day','seed','simulation_seed'):
-        assert earlier[field]==result[field]
+def check_day(result):
     assert result['standard']==lab.g.KERNEL
     assert result['kernel']==lab.g.sha(lab.program().encode())
     oracle=lab.day.program(8,True,True)+'\n'+lab.ORDER.read_text(encoding='utf-8')
@@ -102,12 +94,7 @@ def test_report_rechecks_source_phase_counts_and_identical_calendar(key):
         assert 0<proof['unilateral']<lab.B*100
         assert proof['trades']==proof['consumption']+proof['inventory']
         assert (proof['stale']==0)==(branch=='independent')
-    prior={(r['n'],r['width']):r for r in earlier['rows']}
-    assert len(result['rows'])==len(prior)==6
     for row in result['rows']:
-        src=prior.pop((row['n'],row['width']))
-        for field in ('copies','order','sizes','groups','shared','links','back','unreturned','maximum'):
-            assert row[field]==src[field]
         assert row['unreturned']==result['independent']['unilateral']*row['copies']
         assert row['n']==lab.B*row['copies']
         assert 0<row['maximum']<=row['width']
@@ -119,7 +106,48 @@ def test_report_rechecks_source_phase_counts_and_identical_calendar(key):
             assert 0<r['incoming']<=row['n']*result['slots']
             assert r['trades']==r['consumption']+r['inventory']
             assert 0<r['stale']<=r['attempts']-r['trades']
+
+
+@pytest.mark.parametrize('key',['middle1500','final3000'])
+def test_report_rechecks_source_phase_counts_and_identical_calendar(key):
+    root=Path(__file__).resolve().parents[1]/'experiment_results'
+    def read(name):
+        return json.loads((root/f'gpu_scale_{name}_{key}.json').read_text('utf-8'))
+    result=read('turn')
+    earlier=read('pass')
+    for field in ('archive','day','seed','simulation_seed'):
+        assert earlier[field]==result[field]
+    check_day(result)
+    prior={(r['n'],r['width']):r for r in earlier['rows']}
+    assert len(result['rows'])==len(prior)==6
+    for row in result['rows']:
+        src=prior.pop((row['n'],row['width']))
+        for field in ('copies','order','sizes','groups','shared','links','back','unreturned','maximum'):
+            assert row[field]==src[field]
     assert not prior
+
+
+def test_workload_extremes_use_one_lift_per_population_and_reverse_width_order():
+    root=Path(__file__).resolve().parents[1]/'experiment_results'
+    visits=[]
+    for label, seed, day, widths in [('quiet2164',2164,2000,[512,4096]), ('busy2165',2165,500,[4096,512])]:
+        result=lab.g.load(root/f'gpu_scale_turn_{label}.json')
+        check_day(result)
+        assert (result['simulation_seed'],result['day'])==(seed,day)
+        lab.g.token(result['archive'])
+        assert result['seed']==2281 and result['slots']==80 and result['priority']==64
+        rows=result['rows']
+        assert [r['copies'] for r in rows]==[10,100,100,10]
+        assert [r['width'] for r in rows]==[w for w in widths for _ in range(2)]
+        for a,b in ((rows[0],rows[3]),(rows[1],rows[2])):
+            for field in ('links','back','unreturned','n'):
+                assert a[field]==b[field]
+        visits.append(result)
+    quiet,busy=visits
+    assert quiet['archive']!=busy['archive']
+    assert quiet['competition']['trades']<busy['competition']['trades']
+    for field in ('script','gpu','standard','kernel','oracle','seed'):
+        assert quiet[field]==busy[field]
 
 
 @pytest.mark.parametrize('day,trial',[('middle1500','wide'), ('final3000','wide'), ('final3000','repeat')])

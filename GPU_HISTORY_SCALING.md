@@ -496,6 +496,65 @@ aiempia kauppoja ja hintapäivityksiä, ei vain lukituksia.
 Kahdesta toistetusta lähtötilasta ei voi päätellä pitkän aikavälin
 dynamiikkaa. Varmista se erikseen ennen leveyden vaihtoa.
 
+### Mikä nopeutuu juuri väestön kasvaessa?
+
+Samaan yllä kuvattuun päiväkokeeseen lisättiin kaksi muuta siementä.
+Valinta tehtiin **ennen** niiden nopeusmittauksia. Viidessä 10k-ajossa
+2161–2165 tarkasteltiin 500:n välein tallennettuja tiloja, joille on
+alkuperäinen seuraava päivä (501, 1 001, 1 501, 2 001 ja 2 501).
+Näistä 25 päivästä pienin vanhentumattomien ehdotusten määrä oli
+846 786 ja suurin 1 040 741. Samat kaksi päivää olivat ääripäät myös
+kauppamäärässä: 689 226 ja 845 527. [Päivälokien tunnisteet](experiment_results/gpu_turn_latency.json).
+Tämä ei ole satunnaisotos. Alun ruuhka, vaillinainen tuttavapiiri ja
+yksittäisen erittäin pitkän vuoron aiheuttama katkos eivät sisälly.
+
+[Hiljainen](experiment_results/gpu_scale_turn_quiet2164.json): 2164,
+päivästä 2 000, ensin 512. [Vilkas](experiment_results/gpu_scale_turn_busy2165.json):
+2165, päivästä 500, ensin 4 096. Kummassakin 100k, 1M, 1M, 100k.
+Sama laite ja samat päätösytimet kuin yllä. Vain yhden päivän
+laajennettu verkko, ei aitoa miljoonan kasvuhistoriaa. Kummassakin
+riippumaton ja kilpailun järjestyksen tarkistava 10k-vertailu kuten
+yllä. Alkuperäisten päivien täsmällistä toisintoa ei oleteta:
+kilpailutarkistuksessa toteutui 689 241 ja 846 452 kauppaa.
+
+| Lähtötila | 100k s (512 / 4 096) | 1M s (512 / 4 096) | 512 → 512 | 4 096 → 4 096 | 512 → 4 096 |
+|---|---:|---:|---:|---:|---:|
+| 2164 / 2 000 | 3,370 / 2,236 | 32,870 / 20,721 | 9,75× | 9,27× | 6,15× |
+| 2161 / 1 500 | 4,097 / 2,608 | 39,953 / 23,177 | 9,75× | 8,89× | 5,66× |
+| 2161 / 3 000 | 4,057 / 2,626 | 38,659 / 23,214 | 9,53× | 8,84× | 5,72× |
+| 2165 / 500 | 4,290 / 2,803 | 41,179 / 24,787 | 9,60× | 8,84× | 5,78× |
+
+Viimeiset kolme saraketta ovat 1M:n ja 100k:n **ajan suhteita**.
+Laskettu pyöristämättömistä kolmen toiston mediaaneista.
+Suurin ero 100k:ssa pisimmän ja lyhimmän toiston välillä 3,73 %
+lyhimmästä, miljoonalla 0,33 %. Nämä eivät mittaa vaihtelua
+laitteiden välillä eivätkä epävarmuutta tulevassa talousajossa.
+
+- Pelkästä kymmenkertaisesta väkiluvusta: henkilöitä sekunnissa
+  512:lla 1,025–1,049 ja 4 096:lla 1,079–1,131 kertaa enemmän
+  (nopeuskerroin on 10 jaettuna taulukon aikakertoimella).
+- Pelkästä 512 → 4 096 muutoksesta: 100k:ssa nopeuskerroin 1,51–1,57
+  ja 1M:ssa 1,59–1,72. Leventämisen nopeuskertoimien **suhde**
+  samasta lähtötilasta on 1,053–1,097. Suurin osa mahdollisesta
+  laitehyödystä on siis käytettävissä jo 100k:ssa. Vertailu aiemmin
+  ehdotettuun 100k/2 048 -asetukseen (1M/4 096) antoi kahdesta
+  2161:n tilasta ajan suhteeksi 8,36–8,39, ei 5,7.
+- Miljoonalla ryhmän leventäminen säästi mitatusta kaupankäyntiajasta
+  37–42 %. Kokonaiskauppamäärän muutos alle 0,04 %, mutta suorien
+  kulutuskauppojen määrä (ei tavaramäärä) kasvoi
+  1,12–2,09 %. Sadallatuhannella vastaava lisäys 8,60–15,98 %.
+  Vanhentumisia 1M/4 096:lla 0,98–1,68 sataa kauppaa kohti,
+  100k/512:lla 1,20–2,11. Suurempi väestö antaa ennen kaikkea
+  **tilaa rinnakkaisuudelle pienemmällä päällekkäisyydellä**.
+  Ei päätelmää pitkäaikaisista hyvinvointi- tai rahavaikutuksista.
+- Aiemmalla 70,1 %:n herkkyysoletuksella kaikkien neljän lähtötilan
+  laskennallinen 3 000 päivän aika tornilla olisi 44,2–44,9 h
+  kiinteällä 512:lla ja 31,8–33,4 h siirryttäessä 512:sta 4 096:een.
+  Tämä riippuu oletuksesta, että muun työn määrä henkilöä kohden
+  ei muutu. Tornin alkuperäiseen 100k-aikaan ei sisältynyt uutta
+  maksureittimittaria. Ei ajanvarausta, muistivarmennusta tai
+  nykyisen ohjelman hyväksyntää miljoonalle.
+
 ## Missä leventäminen lakkaa kannattamasta?
 
 Toistetaan ylempi koe eri ryhmärajoilla. Sama laite, ohjelmaydin, alkuhistoria,
@@ -663,6 +722,8 @@ $matched = @('--shared','--transit','on','--guarded','--common-buffer','--chunk'
 & $py -m scripts.gpu_scale_pass "$a/gpu_0001500" --copies 100 10 --widths 4096 2048 512 --out tmp/pass1500.json
 & $py -m scripts.gpu_scale_turn $x --copies 10 100 --widths 512 2048 4096 --out tmp/turn3000.json
 & $py -m scripts.gpu_scale_turn "$a/gpu_0001500" --copies 100 10 --widths 4096 2048 512 --out tmp/turn1500.json
+& $py -m scripts.gpu_scale_turn runs/gpu10_money_routes_2164/gpu_0002000 --copies 10 100 --widths 512 4096 --out tmp/quiet2164.json
+& $py -m scripts.gpu_scale_turn runs/gpu10_money_routes_2165/gpu_0000500 --copies 10 100 --widths 4096 512 --out tmp/busy2165.json
 & $py -m scripts.gpu_scale_turn $x --copies 100 --widths 8192 6144 5120 4096 --out tmp/wide3000.json
 & $py -m scripts.gpu_scale_turn "$a/gpu_0001500" --copies 100 --widths 4096 5120 6144 8192 --out tmp/wide1500.json
 & $py -m scripts.gpu_history_restart $x --out tmp/res10.json
