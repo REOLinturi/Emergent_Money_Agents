@@ -1,0 +1,99 @@
+{
+  "scope": "G42 inventory pass only; lifted contacts and opening data, no whole day",
+  "rows": [
+    {
+      "source": "643f12fae67f1c9b7bb035fa0373f702d871cc7448eb067e8a8c20f998cdd73f",
+      "day": 450,
+      "population": 100000,
+      "groups": 38,
+      "copies": 10,
+      "timings": [
+        {
+          "seconds": 0.9073235001415014,
+          "sales": 2485381,
+          "stale": 564261,
+          "total_attempts": 3548206,
+          "posts": 4865754,
+          "max_attempts": 1131,
+          "max_residual": 7.963180541992188e-05,
+          "max_share": 3.4254778325409742e-06
+        },
+        {
+          "seconds": 0.7173711000941694,
+          "sales": 2485249,
+          "stale": 564338,
+          "total_attempts": 3548500,
+          "posts": 4865515,
+          "max_attempts": 1149,
+          "max_residual": 8.392333984375e-05,
+          "max_share": 3.6107673100645033e-06
+        },
+        {
+          "seconds": 0.7130088000558317,
+          "sales": 2485333,
+          "stale": 564192,
+          "total_attempts": 3548572,
+          "posts": 4865710,
+          "max_attempts": 1149,
+          "max_residual": 9.012222290039062e-05,
+          "max_share": 3.877187611684526e-06
+        }
+      ],
+      "allocated": 5106579456,
+      "median": 0.7173711000941694
+    },
+    {
+      "source": "643f12fae67f1c9b7bb035fa0373f702d871cc7448eb067e8a8c20f998cdd73f",
+      "day": 450,
+      "population": 1000000,
+      "groups": 261,
+      "copies": 100,
+      "timings": [
+        {
+          "seconds": 6.31072559999302,
+          "sales": 24932840,
+          "stale": 640393,
+          "total_attempts": 30607073,
+          "posts": 48800871,
+          "max_attempts": 1156,
+          "max_residual": 0.002803802490234375,
+          "max_share": 1.4762783708931236e-05
+        },
+        {
+          "seconds": 6.218446099897847,
+          "sales": 24932992,
+          "stale": 640363,
+          "total_attempts": 30606824,
+          "posts": 48801095,
+          "max_attempts": 1156,
+          "max_residual": 0.002658843994140625,
+          "max_share": 1.3999442923581266e-05
+        },
+        {
+          "seconds": 6.220396000193432,
+          "sales": 24932841,
+          "stale": 640374,
+          "total_attempts": 30606496,
+          "posts": 48800761,
+          "max_attempts": 1156,
+          "max_residual": 0.0029296875,
+          "max_share": 1.542559942640849e-05
+        }
+      ],
+      "allocated": 11806179328,
+      "median": 6.220396000193432
+    }
+  ],
+  "ratio": 8.671099239120283,
+  "capacity": 3072,
+  "device": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "graph": "3534c5f5b8da4441326db771d18ccf56256955dc635fb14675b5f3004d0e4654",
+  "journal_budget": 128,
+  "kernel": "3aadb9826982c1194da19d649420c4995e59704b7ddf996a881dc7eb0cf92146",
+  "multiprocessors": 76,
+  "script": "14b5550c6b712c07ca78a3d94c130f57ae86a7fb9f47a61e5b7f7ea90d387742",
+  "seed": 2281,
+  "variant": "delta",
+  "width": 4096,
+  "input_sha256": "347fdf1b31dbe6e04646f52c50a5772144f8befba675b630921d08669501236a"
+}
