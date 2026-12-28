@@ -153,6 +153,87 @@ muuttuu. Vaikutus välikaupan pistejärjestykseen on eri kysymys. Älä tee
 muutosta kesken G60-verrokkien, kierrä turvarajaa tai valitse onnistuneita
 uusintoja keskeytyneiden tilalle.
 
+## Kumpi hyötyisi suorasta vaihdosta?
+
+Lisäanalyysi 28.12.2026 yllä mainituista kuudesta paikallisesta vuorosta.
+Ei uutta simulaatiota. Etsitään vähintään kolme kertaa peräkkäin täsmälleen
+samalla parilla ja samoilla kolmella tuotteella toistuvaa sarjaa
+Z → Y → X. Yksikin välissä tehty eri yritys katkaisee sarjan, vaikka se
+olisi hylätty. Otetaan pisin yhtenäinen osuus kerran, ei liukuvia
+osajaksoja. Löytyi kymmenen sarjaa. Yksi jätettiin pois: saman vastapuolen
+saldoihin oli tullut 21 muun ostajan kauppakirjausta kesken sarjan.
+Jäljellä on **yhdeksän sarjaa, 5 600 kauppaa**. Nämä ovat jälkikäteen
+valittuja poikkeuksellisen pitkiä vuoroja, eivät otos kaikista kaupoista.
+
+Voiko sarjan yli saada kumpikin enemmän? Tarkastelussa on kolme eri
+vertailukohtaa:
+
+1. **Alkusaldoihin verrattuna** molempien kokema nettomuutos oli
+   positiivinen kaikissa yhdeksässä sarjassa. Kummallekin lasketaan oma
+   X-, Y- ja Z-saldojen muutos toteutuneine siirtohävikkeineen. Kasvu
+   arvostetaan omalla ostorajalla ja väheneminen omalla myyntirajalla.
+   Eri osapuolten arvoja ei summata. Tämä on hetkellinen arvio kiinteillä
+   hinnoilla, ei toteutunut kulutus, tuleva jälleenmyyntitulo eikä onnellisuus.
+2. **Toteutuneeseen sarjaan verrattuna** suorassa vaihdossa pidetään A:n
+   saama X samana. Tarkistetaan erän mahtuminen ensimmäisen kaupan
+   hetkellä sekä A:n tuntemilla että lukitun vastapuolen todellisilla
+   saldoilla. Tarvittaessa X pyöristetään ylöspäin seuraavaan float32-erään
+   (enintään 0,029 yksikköä näissä sarjoissa). Lisäys arvostetaan myös B:n
+   kuluksi. Suoran vaihdon tavanomaisella puolivälihinnalla määrä mahtui
+   kahdeksassa tapauksessa. Vain yhdessä se olisi ollut molemmille parempi.
+   Seitsemässä B hyötyisi, A häviäisi suhteessa välituotteen kautta
+   saamaansa tulokseen. Hinnasta ei siis seuraa, että
+   jokainen fyysisesti säästetty kierros olisi molempien edun mukainen.
+3. **Vastatarjouksen mahdollisuus**: tarkistetaan, onko alkuperäisten
+   hintarajojen sisällä hinta, jolla sama X-erä vaihtaisi omistajaa ja
+   kumpikin saisi enemmän kuin toteutuneessa sarjassa. Molemmille
+   arvostetaan nimenomaan vaihtoehtojen loppusaldojen erotus omalla
+   osto- tai myyntirajalla. Kokeillaan jäljelle jäävän välin puoliväliä,
+   ei hylätä puolitusperiaatetta. Kahdeksassa tapauksessa löytyi esimerkki.
+   Se ei todista, että agentit ennakoisivat tämän tai lakkaisivat vaihtamasta
+   Y:tä. Simulaatiossa tarjottava määrä ei myöskään yleensä ole juuri tämä
+   X-erä: se voi olla huomattavasti suurempi. Testataan määrän riittävyyttä
+   ja vaihtoehdon arvoa, ei ennusteta seuraavaa laskennallista päätöstä.
+
+Esimerkkejä: A luovuttaa Z:aa, ottaa välissä Y:tä ja saa lopulta X:ää.
+Viimeinen sarake on yksi jälkikäteen laskettu hinnan esimerkki suhteessa
+suoran vaihdon tavalliseen hintaan (B:n saama Z / A:n saama X). Ei
+toteutunut kauppa eikä optimaalinen hinta.
+
+| Kierros | Z, Y, X | Kauppoja | A sai X | Y hävisi kitkaan | Suoraan saatavissa X | Parempi kummallekin, suhteellinen hinta |
+|---:|:---|---:|---:|---:|---:|---:|
+| 94 | 75, 1, 98 | 2 580 | 386 651 | 66 781 | 383 722 | ei osoitettu |
+| 134 | 97, 1, 95 | 1 224 | 149 704 | 131 872 | 201 596 | 85,27 % |
+| 180 | 78, 0, 95 | 912 | 165 453 | 59 613 | 202 339 | 83,83 % |
+| 2 595 | 60, 0, 51 | 458 | 133 083 | 24 019 | 344 641 | 70,54 % |
+| 2 595 | 60, 0, 41 | 366 | 76 931 | 18 866 | 121 482 | 70,95 % |
+
+Pisin tapaus ei mahtunut suoraan samankokoisena tavanomaisella hinnalla.
+Se ei tarkoita, etteikö pienempi osakauppa voisi toimia. Yksiköitä ei
+summata eri tuotteiden välillä. Kahdessa kypsän vaiheen esimerkissä
+g0:aa kului saman parin edestakaisessa asioinnissa. Se on merkki
+vaihdon helpottamisesta tämän parin sisällä, ei vielä näyttö siitä, että
+monet eri ihmiset halusivat pitää g0:aa yleisenä maksuvälineenä.
+
+**Rajaus:** suoran tarjouksen hinnoissa ja määrissä noudatetaan
+alkuperäistä kitkaa, varauspuskuria, tarjolla olevaa määrää ja ensimmäistä
+X-tavoitetta. Ensimmäinen Z → Y ei muuta X:ää. Ohitetaan aiempi
+tuoteparikielto; ei oleteta, että tarjous tulisi valituksi tai että sen
+jälkeiset kaupat ja oppiminen pysyisivät ennallaan. Menettely käyttää
+toteutuneen sarjan pituutta, jota **agentti ei tiedä**. Vastaehdotuksen
+tuleva realistinen testi vaatisi kummankin omiin aiempiin kokemuksiin
+perustuvan vaihtoehdon. Toisen osapuolen kirjanpitoa ei saa näyttää.
+Kauppojen vähäisempi määrä ei yksin ole säästettyä laskenta-aikaa tai
+kansantaloudellista lisäarvoa.
+
+[Paikallinen jälkilaskenta](scripts/gpu_bridge_bundles.py) käyttää
+samoja version 3 tiedostoja kuin saldotoisto alla. Esimerkiksi:
+`python -m scripts.gpu_bridge_bundles --out experiment_results/bundles-new.json @files`.
+Kaikki alkuperäiset toteumat ja loppusaldot tarkistetaan ensin.
+Ensimmäinen työkokeilu saattoi NumPyn vertailussa pyöristää X:n määrän
+hieman alaspäin. Käytä uudelleen laskettua versiota (schema 2), jossa
+vertailu tehdään float64:llä. Korjaus ei muuttanut yllä olevia lukumääriä.
+
 ## Näkyikö ennen keskeytystä varoitusmerkki?
 
 Jälkikäteen valittu raja, ei päätössääntö. Kierroksesta 101 alkaen

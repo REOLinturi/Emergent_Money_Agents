@@ -23,7 +23,7 @@ def quote(own, peer, x, z):
     return float(score / np.float32(2) if own[3, x] == 12 else score)
 
 
-def offer(own, peer, held, bank, x, z, goal, cfg):
+def offer(own, peer, held, bank, x, z, goal, cfg, *, unit_rate=None):
     """Non-mutating version of the inventory gate and the quantity after the price gate."""
     minimum, buffer = cfg[5:7]
     cap = peer[4 if peer[3, z] == 11 else 0, z]
@@ -33,6 +33,11 @@ def offer(own, peer, held, bank, x, z, goal, cfg):
     tx, ty = float(peer[5, x]), float(peer[6, z])
     rate = (float(peer[2, x]) / max(float(peer[1, z])*tx, EPS)
             + float(own[1, x])*ty / max(float(own[2, z]), EPS)) / 2.
+    if unit_rate is not None:
+        # Offline, conditional price sensitivity only. Observed replay uses the midpoint.
+        if not EPS < unit_rate < np.inf:
+            raise ValueError("Invalid unit rate")
+        rate = unit_rate
     q = (held[z]-own[0, z])*ty/max(rate, EPS)
     if q <= minimum:
         return 1, q
@@ -81,7 +86,7 @@ def orders(own, external, n, m):
 
 
 def replay(*, actor, stage, info, rows, status, opening, closing, image,
-           cfg, after, own_order, external_order, external):
+           cfg, after, own_order, external_order, external, on_bridge=None):
     if stage != 1:
         raise ValueError("Inventory only")
     checked = inspect_turn(rows, status, actor, stage, opening, closing, info)
@@ -143,6 +148,8 @@ def replay(*, actor, stage, info, rows, status, opening, closing, image,
             if side == "before":
                 evidence["bridges"] += 1
                 evidence["prior_other_capacity"] += int(reason in (3, 4))
+                if on_bridge is not None:
+                    on_bridge(idx, own.copy(), peer.copy(), held.copy(), believed[s].copy(), bank.copy())
             possible = []
             for name, view in (("visible", believed[s]), ("actual", bank)):
                 ok, q = offer(own, peer, held, view, final, initial, b[8], cfg)
