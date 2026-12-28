@@ -260,6 +260,70 @@ Yhden ja viiden päivän ikkunoissa suunta on sama. **Rajoja ei pidä käyttää
 automaattipysäytykseen.** Halvempi diagnostinen vaihtoehto on säilyttää
 itse vikatapahtuman tiedot suojatusti niiden syntyhetkellä.
 
+### Kuinka paljon pitkät vuorot maksavat?
+
+**Poikkeuksellisen pitkä vuoro hidastaa omaa päiväänsä, mutta se ei
+selitä tavallisen päivän laskenta-aikaa.** Tässä laajennetussa otoksessa
+on mukana myös 10k/2165. [Koonti](experiment_results/gpu_turn_latency.json)
+kattaa 20 060 hyväksyttyä päivää sadalla tuttavalla (101 alkaen).
+Viisi 10k-ajoa valmistui. Mukana ovat yksi valmistunut 20k-ajo sekä
+20k/2162 päivään 246 ja 20k/2163 päivään 2614. Ei katkenneita päiviä,
+uudelleenajoja, odottelua eikä tornikonetta.
+
+| Väestö | Päiviä | Pisin vuoro, mediaani / maksimi | ≥1 500 | ≥3 000 | ≥5 000 |
+|---|---:|---:|---:|---:|---:|
+| 10 000 | 14 500 | 703 / 7 195 | 101 (0,834 %) | 22 (0,204 %) | 4 (0,042 %) |
+| 20 000 | 5 560 | 747 / 6 874 | 85 (1,706 %) | 16 (0,346 %) | 5 (0,117 %) |
+| 20 000 vain valmis 2161 | 2 900 | 749 / 6 874 | 46 (1,762 %) | 5 (0,219 %) | 2 (0,090 %) |
+
+Kynnyssarakkeet kertovat päivien määrän ja näiden **kokonaisten päivien**
+osuuden laitetyövaiheen ajasta. Sarakkeet ovat sisäkkäisiä, viimeinen rivi
+sisältyy toiseen. Päivän maksimi on yhden agentin yhden vaiheen
+yritysten huippu, ei kauppamäärä. [Ajastin](scripts/parallel_lab/day.py)
+sisältää ryhmäkutsut, molemmat kaupankäyntivaiheet, tuttavien päivityksen,
+synkronoinnin ja sivutarkistuksen. Se ei ole pelkkä CUDA-ytimen aika eikä
+koko kierros. Päivälokin koko ajasta vastaava ≥1 500 osuus oli
+10k:lla 0,819 % ja 20k:lla 1,702 %.
+
+**Lähipäivävertailu.** Kullekin ≥1 500 päivälle etsitään samasta ajosta
+±40 päivän sisältä 3–5 lähintä <1 500 päivää. Hyväksyttyjen kauppojen
+ja vanhentumattomien ehdotusten määrät saavat kumpikin erota enintään
+3 %. Suorien kulutusostojen osuus hyväksytyistä ja vanhentuneiden suhde
+vanhentumattomiin saavat erota enintään 0,75 prosenttiyksikköä.
+Kaikki yritykset = `proposed + stale`. Etäisyys on määrien logaritmisten
+erojen itseisarvojen sekä suhdelukujen absoluuttisten erojen summa
+lisättynä päivävälin sadasosalla jaettuna ikkunan säteellä.
+Nopeutta ei käytetä valinnassa. Sama verrokki saa toistua.
+
+| Päivän pisin vuoro | 10k: vertailtu / kaikki, mediaaniero | 20k: vertailtu / kaikki, mediaaniero |
+|---|---:|---:|
+| 1 500–2 999 | 61 / 79, +13,8 % | 61 / 69, +7,7 % |
+| 3 000–4 999 | 12 / 18, +35,2 % | 9 / 11, +12,8 % |
+| ≥5 000 | 3 / 4, +67,1 % | 5 / 5, +24,2 % |
+
+147 päivää 151:stä ylitti verrokkiensa mediaaniajan. Erot sekunteina
+(etumerkki säilytetty) olivat yhteensä +9,11 s / 8 795 s ja +8,40 s /
+6 048 s. Osuudet 0,104 % ja 0,139 %; pelkässä valmiissa 20k/2161-ajossa
+0,147 %. Kun ikkuna ja määräraja vaihdettiin pareihin ±20 / 2 % ja
+±60 / 5 % (suhderaja neljäsosa määrärajasta), osuudet olivat 10k:lla
+0,038–0,129 % ja 20k:lla 0,107–0,158 %. Samalla vertailupäivien määrä muuttui.
+
+Ero ei ole kausaalinen säästöarvio. Myös kuormitus, koneen hetkellinen
+nopeus ja työjakautuma vaihtelevat. Mukana ei ole epäonnistumiseen
+menetettyä työtä. Näistä päivistä ei voi laskea miljoonan väestön
+keskeytysriskiä. Suojausta ei pidä poistaa: toimintavarmuus kannattaa
+ratkaista erikseen ja nopeutta hakea [tavallisen päivän ryhmäkoosta](GPU_HISTORY_SCALING.md).
+
+[Toisto](scripts/gpu_turn_latency.py) paikallisista päivä- ja maksulokeista
+samassa ympäristössä kuin alla. Julkaistu koonti ei sisällä yksilötietoja.
+
+```powershell
+$jobs = @(2161..2165 | ForEach-Object { "runs/gpu10_money_routes_$_" })
+$jobs += @(2161..2163 | ForEach-Object { "runs/gpu20_money_routes_$_" })
+$opts = @($jobs | ForEach-Object { '--run'; $_ })
+.\.venv\Scripts\python.exe -m scripts.gpu_turn_latency @opts --out tmp/gpu_turn_latency.json
+```
+
 ### Keskeytyksen paikallinen tarkistus
 
 Uusi [lukija](scripts/gpu_turn_risk.py) on erillinen, vain päättyneille

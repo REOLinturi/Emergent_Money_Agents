@@ -2,6 +2,7 @@
 
 [Mitattu skaalaus](GPU_GROUP_HEADROOM.md) |
 [Ostojärjestys, kulutuserät ja maksun vastaanotto](GPU_BASKET_TIMING.md) |
+[Pitkien vuorojen aikakustannus](GPU_SETTLEMENT_DIAGNOSIS.md#kuinka-paljon-pitkät-vuorot-maksavat) |
 [Kalenteri ja tarjousten uudelleenkäyttö](GPU_CALENDAR_AND_QUOTES.md) |
 [Maksuliikenteen kirjanpito](GPU_ROUTE_SCALING.md) |
 [Tutkimusohjelma](GPU_YEAR_END.md)
