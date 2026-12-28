@@ -1,6 +1,7 @@
 # Miljoonan agentin muisti ja rinnakkaisuus | 28.12.2026
 
 [Mitattu skaalaus](GPU_GROUP_HEADROOM.md) |
+[Yhteiset myyjät, valikoituminen ja lukon odotukset](GPU_BUYER_PRESSURE.md) |
 [Ostojärjestys, kulutuserät ja maksun vastaanotto](GPU_BASKET_TIMING.md) |
 [Pitkien vuorojen aikakustannus](GPU_SETTLEMENT_DIAGNOSIS.md#kuinka-paljon-pitkät-vuorot-maksavat) |
 [Kalenteri ja tarjousten uudelleenkäyttö](GPU_CALENDAR_AND_QUOTES.md) |
