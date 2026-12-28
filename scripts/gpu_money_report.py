@@ -339,7 +339,7 @@ def main():
         doc=read_files(args.reply)
     else:
         info=exchange.load(args.run/'progress.json')
-        job=exchange.new_job('local-only',info['plan']['population'])
+        job=exchange.local_job(info)
         doc=exchange.export(job,args.run)
     report, windows=read_reply(doc)
     ref=baseline(args.reference,doc['start'],doc['through'])
@@ -349,6 +349,9 @@ def main():
               model=doc['model'],seed=doc['seed'],status=doc['status'],observer=doc['observer'],
               comparison_seed=2161,
               population=doc['population'],start=doc['start'],end=doc['through'])
+    if 'endings' in doc:
+        body.update(endings=doc['endings'],
+                    scope='G60 proposal budget. Separate experiment. Historical reference only.')
     if args.control:
         body['control']=matching_control(doc,read_files(args.control))
         if body['control']['series']==body['series']:

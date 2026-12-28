@@ -26,6 +26,7 @@ PRESETS = {f'tower-{k:03}k-m{seed}': (k * 1000, seed)
            for k in ((100, 20, 50, 10) if seed == 2161 else (100, 20, 50))}
 CUTOFF = '2026-12-31T12:00:00Z'  # 14:00 Helsinki, leave a margin to finish
 OWNER = {'invite': 'laptop', 'hold': 'laptop', 'received': 'laptop',
+         'requested': 'tower',
          'seen': 'tower', 'blocked': 'tower', 'reserved': 'tower', 'sent': 'tower',
          'skipped': 'tower'}
 REASONS = ('busy', 'not-found', 'ambiguous', 'incompatible', 'missing-prefix',
@@ -37,6 +38,8 @@ SAME = ('request', 'runtime', 'native', 'sm', 'money', 'observer')
 
 
 def preset(key):
+    if key in g.PROPOSAL_JOBS:
+        return g.proposal_job(key)
     if key == EXISTING:
         return g.new_job(key, 100000)
     g.need(key in PRESETS, 'Not in the local tower plan')
@@ -103,14 +106,15 @@ def validate_step(job, prior, item, result):
     reserved = any(x['event'] == 'reserved' for x in prior)
     state = before['event'] if before else None
     fresh = job['action'] == 'review-new-run'
-    if event == 'invite':
-        g.need(not prior, 'Already invited')
+    if event in ('invite','requested'):
+        g.need(not prior and (event=='requested')==(job['id'] in g.PROPOSAL_JOBS),
+               'Wrong origin or repeated request')
     elif event == 'hold':
-        g.need(state in ('invite', 'seen', 'blocked') and not reserved, 'Cannot stop a job')
+        g.need(state in ('invite', 'requested', 'seen', 'blocked') and not reserved, 'Cannot stop a job')
     elif event == 'received':
         g.need(state == 'sent' and before['result'] == result, 'Nothing delivered')
     elif event == 'seen':
-        g.need(state == 'invite', 'Expected an invitation')
+        g.need(state in ('invite','requested'), 'Expected an invitation or direct request')
     else:
         g.need(state in ('seen', 'blocked', 'reserved'), 'Expected a tower acknowledgement')
         if event == 'reserved':
@@ -120,7 +124,7 @@ def validate_step(job, prior, item, result):
                    'May not discard the current report or skip an active run')
         if event == 'sent':
             g.need(not fresh or reserved, 'No reservation for this new run')
-    if event in ('invite', 'reserved') and fresh:
+    if event in ('invite','requested','reserved') and fresh:
         g.need(item['utc'] < CUTOFF, 'New-run window closed')
     if before:
         g.need((event, item['reason']) != (state, before['reason']), 'Repeated signal')
@@ -159,12 +163,24 @@ def precheck(base, key):
                          (previous[-1]['event'] == 'blocked' and
                           previous[-1]['reason'] in ('interrupted', 'incompatible', 'missing-prefix'))),
            'Account for the existing 100k run first')
-    n, seed = PRESETS[key]
+    request = preset(key)
+    n, seed = request['population'], request['seed']
+    if key in g.PROPOSAL_JOBS:
+        old_key = key.replace('-p2161','-m2161')
+        _, history, old_reports = thread(base, old_key)
+        g.need(history and (history[-1]['event'],history[-1]['reason'])==('skipped','interrupted')
+               and any(x['event']=='reserved' for x in history) and old_reports
+               and latest_observation(old_reports)['status']=='interrupted'
+               and not any(r['data'] for r in old_reports), 'Original interruption not verified')
+        if n==100000:
+            _, before, _ = thread(base,'tower-050k-p2161')
+            g.need(before and before[-1]['event'] in ('sent','received'),
+                   'Finish the revised 50k measurement first')
     g.need(not any(r['money'] and r['population'] == n and r['seed'] == seed and
                    r['target'] == 3000 and r['status'] in ('complete', 'running')
                    for r in reports), 'This measured run already exists')
     earlier = True
-    for other in PRESETS:
+    for other in (*g.PROPOSAL_JOBS,*PRESETS):
         if other == key:
             earlier = False
         elif g.job_path(base, other).exists():
@@ -178,10 +194,12 @@ def mark(base, key, role, event, reason=None):
     g.need(OWNER.get(event) == role, 'Wrong sender')
     stamp = utc_now()
     request = g.job_path(folder(base), key)
-    create = event == 'invite' and not request.exists()
+    create = event in ('invite','requested') and not request.exists()
     if create:
         job = preset(key)
-        g.need(key in PRESETS, 'Missing the original report request')
+        g.need(key in PRESETS or key in g.PROPOSAL_JOBS, 'Missing the original report request')
+        if key in g.PROPOSAL_JOBS:
+            precheck(base,key)
         g.need(not folder(base, 'responses', key).exists() and
                not folder(base, 'signals', key).exists(), 'Unexpected files before request')
         log, replies = [], []
@@ -195,7 +213,7 @@ def mark(base, key, role, event, reason=None):
                 previous=digest(last) if last else None, role=role, event=event,
                 utc=stamp, reason=reason, result=result)
     validate_step(job, log, item, result)
-    if key in PRESETS and event == 'reserved':
+    if (key in PRESETS or key in g.PROPOSAL_JOBS) and event == 'reserved':
         g.need(not replies, 'Results already exist')
         precheck(base, key)
     if create:
@@ -213,7 +231,7 @@ def latest_observation(replies):
 
 
 def inbox(base, role):
-    for key in (EXISTING, *PRESETS):
+    for key in (EXISTING, *g.PROPOSAL_JOBS, *PRESETS):
         if not g.job_path(base, key).exists():
             g.need(key != EXISTING, 'Wrong mailbox or missing tower request')
             continue
@@ -239,7 +257,7 @@ def inbox(base, role):
             hint = 'review-request' if role == 'laptop' else 'wait-for-invitation'
         elif role == 'laptop':
             hint = 'wait-for-tower'
-        elif state == 'invite':
+        elif state in ('invite','requested'):
             hint = 'acknowledge'
         elif key == EXISTING or entry['reserved']:
             hint = 'report-only'
@@ -247,7 +265,7 @@ def inbox(base, role):
             hint = 'window-closed'
         else:
             hint = 'review-local-permission'
-        if key in PRESETS:
+        if key in PRESETS or key in g.PROPOSAL_JOBS:
             entry.update(run_id=key.replace('-', '_'), cutoff_utc=CUTOFF)
         entry.update(next=hint)
         yield entry
@@ -261,7 +279,7 @@ def main():
     sub.add_parser('inbox')
     sub.add_parser('plan')
     act = sub.add_parser('mark', allow_abbrev=False)
-    act.add_argument('id', choices=(EXISTING, *PRESETS))
+    act.add_argument('id', choices=(EXISTING, *g.PROPOSAL_JOBS, *PRESETS))
     act.add_argument('event', choices=tuple(OWNER))
     act.add_argument('--reason', choices=REASONS)
     args = parser.parse_args()

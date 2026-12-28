@@ -1,0 +1,240 @@
+diff --git a/scripts/parallel_lab/day.py b/scripts/parallel_lab/day.py
+index d9393fa..0c15dea 100644
+--- a/scripts/parallel_lab/day.py
++++ b/scripts/parallel_lab/day.py
+@@ -81,6 +81,25 @@ def parameters(c, base):
+     return head, rules, constants(c)
+
+
++def check_capacity(goods, contacts):
++    """Keep distinct slots for proposals and for rejected freshness checks."""
++    return 2 * int(goods) * int(contacts)
++
++
++def proposal_counts(status, caps, budget):
++    """Only call after rejecting every negative device status."""
++    checks, settled, stale = status.transpose(2, 0, 1)
++    proposals = checks-stale
++    boundary = (proposals == budget).sum(axis=1)
++    if (np.any(status < 0) or np.any(settled > proposals) or
++            np.any(proposals > budget) or np.any(stale > budget) or
++            caps.shape != (2,) or np.any(caps < 0) or np.any(caps > boundary)):
++        raise ValueError("Invalid proposal or freshness accounting")
++    return dict(peak_proposals=int(proposals.max()),
++                capped_consumption=int(caps[0]), capped_inventory=int(caps[1]),
++                natural_at_limit=int(boundary.sum()-caps.sum()))
++
++
+ def program(pages=False, small=False, dated=False, half=False):
+     def read(name):
+         return Path(__file__).with_name(name+".cu").read_text(encoding="utf-8")
+@@ -230,7 +249,8 @@ class Day:
+         n, g, k = c.population, c.goods, c.acquaintances
+         self.p, self.g, self.k = I(n), I(g), I(k)
+         pars = parameters(c, s.base_need)
+-        if not (1 <= width <= 4096 and 0 <= trace_limit <= k*g):
++        if not (1 <= width <= 4096 and 0 <= trace_limit <= check_capacity(g,k)
++                and 2*n*trace_limit < 2**32):
+             raise ValueError("Invalid trial or trace width")
+         thin = getattr(e, "_thin_device", False)
+         if thin:
+@@ -328,8 +348,9 @@ class Day:
+         self.evidence = cp.empty((width, k*g), F)
+         self.info = cp.empty((width, 9*g+k*(1+8*g)), F)
+         self.trace = cp.empty((width, max(1, trace_limit), 13), D)
+-        self.serial = cp.zeros(1, I)
+-        self.tickets = cp.empty((width, max(1, trace_limit)), I)
++        self.serial = cp.zeros(1, cp.uint32)
++        self.tickets = cp.empty((width, max(1, trace_limit)), cp.uint32)
++        self.proposal_caps = cp.zeros(2, I)
+         self.order = cp.empty(n, I)
+         self.readout = None
+         if device_report:
+@@ -387,7 +408,7 @@ class Day:
+         count = len(ids)
+         grid, workers = (count,), (128,)
+         g, k = self.g, self.k
+-        cap = self.trace_limit or int(g*k)
++        cap = self.trace_limit or check_capacity(g,k)
+         self.fun.packet((count, int(k)+1), workers, (g, k, ids, self.links, self.back,
+             self.live, self.tx, self.h, self.wallet, F(self.config.initial_transparency),
+             I(stage), self.info, self.image, I(self.recognise), self.prior_calls, *self.extra, *self.quote_inputs))
+@@ -395,7 +416,8 @@ class Day:
+             ids, self.cfg, self.info, self.image, self.local, self.evidence, self.idle,
+             self.trace, self.pay, self.trace, self.locks, self.wallet, self.serial,
+             self.tickets, self.idle, I(65536), self.info, self.h, self.back, self.losses,
+-            self.status[stage], I(stage), self.pending, self.live, self.memory, self.v, self.b, self.score, self.totals, *self.customer, *self.extra))
++            self.status[stage], I(stage), self.pending, self.live, self.memory, self.v, self.b, self.score, self.totals,
++            *self.customer, *self.extra, self.proposal_caps))
+         if self.trace_limit:
+             length = self.idle[:count].get()
+             if np.any(length < 0):
+@@ -497,6 +519,7 @@ class Day:
+         self.totals.fill(0.)
+         self.status.fill(-10)
+         self.serial.fill(0)
++        self.proposal_caps.fill(0)
+         self.journal, self.ticket = [], []
+         fun.morning((int(self.p),), (128,), (self.g, self.k, self.rules, self.c, self.elastic,
+             self.live, self.period, self.score, self.links, self.back))
+@@ -529,6 +552,7 @@ class Day:
+             raise OverflowError("Inexact counter increment: reject this entire run")
+         if np.any(status < 0) or self.locks.get().any() or pos != self.p:
+             raise ValueError("Incomplete or unsafe settlement", np.argwhere(status < 0)[:5])
++        endings = proposal_counts(status, self.proposal_caps.get(), int(self.g)*int(self.k))
+         self.export(e, full=full)
+         output = perf_counter()
+         self.ordered = ordered
+@@ -578,6 +602,6 @@ class Day:
+                     market=end-output, total=end-start, layout=stats, population=c.population,
+                     page_count=usage, start=e.cycle-1, full=full, accepted=accepted, proposed=attempted-stale,
+                     stale=stale, directed_trades=int(agg[12]), peak=int(status[:, :, 0].max()),
+-                    inventory=int(status[1, :, 1].sum()), consumption=int(status[0, :, 1].sum()))
++                    inventory=int(status[1, :, 1].sum()), consumption=int(status[0, :, 1].sum()), **endings)
+         self.at_boundary = e
+         return snapshot, data
+diff --git a/scripts/parallel_lab/inventory.cu b/scripts/parallel_lab/inventory.cu
+index 2285c61..f3a83cc 100644
+--- a/scripts/parallel_lab/inventory.cu
++++ b/scripts/parallel_lab/inventory.cu
+@@ -396,7 +396,16 @@ __device__ int claim(const Market& m, Store& b, int actor, double goal,
+         }
+     }
+     // Diagnostic ticket serialises only the receipt, never the search.
+-    if(audit)bank.tickets[idx]=atomicAdd(bank.serial,1);
++    if(audit){
++#if FULL_DAY
++        // Up to 4 * 100000 * 100 * 100 raw checks per day. Keep ticket
++        // order across the signed boundary, including the stale checks.
++        reinterpret_cast<unsigned*>(bank.tickets)[idx]=
++            atomicAdd(reinterpret_cast<unsigned*>(bank.serial),1u);
++#else
++        bank.tickets[idx]=atomicAdd(bank.serial,1);
++#endif
++    }
+ #if !FULL_DAY
+     bank.misses[idx]=blocked;
+ #endif
+@@ -430,6 +439,9 @@ extern "C" __global__ void inventory(int n,int k,int limit,int tracing,
+ #endif
+ #if PHASES
+         ,Key* samples
++#endif
++#if FULL_DAY
++        ,int* proposal_caps
+ #endif
+         ) {
+     const int a=blockIdx.x,g=threadIdx.x;
+@@ -495,6 +507,17 @@ extern "C" __global__ void inventory(int n,int k,int limit,int tracing,
+             Key best=b.winners[0];
+             for(int j=1;j<4;j++) if(b.winners[j]>best)best=b.winners[j];
+             b.choice=best;
++#if FULL_DAY
++            // Same per-stage proposal budget as counter_cycle.rs. A stale
++            // observation is rechecked without spending a proposal. Raw
++            // checks still occupy distinct tape positions and tickets.
++            if(best && tried-outdated>=n*k) {
++                atomicAdd(proposal_caps+inventory_stage,1);
++                b.choice=0; // normal end, keep the full committed prefix
++            } else if(best && outdated>=n*k) {
++                b.stop=4; // independent stale retry guard
++            } else
++#endif
+             if(best && tried>=limit)b.stop=1;
+         }
+         __syncthreads();
+diff --git a/scripts/parallel_lab/money_flow.py b/scripts/parallel_lab/money_flow.py
+index eda42b3..16f0757 100644
+--- a/scripts/parallel_lab/money_flow.py
++++ b/scripts/parallel_lab/money_flow.py
+@@ -25,7 +25,7 @@ DAILY = ("pay", "direct", "active", "change", "pay_net", "direct_net", "active_n
+          "same_centres", "other_centres")
+ ROUTE = ("issued", "outside", "different_goods", "medium", "distribution",
+          "medium_net", "distribution_net")
+-TAPE = G*G
++TAPE = day.check_capacity(G,G)
+ I = np.int32
+ SOURCE = Path(__file__).with_suffix('.cu')
+ VERSION = 1
+@@ -192,7 +192,7 @@ class MoneyBook:
+         self.pair_goods=cp.empty((n,G,4),cp.uint32)
+         self.fault=cp.zeros(1,cp.int32)
+         self.trace=cp.empty((dev.width,TAPE,13),cp.float64)
+-        self.tickets=cp.empty((dev.width,TAPE),cp.int32)
++        self.tickets=cp.empty((dev.width,TAPE),cp.uint32)
+         self.next=dev.cycle+1
+         self.previous=None
+         self.days=[]
+diff --git a/scripts/parallel_lab/tower.py b/scripts/parallel_lab/tower.py
+index fe759fe..bb43c23 100644
+--- a/scripts/parallel_lab/tower.py
++++ b/scripts/parallel_lab/tower.py
+@@ -455,7 +455,9 @@ def execute(cp,args,env):
+         info.update(observer=ledger.book.sha,money_verification=proof["money"])
+     save(root/"parameters.json",info)
+     snaps=[]
+-    report=dict(info,last_completed=first,latest_saved=None,archives=snaps,complete=False)
++    report=dict(info,last_completed=first,latest_saved=None,archives=snaps,complete=False,
++                proposal_limit=10000, peak_proposals=0, peak_checks=0, capped_inventory=0,
++                capped_consumption=0, natural_at_limit=0)
+     save(root/"progress.json",report)
+     rows, clocks, networks = [], [], []
+     day_times=[]
+@@ -505,6 +507,10 @@ def execute(cp,args,env):
+                     living_standard_gini=record["living_standard_gini"],
+                     pages_per_address=stat["page_count"]/(100*n),
+                     incoming_only_trades=stat["directed_trades"])
++                for key in ("capped_inventory","capped_consumption","natural_at_limit"):
++                    report[key]+=stat[key]
++                report["peak_checks"]=max(report["peak_checks"],stat["peak"])
++                report["peak_proposals"]=max(report["peak_proposals"],stat["peak_proposals"])
+                 save(root/"progress.json",report)
+                 if i==first+1 or i%5==0 or save_time:
+                     print(f'{args.run}: {i}/{args.target}  {elapsed:.3f}s  trades={stat["accepted"]}  saved={report["latest_saved"]}',flush=True)
+@@ -515,7 +521,8 @@ def execute(cp,args,env):
+         if isinstance(ex,ValueError) and ex.args and ex.args[0]=="Incomplete or unsafe settlement":
+             failed=np.argwhere(dev.counts[:,:,0]<0)
+             report["settlement_rejection"]=dict(day=i,count=len(failed),
+-                reasons={"-1":"attempt limit","-2":"unbookable","-3":"lock timeout","-10":"not executed"},
++                reasons={"-1":"trace capacity","-2":"unbookable","-3":"lock timeout",
++                         "-4":"stale retry limit","-10":"not executed"},
+                 first=[dict(stage=int(stage),actor=int(actor),status=dev.counts[stage,actor].tolist())
+                        for stage,actor in failed[:10]])
+             say(report["settlement_rejection"])
+diff --git a/tests/test_gpu_tower.py b/tests/test_gpu_tower.py
+index a277122..db09ae1 100644
+--- a/tests/test_gpu_tower.py
++++ b/tests/test_gpu_tower.py
+@@ -8,6 +8,32 @@ import pytest
+ from scripts.parallel_lab import tower
+
+
++def test_proposal_budget_is_independent_of_stale_checks():
++    import numpy as np
++    from scripts.parallel_lab import day, money_flow
++    assert day.check_capacity(100, 100) == money_flow.TAPE == 20_000
++    assert 2*100_000*money_flow.TAPE < 2**32
++    state = np.array([[[0,0,0],[10000,9984,0]],
++                      [[10001,9972,1],[10000,9988,0]]], dtype=np.int32)
++    assert day.proposal_counts(state, np.array([0,2]), 10000) == dict(
++        peak_proposals=10000, capped_consumption=0, capped_inventory=2, natural_at_limit=1)
++    # One stale refresh in the first 10k checks leaves one real proposal.
++    state[1,0,0] = 10000
++    with pytest.raises(ValueError):
++        day.proposal_counts(state, np.array([0,2]), 10000)
++    assert day.proposal_counts(state, np.array([0,1]), 10000)["capped_inventory"] == 1
++
++
++@pytest.mark.parametrize("bad", [
++    (-1,9999,1), (-2,1,0), (-3,1,0), (-4,0,10000), (-10,0,0),
++    (10001,10000,0), (9999,9999,1), (10001,0,10001), (9999,0,-1),
++])
++def test_proposal_guard_never_normalises_unsafe_status(bad):
++    import numpy as np
++    with pytest.raises(ValueError):
++        tower.day.proposal_counts(np.array([[bad],[bad]]), np.zeros(2,dtype=int), 10000)
++
++
+ def fake_snapshot(root, i=100):
+     folder = root / f"gpu_{i:07d}"
+     folder.mkdir(parents=True)

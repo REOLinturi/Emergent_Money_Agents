@@ -44,6 +44,25 @@ NETWORK = ('day', 'population', 'directed_arcs', 'mutual_pairs', 'one_way',
 BASE = dict(schema=SCHEMA, model=MODEL, kernel=KERNEL, goods=100, contacts=100)
 LIMIT = 25_000_000
 
+# These two separate user-commissioned measurements never satisfy a legacy request.
+PROPOSAL_JOBS = {'tower-050k-p2161': 50000, 'tower-100k-p2161': 100000}
+PROPOSAL_REVISION = '10984d04bef7d3613122e2499c0722c4e4d52758'
+PROPOSAL_KERNEL = '6fd3ad357ca24749e2c2bb42b8f5e3c63bbd744cc90bb2940630fd6c72014893'
+PROPOSAL_ARCHIVE = 'c38303ee6303bd18510a68ba0eb9de78ef52c4b05ce5bf4409b93d36a89d44ab'
+PROPOSAL_READOUT = 'c94322a2518f464b6ecffbbfe5f0205de7dd8e9f222dfe45dbf9622ccda23e76'
+PROPOSAL_RUNTIME = '0d8218ce310441910f307553058693b6b0912f133f14782b3488709243a50d09'
+PROPOSAL_CODE = '384765243f585d27315beaa7ffbc0b9539387fea93ca1f95931b823bb14e453d'
+PROPOSAL_NATIVE = '8bbf069831af75b438dda9e6fb5272b69b0042e94f09c0c85542d79b7599f273'
+ENDINGS = ('proposal_limit','peak_checks','peak_proposals','capped_consumption',
+           'capped_inventory','natural_at_limit')
+
+
+def proposal_job(key):
+    need(key in PROPOSAL_JOBS, 'Unknown proposal-budget measurement')
+    return dict(BASE, schema=2, kernel=PROPOSAL_KERNEL, id=key, action='review-new-run',
+                population=PROPOSAL_JOBS[key], seed=2161, money=True, machine='tower',
+                target=3000, revision=PROPOSAL_REVISION)
+
 
 def need(test, message):
     if not test:
@@ -111,6 +130,9 @@ def publish_local(path, data):
 
 
 def validate_job(job):
+    if job.get('id') in PROPOSAL_JOBS:
+        need(encoded(job) == encoded(proposal_job(job['id'])), 'Wrong proposal-budget request')
+        return job
     need(set(job) == set(BASE) | {'id','action','machine','population','seed','target','money','revision'}
          and all(job[k] == v for k,v in BASE.items()), 'Unexpected request type, fields or model')
     safe_id(job['id'])
@@ -136,6 +158,14 @@ def read_job(base, key):
     job = validate_job(load(job_path(base,key), 4096))
     need(job['id']==key, 'Incorrect request id')
     return job
+
+
+def local_job(info):
+    """Keep provenance even when auditing before any result is published."""
+    for key in PROPOSAL_JOBS:
+        if info.get('run') == key.replace('-', '_'):
+            return proposal_job(key)
+    return new_job('local-only',info['plan']['population'])
 
 
 def discover(base, key, runs):
@@ -175,8 +205,15 @@ def check_model(job, plan, seed, config, meta, info):
     cfg = dict(config)
     need(cfg.pop('population')==n and cfg.pop('seed')==seed and
          sha(encoded(cfg).rstrip(b'\n'))==MODEL, 'Different economic rules, seed or population')
-    need((info['kernel'],info['readout'],info['archive'],meta['runtime_source'])==
-         (KERNEL,READOUT,ARCHIVE,RUNTIME), 'Different device code or reporting method')
+    pins = (KERNEL,READOUT,ARCHIVE,RUNTIME)
+    if job['id'] in PROPOSAL_JOBS:
+        validate_job(job)
+        pins = (PROPOSAL_KERNEL, PROPOSAL_READOUT, PROPOSAL_ARCHIVE, PROPOSAL_RUNTIME)
+        need(plan['save_every']==500 and meta['code']==PROPOSAL_CODE and
+             meta['native']==PROPOSAL_NATIVE and meta['compute_capability']=='120',
+             'Unexpected proposal-budget run or device')
+    need((info['kernel'],info['readout'],info['archive'],meta['runtime_source'])==pins,
+         'Different device code or reporting method')
     need(meta['flags'][:-1]==['--std=c++14','--fmad=false','--ftz=false','--prec-div=true']
          and meta['flags'][-1]=='--gpu-architecture=sm_'+meta['compute_capability'],
          'Different arithmetic or architecture')
@@ -205,14 +242,18 @@ def make_base(job, info):
     need(info['from_body']==predecessor, 'Unexpected continuation digest')
     # Deliberately omit user names, folder names, GPU serials, system paths, any messages,
     # snapshots, raw records, source strings and the original run id.
-    return dict(schema=SCHEMA, job=job['id'], request=sha(encoded(job)), status=state,
+    extra = {}
+    if job['id'] in PROPOSAL_JOBS:
+        need(info['run']==job['id'].replace('-', '_'), 'Wrong proposal-budget run id')
+        extra['endings'] = {key: info[key] for key in ENDINGS}
+    return dict(schema=job['schema'], job=job['id'], request=sha(encoded(job)), status=state,
                 population=plan['population'], seed=seed, start=start, through=end,
                 target=plan['target'], money=plan.get('money',False),
                 predecessor=predecessor, runtime=token(meta['code']), native=token(meta['native']),
                 sm=integer(int(meta['compute_capability']),50,200),
-                model=MODEL, kernel=KERNEL, observer=OBSERVER if plan.get('money',False) else None,
+                model=MODEL, kernel=job['kernel'], observer=OBSERVER if plan.get('money',False) else None,
                 saved=info['latest_saved'], recent=number(info.get('recent_seconds',0)),
-                ls=number(info.get('living_standard_mean',0)))
+                ls=number(info.get('living_standard_mean',0)), **extra)
 
 
 def money_payload(root, packet):
@@ -298,11 +339,13 @@ def check_windows(doc):
 
 def validate_response(job, doc):
     validate_job(job)
+    revised = job['id'] in PROPOSAL_JOBS
+    extra = {'endings'} if revised else set()
     need(set(doc)=={'schema','job','request','status','population','seed','start','through','target',
                     'money','predecessor','runtime','native','sm','model','kernel','observer','saved',
-                    'recent','ls','data'}, 'Unapproved public fields')
-    need(doc['schema']==SCHEMA and doc['job']==job['id'] and doc['request']==sha(encoded(job))
-         and doc['population']==job['population'] and doc['model']==MODEL and doc['kernel']==KERNEL,
+                    'recent','ls','data'} | extra, 'Unapproved public fields')
+    need(doc['schema']==job['schema'] and doc['job']==job['id'] and doc['request']==sha(encoded(job))
+         and doc['population']==job['population'] and doc['model']==MODEL and doc['kernel']==job['kernel'],
          'Incorrect result or request')
     need(type(doc['money']) is bool and doc['observer']==(OBSERVER if doc['money'] else None),
          'Invalid observer')
@@ -313,6 +356,18 @@ def validate_response(job, doc):
     target=integer(doc['target'],1,3000)
     start=integer(doc['start'],1,target)
     end=integer(doc['through'],start-1,target)
+    if revised:
+        need(doc['runtime']==PROPOSAL_CODE and doc['native']==PROPOSAL_NATIVE and doc['sm']==120,
+             'Proposal-budget provenance mismatch')
+        counts=doc['endings']
+        need(type(counts) is dict and set(counts)==set(ENDINGS), 'Invalid proposal totals')
+        bound=integer(counts['proposal_limit'],10000,10000)
+        peak=integer(counts['peak_proposals'],0,bound)
+        integer(counts['peak_checks'],peak,peak+bound)
+        sessions=doc['population']*end
+        caps=sum(integer(counts[key],0,sessions) for key in ('capped_inventory','capped_consumption'))
+        total=caps+integer(counts['natural_at_limit'],0,2*sessions-caps)
+        need((peak==bound)==(total>0), 'Inconsistent proposal endings')
     if start==1:
         need(doc['predecessor'] is None, 'Unexpected parent')
     else:
@@ -352,6 +407,9 @@ def validate_response(job, doc):
         prev=integer(date,prev+1,end)
         token(digest)
     need(prev==end, 'Missing final checkpoint')
+    if revised and doc['status']=='complete':
+        need([d for d,_ in data['checkpoints']]==list(range(500,3001,500)) and
+             len(data['windows'])==300, 'Incomplete proposal-budget result')
     for graph in data['networks']:
         need(set(graph)==set(NETWORK) and graph['population']==job['population']
              and start<=graph['day']<=end and
@@ -386,6 +444,8 @@ def receive(base, key):
 def overview(doc):
     summary={k:doc[k] for k in ('job','population','seed','start','through','target','status','sm',
                                 'money','saved','recent','ls')}
+    if 'endings' in doc:
+        summary.update(endings=doc['endings'])
     if doc['data']:
         data=doc['data']
         skip=max(0,101-doc['start'])
