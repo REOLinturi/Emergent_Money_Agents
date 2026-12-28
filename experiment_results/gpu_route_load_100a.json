@@ -1,0 +1,174 @@
+{
+  "checkpoint": "72cb260ef2b5bd7a85738ca1348e6306a465cbeee41e69ac9302782283edfeb2",
+  "checks": {
+    "distinct": 42,
+    "highest": 999999,
+    "narrowing_rejected": true,
+    "overflow_rejected": true,
+    "people": 5,
+    "trades": 9
+  },
+  "chunk": 524288,
+  "copies": 5,
+  "driver": "86207eeb32706e7978272c9cfd143b5b867a7c96b905eb3f1b9556f116fdfd74",
+  "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "helper": "c105a12343f27d05415d28bbb91eec8b4faa198d369e29c747e95c7680ce501b",
+  "kernel": "5c2184051d280ff0c174f4248de810052ec1484e24909949926fbd31fd2dc29f",
+  "n": 100000,
+  "need_host": 13870000000,
+  "observer": "294b11278f48bb99adb4cc42650367d33f824ca183c5221d5f97d3cb421b5330",
+  "priority": 64,
+  "recorder": "d017a1c5f876c550cad064ffe70c49561112e9383383b62bc230b6f0b8e59796",
+  "schema": 1,
+  "scope": "Short load fixture, streamed 10-day money book, unmodified Both engine.\n\nReplicated source people with rewired contacts; not a new independent\neconomy. A complete window includes the final accounting but no restore or\ncheckpoint costs. Does not authorize a new permanent population limit.\n",
+  "script": "b1b556c17327e7efafdd7658911c4d1276a262ad6830026d6183a6a2ef8946df",
+  "seed": 2161,
+  "source": "6ec48ce21f574ddc8afc397315a42cc1d89e54d727fbdd2c7047bdeb448619a8",
+  "through": 3000,
+  "tile": 1000,
+  "validation": "c3b928ff4862e15a8392ba1f690acfcea2a6243ea891b3d079eb60ef5cfd6b03",
+  "windows": [
+    {
+      "arm": "host",
+      "before": 10801902080,
+      "calls": 163271452,
+      "close": 4.008245600154623,
+      "days": [
+        {
+          "contacts": 100.0,
+          "cycle": 3001,
+          "groups": 212,
+          "mean": 45.210350499266006,
+          "pool_allocated": 12655560704,
+          "pool_used": 12562982400,
+          "schedule": "2b317c3436d40709bb9a8f457f7bda298d4d31825b2386c83a83436532ff364d",
+          "stale": 129322,
+          "trades": 8214360
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3002,
+          "groups": 214,
+          "mean": 45.518597673238816,
+          "pool_allocated": 12655560704,
+          "pool_used": 12562982400,
+          "schedule": "accc369f08627e7668d15ec43b4053c4e373f16d06777b6e68b20a0aa572e4fe",
+          "stale": 127625,
+          "trades": 8231632
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3003,
+          "groups": 214,
+          "mean": 45.62396138583286,
+          "pool_allocated": 12655560704,
+          "pool_used": 12562982400,
+          "schedule": "908402abb79ece54c1c656b5726c309923bea08712674070ddfd6906696414a6",
+          "stale": 136481,
+          "trades": 8271524
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3004,
+          "groups": 214,
+          "mean": 45.95676249406712,
+          "pool_allocated": 12655560704,
+          "pool_used": 12562982400,
+          "schedule": "9ec15ada6fa891bb742de02ad51e93c73a196b69e5f1d0c587081c2330733054",
+          "stale": 136870,
+          "trades": 8255509
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3005,
+          "groups": 215,
+          "mean": 46.15264596836237,
+          "pool_allocated": 12655560704,
+          "pool_used": 12562982400,
+          "schedule": "9587756540b66008527f7a5c66244ce999a0cf33d94afcd590c6f316b1f03de6",
+          "stale": 127323,
+          "trades": 8201834
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3006,
+          "groups": 213,
+          "mean": 46.39347919210855,
+          "pool_allocated": 12655560704,
+          "pool_used": 12562982400,
+          "schedule": "a21a92b78818c88f6938ad92f2360621f3619863e439733322d62aa040546aa2",
+          "stale": 135517,
+          "trades": 8236215
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3007,
+          "groups": 212,
+          "mean": 46.53708133823808,
+          "pool_allocated": 12655560704,
+          "pool_used": 12562982400,
+          "schedule": "81c51bb17a972e98a81f6d74acc2897af47718e95230d66a5d8b270456914088",
+          "stale": 136926,
+          "trades": 8261979
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3008,
+          "groups": 214,
+          "mean": 46.606541123094594,
+          "pool_allocated": 12655560704,
+          "pool_used": 12562982400,
+          "schedule": "b73bfce83cf89cfbfd2df342b3dab99061d24e67fb0ad33ce8151e9123b024d5",
+          "stale": 128630,
+          "trades": 8167283
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3009,
+          "groups": 213,
+          "mean": 46.69693459230883,
+          "pool_allocated": 12655560704,
+          "pool_used": 12562982400,
+          "schedule": "cb044f18799991b1cdc89fff18688a138e88feb88a4b9f8f1d0f4e00ba3ecb2f",
+          "stale": 130306,
+          "trades": 8139558
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3010,
+          "groups": 213,
+          "mean": 46.78082477869531,
+          "pool_allocated": 12655560704,
+          "pool_used": 12562982400,
+          "schedule": "0d321c48cba47c9b9262f5b1c27dd82cca0bc1ec7f813b3e78ca1878bf4ae2b2",
+          "stale": 126093,
+          "trades": 8057155
+        }
+      ],
+      "device_observer": 1761080320,
+      "elapsed": 58.063819700153545,
+      "errors": null,
+      "fixture": {
+        "copies": 5,
+        "graph_sha256": "96389a0ff75ce97d8bb05a11cbe3d2deb8c56de68d53a3f6ce1523887a334cf2",
+        "history_cells": 665313250
+      },
+      "free": 15774777344,
+      "high_water": 448219,
+      "issued": 35872976133120.83,
+      "medium": 532791805790.3904,
+      "offload": 0.7361830996815115,
+      "peak": 1839164,
+      "reserved": 13061461408,
+      "settled": 82037049,
+      "sides": [
+        82037049,
+        82037049
+      ],
+      "through_days": 54.05554320011288,
+      "transfers": 473,
+      "used": 179472614,
+      "width": 512
+    }
+  ]
+}

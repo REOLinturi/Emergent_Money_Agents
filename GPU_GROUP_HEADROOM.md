@@ -8,6 +8,8 @@ Tämä ei ole lupaus miljoonan hengen tuotantoajosta eikä peruste vaihtaa
 
 [Jatkokokeet: saman järjestyksen GPU-kalenteri ja yhtäpitävät tarjouskentät](GPU_CALENDAR_AND_QUOTES.md)
 sekä kuuden toteutuneen ajon päivänsisäisten sivumäärien ylärajat.
+[Lisävertailu: täysi rahareittikirjanpito, 40k ja 100k](GPU_ROUTE_SCALING.md)
+sisältää myös kymmenen päivän palautusten käsittelyn ja tarkistukset.
 
 ## Kolme eri kysymystä
 

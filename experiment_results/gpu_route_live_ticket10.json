@@ -1,0 +1,374 @@
+{
+  "checkpoint": "3dc439b2fe4a8f324b12fc3172488347a62e878343d9f016fb7d67140577571f",
+  "checks": {
+    "distinct": 42,
+    "highest": 999999,
+    "narrowing_rejected": true,
+    "overflow_rejected": true,
+    "people": 5,
+    "trades": 9
+  },
+  "chunk": 524288,
+  "free": 15776874496,
+  "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "helper": "c105a12343f27d05415d28bbb91eec8b4faa198d369e29c747e95c7680ce501b",
+  "kernel": "5c2184051d280ff0c174f4248de810052ec1484e24909949926fbd31fd2dc29f",
+  "n": 10000,
+  "observer": "294b11278f48bb99adb4cc42650367d33f824ca183c5221d5f97d3cb421b5330",
+  "priority": 64,
+  "recorder": "d017a1c5f876c550cad064ffe70c49561112e9383383b62bc230b6f0b8e59796",
+  "reserved": 6034994080,
+  "schema": 1,
+  "scope": "Disposable G60 route accounting with live receipt offload, one window.\n\n'check' shadows the original observer on identical trades. 'host' uses\nonly the split book. Results are short restored-state probes, not a\npopulation study. No public receipt is accepted or generated here.\n",
+  "script": "07a250603d4e564c5d8ebe71c144c52e93644e77b1d37d82413bec0831217d0c",
+  "seed": 2161,
+  "source": "6ec48ce21f574ddc8afc397315a42cc1d89e54d727fbdd2c7047bdeb448619a8",
+  "through": 3000,
+  "tile": 1000,
+  "width": 512,
+  "windows": [
+    {
+      "arm": "check",
+      "before": 1359331840,
+      "calls": 15658290,
+      "close": 0.28151679993607104,
+      "days": [
+        {
+          "cycle": 3001,
+          "mean": 32.49109867195906,
+          "schedule": "79c07f8066e42e6d42ed9087995cdf17eb67eecc9d7622d8dd582920f64f126c",
+          "trades": 805923
+        },
+        {
+          "cycle": 3002,
+          "mean": 32.66816523429738,
+          "schedule": "676ad4c8ced81a2addb566deb3bc13d54454f865b130504d0ca60d45be1eeb9b",
+          "trades": 814230
+        },
+        {
+          "cycle": 3003,
+          "mean": 32.809953448951134,
+          "schedule": "47aed5728b971056c3c521d6cd8557db923d2a6c75352cd8315f85bc8cc057d8",
+          "trades": 816495
+        },
+        {
+          "cycle": 3004,
+          "mean": 33.01861518576403,
+          "schedule": "d5387345191479715883079b9b7abc61fbf051e4104ce73da75647e295a56a1c",
+          "trades": 822433
+        },
+        {
+          "cycle": 3005,
+          "mean": 33.09670579252065,
+          "schedule": "f10d54a55bd15f8e823a7d8e2fef917abc1f2a945c942e83f31f5ce6ea0f8a6e",
+          "trades": 828118
+        },
+        {
+          "cycle": 3006,
+          "mean": 33.267425398404896,
+          "schedule": "db4757c5de129785c5b75f8daa2148e96c78195797c8dfd7afdcb8f60bafdd4c",
+          "trades": 835580
+        },
+        {
+          "cycle": 3007,
+          "mean": 33.303135369157395,
+          "schedule": "d16d4dd57caaa9739c9636fe91f035d8c944ea116e16ff03427bfec5533705e6",
+          "trades": 828904
+        },
+        {
+          "cycle": 3008,
+          "mean": 33.37397328248559,
+          "schedule": "dd30b7e2e945e4495983fd5c535aed0be9b3d0e602a15e8c2ded96069c107617",
+          "trades": 838185
+        },
+        {
+          "cycle": 3009,
+          "mean": 33.270620637790906,
+          "schedule": "a1967a5b4fdeba2753fe0b51259dd3bb096b011443406d513180091b4cb3b655",
+          "trades": 826740
+        },
+        {
+          "cycle": 3010,
+          "mean": 32.92280824376984,
+          "schedule": "03943637c212ae81bf72755b6ae8e42e746c0203dbe1a0092f995c11a0c695da",
+          "trades": 821899
+        }
+      ],
+      "device_observer": 4464215552,
+      "elapsed": 7.560442700050771,
+      "emitter": "31c457fdba0ba364490335612c4ecde4fe3dc93d925b129e26906218dc080336",
+      "errors": {
+        "daily": {
+          "acquire": [
+            0.0,
+            0.0
+          ],
+          "active": [
+            0.0,
+            0.0
+          ],
+          "active_edges": [
+            0.0,
+            0.0
+          ],
+          "active_net": [
+            0.0,
+            0.0
+          ],
+          "all_payees": [
+            0.0,
+            0.0
+          ],
+          "change": [
+            0.0,
+            0.0
+          ],
+          "change_edges": [
+            0.0,
+            0.0
+          ],
+          "change_net": [
+            3.814697265625e-06,
+            1.4044672851340795e-06
+          ],
+          "change_value": [
+            7.62939453125e-06,
+            1.3333938782979712e-06
+          ],
+          "chosen_retail": [
+            0.0,
+            0.0
+          ],
+          "consumed": [
+            0.0,
+            0.0
+          ],
+          "direct": [
+            0.0,
+            0.0
+          ],
+          "direct_edges": [
+            0.0,
+            0.0
+          ],
+          "direct_net": [
+            0.0,
+            0.0
+          ],
+          "exchange_score": [
+            0.0,
+            0.0
+          ],
+          "leg_loss": [
+            7.152557373046875e-07,
+            1.5642418307846194e-06
+          ],
+          "offering": [
+            0.0,
+            0.0
+          ],
+          "other_centres": [
+            0.0,
+            0.0
+          ],
+          "other_three": [
+            0.0,
+            0.0
+          ],
+          "other_two": [
+            0.0,
+            0.0
+          ],
+          "pair_good": [
+            0.0,
+            0.0
+          ],
+          "pay": [
+            0.0,
+            0.0
+          ],
+          "pay_both": [
+            0.0,
+            0.0
+          ],
+          "pay_distinct_peer": [
+            0.0,
+            0.0
+          ],
+          "pay_distinct_x": [
+            0.0,
+            0.0
+          ],
+          "pay_diverse": [
+            0.0,
+            0.0
+          ],
+          "pay_edges": [
+            0.0,
+            0.0
+          ],
+          "pay_loss": [
+            9.313225746154785e-10,
+            1.0035885609880718e-06
+          ],
+          "pay_multiple_peers": [
+            0.0,
+            0.0
+          ],
+          "pay_net": [
+            3.725290298461914e-09,
+            9.968091842230303e-07
+          ],
+          "pay_people": [
+            0.0,
+            0.0
+          ],
+          "pay_retail": [
+            0.0,
+            0.0
+          ],
+          "pay_value": [
+            3.725290298461914e-09,
+            8.620614924781589e-07
+          ],
+          "price": [
+            0.0,
+            0.0
+          ],
+          "prior": [
+            1.862645149230957e-09,
+            1.0678697968503668e-06
+          ],
+          "prior_value": [
+            9.313225746154785e-10,
+            1.1502877743128827e-06
+          ],
+          "production": [
+            0.0,
+            0.0
+          ],
+          "retail": [
+            0.0,
+            0.0
+          ],
+          "same_centres": [
+            0.0,
+            0.0
+          ],
+          "same_three": [
+            0.0,
+            0.0
+          ],
+          "same_two": [
+            0.0,
+            0.0
+          ],
+          "spoilage": [
+            0.0,
+            0.0
+          ],
+          "stock": [
+            0.0,
+            0.0
+          ],
+          "supply": [
+            0.0,
+            0.0
+          ],
+          "target": [
+            0.0,
+            0.0
+          ],
+          "turnover": [
+            7.62939453125e-06,
+            1.7311898308687072e-06
+          ],
+          "turnover_value": [
+            3.814697265625e-06,
+            1.409322181050633e-06
+          ],
+          "unilateral": [
+            0.0,
+            0.0
+          ]
+        },
+        "positions": [
+          2.980232238769531e-07,
+          5.5178808509217e-06
+        ],
+        "routes": {
+          "different_goods": [
+            7.62939453125e-06,
+            2.6894263839957615e-06
+          ],
+          "different_goods_private": [
+            7.62939453125e-06,
+            3.866733907960009e-06
+          ],
+          "distribution": [
+            1.4901161193847656e-07,
+            2.9683781223546805e-06
+          ],
+          "distribution_net": [
+            8.940696716308594e-08,
+            8.256455884630932e-05
+          ],
+          "distribution_net_private": [
+            2.2351741790771484e-08,
+            0.00012841445156762344
+          ],
+          "distribution_private": [
+            2.2351741790771484e-08,
+            3.5735984426883935e-06
+          ],
+          "issued": [
+            6.103515625e-05,
+            3.584243359657401e-06
+          ],
+          "issued_private": [
+            4.57763671875e-05,
+            2.807011714596413e-06
+          ],
+          "medium": [
+            1.1444091796875e-05,
+            7.627685905295944e-05
+          ],
+          "medium_net": [
+            1.9073486328125e-06,
+            3.88453949489979e-05
+          ],
+          "medium_net_private": [
+            5.7220458984375e-06,
+            3.706620218354865e-05
+          ],
+          "medium_private": [
+            6.67572021484375e-06,
+            5.9452029427916836e-05
+          ],
+          "outside": [
+            3.0517578125e-05,
+            3.6973993436654077e-06
+          ],
+          "outside_private": [
+            4.57763671875e-05,
+            3.3863837695944166e-06
+          ]
+        }
+      },
+      "high_water": 222707,
+      "issued": 2840582700308.4917,
+      "medium": 60976377882.865135,
+      "offload": 0.07691490021534264,
+      "peak": 2065294,
+      "reader": "dcbb6a260089f4e33ab95c0a109ac79e8fb06897f724fdfc78e727d2956adf42",
+      "settled": 8238507,
+      "sides": [
+        8238507,
+        8238507
+      ],
+      "through_days": 7.199453300097957,
+      "transfers": 50,
+      "used": 20313543
+    }
+  ]
+}

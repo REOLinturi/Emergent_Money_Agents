@@ -1,0 +1,600 @@
+{
+  "checkpoint": "72cb260ef2b5bd7a85738ca1348e6306a465cbeee41e69ac9302782283edfeb2",
+  "checks": {
+    "distinct": 42,
+    "highest": 999999,
+    "narrowing_rejected": true,
+    "overflow_rejected": true,
+    "people": 5,
+    "trades": 9
+  },
+  "chunk": 524288,
+  "copies": 2,
+  "driver": "86207eeb32706e7978272c9cfd143b5b867a7c96b905eb3f1b9556f116fdfd74",
+  "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "helper": "c105a12343f27d05415d28bbb91eec8b4faa198d369e29c747e95c7680ce501b",
+  "kernel": "5c2184051d280ff0c174f4248de810052ec1484e24909949926fbd31fd2dc29f",
+  "n": 40000,
+  "need_host": 7948000000,
+  "observer": "294b11278f48bb99adb4cc42650367d33f824ca183c5221d5f97d3cb421b5330",
+  "priority": 64,
+  "recorder": "d017a1c5f876c550cad064ffe70c49561112e9383383b62bc230b6f0b8e59796",
+  "schema": 1,
+  "scope": "Short load fixture, streamed 10-day money book, unmodified Both engine.\n\nReplicated source people with rewired contacts; not a new independent\neconomy. A complete window includes the final accounting but no restore or\ncheckpoint costs. Does not authorize a new permanent population limit.\n",
+  "script": "b1b556c17327e7efafdd7658911c4d1276a262ad6830026d6183a6a2ef8946df",
+  "seed": 2161,
+  "source": "6ec48ce21f574ddc8afc397315a42cc1d89e54d727fbdd2c7047bdeb448619a8",
+  "through": 3000,
+  "tile": 1000,
+  "validation": "c3b928ff4862e15a8392ba1f690acfcea2a6243ea891b3d079eb60ef5cfd6b03",
+  "windows": [
+    {
+      "arm": "host",
+      "before": 4506846208,
+      "calls": 64643981,
+      "close": 1.0352203999646008,
+      "days": [
+        {
+          "contacts": 100.0,
+          "cycle": 3001,
+          "groups": 98,
+          "mean": 45.1317002036911,
+          "pool_allocated": 5850905088,
+          "pool_used": 5811892736,
+          "schedule": "3dc759b363423eb8a1799770d96c3b0a11c6a10e49ad8216f03d565311f2deb3",
+          "stale": 130386,
+          "trades": 3284629
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3002,
+          "groups": 98,
+          "mean": 45.49445388484877,
+          "pool_allocated": 5850905088,
+          "pool_used": 5811892736,
+          "schedule": "6a684d8fbc0d4c4198d5841f7a180cfc341f3d1ce54f969cc73cc1b5dbdeaae7",
+          "stale": 131064,
+          "trades": 3281191
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3003,
+          "groups": 96,
+          "mean": 45.67919391794787,
+          "pool_allocated": 5850905088,
+          "pool_used": 5811892736,
+          "schedule": "dd350c01a3edb1a27de1ae3e7746fa752c339eb7df93509abe9c5524cc7d29d3",
+          "stale": 137047,
+          "trades": 3300199
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3004,
+          "groups": 97,
+          "mean": 46.02206178894434,
+          "pool_allocated": 5850905088,
+          "pool_used": 5811892736,
+          "schedule": "2437d607ac00e33b2686d76224bc380f357c5895ae4cf9df955187485fa4ecd6",
+          "stale": 133961,
+          "trades": 3310498
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3005,
+          "groups": 97,
+          "mean": 46.235164226898036,
+          "pool_allocated": 5850905088,
+          "pool_used": 5811892736,
+          "schedule": "aa711b661532608706235f58b36c14f72e332a3632f65d057f8dab0a06d929cc",
+          "stale": 130119,
+          "trades": 3288317
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3006,
+          "groups": 98,
+          "mean": 46.44219081248414,
+          "pool_allocated": 5850905088,
+          "pool_used": 5811892736,
+          "schedule": "f118d0a9ff8d366401087ba76412920f241f29f48e7d7bd1fe7bf5eae610b6fa",
+          "stale": 131252,
+          "trades": 3291801
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3007,
+          "groups": 98,
+          "mean": 46.49283156602683,
+          "pool_allocated": 5850905088,
+          "pool_used": 5811892736,
+          "schedule": "92eef2ebad3c0579a620248d8228056108806821d50709654e2912c7468a507d",
+          "stale": 124245,
+          "trades": 3263865
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3008,
+          "groups": 98,
+          "mean": 46.57853103104292,
+          "pool_allocated": 5850905088,
+          "pool_used": 5811892736,
+          "schedule": "2e6ee92d86f557eefa5f888fc08a17937d747c21452d92a6d5107c7061b3495d",
+          "stale": 125318,
+          "trades": 3240908
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3009,
+          "groups": 97,
+          "mean": 46.64815335101363,
+          "pool_allocated": 5850905088,
+          "pool_used": 5811892736,
+          "schedule": "1dfecd22836f14ee3cf790eb4e59ecd9c0fb955f085252da141fb477041cd94d",
+          "stale": 127619,
+          "trades": 3233970
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3010,
+          "groups": 96,
+          "mean": 46.76013165833975,
+          "pool_allocated": 5850905088,
+          "pool_used": 5811892736,
+          "schedule": "5de06b79d2d42b84d6743db1288ef6f402f3b62b1023924a32d0d04c74551a5e",
+          "stale": 121969,
+          "trades": 3230698
+        }
+      ],
+      "device_observer": 1305046528,
+      "elapsed": 23.65966419992037,
+      "errors": null,
+      "fixture": {
+        "copies": 2,
+        "graph_sha256": "3bfbb1096d1a8c774e2bb1b4a2c5002a97cba897d861ea182f16ca1000d8eb1b",
+        "history_cells": 266125300
+      },
+      "free": 15774777344,
+      "high_water": 334111,
+      "issued": 14329004030736.076,
+      "medium": 212386148621.73773,
+      "offload": 0.29627989837899804,
+      "peak": 1842611,
+      "reserved": 6046407008,
+      "settled": 32726076,
+      "sides": [
+        32726076,
+        32726076
+      ],
+      "through_days": 22.624419499887154,
+      "transfers": 190,
+      "used": 71571435,
+      "width": 512
+    },
+    {
+      "arm": "host",
+      "before": 5314345984,
+      "calls": 64762157,
+      "close": 1.02208560006693,
+      "days": [
+        {
+          "contacts": 100.0,
+          "cycle": 3001,
+          "groups": 34,
+          "mean": 45.129952606740815,
+          "pool_allocated": 8335036416,
+          "pool_used": 8278272512,
+          "schedule": "3fcf683d2dfbbc30bf3c3c23816c6994164ddfaf76e4b32323eec16dcfe320b1",
+          "stale": 376267,
+          "trades": 3280185
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3002,
+          "groups": 33,
+          "mean": 45.46318614954676,
+          "pool_allocated": 8335036416,
+          "pool_used": 8278272512,
+          "schedule": "d909e01b1e17ef8cd263a31fefa4cfc660fbb26dac73d2085faa4443984d22c5",
+          "stale": 423939,
+          "trades": 3276044
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3003,
+          "groups": 34,
+          "mean": 45.77571219034931,
+          "pool_allocated": 8335036416,
+          "pool_used": 8278272512,
+          "schedule": "1c2a4624c08055beaa975e84fc8f722840f869d85c24fb5470fc54cad7ba4234",
+          "stale": 448851,
+          "trades": 3284276
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3004,
+          "groups": 34,
+          "mean": 46.021828565941,
+          "pool_allocated": 8335036416,
+          "pool_used": 8278272512,
+          "schedule": "a1aa0e8555524512d8a71ba3cb41d0fffa8587deef7456cb9e6fcb155fbdf3a2",
+          "stale": 459384,
+          "trades": 3326393
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3005,
+          "groups": 34,
+          "mean": 46.15448105699226,
+          "pool_allocated": 8335036416,
+          "pool_used": 8278272512,
+          "schedule": "ac009552550b4029e5f3e496a76a00d249411a9474d2f162872dc0e144e12827",
+          "stale": 460825,
+          "trades": 3282892
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3006,
+          "groups": 34,
+          "mean": 46.42579871059324,
+          "pool_allocated": 8335036416,
+          "pool_used": 8278272512,
+          "schedule": "bcd2ca45652b34eff3b62f72f3aca9dc943adce722e443c1081d7f4505a61a37",
+          "stale": 390399,
+          "trades": 3306027
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3007,
+          "groups": 34,
+          "mean": 46.52570187662607,
+          "pool_allocated": 8335036416,
+          "pool_used": 8278272512,
+          "schedule": "36e3e65e5499081608825a3fc261f8bdffd0e9055c475f2a58d4fad96cab58f7",
+          "stale": 393381,
+          "trades": 3284269
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3008,
+          "groups": 34,
+          "mean": 46.55259400661458,
+          "pool_allocated": 8335036416,
+          "pool_used": 8278272512,
+          "schedule": "d66c86f8f4bd1dae6c60055f6c0533ec58ad62cbc9eb6931aa7e2a154bcbf8f3",
+          "stale": 440567,
+          "trades": 3261618
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3009,
+          "groups": 34,
+          "mean": 46.67563500906613,
+          "pool_allocated": 8335036416,
+          "pool_used": 8278272512,
+          "schedule": "2edb29bdb65dedbacb82667c44a917f44c713828081aac7a8961a1822537b64a",
+          "stale": 435829,
+          "trades": 3256788
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3010,
+          "groups": 34,
+          "mean": 46.75845103105045,
+          "pool_allocated": 8335036416,
+          "pool_used": 8278272512,
+          "schedule": "132f7eb7c8a55b03bf7313a2e772b47023753e39fa855f16f9818c48d4794d20",
+          "stale": 328233,
+          "trades": 3228789
+        }
+      ],
+      "device_observer": 2963926528,
+      "elapsed": 17.56673699989915,
+      "errors": null,
+      "fixture": {
+        "copies": 2,
+        "graph_sha256": "3bfbb1096d1a8c774e2bb1b4a2c5002a97cba897d861ea182f16ca1000d8eb1b",
+        "history_cells": 266125300
+      },
+      "free": 15774777344,
+      "high_water": 367953,
+      "issued": 14355177109933.97,
+      "medium": 214297754934.2898,
+      "offload": 0.2701837031636387,
+      "peak": 1914976,
+      "reserved": 8512786784,
+      "settled": 32787281,
+      "sides": [
+        32787281,
+        32787281
+      ],
+      "through_days": 16.544625299982727,
+      "transfers": 173,
+      "used": 71923130,
+      "width": 2048
+    },
+    {
+      "arm": "host",
+      "before": 5314345984,
+      "calls": 64830205,
+      "close": 1.0315304000396281,
+      "days": [
+        {
+          "contacts": 100.0,
+          "cycle": 3001,
+          "groups": 34,
+          "mean": 45.1295372783576,
+          "pool_allocated": 8335036416,
+          "pool_used": 8278272512,
+          "schedule": "3fcf683d2dfbbc30bf3c3c23816c6994164ddfaf76e4b32323eec16dcfe320b1",
+          "stale": 375920,
+          "trades": 3279682
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3002,
+          "groups": 34,
+          "mean": 45.54993043938699,
+          "pool_allocated": 8335036416,
+          "pool_used": 8278272512,
+          "schedule": "b09cf9f4fa6cb6795db6c23100b5d574723796fb85734d67cd77b036911a449e",
+          "stale": 418365,
+          "trades": 3281394
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3003,
+          "groups": 33,
+          "mean": 45.730001331505676,
+          "pool_allocated": 8335036416,
+          "pool_used": 8278272512,
+          "schedule": "90705b5e6b8786338613f2a9ee5ec08b522f16f532cb2fcf132287b04e5f9f03",
+          "stale": 421293,
+          "trades": 3302247
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3004,
+          "groups": 33,
+          "mean": 45.978071193981194,
+          "pool_allocated": 8335036416,
+          "pool_used": 8278272512,
+          "schedule": "59e578fc7c272a228bf525ba086287fc412c4e6c576d4ab6eb5455770fd30dea",
+          "stale": 447019,
+          "trades": 3295869
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3005,
+          "groups": 33,
+          "mean": 46.22827502248058,
+          "pool_allocated": 8335036416,
+          "pool_used": 8278272512,
+          "schedule": "92ca85fa889b8f7664ae9e275f310dca00335f2e56521c10b9c7cbfa4973eeb8",
+          "stale": 465160,
+          "trades": 3293543
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3006,
+          "groups": 34,
+          "mean": 46.4583512381837,
+          "pool_allocated": 8335036416,
+          "pool_used": 8278272512,
+          "schedule": "be0962979273d3dfefd68b658f1eabfd48c1d81623f98e25c233e7af4a352035",
+          "stale": 386114,
+          "trades": 3300929
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3007,
+          "groups": 33,
+          "mean": 46.55201726804374,
+          "pool_allocated": 8335036416,
+          "pool_used": 8278272512,
+          "schedule": "0d0c64101ffffe2cc87cfc339850304aaca2e3120bc414c4513fb703ba959753",
+          "stale": 430263,
+          "trades": 3278493
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3008,
+          "groups": 34,
+          "mean": 46.65479765162481,
+          "pool_allocated": 8335036416,
+          "pool_used": 8278272512,
+          "schedule": "7a6b5d246cc62236d99eeaa3973c3059ea7c8e85104d7073b42cb2f237075077",
+          "stale": 448897,
+          "trades": 3271474
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3009,
+          "groups": 34,
+          "mean": 46.74382231795422,
+          "pool_allocated": 8335036416,
+          "pool_used": 8278272512,
+          "schedule": "d2004e130452ddceb46108a9f119760933c439b6937728f66a2cd6cd4d19daef",
+          "stale": 437475,
+          "trades": 3270777
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3010,
+          "groups": 34,
+          "mean": 46.89070831258794,
+          "pool_allocated": 8335036416,
+          "pool_used": 8278272512,
+          "schedule": "0ee04179502c3a474715d31ae0aacbeaea0524c59dfc93d0e7b1e40d7a3c4271",
+          "stale": 338197,
+          "trades": 3246886
+        }
+      ],
+      "device_observer": 2963926528,
+      "elapsed": 17.67082759994082,
+      "errors": null,
+      "fixture": {
+        "copies": 2,
+        "graph_sha256": "3bfbb1096d1a8c774e2bb1b4a2c5002a97cba897d861ea182f16ca1000d8eb1b",
+        "history_cells": 266125300
+      },
+      "free": 15774777344,
+      "high_water": 368708,
+      "issued": 14363940322392.793,
+      "medium": 213625449356.34586,
+      "offload": 0.27261269884184003,
+      "peak": 1923304,
+      "reserved": 8512786784,
+      "settled": 32821294,
+      "sides": [
+        32821294,
+        32821294
+      ],
+      "through_days": 16.639265999896452,
+      "transfers": 173,
+      "used": 72009168,
+      "width": 2048
+    },
+    {
+      "arm": "host",
+      "before": 4506846208,
+      "calls": 64790993,
+      "close": 1.0374799999408424,
+      "days": [
+        {
+          "contacts": 100.0,
+          "cycle": 3001,
+          "groups": 98,
+          "mean": 45.133251004077806,
+          "pool_allocated": 5850905088,
+          "pool_used": 5811892736,
+          "schedule": "3dc759b363423eb8a1799770d96c3b0a11c6a10e49ad8216f03d565311f2deb3",
+          "stale": 130298,
+          "trades": 3284311
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3002,
+          "groups": 97,
+          "mean": 45.52982448073815,
+          "pool_allocated": 5850905088,
+          "pool_used": 5811892736,
+          "schedule": "b61efdb8742963ce1613b504ca084cef78f1bd0f6ed8c7a18604274327a3da92",
+          "stale": 130903,
+          "trades": 3282032
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3003,
+          "groups": 98,
+          "mean": 45.67457398816921,
+          "pool_allocated": 5850905088,
+          "pool_used": 5811892736,
+          "schedule": "bba2284a0187764497b0b4e97b91ec0ecfcdec6ca5e7d411885f017489804c6a",
+          "stale": 134850,
+          "trades": 3288148
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3004,
+          "groups": 97,
+          "mean": 46.02316108329753,
+          "pool_allocated": 5850905088,
+          "pool_used": 5811892736,
+          "schedule": "d94403699a814167549f2d4003105981d7d0ced85173c23db29b20a8ce618667",
+          "stale": 135034,
+          "trades": 3304898
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3005,
+          "groups": 97,
+          "mean": 46.20642967408977,
+          "pool_allocated": 5850905088,
+          "pool_used": 5811892736,
+          "schedule": "249addde9f4a090d526810c3a40a98d5ab57db69a38ad38035308d2f657a8b0c",
+          "stale": 140302,
+          "trades": 3332729
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3006,
+          "groups": 96,
+          "mean": 46.36804613208866,
+          "pool_allocated": 5850905088,
+          "pool_used": 5811892736,
+          "schedule": "4791ac42abb8f0d9ea7b5d8474e0f84b2d53f5e2ec3316d5ced4139ef6937ad1",
+          "stale": 133527,
+          "trades": 3301963
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3007,
+          "groups": 97,
+          "mean": 46.483477201264975,
+          "pool_allocated": 5850905088,
+          "pool_used": 5811892736,
+          "schedule": "6bafd9412087af59e381be00bd420c555f9fc43861daf9cbc4e4c38a50694893",
+          "stale": 126088,
+          "trades": 3270765
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3008,
+          "groups": 97,
+          "mean": 46.49430254558064,
+          "pool_allocated": 5850905088,
+          "pool_used": 5811892736,
+          "schedule": "783d98be18af547ed3b3d35fd98054cdadee670b5d64bd2ed03e2ec6c6305457",
+          "stale": 133636,
+          "trades": 3280876
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3009,
+          "groups": 97,
+          "mean": 46.68703421747903,
+          "pool_allocated": 5850905088,
+          "pool_used": 5811892736,
+          "schedule": "58c95473d85584a92b263255a615472d4ce16702ae9f478d07eacc9215d33645",
+          "stale": 124953,
+          "trades": 3234223
+        },
+        {
+          "contacts": 100.0,
+          "cycle": 3010,
+          "groups": 98,
+          "mean": 46.78820527492588,
+          "pool_allocated": 5850905088,
+          "pool_used": 5811892736,
+          "schedule": "fd0949517e8be44119e6e2a6d7c0c99b4ac01a261d1cd1082046e1a97525c404",
+          "stale": 121383,
+          "trades": 3221790
+        }
+      ],
+      "device_observer": 1305046528,
+      "elapsed": 23.620363199850544,
+      "errors": null,
+      "fixture": {
+        "copies": 2,
+        "graph_sha256": "3bfbb1096d1a8c774e2bb1b4a2c5002a97cba897d861ea182f16ca1000d8eb1b",
+        "history_cells": 266125300
+      },
+      "free": 15774777344,
+      "high_water": 361594,
+      "issued": 14345546790305.318,
+      "medium": 211198165967.10608,
+      "offload": 0.2818409986793995,
+      "peak": 1841899,
+      "reserved": 6046407008,
+      "settled": 32801735,
+      "sides": [
+        32801735,
+        32801735
+      ],
+      "through_days": 22.58286269987002,
+      "transfers": 190,
+      "used": 71895136,
+      "width": 512
+    }
+  ]
+}

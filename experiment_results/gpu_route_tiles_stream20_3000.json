@@ -1,0 +1,163 @@
+{
+  "capacity": 32000000,
+  "checkpoint": "72cb260ef2b5bd7a85738ca1348e6306a465cbeee41e69ac9302782283edfeb2",
+  "chunk": 524288,
+  "comparisons": [
+    {
+      "batches": 100,
+      "build": 0.158209300134331,
+      "capture_bytes": 33554432,
+      "capture_limit": 16425445,
+      "fields": 16000000,
+      "host_bytes": 1040799616,
+      "ledger": 818413568,
+      "ledger_error": {
+        "inv_got": [
+          2.980232238769531e-07,
+          3.261672603819299e-06
+        ],
+        "inv_out": [
+          4.76837158203125e-07,
+          4.350787577506469e-06
+        ],
+        "item": [
+          4.470348358154297e-08,
+          2.6092885107415055e-06
+        ],
+        "my_fee": [
+          2.60770320892334e-08,
+          6.688454641933716e-06
+        ],
+        "own_got": [
+          0.0,
+          0.0
+        ],
+        "own_out": [
+          2.980232238769531e-07,
+          5.70610903668928e-06
+        ],
+        "party": [
+          1.043081283569336e-07,
+          4.40311227801875e-06
+        ],
+        "their_fee": [
+          5.960464477539063e-08,
+          4.318861548755392e-06
+        ]
+      },
+      "links": 0,
+      "method": "stream",
+      "peak": 3785544,
+      "peak_capture": 271000,
+      "people": 20000,
+      "receipts": 525614240,
+      "route_error": {
+        "different_goods": [
+          2.288818359375e-05,
+          3.0369672657076842e-06
+        ],
+        "different_goods_private": [
+          1.1444091796875e-05,
+          3.0219662284653704e-06
+        ],
+        "distribution": [
+          2.384185791015625e-07,
+          2.9463001641343646e-06
+        ],
+        "distribution_net": [
+          1.7881393432617188e-07,
+          5.139759978069131e-06
+        ],
+        "distribution_net_private": [
+          4.470348358154297e-08,
+          3.021795751033435e-06
+        ],
+        "distribution_private": [
+          8.940696716308594e-08,
+          3.145276642601322e-06
+        ],
+        "issued": [
+          0.0001220703125,
+          2.7601722019436944e-06
+        ],
+        "issued_private": [
+          0.000244140625,
+          3.0131707800574154e-06
+        ],
+        "medium": [
+          9.5367431640625e-06,
+          2.0761925885157643e-05
+        ],
+        "medium_net": [
+          3.814697265625e-06,
+          1.7050958164487586e-05
+        ],
+        "medium_net_private": [
+          2.86102294921875e-06,
+          1.6426689857694015e-05
+        ],
+        "medium_private": [
+          9.5367431640625e-06,
+          2.2330490379403386e-05
+        ],
+        "outside": [
+          0.0001220703125,
+          3.214128561353922e-06
+        ],
+        "outside_private": [
+          3.0517578125e-05,
+          2.8113698194112207e-06
+        ]
+      },
+      "seconds": 0.39129839977249503,
+      "sides": [
+        16425445,
+        16425445
+      ],
+      "slots": 33554432,
+      "tile": 2048,
+      "tiles": 10,
+      "transferred": 1524117376,
+      "used": 36057895,
+      "visits": 31203223
+    }
+  ],
+  "controls": {
+    "distinct": 42,
+    "highest": 999999,
+    "narrowing_rejected": true,
+    "overflow_rejected": true,
+    "people": 5,
+    "trades": 9
+  },
+  "days": 10,
+  "free": 15776874496,
+  "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "kernel": "5c2184051d280ff0c174f4248de810052ec1484e24909949926fbd31fd2dc29f",
+  "n": 20000,
+  "observer": "294b11278f48bb99adb4cc42650367d33f824ca183c5221d5f97d3cb421b5330",
+  "occupied": 36057895,
+  "priority": 64,
+  "recorder": "d017a1c5f876c550cad064ffe70c49561112e9383383b62bc230b6f0b8e59796",
+  "reference_and_recording": 12.52946210000664,
+  "reserved": 10700979936,
+  "schema": 4,
+  "scope": "Audit one G60 window twice, using the same tape and no new economic rules.\n\nOnly aggregate errors/timings leave the process. The original book and raw\npositions stay alive for comparison and ARE part of the validation memory.\nThis does not run a million-person economy or change any G60 limit.\n",
+  "script": "86925fc8b5f72529f7385b36e6d128d3008af83ab08c5ad81dceb02bf65b898e",
+  "seed": 2161,
+  "settled": [
+    1640280,
+    3282833,
+    4939286,
+    6585011,
+    8236395,
+    9895599,
+    11542228,
+    13183051,
+    14817107,
+    16425445
+  ],
+  "slots": 268435456,
+  "through": 3000,
+  "width": 512
+}
