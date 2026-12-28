@@ -6,6 +6,9 @@ käytettiin ryhmän leventämiseen, samalla GPU:lla saatiin lisähyötyä.
 Tämä ei ole lupaus miljoonan hengen tuotantoajosta eikä peruste vaihtaa
 [vuodenvaihteen vertailun](GPU_YEAR_END.md) asetuksia.
 
+[Jatkokokeet: saman järjestyksen GPU-kalenteri ja yhtäpitävät tarjouskentät](GPU_CALENDAR_AND_QUOTES.md)
+sekä kuuden toteutuneen ajon päivänsisäisten sivumäärien ylärajat.
+
 ## Kolme eri kysymystä
 
 1. **Voiko useampi aloittaa yhtä aikaa?** Aloittajat jaetaan siten, ettei
@@ -68,6 +71,41 @@ ovat likimain verrannollisia ryhmäleveyden ja väestön suhteeseen.
 Jos pieni joukko saa yhä suuremman osan kaikista kontakteista tai kaupoista,
 tämä ei päde. Suunnattu verkko ei takaa riippumattomuutta.
 Rajat yli 4 096 ovat vain kalenterikokeita; päiväydin ei hyväksy niitä.
+
+### Oikeat verkot: pysyykö keskittyminen kurissa?
+
+Täysien ajojen [koontitiedoissa](experiment_results/gpu_overlap_verified.json)
+on HHI = Σ dᵢ² / (100 N)². Kun kullakin on 100 eri osoitetta, kahden
+eri henkilön keskimääräinen yhteisten osoitteiden määrä on täsmälleen
+[(100 N)² HHI − 100 N] / [N(N−1)]. Tämä ei edellytä riippumattomuutta
+eikä vastavuoroisuutta. [Laskenta](scripts/gpu_overlap_projection.py)
+palauttaa kokonaislukumomentin; [testi](tests/test_gpu_packet_probe.py)
+vertaa tulosta suoraan kymmenen oikean osoiteverkon laskentaan.
+
+| Ajo | Aineisto | Yhteisiä osoitteita / pari, vaihteluväli | Lopussa | Suosituin 1 % lopussa |
+|---|---:|---:|---:|---:|
+| Kannettava 10 000 | 5 × 6 | 1,014–1,046 | 1,020–1,038 | 1,94–2,11 % |
+| Kannettava 20 000 | 1 × 6 | 0,507–0,516 | 0,516 | 1,97 % |
+| Torni 20 000 | 1 × 6 | 0,509–0,514 | 0,514 | 2,01 % |
+| Torni 100 000 | 1 × 6 | 0,102–0,104 | 0,104 | 2,02 % |
+
+Ajot ovat aidosti kasvaneita verkkoja, kuusi näytettä/ajo 500 kierroksen
+välein. Siemen 2161, ensimmäisellä rivillä myös 2162–2165. Tornin vanha
+100 000:n ajo on ilman uutta rahahavainnoijaa, ei yhtäläisin ehdoin
+tehty suorituskykyvertailu. Siinä yksittäisen henkilön enimmäissuosio
+kasvoi 224:stä 372:een, mutta päällekkäisyys kasvoi vain 2 %.
+Lopussa 9,41 % kirjan merkinnöistä oli yksisuuntaisia. Vastaava
+osuus toteutuneista kaupoista oli 7,56 % viimeisten 500 päivän aikana.
+Kahden satunnaisen henkilön 0,104 on **odotettu lukumäärä**, ei todennäköisyys.
+
+Jos saatujen valintojen keskiarvo ja hajonta pysyvät samoina kuin
+100 000:n lopussa, miljoonalla saataisiin 0,01036 yhteistä osoitetta
+henkilöparia kohti. Satunnaisessa W:n ryhmässä yhtä listapaikkaa kohden
+olisi keskimäärin (W−1) × 0,01036 / 100 muuta viittausta samaan osoitteeseen.
+1 M / 4 096 antaisi 0,424, vähemmän kuin 100k / 512:n 0,529.
+Tämä ei ole osuus eikä lupaus todellisesta konfliktimäärästä: ryhmäjako
+ei ole satunnainen, ja kaupat voivat keskittyä osoitteita enemmän.
+Myös pisimmän yksittäisen korin valmistumista voi joutua odottamaan.
 
 ## Kokonaiset kierrokset: kannettavan RTX 4090, G60 Both
 
@@ -251,6 +289,7 @@ Anna tulokselle aina uusi nimi.
 ~~~powershell
 $r = 'runs/gpu20_money_routes_2161'
 $end = "$r/gpu_0003000"
+python -m scripts.gpu_overlap_projection --box tmp/gpu_exchange_box --out tmp/overlap.json laptop-10k-01 laptop-010k-m2162 laptop-010k-m2163 laptop-010k-m2164 laptop-010k-m2165 laptop-020k-m2161 tower-020k-m2161 tower-100k-01
 python -m scripts.gpu_group_headroom $end --copies 5 10 25 50 --widths 512 1024 2048 4096 5120 8192 --out tmp/lift20.json
 python -m scripts.gpu_width_probe "$r/gpu_0000500" "$r/gpu_0001500" $end --money --widths 512 1024 --days 5 --repeats 4 --out tmp/w20.json
 python -m scripts.gpu_width_probe $end --widths 512 1024 --days 3 --repeats 2 --out tmp/base20.json

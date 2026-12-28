@@ -1,0 +1,375 @@
+{
+  "completed": true,
+  "days": 1,
+  "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "harness": "492bbae01ac36d2851f63be9e329970c7992531b5978d3b73bfaa10719dcfe41",
+  "kernels": {
+    "counts": "39213e3cb1a14ee141025bbfd4fb31334c3a0c607769acaa1f2a67164481dc2c",
+    "inplace": "5cb6433ff8eb2d19590bcc5a574274498e2d6b923db00295db28f74d650b926e",
+    "original": "5c2184051d280ff0c174f4248de810052ec1484e24909949926fbd31fd2dc29f",
+    "refresh": "02c54fdd2f28c9fbee33d8cdd03f253fa780908ab59d426414dbe605d4cb34ff"
+  },
+  "money": true,
+  "observer": "294b11278f48bb99adb4cc42650367d33f824ca183c5221d5f97d3cb421b5330",
+  "panels": [
+    {
+      "budget": 10143104736,
+      "checkpoint": "72cb260ef2b5bd7a85738ca1348e6306a465cbeee41e69ac9302782283edfeb2",
+      "checks": {
+        "counts": {
+          "accepted": 1640339,
+          "groups": [
+            58,
+            58
+          ],
+          "mismatches": 0,
+          "owners": [
+            20000,
+            20000
+          ],
+          "saved_scratch": 41369600,
+          "schedule": "fc574e53b018f3faabefabdc3f705d359c6910e9d6da662fa0b2b8a0a3d453a6",
+          "typed_fields_per_packet": 91100
+        },
+        "inplace": {
+          "accepted": 1640104,
+          "groups": [
+            58,
+            58
+          ],
+          "mismatches": 0,
+          "owners": [
+            20000,
+            20000
+          ],
+          "saved_scratch": 41369600,
+          "schedule": "fc574e53b018f3faabefabdc3f705d359c6910e9d6da662fa0b2b8a0a3d453a6",
+          "typed_fields_per_packet": 91100
+        },
+        "original": {
+          "accepted": 1639736,
+          "groups": [
+            58,
+            58
+          ],
+          "mismatches": 0,
+          "owners": [
+            20000,
+            20000
+          ],
+          "saved_scratch": 0,
+          "schedule": "fc574e53b018f3faabefabdc3f705d359c6910e9d6da662fa0b2b8a0a3d453a6",
+          "typed_fields_per_packet": 91100
+        },
+        "refresh": {
+          "accepted": 1639956,
+          "groups": [
+            58,
+            58
+          ],
+          "mismatches": 0,
+          "owners": [
+            20000,
+            20000
+          ],
+          "saved_scratch": 41369600,
+          "schedule": "fc574e53b018f3faabefabdc3f705d359c6910e9d6da662fa0b2b8a0a3d453a6",
+          "typed_fields_per_packet": 91100
+        }
+      },
+      "copies": 1,
+      "free": 15774777344,
+      "population": 20000,
+      "runs": [
+        {
+          "arm": "original",
+          "block": 0,
+          "clocks": [
+            {
+              "accepted": 1640505,
+              "consumption": 60098,
+              "cycle": 3001,
+              "device": 1.1315852999687195,
+              "events": {
+                "need_packet": 0.07839939242228866,
+                "need_search": 0.1309982721209526,
+                "other_device": 0.055112529641017316,
+                "stock_packet": 0.07837548839859665,
+                "stock_search": 0.7886996173858642
+              },
+              "export": 0.013066899962723255,
+              "groups": 58,
+              "inventory": 1580407,
+              "living_standard_gini": 0.3357162597985133,
+              "living_standard_mean": 45.15826389930035,
+              "market": 0.03985040006227791,
+              "peak": 759,
+              "proposed": 1998599,
+              "schedule": "fc574e53b018f3faabefabdc3f705d359c6910e9d6da662fa0b2b8a0a3d453a6",
+              "setup": 0.03588719991967082,
+              "stale": 129024,
+              "wall": 1.3982799998484552
+            }
+          ]
+        },
+        {
+          "arm": "inplace",
+          "block": 0,
+          "clocks": [
+            {
+              "accepted": 1640668,
+              "consumption": 60169,
+              "cycle": 3001,
+              "device": 1.1158306000288576,
+              "events": {
+                "need_packet": 0.07840560032054782,
+                "need_search": 0.12684393548965453,
+                "other_device": 0.05517034217342731,
+                "stock_packet": 0.07832006433419883,
+                "stock_search": 0.777090657711029
+              },
+              "export": 0.013243200024589896,
+              "groups": 58,
+              "inventory": 1580499,
+              "living_standard_gini": 0.33583898041334814,
+              "living_standard_mean": 45.16643907406444,
+              "market": 0.044570199912413955,
+              "peak": 759,
+              "proposed": 1999099,
+              "schedule": "fc574e53b018f3faabefabdc3f705d359c6910e9d6da662fa0b2b8a0a3d453a6",
+              "setup": 0.03176410007290542,
+              "stale": 128877,
+              "wall": 1.3823885000310838
+            }
+          ]
+        },
+        {
+          "arm": "refresh",
+          "block": 0,
+          "clocks": [
+            {
+              "accepted": 1640205,
+              "consumption": 60124,
+              "cycle": 3001,
+              "device": 1.0441554000135511,
+              "events": {
+                "need_packet": 0.07840585645660758,
+                "need_search": 0.1272767676413059,
+                "other_device": 0.055109864135272746,
+                "stock_packet": 0.00847539194393903,
+                "stock_search": 0.7748875198364258
+              },
+              "export": 0.015370599925518036,
+              "groups": 58,
+              "inventory": 1580081,
+              "living_standard_gini": 0.3358009740326082,
+              "living_standard_mean": 45.15483072987448,
+              "market": 0.04144220007583499,
+              "peak": 759,
+              "proposed": 1998875,
+              "schedule": "fc574e53b018f3faabefabdc3f705d359c6910e9d6da662fa0b2b8a0a3d453a6",
+              "setup": 0.03174460004083812,
+              "stale": 128912,
+              "wall": 1.3136485000140965
+            }
+          ]
+        },
+        {
+          "arm": "counts",
+          "block": 0,
+          "clocks": [
+            {
+              "accepted": 1639994,
+              "consumption": 60111,
+              "cycle": 3001,
+              "device": 1.0450867000035942,
+              "events": {
+                "need_packet": 0.07840368033573031,
+                "need_search": 0.1261495675444603,
+                "other_device": 0.05508452534675601,
+                "stock_packet": 0.006314175933599472,
+                "stock_search": 0.7791347508430481
+              },
+              "export": 0.012413199990987778,
+              "groups": 58,
+              "inventory": 1579883,
+              "living_standard_gini": 0.3358390164062066,
+              "living_standard_mean": 45.161960553954856,
+              "market": 0.04569799988530576,
+              "peak": 759,
+              "proposed": 1998383,
+              "schedule": "fc574e53b018f3faabefabdc3f705d359c6910e9d6da662fa0b2b8a0a3d453a6",
+              "setup": 0.0346475001424551,
+              "stale": 129016,
+              "wall": 1.3172960998490453
+            }
+          ]
+        },
+        {
+          "arm": "counts",
+          "block": 1,
+          "clocks": [
+            {
+              "accepted": 1639818,
+              "consumption": 60119,
+              "cycle": 3001,
+              "device": 1.0457301000133157,
+              "events": {
+                "need_packet": 0.0784089283682406,
+                "need_search": 0.126976895570755,
+                "other_device": 0.055083538320381153,
+                "stock_packet": 0.006301215983461589,
+                "stock_search": 0.7789595217704773
+              },
+              "export": 0.012204800033941865,
+              "groups": 58,
+              "inventory": 1579699,
+              "living_standard_gini": 0.3357561272649381,
+              "living_standard_mean": 45.16446834526828,
+              "market": 0.043220199877396226,
+              "peak": 759,
+              "proposed": 1998236,
+              "schedule": "fc574e53b018f3faabefabdc3f705d359c6910e9d6da662fa0b2b8a0a3d453a6",
+              "setup": 0.032845300156623125,
+              "stale": 129023,
+              "wall": 1.310754899866879
+            }
+          ]
+        },
+        {
+          "arm": "refresh",
+          "block": 1,
+          "clocks": [
+            {
+              "accepted": 1640020,
+              "consumption": 60106,
+              "cycle": 3001,
+              "device": 1.0460489999968559,
+              "events": {
+                "need_packet": 0.0784231043048203,
+                "need_search": 0.12683465629816054,
+                "other_device": 0.055004291668534266,
+                "stock_packet": 0.0084615039806813,
+                "stock_search": 0.7773254437446594
+              },
+              "export": 0.013297599973157048,
+              "groups": 58,
+              "inventory": 1579914,
+              "living_standard_gini": 0.33579290076149704,
+              "living_standard_mean": 45.158636858196644,
+              "market": 0.04045809991657734,
+              "peak": 760,
+              "proposed": 1998380,
+              "schedule": "fc574e53b018f3faabefabdc3f705d359c6910e9d6da662fa0b2b8a0a3d453a6",
+              "setup": 0.02541669993661344,
+              "stale": 128802,
+              "wall": 1.2998573000077158
+            }
+          ]
+        },
+        {
+          "arm": "inplace",
+          "block": 1,
+          "clocks": [
+            {
+              "accepted": 1640335,
+              "consumption": 60257,
+              "cycle": 3001,
+              "device": 1.1103747999295592,
+              "events": {
+                "need_packet": 0.07843052848055959,
+                "need_search": 0.12683740708231925,
+                "other_device": 0.05527000082842992,
+                "stock_packet": 0.07834416010044515,
+                "stock_search": 0.7714927034378052
+              },
+              "export": 0.012872999999672174,
+              "groups": 58,
+              "inventory": 1580078,
+              "living_standard_gini": 0.33584594198537054,
+              "living_standard_mean": 45.1686311069355,
+              "market": 0.04064400005154312,
+              "peak": 760,
+              "proposed": 1998346,
+              "schedule": "fc574e53b018f3faabefabdc3f705d359c6910e9d6da662fa0b2b8a0a3d453a6",
+              "setup": 0.033550200052559376,
+              "stale": 128878,
+              "wall": 1.3719428000040352
+            }
+          ]
+        },
+        {
+          "arm": "original",
+          "block": 1,
+          "clocks": [
+            {
+              "accepted": 1640020,
+              "consumption": 60112,
+              "cycle": 3001,
+              "device": 1.1290072000119835,
+              "events": {
+                "need_packet": 0.07840278436616063,
+                "need_search": 0.13189398390054702,
+                "other_device": 0.0553013425264508,
+                "stock_packet": 0.07838028825446963,
+                "stock_search": 0.7850288009643555
+              },
+              "export": 0.012868999969214201,
+              "groups": 58,
+              "inventory": 1579908,
+              "living_standard_gini": 0.3357436834472398,
+              "living_standard_mean": 45.150043334175166,
+              "market": 0.03775299992412329,
+              "peak": 759,
+              "proposed": 1998469,
+              "schedule": "fc574e53b018f3faabefabdc3f705d359c6910e9d6da662fa0b2b8a0a3d453a6",
+              "setup": 0.032366500003263354,
+              "stale": 128943,
+              "wall": 1.3874458998907357
+            }
+          ]
+        }
+      ],
+      "seed": 2161,
+      "through": 3000,
+      "width": 512
+    }
+  ],
+  "priority": 64,
+  "profile": true,
+  "repeats": 2,
+  "schema": 1,
+  "scope": "Laboratory G60 packet A/B. No change to the running engine or saved days.\n\nReassemble every owner twice. Passive partners cannot be visiting owners in the\nsame group. Their wallet and the owner's count of sales to them can change;\nfrozen private quotes, prices, limits, needs, roles and links cannot. Rebuild\nthe whole packet with the original kernel as an oracle *on this same path* in\naudit mode. Time only after that check and without oracle work.\n",
+  "script": "390b1ada79d992f7e9ac1bbeb141b684a406ee2d29576f929ade5473e20a8cdf",
+  "serial": {
+    "counts": {
+      "accepted": 1408991,
+      "days": 105,
+      "directed": 59216,
+      "fields": 71,
+      "seed": 2161
+    },
+    "inplace": {
+      "accepted": 1408991,
+      "days": 105,
+      "directed": 59216,
+      "fields": 71,
+      "seed": 2161
+    },
+    "original": {
+      "accepted": 1408991,
+      "days": 105,
+      "directed": 59216,
+      "fields": 71,
+      "seed": 2161
+    },
+    "refresh": {
+      "accepted": 1408991,
+      "days": 105,
+      "directed": 59216,
+      "fields": 71,
+      "seed": 2161
+    }
+  },
+  "sm": 76
+}

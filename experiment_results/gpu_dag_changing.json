@@ -1,0 +1,99 @@
+{
+  "base": 20000,
+  "completed": true,
+  "corners": {
+    "127": {
+      "colours": 127,
+      "fallback": "wide",
+      "incoming": 63
+    },
+    "141": {
+      "colours": 141,
+      "fallback": "wide",
+      "incoming": 70
+    },
+    "31": {
+      "colours": 31,
+      "fallback": null,
+      "incoming": 15,
+      "levels": 31,
+      "peak": 1
+    },
+    "changing": {
+      "graphs": 113,
+      "mismatches": 0,
+      "owners": 509,
+      "replacements": 6108,
+      "slots": 100
+    },
+    "deep": {
+      "colours": 2,
+      "fallback": "deep",
+      "incoming": 1
+    },
+    "empty": {
+      "colours": 1,
+      "fallback": null,
+      "incoming": 0,
+      "levels": 1,
+      "peak": 131
+    },
+    "invalid_rejected": 6,
+    "popular": {
+      "colours": 2,
+      "fallback": null,
+      "incoming": 599,
+      "levels": 2,
+      "peak": 599
+    },
+    "single": {
+      "colours": 2,
+      "fallback": null,
+      "incoming": 4,
+      "levels": 3,
+      "peak": 2
+    }
+  },
+  "cycle": 3000,
+  "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "kernel": "98f937027ac87f4b25f2cd2c78550c3c62835f51f81daf6a0d62326a332dfcf3",
+  "native": "96f71b1f700b4b54f6f549db0d9dcb9936155b37465e13fa8dac6102edbe0f86",
+  "panels": [
+    {
+      "copies": 1,
+      "graph_sha256": "bdfb299e042a09e97ca9e8a74e3cfea6d5e90f24174d2af8aeb072155b3e7578",
+      "population": 20000,
+      "samples": [
+        {
+          "colours": 34,
+          "cpu": {
+            "colour": 0.013912900118157268,
+            "order": 0.0013453999999910593,
+            "shuffle": 0.0002835998311638832,
+            "total": 0.01554189994931221
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.007089699851348996,
+            "order": 0.0014053999911993742,
+            "shuffle": 0.00027279998175799847,
+            "total": 0.008767899824306369
+          },
+          "groups": 34,
+          "levels": 254,
+          "order_hash": "2fca57dceb21019592ab93683ce5612a9616cfdeb8f52979d43a26bb6d0e8db9",
+          "peak": 197,
+          "seed": 3000011161,
+          "width": 1024,
+          "widths_hash": "40d0d5b187b41198a4d5c5798db3c01103979607f1c724df97da0b746cf882e3"
+        }
+      ]
+    }
+  ],
+  "priority": 64,
+  "schema": 1,
+  "scope": "Exact lab calendar: validate GPU colour vectors against host first_fit before use.\n\nNo production entry point. Every sample includes host shuffling, graph upload,\ngroup assembly, verification of kernel status and downloads. Reference timings\nare performed serially and include the same host grouping.\n",
+  "script": "f40e806ec863cfcc3534262606f706650253117006abe9f840b111063d677bde",
+  "seed": 2161,
+  "sm": 76
+}

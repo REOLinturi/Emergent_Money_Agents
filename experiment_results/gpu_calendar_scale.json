@@ -1,0 +1,322 @@
+{
+  "base": 20000,
+  "completed": true,
+  "cycle": 3000,
+  "native": "96f71b1f700b4b54f6f549db0d9dcb9936155b37465e13fa8dac6102edbe0f86",
+  "panels": [
+    {
+      "copies": 1,
+      "graph_sha256": "bdfb299e042a09e97ca9e8a74e3cfea6d5e90f24174d2af8aeb072155b3e7578",
+      "population": 20000,
+      "times": [
+        {
+          "colour": 0.014023399911820889,
+          "colours": 34,
+          "groups": 58,
+          "order": 0.0015707002021372318,
+          "order_hash": "fc574e53b018f3faabefabdc3f705d359c6910e9d6da662fa0b2b8a0a3d453a6",
+          "seed": 3000011161,
+          "shuffle": 0.0002899998798966408,
+          "total": 0.01588409999385476,
+          "width": 512,
+          "widths_hash": "d5b1f2084a94c5eead5ede734bfb458034b3660e0fd7ebb0b0a6f6048e20b988"
+        },
+        {
+          "colour": 0.014178700046613812,
+          "colours": 34,
+          "groups": 34,
+          "order": 0.0017876001074910164,
+          "order_hash": "2fca57dceb21019592ab93683ce5612a9616cfdeb8f52979d43a26bb6d0e8db9",
+          "seed": 3000011161,
+          "shuffle": 0.0002970998175442219,
+          "total": 0.01626339997164905,
+          "width": 4096,
+          "widths_hash": "40d0d5b187b41198a4d5c5798db3c01103979607f1c724df97da0b746cf882e3"
+        },
+        {
+          "colour": 0.01804900006391108,
+          "colours": 34,
+          "groups": 34,
+          "order": 0.0020866000559180975,
+          "order_hash": "c9ba587fdecf98f97e0b35dc3e4486568ac72b0799e9fa124264ff58fa0f9161",
+          "seed": 3001011164,
+          "shuffle": 0.00043869996443390846,
+          "total": 0.020574300084263086,
+          "width": 4096,
+          "widths_hash": "551b259e17bb158900ca237c9aa24de6ffdbc9d5c5d9619164b0214752ce3955"
+        },
+        {
+          "colour": 0.017928000073879957,
+          "colours": 34,
+          "groups": 58,
+          "order": 0.0020661000162363052,
+          "order_hash": "c9c24be61b743f35749970e6e1e2d2aeaa3abc217818d779bef770d3fa4c4cdc",
+          "seed": 3001011164,
+          "shuffle": 0.00040660006925463676,
+          "total": 0.0204007001593709,
+          "width": 512,
+          "widths_hash": "690b5b3c410dc4c388379348d716a4db1b5184c437f3fa7b507ed8993174c0d4"
+        },
+        {
+          "colour": 0.018372900085523725,
+          "colours": 34,
+          "groups": 58,
+          "order": 0.0020169999916106462,
+          "order_hash": "5030e89f82c20ddd5fd173274db003fd5932cba9d5cf0b521f48d1bc0aa1efd1",
+          "seed": 3002011167,
+          "shuffle": 0.000364100094884634,
+          "total": 0.020754000172019005,
+          "width": 512,
+          "widths_hash": "8809db564845eaf988c873c012e2ee46c0f3d165c9bd8f3e5f860931cac66cd4"
+        },
+        {
+          "colour": 0.019066500011831522,
+          "colours": 34,
+          "groups": 34,
+          "order": 0.002036700025200844,
+          "order_hash": "c7673c2c89e71d672c928bff382ad23cc5e8c70b83c3933e742f43ad1bbb3221",
+          "seed": 3002011167,
+          "shuffle": 0.00043320003896951675,
+          "total": 0.021536400076001883,
+          "width": 4096,
+          "widths_hash": "2f80a8be6b9a7062bc7e3f84a10db933e5e0b3cc185dfe2df3772dfeb15ed299"
+        },
+        {
+          "colour": 0.018136100145056844,
+          "colours": 33,
+          "groups": 33,
+          "order": 0.00150969997048378,
+          "order_hash": "d1ec8c2db3a27bc6ccec4db967edd264e026cf5c47c7f7d740b91198cb0cbe38",
+          "seed": 3003011170,
+          "shuffle": 0.0002921998966485262,
+          "total": 0.01993800001218915,
+          "width": 4096,
+          "widths_hash": "a69c9277b2f9dc8b1f6d466de5a067ec26368db5f2a9a10a9901d48e2aa4e9dd"
+        },
+        {
+          "colour": 0.01396099990233779,
+          "colours": 33,
+          "groups": 57,
+          "order": 0.0016006000805646181,
+          "order_hash": "e8901764b0bf699ed52c465d5a7f8b96a298223fbd2c683bb95d7a9cff95dfbf",
+          "seed": 3003011170,
+          "shuffle": 0.00029300013557076454,
+          "total": 0.015854600118473172,
+          "width": 512,
+          "widths_hash": "b33a6080dd2a3fb552964bd273fe85388a3aa32a413389755e66fc46c53f6d0b"
+        }
+      ]
+    },
+    {
+      "copies": 5,
+      "graph_sha256": "96389a0ff75ce97d8bb05a11cbe3d2deb8c56de68d53a3f6ce1523887a334cf2",
+      "population": 100000,
+      "times": [
+        {
+          "colour": 0.11346539994701743,
+          "colours": 34,
+          "groups": 212,
+          "order": 0.009809100069105625,
+          "order_hash": "2b317c3436d40709bb9a8f457f7bda298d4d31825b2386c83a83436532ff364d",
+          "seed": 3000011161,
+          "shuffle": 0.0016088001430034637,
+          "total": 0.12488330015912652,
+          "width": 512,
+          "widths_hash": "525ba7d8c1b6f2296434485f328063de04d9f3fe90381a57985505cb4f8e2f7f"
+        },
+        {
+          "colour": 0.08659500000067055,
+          "colours": 34,
+          "groups": 39,
+          "order": 0.007603899808600545,
+          "order_hash": "7d0f1ec4c6eda3e0dbb1b7fc93af0aa41806a2aab3f0ff332097bdbaf67e5bf9",
+          "seed": 3000011161,
+          "shuffle": 0.0013834000565111637,
+          "total": 0.09558229986578226,
+          "width": 4096,
+          "widths_hash": "ecae578dd5868574a4e24edd0d05b1c0f58686ee9078a4697ee1fd35a85155c7"
+        },
+        {
+          "colour": 0.08971520001068711,
+          "colours": 34,
+          "groups": 39,
+          "order": 0.008272300008684397,
+          "order_hash": "4d756937e4429f2487a2e28f72495d9cde0d1183be41a7d73ee2c1274e3b2abd",
+          "seed": 3001011164,
+          "shuffle": 0.0013305998872965574,
+          "total": 0.09931809990666807,
+          "width": 4096,
+          "widths_hash": "a5365805c2cab54abf56a8828fcfe6c5ef1060e9987befb56649154f0af48847"
+        },
+        {
+          "colour": 0.09067879989743233,
+          "colours": 34,
+          "groups": 214,
+          "order": 0.008193300105631351,
+          "order_hash": "a15e4fa88ac10077e91102e267f9847811c48dc997a9bc11284a5046df04f4eb",
+          "seed": 3001011164,
+          "shuffle": 0.001391200115904212,
+          "total": 0.10026330011896789,
+          "width": 512,
+          "widths_hash": "89240d00f9e06ba0a50a73154606d0ed92fe0f6901589cf15e4dd46228e8205e"
+        },
+        {
+          "colour": 0.08763930015265942,
+          "colours": 34,
+          "groups": 213,
+          "order": 0.007969899801537395,
+          "order_hash": "94d35ffed944ef6c4f3fdba95f8dc3d0a8441a8800a5b5372298d10897125399",
+          "seed": 3002011167,
+          "shuffle": 0.0013780000153928995,
+          "total": 0.09698719996958971,
+          "width": 512,
+          "widths_hash": "929501f16d8fd10f35c7f4dab24ecd2e643c832222ba80d2e39733ebc52c9f3d"
+        },
+        {
+          "colour": 0.08859180007129908,
+          "colours": 34,
+          "groups": 40,
+          "order": 0.007608900079503655,
+          "order_hash": "719641c11bf09c96f37b70dd11eba02d4c799634a7d255d7a813166dd2e688da",
+          "seed": 3002011167,
+          "shuffle": 0.0013736998662352562,
+          "total": 0.09757440001703799,
+          "width": 4096,
+          "widths_hash": "e0759ff4751c1e6d0c1ba9bba7bc406f118564e1a399a868709dd29088b18ae1"
+        },
+        {
+          "colour": 0.08770500007085502,
+          "colours": 34,
+          "groups": 40,
+          "order": 0.007633500033989549,
+          "order_hash": "ffbf2706dbb3eb8afe86ac494813fb6e9959cc0b24a523d00f5e5abf86f91e04",
+          "seed": 3003011170,
+          "shuffle": 0.0014583999291062355,
+          "total": 0.0967969000339508,
+          "width": 4096,
+          "widths_hash": "3367aaee7d439b03fec83e639b514e5c36fa03826cfeae0d3312742f27fe056a"
+        },
+        {
+          "colour": 0.09862620010972023,
+          "colours": 34,
+          "groups": 213,
+          "order": 0.009964299853891134,
+          "order_hash": "5ead6d3be35b1c98f89bf78e8202b851781ebea36a3380f6db12e5514c8d3fd8",
+          "seed": 3003011170,
+          "shuffle": 0.0019423998892307281,
+          "total": 0.11053289985284209,
+          "width": 512,
+          "widths_hash": "0a8da474cd87aa4db373ea471624c835e74ae84f5ed4f4497fca0068aec9036b"
+        }
+      ]
+    },
+    {
+      "copies": 50,
+      "graph_sha256": "700a15625d2efb0f8105fe240a3c75fe86be52b3b14559dec55fe1156cca0624",
+      "population": 1000000,
+      "times": [
+        {
+          "colour": 2.2970656999386847,
+          "colours": 35,
+          "groups": 1970,
+          "order": 0.12380319996736944,
+          "order_hash": "fdda83b2690e1a1db1785cb7e8323cabf3a2bc1774345a22921e6212ff055773",
+          "seed": 3000011161,
+          "shuffle": 0.015099799958989024,
+          "total": 2.435968699865043,
+          "width": 512,
+          "widths_hash": "0515d85f36eb65d56e684873ea0024c33920e679eab1cd1fcfaff5f0936f417d"
+        },
+        {
+          "colour": 2.333450999809429,
+          "colours": 35,
+          "groups": 262,
+          "order": 0.12348930002190173,
+          "order_hash": "ba33e6b057dd041ce327363ac35a2b0944721ac01f8444f306e7eec3ff299696",
+          "seed": 3000011161,
+          "shuffle": 0.014729200163856149,
+          "total": 2.471669499995187,
+          "width": 4096,
+          "widths_hash": "b3d37c94161c5d970caa61b3de5d52710106d9c59d890b79c32349027736ce37"
+        },
+        {
+          "colour": 2.7700462001375854,
+          "colours": 34,
+          "groups": 261,
+          "order": 0.11856779991649091,
+          "order_hash": "1533df3fe710d6ae6d4196f0fd3017a4c870748072a217a9b35beed67abcfb8c",
+          "seed": 3001011164,
+          "shuffle": 0.018694299971684813,
+          "total": 2.907308300025761,
+          "width": 4096,
+          "widths_hash": "b31fd896140e7ac06dc82d618ed4328f3f366f28c999fc2bd272b9f69e13be93"
+        },
+        {
+          "colour": 2.1243215000722557,
+          "colours": 34,
+          "groups": 1970,
+          "order": 0.0949257998727262,
+          "order_hash": "e1a642921e2988a00726ca1d082d3ab810dfd4823ce488f0c20c6baeeb061893",
+          "seed": 3001011164,
+          "shuffle": 0.01800630008801818,
+          "total": 2.237253600033,
+          "width": 512,
+          "widths_hash": "1465875a2f12eaa9a9dec43490e62a75ee9bff855224f7090f8e1d2c9b1569c8"
+        },
+        {
+          "colour": 2.270015599904582,
+          "colours": 34,
+          "groups": 1970,
+          "order": 0.11270820000208914,
+          "order_hash": "30cf3f065d17dd14dbe1929efd45f542a07ec60bbfffb85f4efbc2239e93399b",
+          "seed": 3002011167,
+          "shuffle": 0.014575100038200617,
+          "total": 2.3972988999448717,
+          "width": 512,
+          "widths_hash": "ae67e9a6ac71923a1017aaa534ac794dd7a561a468efa664b601e6da23b2529a"
+        },
+        {
+          "colour": 2.5143695999868214,
+          "colours": 34,
+          "groups": 261,
+          "order": 0.09991790005005896,
+          "order_hash": "e164edbe0d45fa9d57031c94cfa675452ee53bf67cc1b0bc978e285a109c8173",
+          "seed": 3002011167,
+          "shuffle": 0.01724569988436997,
+          "total": 2.6315331999212503,
+          "width": 4096,
+          "widths_hash": "9d67eef45b79ab0e26dc60de132fa522a82d520d62eadc3a24d25682b89a7eaf"
+        },
+        {
+          "colour": 2.163862300105393,
+          "colours": 34,
+          "groups": 260,
+          "order": 0.09619289985857904,
+          "order_hash": "2bc42ff2d83691b5477936a73e641ea475743817fd5a117d4a495f28e19398d2",
+          "seed": 3003011170,
+          "shuffle": 0.01502950000576675,
+          "total": 2.2750846999697387,
+          "width": 4096,
+          "widths_hash": "5fe7137f9dca0df53e769df1380fa37f91b56fc6fed6aae7415581c45cd2fbfa"
+        },
+        {
+          "colour": 2.2476453999988735,
+          "colours": 34,
+          "groups": 1971,
+          "order": 0.10379940015263855,
+          "order_hash": "fb05e649aa3a695e5efa6f0c3e4542401a9ee0ffe9ddf829a72bdde643285128",
+          "seed": 3003011170,
+          "shuffle": 0.01845729979686439,
+          "total": 2.3699020999483764,
+          "width": 512,
+          "widths_hash": "207292798cd43508b9db93f45a7bcc0e1bc49ff2ebd07dc506076c749a9d3217"
+        }
+      ]
+    }
+  ],
+  "priority": 64,
+  "schema": 1,
+  "scope": "Time the host side of day.Day.schedule on fixed, directed stress fixtures.\n\nNo day execution, trading, changes to contact lists, or economic observations.\nThe calendar varies daily; the graph is held fixed to isolate scheduling.\n",
+  "script": "51f45537e34c0b5903b1da2882b3573fb821211f4e51fae9e51a8c9be52782a7",
+  "seed": 2161
+}

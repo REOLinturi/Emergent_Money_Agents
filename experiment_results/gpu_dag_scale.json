@@ -1,0 +1,635 @@
+{
+  "base": 20000,
+  "completed": true,
+  "corners": {
+    "127": {
+      "colours": 127,
+      "fallback": "wide",
+      "incoming": 63
+    },
+    "141": {
+      "colours": 141,
+      "fallback": "wide",
+      "incoming": 70
+    },
+    "31": {
+      "colours": 31,
+      "fallback": null,
+      "incoming": 15,
+      "levels": 31,
+      "peak": 1
+    },
+    "deep": {
+      "colours": 2,
+      "fallback": "deep",
+      "incoming": 1
+    },
+    "empty": {
+      "colours": 1,
+      "fallback": null,
+      "incoming": 0,
+      "levels": 1,
+      "peak": 131
+    },
+    "invalid_rejected": 6,
+    "popular": {
+      "colours": 2,
+      "fallback": null,
+      "incoming": 599,
+      "levels": 2,
+      "peak": 599
+    },
+    "single": {
+      "colours": 2,
+      "fallback": null,
+      "incoming": 4,
+      "levels": 3,
+      "peak": 2
+    }
+  },
+  "cycle": 3000,
+  "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "kernel": "98f937027ac87f4b25f2cd2c78550c3c62835f51f81daf6a0d62326a332dfcf3",
+  "native": "96f71b1f700b4b54f6f549db0d9dcb9936155b37465e13fa8dac6102edbe0f86",
+  "panels": [
+    {
+      "copies": 1,
+      "graph_sha256": "bdfb299e042a09e97ca9e8a74e3cfea6d5e90f24174d2af8aeb072155b3e7578",
+      "population": 20000,
+      "samples": [
+        {
+          "colours": 34,
+          "cpu": {
+            "colour": 0.01762349996715784,
+            "order": 0.0017865002155303955,
+            "shuffle": 0.000412799883633852,
+            "total": 0.019822800066322088
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.0056102999951690435,
+            "order": 0.0015963001642376184,
+            "shuffle": 0.00035470002330839634,
+            "total": 0.007561300182715058
+          },
+          "groups": 58,
+          "levels": 254,
+          "order_hash": "fc574e53b018f3faabefabdc3f705d359c6910e9d6da662fa0b2b8a0a3d453a6",
+          "peak": 197,
+          "seed": 3000011161,
+          "width": 512,
+          "widths_hash": "d5b1f2084a94c5eead5ede734bfb458034b3660e0fd7ebb0b0a6f6048e20b988"
+        },
+        {
+          "colours": 34,
+          "cpu": {
+            "colour": 0.0172837998252362,
+            "order": 0.0014400000218302011,
+            "shuffle": 0.0005414001643657684,
+            "total": 0.01926520001143217
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.005036799935624003,
+            "order": 0.0013765001203864813,
+            "shuffle": 0.00027760001830756664,
+            "total": 0.006690900074318051
+          },
+          "groups": 34,
+          "levels": 254,
+          "order_hash": "2fca57dceb21019592ab93683ce5612a9616cfdeb8f52979d43a26bb6d0e8db9",
+          "peak": 197,
+          "seed": 3000011161,
+          "width": 4096,
+          "widths_hash": "40d0d5b187b41198a4d5c5798db3c01103979607f1c724df97da0b746cf882e3"
+        },
+        {
+          "colours": 34,
+          "cpu": {
+            "colour": 0.013659199932590127,
+            "order": 0.0013898001052439213,
+            "shuffle": 0.0002812000457197428,
+            "total": 0.015330200083553791
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.0050339000299572945,
+            "order": 0.0013983999378979206,
+            "shuffle": 0.00028629996813833714,
+            "total": 0.006718599935993552
+          },
+          "groups": 34,
+          "levels": 253,
+          "order_hash": "c9ba587fdecf98f97e0b35dc3e4486568ac72b0799e9fa124264ff58fa0f9161",
+          "peak": 188,
+          "seed": 3001011164,
+          "width": 4096,
+          "widths_hash": "551b259e17bb158900ca237c9aa24de6ffdbc9d5c5d9619164b0214752ce3955"
+        },
+        {
+          "colours": 34,
+          "cpu": {
+            "colour": 0.01356969983316958,
+            "order": 0.001420099986717105,
+            "shuffle": 0.0002723999787122011,
+            "total": 0.015262199798598886
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.005361499963328242,
+            "order": 0.0014808999840170145,
+            "shuffle": 0.00029699993319809437,
+            "total": 0.007139399880543351
+          },
+          "groups": 58,
+          "levels": 253,
+          "order_hash": "c9c24be61b743f35749970e6e1e2d2aeaa3abc217818d779bef770d3fa4c4cdc",
+          "peak": 188,
+          "seed": 3001011164,
+          "width": 512,
+          "widths_hash": "690b5b3c410dc4c388379348d716a4db1b5184c437f3fa7b507ed8993174c0d4"
+        },
+        {
+          "colours": 34,
+          "cpu": {
+            "colour": 0.014257499948143959,
+            "order": 0.0014423001557588577,
+            "shuffle": 0.00030329986475408077,
+            "total": 0.016003099968656898
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.006603399990126491,
+            "order": 0.0014103001449257135,
+            "shuffle": 0.00026839994825422764,
+            "total": 0.008282100083306432
+          },
+          "groups": 58,
+          "levels": 252,
+          "order_hash": "5030e89f82c20ddd5fd173274db003fd5932cba9d5cf0b521f48d1bc0aa1efd1",
+          "peak": 169,
+          "seed": 3002011167,
+          "width": 512,
+          "widths_hash": "8809db564845eaf988c873c012e2ee46c0f3d165c9bd8f3e5f860931cac66cd4"
+        },
+        {
+          "colours": 34,
+          "cpu": {
+            "colour": 0.0136784000787884,
+            "order": 0.0014181998558342457,
+            "shuffle": 0.0003021000884473324,
+            "total": 0.015398700023069978
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.0056646999437361956,
+            "order": 0.0013902999926358461,
+            "shuffle": 0.00028529996052384377,
+            "total": 0.0073402998968958855
+          },
+          "groups": 34,
+          "levels": 252,
+          "order_hash": "c7673c2c89e71d672c928bff382ad23cc5e8c70b83c3933e742f43ad1bbb3221",
+          "peak": 169,
+          "seed": 3002011167,
+          "width": 4096,
+          "widths_hash": "2f80a8be6b9a7062bc7e3f84a10db933e5e0b3cc185dfe2df3772dfeb15ed299"
+        },
+        {
+          "colours": 33,
+          "cpu": {
+            "colour": 0.014271300053223968,
+            "order": 0.001496999990195036,
+            "shuffle": 0.0002661999315023422,
+            "total": 0.016034499974921346
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.005257999990135431,
+            "order": 0.0013667000457644463,
+            "shuffle": 0.00030159996822476387,
+            "total": 0.006926300004124641
+          },
+          "groups": 33,
+          "levels": 252,
+          "order_hash": "d1ec8c2db3a27bc6ccec4db967edd264e026cf5c47c7f7d740b91198cb0cbe38",
+          "peak": 173,
+          "seed": 3003011170,
+          "width": 4096,
+          "widths_hash": "a69c9277b2f9dc8b1f6d466de5a067ec26368db5f2a9a10a9901d48e2aa4e9dd"
+        },
+        {
+          "colours": 33,
+          "cpu": {
+            "colour": 0.01594810001552105,
+            "order": 0.0017250999808311462,
+            "shuffle": 0.00030189985409379005,
+            "total": 0.017975099850445986
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.006536100059747696,
+            "order": 0.0015966000501066446,
+            "shuffle": 0.00038570002652704716,
+            "total": 0.008518400136381388
+          },
+          "groups": 57,
+          "levels": 252,
+          "order_hash": "e8901764b0bf699ed52c465d5a7f8b96a298223fbd2c683bb95d7a9cff95dfbf",
+          "peak": 173,
+          "seed": 3003011170,
+          "width": 512,
+          "widths_hash": "b33a6080dd2a3fb552964bd273fe85388a3aa32a413389755e66fc46c53f6d0b"
+        }
+      ]
+    },
+    {
+      "copies": 5,
+      "graph_sha256": "96389a0ff75ce97d8bb05a11cbe3d2deb8c56de68d53a3f6ce1523887a334cf2",
+      "population": 100000,
+      "samples": [
+        {
+          "colours": 34,
+          "cpu": {
+            "colour": 0.09062669984996319,
+            "order": 0.008528999984264374,
+            "shuffle": 0.0013956001494079828,
+            "total": 0.10055129998363554
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.016987700015306473,
+            "order": 0.008095999946817756,
+            "shuffle": 0.0013611000031232834,
+            "total": 0.026444799965247512
+          },
+          "groups": 212,
+          "levels": 271,
+          "order_hash": "2b317c3436d40709bb9a8f457f7bda298d4d31825b2386c83a83436532ff364d",
+          "peak": 942,
+          "seed": 3000011161,
+          "width": 512,
+          "widths_hash": "525ba7d8c1b6f2296434485f328063de04d9f3fe90381a57985505cb4f8e2f7f"
+        },
+        {
+          "colours": 34,
+          "cpu": {
+            "colour": 0.09800549992360175,
+            "order": 0.007951200008392334,
+            "shuffle": 0.001342700095847249,
+            "total": 0.10729940002784133
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.010255000088363886,
+            "order": 0.008170699933543801,
+            "shuffle": 0.001295400084927678,
+            "total": 0.019721100106835365
+          },
+          "groups": 39,
+          "levels": 271,
+          "order_hash": "7d0f1ec4c6eda3e0dbb1b7fc93af0aa41806a2aab3f0ff332097bdbaf67e5bf9",
+          "peak": 942,
+          "seed": 3000011161,
+          "width": 4096,
+          "widths_hash": "ecae578dd5868574a4e24edd0d05b1c0f58686ee9078a4697ee1fd35a85155c7"
+        },
+        {
+          "colours": 34,
+          "cpu": {
+            "colour": 0.10547079984098673,
+            "order": 0.00824370002374053,
+            "shuffle": 0.0012217001058161259,
+            "total": 0.11493619997054338
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.010011200094595551,
+            "order": 0.007558499928563833,
+            "shuffle": 0.001404699869453907,
+            "total": 0.018974399892613292
+          },
+          "groups": 39,
+          "levels": 268,
+          "order_hash": "4d756937e4429f2487a2e28f72495d9cde0d1183be41a7d73ee2c1274e3b2abd",
+          "peak": 948,
+          "seed": 3001011164,
+          "width": 4096,
+          "widths_hash": "a5365805c2cab54abf56a8828fcfe6c5ef1060e9987befb56649154f0af48847"
+        },
+        {
+          "colours": 34,
+          "cpu": {
+            "colour": 0.1062179000582546,
+            "order": 0.00817260006442666,
+            "shuffle": 0.001454399898648262,
+            "total": 0.11584490002132952
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.010874599916860461,
+            "order": 0.008499500108882785,
+            "shuffle": 0.0014382998924702406,
+            "total": 0.020812399918213487
+          },
+          "groups": 214,
+          "levels": 268,
+          "order_hash": "a15e4fa88ac10077e91102e267f9847811c48dc997a9bc11284a5046df04f4eb",
+          "peak": 948,
+          "seed": 3001011164,
+          "width": 512,
+          "widths_hash": "89240d00f9e06ba0a50a73154606d0ed92fe0f6901589cf15e4dd46228e8205e"
+        },
+        {
+          "colours": 34,
+          "cpu": {
+            "colour": 0.10713000013493001,
+            "order": 0.008073000004515052,
+            "shuffle": 0.001478099962696433,
+            "total": 0.1166811001021415
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.01016100007109344,
+            "order": 0.008804799988865852,
+            "shuffle": 0.001462999964132905,
+            "total": 0.020428800024092197
+          },
+          "groups": 213,
+          "levels": 263,
+          "order_hash": "94d35ffed944ef6c4f3fdba95f8dc3d0a8441a8800a5b5372298d10897125399",
+          "peak": 920,
+          "seed": 3002011167,
+          "width": 512,
+          "widths_hash": "929501f16d8fd10f35c7f4dab24ecd2e643c832222ba80d2e39733ebc52c9f3d"
+        },
+        {
+          "colours": 34,
+          "cpu": {
+            "colour": 0.1012711999937892,
+            "order": 0.006817099871113896,
+            "shuffle": 0.0014893000479787588,
+            "total": 0.10957759991288185
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.009816299891099334,
+            "order": 0.006956700002774596,
+            "shuffle": 0.0011817000340670347,
+            "total": 0.017954699927940965
+          },
+          "groups": 40,
+          "levels": 263,
+          "order_hash": "719641c11bf09c96f37b70dd11eba02d4c799634a7d255d7a813166dd2e688da",
+          "peak": 920,
+          "seed": 3002011167,
+          "width": 4096,
+          "widths_hash": "e0759ff4751c1e6d0c1ba9bba7bc406f118564e1a399a868709dd29088b18ae1"
+        },
+        {
+          "colours": 34,
+          "cpu": {
+            "colour": 0.10322869988158345,
+            "order": 0.00811040005646646,
+            "shuffle": 0.0012873001396656036,
+            "total": 0.11262640007771552
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.010371899930760264,
+            "order": 0.008466300088912249,
+            "shuffle": 0.001362500013783574,
+            "total": 0.020200700033456087
+          },
+          "groups": 40,
+          "levels": 270,
+          "order_hash": "ffbf2706dbb3eb8afe86ac494813fb6e9959cc0b24a523d00f5e5abf86f91e04",
+          "peak": 950,
+          "seed": 3003011170,
+          "width": 4096,
+          "widths_hash": "3367aaee7d439b03fec83e639b514e5c36fa03826cfeae0d3312742f27fe056a"
+        },
+        {
+          "colours": 34,
+          "cpu": {
+            "colour": 0.09118340001441538,
+            "order": 0.006676600081846118,
+            "shuffle": 0.0011662000324577093,
+            "total": 0.09902620012871921
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.010052699828520417,
+            "order": 0.007935200119391084,
+            "shuffle": 0.0014321999624371529,
+            "total": 0.019420099910348654
+          },
+          "groups": 213,
+          "levels": 270,
+          "order_hash": "5ead6d3be35b1c98f89bf78e8202b851781ebea36a3380f6db12e5514c8d3fd8",
+          "peak": 950,
+          "seed": 3003011170,
+          "width": 512,
+          "widths_hash": "0a8da474cd87aa4db373ea471624c835e74ae84f5ed4f4497fca0068aec9036b"
+        }
+      ]
+    },
+    {
+      "copies": 50,
+      "graph_sha256": "700a15625d2efb0f8105fe240a3c75fe86be52b3b14559dec55fe1156cca0624",
+      "population": 1000000,
+      "samples": [
+        {
+          "colours": 35,
+          "cpu": {
+            "colour": 2.0827976998407394,
+            "order": 0.09470960008911788,
+            "shuffle": 0.01320140017196536,
+            "total": 2.1907087001018226
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.30052040005102754,
+            "order": 0.11761369998566806,
+            "shuffle": 0.013894299976527691,
+            "total": 0.4320284000132233
+          },
+          "groups": 1970,
+          "levels": 285,
+          "order_hash": "fdda83b2690e1a1db1785cb7e8323cabf3a2bc1774345a22921e6212ff055773",
+          "peak": 9168,
+          "seed": 3000011161,
+          "width": 512,
+          "widths_hash": "0515d85f36eb65d56e684873ea0024c33920e679eab1cd1fcfaff5f0936f417d"
+        },
+        {
+          "colours": 35,
+          "cpu": {
+            "colour": 2.2225481998175383,
+            "order": 0.10140120005235076,
+            "shuffle": 0.01563150016590953,
+            "total": 2.3395809000357985
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.23965470003895462,
+            "order": 0.10517719993367791,
+            "shuffle": 0.029017299879342318,
+            "total": 0.37384919985197484
+          },
+          "groups": 262,
+          "levels": 285,
+          "order_hash": "ba33e6b057dd041ce327363ac35a2b0944721ac01f8444f306e7eec3ff299696",
+          "peak": 9168,
+          "seed": 3000011161,
+          "width": 4096,
+          "widths_hash": "b3d37c94161c5d970caa61b3de5d52710106d9c59d890b79c32349027736ce37"
+        },
+        {
+          "colours": 34,
+          "cpu": {
+            "colour": 2.050765700172633,
+            "order": 0.09284939989447594,
+            "shuffle": 0.014425599947571754,
+            "total": 2.1580407000146806
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.2348758999723941,
+            "order": 0.1032519000582397,
+            "shuffle": 0.014337899861857295,
+            "total": 0.3524656998924911
+          },
+          "groups": 261,
+          "levels": 290,
+          "order_hash": "1533df3fe710d6ae6d4196f0fd3017a4c870748072a217a9b35beed67abcfb8c",
+          "peak": 9239,
+          "seed": 3001011164,
+          "width": 4096,
+          "widths_hash": "b31fd896140e7ac06dc82d618ed4328f3f366f28c999fc2bd272b9f69e13be93"
+        },
+        {
+          "colours": 34,
+          "cpu": {
+            "colour": 2.151271600043401,
+            "order": 0.09649459994398057,
+            "shuffle": 0.014846399892121553,
+            "total": 2.2626125998795033
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.38457729993388057,
+            "order": 0.10796150006353855,
+            "shuffle": 0.017613600008189678,
+            "total": 0.5101524000056088
+          },
+          "groups": 1970,
+          "levels": 290,
+          "order_hash": "e1a642921e2988a00726ca1d082d3ab810dfd4823ce488f0c20c6baeeb061893",
+          "peak": 9239,
+          "seed": 3001011164,
+          "width": 512,
+          "widths_hash": "1465875a2f12eaa9a9dec43490e62a75ee9bff855224f7090f8e1d2c9b1569c8"
+        },
+        {
+          "colours": 34,
+          "cpu": {
+            "colour": 2.2529950998723507,
+            "order": 0.09350010007619858,
+            "shuffle": 0.01588280010037124,
+            "total": 2.3623780000489205
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.29951979988254607,
+            "order": 0.09379040007479489,
+            "shuffle": 0.014394399942830205,
+            "total": 0.40770459990017116
+          },
+          "groups": 1970,
+          "levels": 286,
+          "order_hash": "30cf3f065d17dd14dbe1929efd45f542a07ec60bbfffb85f4efbc2239e93399b",
+          "peak": 9268,
+          "seed": 3002011167,
+          "width": 512,
+          "widths_hash": "ae67e9a6ac71923a1017aaa534ac794dd7a561a468efa664b601e6da23b2529a"
+        },
+        {
+          "colours": 34,
+          "cpu": {
+            "colour": 2.016794600058347,
+            "order": 0.09281329996883869,
+            "shuffle": 0.016222500009462237,
+            "total": 2.125830400036648
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.3853893999475986,
+            "order": 0.1117155000101775,
+            "shuffle": 0.014110299991443753,
+            "total": 0.5112151999492198
+          },
+          "groups": 261,
+          "levels": 286,
+          "order_hash": "e164edbe0d45fa9d57031c94cfa675452ee53bf67cc1b0bc978e285a109c8173",
+          "peak": 9268,
+          "seed": 3002011167,
+          "width": 4096,
+          "widths_hash": "9d67eef45b79ab0e26dc60de132fa522a82d520d62eadc3a24d25682b89a7eaf"
+        },
+        {
+          "colours": 34,
+          "cpu": {
+            "colour": 1.994133000029251,
+            "order": 0.09241070016287267,
+            "shuffle": 0.014510700013488531,
+            "total": 2.101054400205612
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.15392389986664057,
+            "order": 0.0920365999918431,
+            "shuffle": 0.015398700023069978,
+            "total": 0.26135919988155365
+          },
+          "groups": 260,
+          "levels": 291,
+          "order_hash": "2bc42ff2d83691b5477936a73e641ea475743817fd5a117d4a495f28e19398d2",
+          "peak": 9176,
+          "seed": 3003011170,
+          "width": 4096,
+          "widths_hash": "5fe7137f9dca0df53e769df1380fa37f91b56fc6fed6aae7415581c45cd2fbfa"
+        },
+        {
+          "colours": 34,
+          "cpu": {
+            "colour": 2.1913310000672936,
+            "order": 0.09789289999753237,
+            "shuffle": 0.01636269991286099,
+            "total": 2.305586599977687
+          },
+          "fallback": null,
+          "gpu": {
+            "colour": 0.26773910014890134,
+            "order": 0.10795309999957681,
+            "shuffle": 0.014313599793240428,
+            "total": 0.3900057999417186
+          },
+          "groups": 1971,
+          "levels": 291,
+          "order_hash": "fb05e649aa3a695e5efa6f0c3e4542401a9ee0ffe9ddf829a72bdde643285128",
+          "peak": 9176,
+          "seed": 3003011170,
+          "width": 512,
+          "widths_hash": "207292798cd43508b9db93f45a7bcc0e1bc49ff2ebd07dc506076c749a9d3217"
+        }
+      ]
+    }
+  ],
+  "priority": 64,
+  "schema": 1,
+  "scope": "Exact lab calendar: validate GPU colour vectors against host first_fit before use.\n\nNo production entry point. Every sample includes host shuffling, graph upload,\ngroup assembly, verification of kernel status and downloads. Reference timings\nare performed serially and include the same host grouping.\n",
+  "script": "404df0fc969dea39f8d5c275224626a2a2cdb0cdb0dd5f205a266fac17c8e8e0",
+  "seed": 2161,
+  "sm": 76
+}

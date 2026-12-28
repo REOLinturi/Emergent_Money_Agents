@@ -1,0 +1,717 @@
+{
+  "completed": true,
+  "days": 3,
+  "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "harness": "492bbae01ac36d2851f63be9e329970c7992531b5978d3b73bfaa10719dcfe41",
+  "kernels": {
+    "original": "5c2184051d280ff0c174f4248de810052ec1484e24909949926fbd31fd2dc29f",
+    "quotes": "323a0d0eee17370c09dbbc08700ac355594b895a1ebf8dc460fe9248d45762fe"
+  },
+  "money": false,
+  "panels": [
+    {
+      "budget": 12838193568,
+      "checkpoint": "72cb260ef2b5bd7a85738ca1348e6306a465cbeee41e69ac9302782283edfeb2",
+      "checks": {
+        "original": {
+          "accepted": 8205648,
+          "groups": [
+            65,
+            65
+          ],
+          "mismatches": 0,
+          "owners": [
+            100000,
+            100000
+          ],
+          "saved_scratch": 0,
+          "schedule": "007f3f0806ba2b5a6fb4c645d6152c0a25221826bce056a3f424dcac6057d269",
+          "typed_fields_per_packet": 91100
+        },
+        "quotes": {
+          "accepted": 8205584,
+          "groups": [
+            65,
+            65
+          ],
+          "mismatches": 0,
+          "owners": [
+            100000,
+            100000
+          ],
+          "saved_scratch": 0,
+          "schedule": "007f3f0806ba2b5a6fb4c645d6152c0a25221826bce056a3f424dcac6057d269",
+          "typed_fields_per_packet": 91100
+        }
+      },
+      "copies": 5,
+      "fixture": {
+        "copies": 5,
+        "graph_sha256": "96389a0ff75ce97d8bb05a11cbe3d2deb8c56de68d53a3f6ce1523887a334cf2",
+        "history_cells": 665313250
+      },
+      "free": 15774777344,
+      "population": 100000,
+      "runs": [
+        {
+          "arm": "original",
+          "block": 0,
+          "clocks": [
+            {
+              "accepted": 8204856,
+              "consumption": 292855,
+              "cycle": 3001,
+              "device": 3.266855000052601,
+              "events": {
+                "need_packet": 0.38932803113013503,
+                "need_search": 0.25920796662569046,
+                "other_device": 0.12662496164813675,
+                "stock_packet": 0.38922976338118315,
+                "stock_search": 2.102464277267456
+              },
+              "export": 0.06860350002534688,
+              "groups": 65,
+              "inventory": 7912001,
+              "living_standard_gini": 0.3365875768129387,
+              "living_standard_mean": 45.205856002495835,
+              "market": 0.24181819986552,
+              "peak": 1483,
+              "proposed": 9994995,
+              "schedule": "007f3f0806ba2b5a6fb4c645d6152c0a25221826bce056a3f424dcac6057d269",
+              "setup": 0.1648188999388367,
+              "stale": 527241,
+              "wall": 3.760591199854389
+            },
+            {
+              "accepted": 8233372,
+              "consumption": 291442,
+              "cycle": 3002,
+              "device": 3.268772300099954,
+              "events": {
+                "need_packet": 0.3893690554033965,
+                "need_search": 0.25862227112054825,
+                "other_device": 0.12696335540711878,
+                "stock_packet": 0.38927766255289314,
+                "stock_search": 2.1045399556159974
+              },
+              "export": 0.05484549980610609,
+              "groups": 66,
+              "inventory": 7941930,
+              "living_standard_gini": 0.33674850918985477,
+              "living_standard_mean": 45.54606939463255,
+              "market": 0.2181182000786066,
+              "peak": 825,
+              "proposed": 10015547,
+              "schedule": "2f505a0075027bde6572fc89a3855da328a1304fe97f7d19f54e7c6edc5d4cbe",
+              "setup": 0.1538627000991255,
+              "stale": 509501,
+              "wall": 3.709502999903634
+            },
+            {
+              "accepted": 8279923,
+              "consumption": 291466,
+              "cycle": 3003,
+              "device": 3.1983968999702483,
+              "events": {
+                "need_packet": 0.3893526415899396,
+                "need_search": 0.258574271440506,
+                "other_device": 0.12624528197199103,
+                "stock_packet": 0.38925878595001995,
+                "stock_search": 2.034965919017792
+              },
+              "export": 0.05914030014537275,
+              "groups": 65,
+              "inventory": 7988457,
+              "living_standard_gini": 0.33673661675270017,
+              "living_standard_mean": 45.63192603053415,
+              "market": 0.2346101999282837,
+              "peak": 961,
+              "proposed": 10080529,
+              "schedule": "0df514ded655b22fc58d350b94b0e38c61243ab3b319d793dfdcba42a226a459",
+              "setup": 0.1258127000182867,
+              "stale": 568986,
+              "wall": 3.631262500071898
+            }
+          ]
+        },
+        {
+          "arm": "quotes",
+          "block": 0,
+          "clocks": [
+            {
+              "accepted": 8205082,
+              "consumption": 293039,
+              "cycle": 3001,
+              "device": 2.9304134999401867,
+              "events": {
+                "need_packet": 0.3893986895158887,
+                "need_search": 0.2593380478024483,
+                "other_device": 0.1266094029117375,
+                "stock_packet": 0.050254976535215976,
+                "stock_search": 2.104812383174896
+              },
+              "export": 0.05910390010103583,
+              "groups": 65,
+              "inventory": 7912043,
+              "living_standard_gini": 0.3366321173708171,
+              "living_standard_mean": 45.20616331394106,
+              "market": 0.2192138999234885,
+              "peak": 1483,
+              "proposed": 9995568,
+              "schedule": "007f3f0806ba2b5a6fb4c645d6152c0a25221826bce056a3f424dcac6057d269",
+              "setup": 0.15783690009266138,
+              "stale": 527049,
+              "wall": 3.380163999972865
+            },
+            {
+              "accepted": 8235314,
+              "consumption": 291677,
+              "cycle": 3002,
+              "device": 2.8942001999821514,
+              "events": {
+                "need_packet": 0.38942713782563804,
+                "need_search": 0.262048736423254,
+                "other_device": 0.1275325971553105,
+                "stock_packet": 0.050308320508338514,
+                "stock_search": 2.0648834080696106
+              },
+              "export": 0.05792760010808706,
+              "groups": 66,
+              "inventory": 7943637,
+              "living_standard_gini": 0.3367864380982919,
+              "living_standard_mean": 45.5476788342909,
+              "market": 0.2396571000572294,
+              "peak": 775,
+              "proposed": 10015632,
+              "schedule": "2264a7a35626f1132dc1c7395adc48c9dc361df103bf4f1f587c6121e69be6ef",
+              "setup": 0.12255089986138046,
+              "stale": 510627,
+              "wall": 3.3299092000816017
+            },
+            {
+              "accepted": 8290619,
+              "consumption": 291665,
+              "cycle": 3003,
+              "device": 3.0226149999070913,
+              "events": {
+                "need_packet": 0.3894110402148217,
+                "need_search": 0.25550323249399665,
+                "other_device": 0.1259205929636953,
+                "stock_packet": 0.05032992080226541,
+                "stock_search": 2.201450213432312
+              },
+              "export": 0.0768707999959588,
+              "groups": 65,
+              "inventory": 7998954,
+              "living_standard_gini": 0.3368535320813666,
+              "living_standard_mean": 45.71152876779802,
+              "market": 0.2966714999638498,
+              "peak": 1303,
+              "proposed": 10087195,
+              "schedule": "fdcf756a1627236c6af13557ed24f54754dd5bf6669dc6f23b9a4b81aac6ff0a",
+              "setup": 0.15515030012466013,
+              "stale": 568390,
+              "wall": 3.570968999993056
+            }
+          ]
+        },
+        {
+          "arm": "quotes",
+          "block": 1,
+          "clocks": [
+            {
+              "accepted": 8205801,
+              "consumption": 292904,
+              "cycle": 3001,
+              "device": 2.93055810010992,
+              "events": {
+                "need_packet": 0.38939574600756166,
+                "need_search": 0.2594229447245598,
+                "other_device": 0.1266565419323742,
+                "stock_packet": 0.05026144057698548,
+                "stock_search": 2.1048214268684386
+              },
+              "export": 0.07201829995028675,
+              "groups": 65,
+              "inventory": 7912897,
+              "living_standard_gini": 0.3366325422814649,
+              "living_standard_mean": 45.21112481843415,
+              "market": 0.25153540004976094,
+              "peak": 1483,
+              "proposed": 9996956,
+              "schedule": "007f3f0806ba2b5a6fb4c645d6152c0a25221826bce056a3f424dcac6057d269",
+              "setup": 0.1612821000162512,
+              "stale": 526863,
+              "wall": 3.429164699977264
+            },
+            {
+              "accepted": 8233200,
+              "consumption": 290999,
+              "cycle": 3002,
+              "device": 2.901858099969104,
+              "events": {
+                "need_packet": 0.3894419518467039,
+                "need_search": 0.261414496332407,
+                "other_device": 0.12741919349087416,
+                "stock_packet": 0.05029379252763465,
+                "stock_search": 2.0732886657714844
+              },
+              "export": 0.064586800057441,
+              "groups": 67,
+              "inventory": 7942201,
+              "living_standard_gini": 0.3368951632046302,
+              "living_standard_mean": 45.55546882832213,
+              "market": 0.27201939979568124,
+              "peak": 858,
+              "proposed": 10011605,
+              "schedule": "927cb54b7adcbbe35e75c3f220e9d96c714cb0a0db043f4a5aab4cd82349d87d",
+              "setup": 0.12547200010158122,
+              "stale": 509310,
+              "wall": 3.3797480000648648
+            },
+            {
+              "accepted": 8279341,
+              "consumption": 294273,
+              "cycle": 3003,
+              "device": 2.876576199894771,
+              "events": {
+                "need_packet": 0.38945689497515557,
+                "need_search": 0.2612530873119831,
+                "other_device": 0.1265066072288903,
+                "stock_packet": 0.05033308893442154,
+                "stock_search": 2.0490265214443206
+              },
+              "export": 0.06243619997985661,
+              "groups": 66,
+              "inventory": 7985068,
+              "living_standard_gini": 0.3370163201159875,
+              "living_standard_mean": 45.729347378924956,
+              "market": 0.2571427000220865,
+              "peak": 994,
+              "proposed": 10075126,
+              "schedule": "bf6fcac02aecf0fce79f6dad45a43299a7f2fcdeb5ff3d281fa4ee60aa430e42",
+              "setup": 0.17480580019764602,
+              "stale": 562941,
+              "wall": 3.3872590998653322
+            }
+          ]
+        },
+        {
+          "arm": "original",
+          "block": 1,
+          "clocks": [
+            {
+              "accepted": 8204637,
+              "consumption": 292733,
+              "cycle": 3001,
+              "device": 3.277908399933949,
+              "events": {
+                "need_packet": 0.3893104653805494,
+                "need_search": 0.2598658886551857,
+                "other_device": 0.12661357437260445,
+                "stock_packet": 0.38920089807361363,
+                "stock_search": 2.112917573451996
+              },
+              "export": 0.05892749992199242,
+              "groups": 65,
+              "inventory": 7911904,
+              "living_standard_gini": 0.33662172556297754,
+              "living_standard_mean": 45.204073296589705,
+              "market": 0.2353151999413967,
+              "peak": 1483,
+              "proposed": 9994837,
+              "schedule": "007f3f0806ba2b5a6fb4c645d6152c0a25221826bce056a3f424dcac6057d269",
+              "setup": 0.13148410012945533,
+              "stale": 527000,
+              "wall": 3.719194500008598
+            },
+            {
+              "accepted": 8229947,
+              "consumption": 290368,
+              "cycle": 3002,
+              "device": 3.22134770010598,
+              "events": {
+                "need_packet": 0.38934492828696965,
+                "need_search": 0.2604606401324272,
+                "other_device": 0.12708497089333815,
+                "stock_packet": 0.38921052821725605,
+                "stock_search": 2.055246632575989
+              },
+              "export": 0.06259629991836846,
+              "groups": 65,
+              "inventory": 7939579,
+              "living_standard_gini": 0.33687250540547686,
+              "living_standard_mean": 45.53451501633357,
+              "market": 0.24851149995811284,
+              "peak": 942,
+              "proposed": 10012758,
+              "schedule": "9821e2b3e6632ccefe346fa2dab29910ea9e7772a507fc8751599e1cf41be498",
+              "setup": 0.14207850000821054,
+              "stale": 499324,
+              "wall": 3.6901396000757813
+            },
+            {
+              "accepted": 8241807,
+              "consumption": 291639,
+              "cycle": 3003,
+              "device": 3.1426676001865417,
+              "events": {
+                "need_packet": 0.3893106553256512,
+                "need_search": 0.25954694324731825,
+                "other_device": 0.12595844984240845,
+                "stock_packet": 0.38923298954963687,
+                "stock_search": 1.978618562221527
+              },
+              "export": 0.0673924998845905,
+              "groups": 64,
+              "inventory": 7950168,
+              "living_standard_gini": 0.3363697501337064,
+              "living_standard_mean": 45.669496038796204,
+              "market": 0.2337639001198113,
+              "peak": 801,
+              "proposed": 10040829,
+              "schedule": "cfebd0ee4e3dcdbea14f93cd981cf6f3db3b597f88bda562dea14614a9e2b26d",
+              "setup": 0.14723829994909465,
+              "stale": 554294,
+              "wall": 3.604944400023669
+            }
+          ]
+        },
+        {
+          "arm": "quotes",
+          "block": 2,
+          "clocks": [
+            {
+              "accepted": 8205328,
+              "consumption": 293137,
+              "cycle": 3001,
+              "device": 2.9242597001139075,
+              "events": {
+                "need_packet": 0.38940179397165775,
+                "need_search": 0.2596812798976898,
+                "other_device": 0.1266291522243992,
+                "stock_packet": 0.05026252853218466,
+                "stock_search": 2.098284945487976
+              },
+              "export": 0.05581299983896315,
+              "groups": 65,
+              "inventory": 7912191,
+              "living_standard_gini": 0.33663544113468324,
+              "living_standard_mean": 45.20696945949381,
+              "market": 0.22356020007282495,
+              "peak": 1483,
+              "proposed": 9996545,
+              "schedule": "007f3f0806ba2b5a6fb4c645d6152c0a25221826bce056a3f424dcac6057d269",
+              "setup": 0.15274069993756711,
+              "stale": 527482,
+              "wall": 3.369856799952686
+            },
+            {
+              "accepted": 8232681,
+              "consumption": 290374,
+              "cycle": 3002,
+              "device": 2.884802399901673,
+              "events": {
+                "need_packet": 0.38947872298769654,
+                "need_search": 0.2609068482071161,
+                "other_device": 0.12682195319887235,
+                "stock_packet": 0.05030819290224463,
+                "stock_search": 2.0572866826057434
+              },
+              "export": 0.05692040012218058,
+              "groups": 66,
+              "inventory": 7942307,
+              "living_standard_gini": 0.3368677642334985,
+              "living_standard_mean": 45.53373388981264,
+              "market": 0.22292829980142415,
+              "peak": 855,
+              "proposed": 10019575,
+              "schedule": "c0131259702f1cce1ce405819b61910cb649074f206755b9f812ad3df721df27",
+              "setup": 0.12889569997787476,
+              "stale": 510860,
+              "wall": 3.3068808000534773
+            },
+            {
+              "accepted": 8274854,
+              "consumption": 290774,
+              "cycle": 3003,
+              "device": 2.8326831001322716,
+              "events": {
+                "need_packet": 0.38943151710368695,
+                "need_search": 0.25536700849235056,
+                "other_device": 0.12615373109094818,
+                "stock_packet": 0.05033491291664541,
+                "stock_search": 2.0113959305286406
+              },
+              "export": 0.055833099875599146,
+              "groups": 65,
+              "inventory": 7984080,
+              "living_standard_gini": 0.3370868832415135,
+              "living_standard_mean": 45.698770636650195,
+              "market": 0.2309244000352919,
+              "peak": 905,
+              "proposed": 10069633,
+              "schedule": "07f20c4933d606bb8eba13114c12ed32aaa990afc4eee6ba01a6163d38fbe4b9",
+              "setup": 0.15148100000806153,
+              "stale": 566623,
+              "wall": 3.2871658001095057
+            }
+          ]
+        },
+        {
+          "arm": "original",
+          "block": 2,
+          "clocks": [
+            {
+              "accepted": 8204599,
+              "consumption": 292972,
+              "cycle": 3001,
+              "device": 3.265375099843368,
+              "events": {
+                "need_packet": 0.3893025937080383,
+                "need_search": 0.26029228907823565,
+                "other_device": 0.1265725424122066,
+                "stock_packet": 0.3891774403080344,
+                "stock_search": 2.100030234336853
+              },
+              "export": 0.05852479999884963,
+              "groups": 65,
+              "inventory": 7911627,
+              "living_standard_gini": 0.336606108945146,
+              "living_standard_mean": 45.20637304865796,
+              "market": 0.23323879996314645,
+              "peak": 1483,
+              "proposed": 9994881,
+              "schedule": "007f3f0806ba2b5a6fb4c645d6152c0a25221826bce056a3f424dcac6057d269",
+              "setup": 0.15216529997996986,
+              "stale": 527454,
+              "wall": 3.7235395000316203
+            },
+            {
+              "accepted": 8230301,
+              "consumption": 292678,
+              "cycle": 3002,
+              "device": 3.216891699936241,
+              "events": {
+                "need_packet": 0.38931865875422955,
+                "need_search": 0.26280150340497493,
+                "other_device": 0.12738225883431742,
+                "stock_packet": 0.3892124481741339,
+                "stock_search": 2.0481768307685853
+              },
+              "export": 0.05559989996254444,
+              "groups": 66,
+              "inventory": 7937623,
+              "living_standard_gini": 0.33693501688354455,
+              "living_standard_mean": 45.54875385058383,
+              "market": 0.23505469993688166,
+              "peak": 776,
+              "proposed": 10015569,
+              "schedule": "1101cbb966abd1926988bef412520d190003c79befadecc99d0464224e8bb0a6",
+              "setup": 0.12074739998206496,
+              "stale": 508884,
+              "wall": 3.6421090001240373
+            },
+            {
+              "accepted": 8262247,
+              "consumption": 292857,
+              "cycle": 3003,
+              "device": 3.174103599973023,
+              "events": {
+                "need_packet": 0.38935462388023734,
+                "need_search": 0.2519684136658907,
+                "other_device": 0.12642550903186223,
+                "stock_packet": 0.38924700853228567,
+                "stock_search": 2.017108044862747
+              },
+              "export": 0.05625649983994663,
+              "groups": 67,
+              "inventory": 7969390,
+              "living_standard_gini": 0.3363720805064905,
+              "living_standard_mean": 45.70583502608264,
+              "market": 0.23112930008210242,
+              "peak": 930,
+              "proposed": 10055935,
+              "schedule": "4ea23b8280ee6323b4eab015be4909c591d3bae087765ea3693fa284d9c9fd5d",
+              "setup": 0.12209039996378124,
+              "stale": 560095,
+              "wall": 3.5973978000693023
+            }
+          ]
+        },
+        {
+          "arm": "original",
+          "block": 3,
+          "clocks": [
+            {
+              "accepted": 8205283,
+              "consumption": 292920,
+              "cycle": 3001,
+              "device": 3.2668061000294983,
+              "events": {
+                "need_packet": 0.3892787540704012,
+                "need_search": 0.25993737488985064,
+                "other_device": 0.1266154902726413,
+                "stock_packet": 0.3892196494825184,
+                "stock_search": 2.101754831314087
+              },
+              "export": 0.05822489992715418,
+              "groups": 65,
+              "inventory": 7912363,
+              "living_standard_gini": 0.33661793886138947,
+              "living_standard_mean": 45.20704511745006,
+              "market": 0.22732020006515086,
+              "peak": 1483,
+              "proposed": 9995328,
+              "schedule": "007f3f0806ba2b5a6fb4c645d6152c0a25221826bce056a3f424dcac6057d269",
+              "setup": 0.14305890002287924,
+              "stale": 527342,
+              "wall": 3.7089453998487443
+            },
+            {
+              "accepted": 8227260,
+              "consumption": 291090,
+              "cycle": 3002,
+              "device": 3.2368203999940306,
+              "events": {
+                "need_packet": 0.3893166729230434,
+                "need_search": 0.2651831040978432,
+                "other_device": 0.12697457482293206,
+                "stock_packet": 0.38924576118960974,
+                "stock_search": 2.066100286960602
+              },
+              "export": 0.05883210012689233,
+              "groups": 66,
+              "inventory": 7936170,
+              "living_standard_gini": 0.3369268228509872,
+              "living_standard_mean": 45.544564456757776,
+              "market": 0.24886609986424446,
+              "peak": 785,
+              "proposed": 10007260,
+              "schedule": "3d4ff8116481bf51b03ba398e56a1854c43a5e5b05fcf4ed5e7cf7bfcbe54c2a",
+              "setup": 0.13509069988504052,
+              "stale": 508471,
+              "wall": 3.6946890000253916
+            },
+            {
+              "accepted": 8282484,
+              "consumption": 291200,
+              "cycle": 3003,
+              "device": 3.222261799965054,
+              "events": {
+                "need_packet": 0.38936921484023335,
+                "need_search": 0.2532203529179096,
+                "other_device": 0.12671198231726866,
+                "stock_packet": 0.38929110192134975,
+                "stock_search": 2.0636691479682923
+              },
+              "export": 0.056155099999159575,
+              "groups": 66,
+              "inventory": 7991284,
+              "living_standard_gini": 0.3369658856894935,
+              "living_standard_mean": 45.72982693659111,
+              "market": 0.22915149992331862,
+              "peak": 1063,
+              "proposed": 10083147,
+              "schedule": "76423d153cef3f45fca2afbdf2612fb7910473e08801d73fd75ccbb7e5797e63",
+              "setup": 0.1216750000603497,
+              "stale": 568391,
+              "wall": 3.6467047000769526
+            }
+          ]
+        },
+        {
+          "arm": "quotes",
+          "block": 3,
+          "clocks": [
+            {
+              "accepted": 8205535,
+              "consumption": 293112,
+              "cycle": 3001,
+              "device": 2.928454600041732,
+              "events": {
+                "need_packet": 0.3894162256419659,
+                "need_search": 0.26013788938522336,
+                "other_device": 0.1265035126246512,
+                "stock_packet": 0.050262240620329975,
+                "stock_search": 2.102134731769562
+              },
+              "export": 0.0567968999966979,
+              "groups": 65,
+              "inventory": 7912423,
+              "living_standard_gini": 0.3366320477531439,
+              "living_standard_mean": 45.208241344938756,
+              "market": 0.23768999986350536,
+              "peak": 1483,
+              "proposed": 9996599,
+              "schedule": "007f3f0806ba2b5a6fb4c645d6152c0a25221826bce056a3f424dcac6057d269",
+              "setup": 0.15858799987472594,
+              "stale": 527117,
+              "wall": 3.4031714000739157
+            },
+            {
+              "accepted": 8230227,
+              "consumption": 292289,
+              "cycle": 3002,
+              "device": 2.9050534998532385,
+              "events": {
+                "need_packet": 0.38946003224700687,
+                "need_search": 0.26168825376033783,
+                "other_device": 0.1271299015567635,
+                "stock_packet": 0.050298464640509334,
+                "stock_search": 2.0764768476486206
+              },
+              "export": 0.05852230009622872,
+              "groups": 66,
+              "inventory": 7937938,
+              "living_standard_gini": 0.3369053096205583,
+              "living_standard_mean": 45.55124799930116,
+              "market": 0.23331729997880757,
+              "peak": 762,
+              "proposed": 10011086,
+              "schedule": "5f4124fefc37936242511e74a6f9a86baa3fed9089673dab76a89c4601f1e4fe",
+              "setup": 0.16095759999006987,
+              "stale": 509506,
+              "wall": 3.375323100015521
+            },
+            {
+              "accepted": 8300270,
+              "consumption": 295130,
+              "cycle": 3003,
+              "device": 2.8596669000107795,
+              "events": {
+                "need_packet": 0.38946204756200314,
+                "need_search": 0.2550855033993721,
+                "other_device": 0.1261654495522384,
+                "stock_packet": 0.050327936762943865,
+                "stock_search": 2.0386259627342223
+              },
+              "export": 0.06365079991519451,
+              "groups": 64,
+              "inventory": 8005140,
+              "living_standard_gini": 0.3365034687266901,
+              "living_standard_mean": 45.66934098095104,
+              "market": 0.2440253000240773,
+              "peak": 1317,
+              "proposed": 10103889,
+              "schedule": "aed8dbec9e15d11a74c0af0b6c84dcdcf3b881d0d3d061c6e5fd9c18e5cd524b",
+              "setup": 0.1494711001869291,
+              "stale": 565596,
+              "wall": 3.33576130005531
+            }
+          ]
+        }
+      ],
+      "seed": 2161,
+      "through": 3000,
+      "width": 2048
+    }
+  ],
+  "priority": 64,
+  "profile": true,
+  "repeats": 4,
+  "schema": 1,
+  "scope": "Laboratory G60 packet A/B. No change to the running engine or saved days.\n\nReassemble every owner twice. Passive partners cannot be visiting owners in the\nsame group. Their wallet and the owner's count of sales to them can change;\nfrozen private quotes, prices, limits, needs, roles and links cannot. Rebuild\nthe whole packet with the original kernel as an oracle *on this same path* in\naudit mode. Time only after that check and without oracle work.\n",
+  "script": "3632f84f3eb090f73181fbecf3b87eae0473abaad4ac6cf81f885942f04f5b08",
+  "sm": 76
+}

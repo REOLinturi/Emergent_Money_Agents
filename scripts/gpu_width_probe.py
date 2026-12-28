@@ -98,7 +98,7 @@ class Timeline:
         return output
 
 
-def sample(cp, kernels, codec, path, width, days, money, copies, panel, profile=False):
+def sample(cp, kernels, codec, path, width, days, money, copies, panel, profile=False, *, trial=None):
     clear(cp)
     if copies == 1:
         e, dev = codec.restore(path, kernels)
@@ -108,6 +108,8 @@ def sample(cp, kernels, codec, path, width, days, money, copies, panel, profile=
         if panel.setdefault('fixture', info) != info:
             raise ValueError('Different opening state')
     resize(dev, width)
+    if trial is not None:
+        trial.bind(dev)
     book = money_flow.MoneyBook(dev) if money else None
     timer = Timeline(dev) if profile else None
     clocks = []
@@ -142,6 +144,8 @@ def sample(cp, kernels, codec, path, width, days, money, copies, panel, profile=
             timer.close()
         if book:
             book.detach()
+        if trial is not None:
+            trial.close()
 
 
 def preflight(meta, free, width, money, copies=1):
