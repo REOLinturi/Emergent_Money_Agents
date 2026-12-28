@@ -89,3 +89,20 @@ Kannettavan päivitetty lukija näkee molemmat tunnukset tavallisella
 ja tee talousraportti varmennetusta vastauksesta. Vahvista toimitus vasta
 täydellisen ja tarkistetun `sent`-viestin jälkeen kuten ennenkin.
 Pidä historiallinen G60-sarja erillään vertailussa.
+
+## Kahden kokeen erilliskoonti
+
+Lukijan [koonti](scripts/gpu_proposal_pair.py) käyttää tarkistettua
+paikallista viestihaaran kopiota, ei käynnistä laskentaa eikä muuta kuittauksia.
+Valitse uudet tulosnimet postilaatikon ulkopuolelta.
+
+~~~powershell
+python -m scripts.gpu_proposal_pair --box ../gpu_exchange_box --out output/proposals.json --html output/proposals.html
+~~~
+
+Tilanneviestien laskureista saa välin muutoksen, ei yksittäistä rajalle osumisen
+päivää eikä mahdollisesti menetettyjen kauppojen määrää. Vain toimitetun kokonaisen
+tuloksen päivät 101–3 000 pääsevät [talous- ja maksureittivertailuun](GPU_MONEY.md).
+Ajat sisältävät myös päivät 1–100, ellei toisin mainita. Suhteet lasketaan
+vasta kun saman version molemmat ajot on tarkistettu. Yksi siemen ei riitä
+erottamaan väestövaikutusta satunnaisesta polkuriippuvuudesta.
