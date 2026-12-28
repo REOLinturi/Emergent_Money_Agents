@@ -35,10 +35,36 @@ def daily_only(source):
     return body
 
 
+DAILY_FIELDS = (('cash',(2,-1,100),np.float64), ('ask',(-1,100),np.float32),
+                ('start',(-1,100),np.float64), ('flags',(-1,100),np.int32),
+                ('first',(2,-1,100),np.int32), ('pair_goods',(-1,100,4),np.uint32))
+
+
+def allocate_daily(cp,n,scratch=None):
+    """Only buffers overwritten unconditionally in MoneyBook.begin."""
+    data={}
+    used=0
+    if scratch is not None:
+        if (scratch.dtype!=cp.float32 or scratch.ndim!=1 or not scratch.flags.c_contiguous
+                or scratch.nbytes!=5600*n):
+            raise ValueError('Unsafe daily scratch')
+    for k,dims,dtype in DAILY_FIELDS:
+        shape=tuple(n if d==-1 else d for d in dims)
+        length=int(np.prod(shape))*np.dtype(dtype).itemsize//4
+        if scratch is None:
+            data[k]=cp.empty(shape,dtype)
+        else:
+            data[k]=scratch[used:used+length].view(dtype).reshape(shape)
+        used+=length
+    if used!=n*1400:
+        raise ValueError('Review daily field sizes')
+    return data
+
+
 class Compact(rt.Recording):
     """Use the unmodified capture signature and daily begin/end checks."""
 
-    def __init__(self, dev, module, slim, stream, *, shadow=None,slips=False):
+    def __init__(self, dev, module, slim, stream, *, shadow=None,slips=False,shared=False):
         cp = self.cp = dev.cp
         self.n = n = int(dev.p)
         money.capacity(n)
@@ -55,16 +81,18 @@ class Compact(rt.Recording):
         self.keys = cp.empty(1,cp.uint64)
         self.sent = self.got = self.ledger = cp.empty(1,cp.float64)
         self.made = cp.empty((n,100),cp.float64)
-        self.cash = cp.empty((2,n,100),cp.float64)
-        self.ask = cp.empty((n,100),cp.float32)
+        scratch=None
+        if shared:
+            if (not hasattr(dev,'close_scratch') or dev.close_scratch.data.ptr+n*5600!=dev.info.data.ptr or
+                    dev.info.nbytes!=dev.width*81000*4 or dev.close_scratch.data.ptr%8):
+                raise ValueError('Not a shared-scratch test device')
+            scratch=dev.close_scratch[:-dev.info.size]
+        for key,x in allocate_daily(cp,n,scratch).items():
+            setattr(self,key,x)
         self.initial_price = cp.empty_like(self.ask)
-        self.start = cp.empty_like(self.made)
         self.initial_stock = cp.empty_like(self.made)
-        self.flags = cp.empty((n,100),I)
-        self.first = cp.empty((2,n,100),I)
         self.totals = cp.empty((money.SHARDS,len(money.DAILY),100),cp.float64)
         self.seen = cp.empty((100,100),I)
-        self.pair_goods = cp.empty((n,100,4),cp.uint32)
         self.next = dev.cycle+1
         self.previous = None
         self.days = []
@@ -128,8 +156,13 @@ def close_book(book, module, tile, ref=None, expected=None):
         raise AssertionError('Route issues')
     errors = None
     if expected is not None:
-        if set(expected) != set(series)|set(routes)|{'opening_cost','cycle'}:
+        lag = {'lagged_consumption'} if book.lag is not None else set()
+        if set(expected) != set(series)|set(routes)|{'opening_cost','cycle'}|lag:
             raise AssertionError('Daily schema')
+        if lag and not np.array_equal(expected['lagged_consumption'],book.lag):
+            raise AssertionError('Changed previous demand')
+        if not np.array_equal(expected['cycle'],np.arange(book.next-money.WINDOW,book.next)):
+            raise AssertionError('Wrong days')
         if not np.array_equal(expected['opening_cost'],book.quote):
             raise AssertionError('Changed opening quote')
         errors = dict(positions=positions.max(axis=0).tolist(),

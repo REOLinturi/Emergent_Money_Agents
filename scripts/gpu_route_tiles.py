@@ -153,7 +153,7 @@ def pairs(size, chunks):
 
 class HostReceipts:
     """One host copy, plus a bounded scratch chunk and compact offsets."""
-    def __init__(self, cp, module, n, size, length, chunk):
+    def __init__(self, cp, module, n, size, length, chunk, *, on_demand=False):
         self.cp = cp
         self.n, self.size = n, size
         self.tiles = (n+size-1)//size
@@ -169,13 +169,14 @@ class HostReceipts:
         self.fault = cp.zeros(1,I)
         self.run = module.get_function('split_pairs')
         self.scratch = cp.empty((self.chunk,4),cp.uint64)
-        self.host = np.empty((length,4),np.uint64)
+        self.ceiling = length
+        self.host = None if on_demand else np.empty((length,4),np.uint64)
         self.bounds = []
         self.pos = 0
         self.sent = 0
 
     def save(self, data):
-        if (len(data)+self.pos>len(self.host) or data.shape!=(len(data),4) or data.dtype!=np.uint64
+        if (len(data)+self.pos>self.ceiling or data.shape!=(len(data),4) or data.dtype!=np.uint64
                 or not data.flags.c_contiguous):
             raise ValueError('Wrong receipt tape')
         for pos in range(0,len(data),self.chunk):
@@ -197,9 +198,19 @@ class HostReceipts:
             verify_fault(self.fault)
             if not np.array_equal(self.hist.get(),offsets[1:]):
                 raise AssertionError('Unfilled pair buckets')
-            self.scratch[:len(part)].get(out=self.host[self.pos:self.pos+len(part)])
-            self.bounds.append((self.pos,offsets))
+            base,chunk=self.download(len(part))
+            self.bounds.append((base,offsets,chunk))
             self.pos += len(part)
+
+    def download(self,count):
+        if self.host is None:
+            # One physical allocation per actual flush. Keep a single
+            # backing store per receipt, even across owner partitions.
+            base,chunk = 0,np.empty((count,4),np.uint64)
+        else:
+            base,chunk = self.pos,self.host
+        self.scratch[:count].get(out=chunk[base:base+count])
+        return base,chunk
 
     def feed(self, idx):
         # At most one occurrence per receipt in this tile, even if both
@@ -207,12 +218,12 @@ class HostReceipts:
         ranges = list(pairs(idx,self.tiles))
         buf = np.empty((self.chunk,4),np.uint64)
         take = 0
-        for pos,offsets in self.bounds:
+        for pos,offsets,chunk in self.bounds:
             for i,j in ranges:
                 start, end = pos+int(offsets[i]),pos+int(offsets[j])
                 while start < end:
                     copy = min(self.chunk-take,end-start)
-                    buf[take:take+copy] = self.host[start:start+copy]
+                    buf[take:take+copy] = chunk[start:start+copy]
                     start += copy
                     take += copy
                     if take==self.chunk:
@@ -426,6 +437,10 @@ def edges(cp, module):
     refs = index_tape(cp,module,n,width,tape,length)
     spill = HostReceipts(cp,module,n,width,length,3)
     spill.save(tape)
+    lazy = HostReceipts(cp,module,n,width,length+100,3,on_demand=True)
+    lazy.save(tape)
+    if lazy.pos!=length or sum(a.nbytes for _,_,a in lazy.bounds)!=length*RECEIPT:
+        raise AssertionError('Receipt chunks must grow only with accepted trades')
     if sum(map(len,refs)) != sum(1+int(a//width!=b//width) for d in days for _,a,b,*_ in d):
         raise AssertionError('Should use one reference when both parties belong to one tile')
     for j in range(len(refs)):
@@ -439,6 +454,9 @@ def edges(cp, module):
             want = tape.get()[required]
             if sorted(map(tuple,read)) != sorted(map(tuple,want)):
                 raise AssertionError('Host transfer changed receipts')
+            dynamic = np.concatenate([r.get() for r in lazy.feed(j)])
+            if sorted(map(tuple,dynamic)) != sorted(map(tuple,want)):
+                raise AssertionError('Lazy receipt chunks differ')
     store(days[0],length)
     if int(fault.get()[0]) != 12:
         raise AssertionError('Receipt overflow did not stop calculation')

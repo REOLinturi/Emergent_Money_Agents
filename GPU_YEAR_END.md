@@ -6,6 +6,7 @@
 [Ensimmäisen parin erillinen määrätarkistus](GPU_ROUTE_CHANGES.md) |
 [Osakaupat ja käytön laajuus](GPU_TURN_BREADTH.md) |
 [Väkiluvun ja rinnakkaisuuden mittaukset](GPU_GROUP_HEADROOM.md) |
+[Miljoonan henkilön muistirajat](GPU_HISTORY_SCALING.md) |
 [Viisi 10 000:n toistoa](#viisi-10-000n-toistoa)
 
 ## Kysymys ennen lisäajojen valmistumista

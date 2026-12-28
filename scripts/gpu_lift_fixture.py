@@ -79,13 +79,21 @@ def populate(cp, codec, dev, path, meta, copies):
 def prepare(cp, kernels, codec, folder: Path, copies):
     # Verify the original with the unmodified reader. Keep its GPU-backed
     # tables on the host while allocating the larger fixture, not two GPUs.
-    e, dev = codec.restore(folder, kernels)
+    return expand(cp, lambda: codec.restore(folder, kernels), copies, resident.fresh,
+                  lambda target: day.Day(cp, kernels, target, width=512, both=True,
+                                         fast_schedule=True, device_report=True),
+                  lambda device: populate(cp, codec, device, folder / 'body.bin',
+                                          json.loads((folder / 'manifest.json').read_bytes()), copies))
+
+
+def expand(cp, restore, copies, fresh, allocate, history):
+    """Same reassignment and transfers for either experimental history layout."""
+    e, dev = restore()
     n = e.config.population
     if copies < 2 or n * copies > 100_000 or e.cycle < 100:
         raise ValueError('Expected a mature fixture of at most 100,000')
     state = {key: a if isinstance(a, np.ndarray) else a.get()
              for key, a in resident.state_tables(e, dev)}
-    meta = json.loads((folder / 'manifest.json').read_bytes())
     del dev
     clear(cp)
     src = state['links']
@@ -95,8 +103,8 @@ def prepare(cp, kernels, codec, folder: Path, copies):
     if not np.array_equal(expanded % n, np.tile(src, (copies, 1))):
         raise AssertionError('Changed local contacts')
     del reverse
-    target = resident.fresh(replace(e.config, population=n * copies))
-    device = day.Day(cp, kernels, target, width=512, both=True, fast_schedule=True, device_report=True)
+    target = fresh(replace(e.config, population=n * copies))
+    device = allocate(target)
     total = {'market.cost_of_spoilage_in_time', 'market.cost_of_tce_in_time',
              'market.periodic_spoilage', 'market.periodic_tce_cost',
              'market.produced_this_period', 'market.recent_production',
@@ -134,7 +142,7 @@ def prepare(cp, kernels, codec, folder: Path, copies):
         setattr(target, field, getattr(e, field)*copies)
     target.cycle = device.cycle = e.cycle
     device.elastic.set(target.state.market.elastic_need)
-    restored = populate(cp, codec, device, folder / 'body.bin', meta, copies)
+    restored = history(device)
     device.export(target, full=False, after_step=True)
     resident.validate_links(target.state.friend_id)
     device.at_boundary = target

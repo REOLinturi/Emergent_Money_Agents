@@ -2,6 +2,7 @@
 
 [Verkon vaikutus](GPU_GROUP_HEADROOM.md) |
 [Kalenteri ja tarjoukset](GPU_CALENDAR_AND_QUOTES.md) |
+[Tiivis muisti ja isommat lohkot](GPU_HISTORY_SCALING.md) |
 [Rahan määritelmä](GPU_MONEY.md) |
 [Vuodenvaihteen ohjelma](GPU_YEAR_END.md)
 

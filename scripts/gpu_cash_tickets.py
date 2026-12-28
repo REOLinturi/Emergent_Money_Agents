@@ -101,7 +101,7 @@ def replace_once(src,old,new):
     return src.replace(old,new)
 
 
-def emitter():
+def emitter(*, guarded=False):
     source = day.program(8,True,True)
     if hashlib.sha256(source.encode()).hexdigest()!=live.BASE:
         raise ValueError('Unreviewed source')
@@ -110,10 +110,15 @@ def emitter():
     tag = 'double* decisions,int* payments, double* compact'
     source = replace_once(source,tag,tag+EXTRA)
     at = 'tracing==1?decisions+13*(a*limit+tried):nullptr,bank,a*limit+tried);'
-    return replace_once(source,at,at+RECORD)
+    source=replace_once(source,at,at+RECORD)
+    if guarded:
+        source=replace_once(source,'(1u<<25)-1','(1u<<26)-1')
+        source=replace_once(source,'unsigned* ordered_cash','unsigned long long* ordered_cash')
+        source=replace_once(source,'unsigned(s)<<25','static_cast<unsigned long long>(s)<<26')
+    return source
 
 
-def consume():
+def consume(*, guarded=False):
     source = live.daily_only(money.SOURCE.read_text(encoding='utf-8'))
     source = replace_once(source,'const double* records,','const CashTicket* records,')
     source = replace_once(source,'unsigned* pair_goods) {',
@@ -123,7 +128,16 @@ def consume():
     source = source[:p]+UNPACK+source[q:]
     p = source.index('                const double* last=records+')
     q = source.index('                    int kind=',p)
-    return SHAPE+source[:p]+BACK+source[q:]+MATCH
+    source=SHAPE+source[:p]+BACK+source[q:]+MATCH
+    if guarded:
+        for old,new in (('(1u<<25)-1','(1u<<26)-1'),
+                        ('unsigned* ordered_cash','unsigned long long* ordered_cash'),
+                        ('unsigned* seq,','unsigned long long* seq,'),
+                        ('unsigned packed=ordered_cash','unsigned long long packed=ordered_cash'),
+                        ('unsigned entry=seq','unsigned long long entry=seq'),
+                        ('packed>>25','packed>>26'),('entry>>25','entry>>26')):
+            source=replace_once(source,old,new)
+    return source
 
 
 def compile_all(cp):
@@ -133,22 +147,35 @@ def compile_all(cp):
             hashlib.sha256(a.encode()).hexdigest(),hashlib.sha256(b.encode()).hexdigest())
 
 
+def guard_capacity(width,chunk):
+    # Keep one full inventory dispatch in reserve, even if every attempt succeeds.
+    limit=int(width)*money.TAPE+int(chunk)
+    if not (1<=width and 1<=chunk and limit<1<<26):
+        raise ValueError('Receipt offsets too large for full-group buffer')
+    return limit
+
+
 class Emitter(live.Compact):
-    def __init__(self, dev, module, emit, stream, *, shadow=None):
+    def __init__(self, dev, module, emit, stream, *, shadow=None,shared=False,guarded=False):
+        self.guarded=guarded
+        self.reserve=guard_capacity(dev.width,stream.chunk) if guarded else stream.chunk
         self.emit, self.daily = emit[:2]
         self.match = self.daily.get_function('audit_cash')
         self.shadow = shadow
         if not 1<=stream.chunk<1<<25:
             raise ValueError('Receipt does not fit')
-        super().__init__(dev,module,self.daily,stream,shadow=shadow,slips=True)
-        self.index = self.cp.empty((dev.width,money.TAPE),self.cp.uint32)
+        super().__init__(dev,module,self.daily,stream,shadow=shadow,slips=True,shared=shared)
+        self.index = self.cp.empty((dev.width,money.TAPE),self.cp.uint64 if guarded else self.cp.uint32)
+
+    def start_recording(self,module,capacity,stream):
+        super().start_recording(module,self.reserve,stream)
 
     def capture(self,grid,block,args):
         d = self.bound
         if not (int(args[0])==int(args[1])==100 and args[2]==money.TAPE and args[3]==0
                 and args[10] is d.idle and args[11] is args[13] is d.trace and args[12] is d.pay
                 and args[16] is d.serial and args[17] is d.tickets and args[25] in (0,1)
-                and grid[0]==len(args[4])):
+                and grid[0]==len(args[4]) and grid[0]<=d.width):
             raise ValueError('Unrecognized G60 signature')
         extra = (self.out,self.head,np.uint32(self.capacity),self.index,self.recording_fault)
         a = list(args)
@@ -171,5 +198,8 @@ class Emitter(live.Compact):
             self.seen,self.ledger,self.keys,self.sent,self.got,np.uint64(0),self.fault,
             self.pair_goods,self.index,np.uint32(self.capacity)))
         self.turns += int(grid[0])
-        if self.turns >= self.capacity//128:
+        if self.guarded:
+            if int(self.head.get()[0])>=self.stream.chunk:
+                self.flush()
+        elif self.turns >= self.capacity//128:
             self.flush()
