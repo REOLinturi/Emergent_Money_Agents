@@ -1,5 +1,10 @@
 # Tornin ja kannettavan yhteys | GPU-kokeet 2026
 
+**28.12.2026** · [Kaksi käyttäjän erikseen tilaamaa rajakorjauksen koetta](GPU_PROPOSAL_LIMIT.md).
+Alkuperäinen suunnitelma ja sen keskeytykset pysyvät ennallaan. Uudet
+tunnukset näkyvät päivitetyn lukijan inboxissa. Niitä ei sisällytetä
+alkuperäisen vuoden 2026 sarjan parivertailuun.
+
 **Yksi käyttäjän antama ohje tornin Codexille riittää tämän työjakson ajaksi.**
 Työohje ei ole lupa: käytä uusia ajoja vain, jos käyttäjä valtuutti ne suoraan
 tornin keskustelussa. Muuten ainoastaan nykyisen ajon tilanne ja tulos.

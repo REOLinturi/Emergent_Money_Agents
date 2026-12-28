@@ -106,6 +106,27 @@ def validate_local(root,doc):
             raise ValueError('Incomplete journal')
     metrics=lines(root/'metrics.jsonl')[start-1:end]
     stats=lines(root/'days.jsonl')
+    revised=doc['job'] in g.PROPOSAL_JOBS
+    expected=(g.PROPOSAL_KERNEL,g.PROPOSAL_ARCHIVE) if revised else (g.KERNEL,g.ARCHIVE)
+    if revised:
+        if doc['kernel']!=g.PROPOSAL_KERNEL or doc['runtime']!=g.PROPOSAL_CODE:
+            raise ValueError('Wrong proposal measurement')
+        totals=dict(proposal_limit=10000,peak_checks=0,peak_proposals=0,
+                    capped_consumption=0,capped_inventory=0,natural_at_limit=0)
+        for day in stats:
+            peak=g.integer(day['peak_proposals'],0,10000)
+            checks=g.integer(day['peak'],peak,peak+10000)
+            n=doc['population']
+            hits=sum(g.integer(day[k],0,n) for k in ('capped_inventory','capped_consumption'))
+            hits+=g.integer(day['natural_at_limit'],0,2*n-hits)
+            g.need((peak==10000)==(hits>0) and hits*10000<=day['proposed']
+                   and checks-peak<=day['stale'] and day['accepted']<=day['proposed'],
+                   'Inconsistent day at proposal boundary')
+            totals['peak_proposals']=max(peak,totals['peak_proposals'])
+            totals['peak_checks']=max(checks,totals['peak_checks'])
+            for name in ('capped_consumption','capped_inventory','natural_at_limit'):
+                totals[name]+=day[name]
+        g.need(totals==doc['endings'],'Proposal totals differ from the journal')
     days=lines(root/'money.jsonl')
     windows=lines(root/'money_windows.jsonl')
     if len(days)!=len(stats) or len(metrics)!=len(stats) or len(days)!=end-start+1:
@@ -194,7 +215,7 @@ def validate_local(root,doc):
         stamp=item.pop('manifest_sha256')
         if (g.sha(json.dumps(item,sort_keys=True,allow_nan=False).encode())!=stamp or
                 item['cycle']!=when or item['sha256']!=sha or digest(folder/'body.bin')!=sha or
-                item['kernel']!=g.KERNEL or item['archive']!=g.ARCHIVE or
+                (item['kernel'],item['archive'])!=expected or
                 item['config']!=raw['config'] or item['width']!=512 or item['mode']!='Both'):
             raise ValueError('Checkpoint mismatch')
         window,j=divmod(when-start,10)
@@ -322,7 +343,7 @@ def forecast(blocks, scores):
 
 def audit(root, matched=False):
     info=g.load(root/'progress.json')
-    doc=g.export(g.new_job('local-only',info['plan']['population']),root)
+    doc=g.export(g.local_job(info),root)
     if doc['status']!='complete' or not doc['money']:
         raise ValueError('Need a complete run with the payment ledger')
     proof,issued,scores,extra=validate_local(root,doc)
@@ -345,6 +366,9 @@ def audit(root, matched=False):
                 matches(summary[k]['total'],numbers,k)
                 for name,val in summary[k]['shares'].items():
                     matches(val,overview['money']['shares'][name][k],k)
+    if 'endings' in doc:
+        result.update(endings=doc['endings'],kernel=doc['kernel'])
+        g.need(not matched, 'Do not mix proposal-budget data into the original cohort')
     if matched:
         if doc['seed']!=2161:
             raise ValueError('Replays use seed 2161')

@@ -55,6 +55,69 @@ def deliver(base, doc):
     return g.publish_local(base/'responses'/job['id']/g.response_name(doc), doc)
 
 
+def test_direct_proposal_measurements_are_separate_and_ordered(box):
+    small, large = g.PROPOSAL_JOBS
+    tower(box, 'seen')
+    deliver(box, fake_run(r.preset(r.EXISTING)))
+    tower(box, 'sent')
+    with pytest.raises(ValueError):
+        tower(box, 'requested', key=FIRST)
+    for old in (FIRST, 'tower-050k-m2161'):
+        invite(box,old)
+        tower(box,'reserved',key=old)
+        draft = fake_run(r.preset(old), end=19, money=False)
+        deliver(box,dict(draft, status='interrupted', target=3000, through=19, saved=None,
+                         data=None, money=True, observer=g.OBSERVER))
+        tower(box,'skipped','interrupted',key=old)
+    with pytest.raises(ValueError):
+        tower(box,'requested',key=large)
+    with pytest.raises(ValueError):
+        r.mark(box,small,'laptop','invite')
+    tower(box,'requested',key=small)
+    tower(box,'seen',key=small)
+    tower(box,'reserved',key=small)
+    assert tower(box,'reserved',key=small) is None
+    with pytest.raises(ValueError):
+        tower(box,'requested',key=large)
+    job = r.preset(small)
+    doc = fake_run(job,money=True)
+    with pytest.raises(ValueError):
+        g.validate_response(job,doc)
+    totals = dict(proposal_limit=10000, peak_proposals=10000, peak_checks=10001,
+                  capped_inventory=2, capped_consumption=0, natural_at_limit=1)
+    doc.update(schema=2,kernel=g.PROPOSAL_KERNEL, runtime=g.PROPOSAL_CODE,
+               native=g.PROPOSAL_NATIVE,endings=totals)
+    with pytest.raises(ValueError):
+        g.validate_response(job,doc)  # missing intermediate checkpoints
+    doc["data"]["checkpoints"]=[[day,'e'*64] for day in range(500,3001,500)]
+    for bad in (dict(runtime='0'*64),dict(kernel=g.KERNEL),dict(schema=1),
+                dict(endings=dict(totals,peak_proposals=9999)),
+                dict(endings=dict(totals,peak_checks=20001)),dict(endings=dict(totals,extra=1))):
+        with pytest.raises(ValueError):
+            g.validate_response(job,dict(doc,**bad))
+    deliver(box,doc)
+    tower(box,'sent',key=small)
+    tower(box,'requested',key=large)
+    assert r.thread(box,large)[1][-1]['role']=='tower'
+    r.mark(box,large,'laptop','hold')
+    with pytest.raises(ValueError):
+        tower(box,'seen',key=large)
+    r.mark(box,small,'laptop','received')
+    assert set(g.PROPOSAL_JOBS).isdisjoint(r.PRESETS)
+    assert r.thread(box,'tower-050k-m2161')[1][-1]['event']=='skipped'
+
+
+def test_proposal_request_cannot_be_substituted():
+    job = g.proposal_job('tower-050k-p2161')
+    assert g.validate_job(job)==job
+    for bad in (dict(kernel=g.KERNEL),dict(revision=r.SIMULATOR),dict(population=100000),
+                dict(seed=2162),dict(money=False),dict(machine='laptop'),dict(target=2500)):
+        with pytest.raises(ValueError):
+            g.validate_job(dict(job,**bad))
+    with pytest.raises(ValueError):
+        g.validate_job(dict(job,id='tower-050k-m2161'))
+
+
 def test_dialogue_and_verified_continuation(box):
     key = r.EXISTING
     job = r.preset(key)
