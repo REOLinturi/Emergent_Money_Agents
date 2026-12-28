@@ -116,7 +116,7 @@ def expand(cp,base,codec,code,path,width,copies,meta,*,shared=False):
 
 
 def timed(cp,base,codec,code,path,module,quote,emit,width,chunk,audit,copies=1,*,shared=False,windows=1,
-          transit=None,cold=None,guarded=False,group_limit=None):
+          transit=None,cold=None,guarded=False,group_limit=None,baskets=False):
     g.need(1<=windows<=2,'Short validation only')
     probe.clear(cp)
     if cold is not None:
@@ -135,12 +135,12 @@ def timed(cp,base,codec,code,path,module,quote,emit,width,chunk,audit,copies=1,*
         e,dev=frame.load(cp,base,codec,code,path,width,12,shared=shared)
         fixture=None
     records,_=run_windows(e,dev,module,quote,emit,budget,audit,shared,windows,transit,
-                          guarded,group_limit,fixture)
+                          guarded,group_limit,fixture,baskets=baskets)
     return records
 
 
 def run_windows(e,dev,module,quote,emit,budget,audit,shared,windows,transit,
-                guarded,group_limit=None,fixture=None,previous=None,*,observer=None):
+                guarded,group_limit=None,fixture=None,previous=None,*,observer=None,baskets=False):
     cp,width,chunk=dev.cp,dev.width,budget['chunk']
     n=int(dev.p)
     if observer is not None:
@@ -186,7 +186,7 @@ def run_windows(e,dev,module,quote,emit,budget,audit,shared,windows,transit,
     try:
         for i in range(windows):
             record=measure(module,e,dev,budget,pool,trial,ref,book,tile,shared,i*money.WINDOW,
-                           observer=observer if i+1==windows else None)
+                           observer=observer if i+1==windows else None,baskets=baskets)
             if i==0 and previous is not None:
                 g.need(np.array_equal(book.lag,previous),'Missing consumption lag on restart')
                 record['lag_hash']=g.sha(book.lag)
@@ -240,7 +240,7 @@ class Events:
         return dict(dispatches=len(times),emission=sum(times),longest=max(times))
 
 
-def measure(module,e,dev,budget,pool,trial,ref,book,tile,shared,closed,*,observer=None):
+def measure(module,e,dev,budget,pool,trial,ref,book,tile,shared,closed,*,observer=None,baskets=False):
     stream,n,audit=book.stream,int(dev.p),ref is not None
     result=dict(width=int(dev.width),audit=audit,budget=budget,days=[],settled=0,
                 host_before=frame.resident_bytes(e.state),ready=pool.used_bytes())
@@ -277,6 +277,9 @@ def measure(module,e,dev,budget,pool,trial,ref,book,tile,shared,closed,*,observe
              history=dev.pages.bank.stats,gpu_used=pool.used_bytes(),gpu_reserved=pool.total_bytes(),
              high_water=book.peak,writes=len(stream.bounds),contacts=info['layout']['mean_friends'],
              host_memory=opening.peak_memory(),clocks=clocks))
+        if baskets:
+            from scripts.gpu_basket_mix import daily
+            result['days'][-1]['mix']=daily(row,info,dev.counts,book.days[-1],book.quote)
     book.emit=events.original
     result['through_days']=perf_counter()-start
     if audit:
@@ -289,7 +292,10 @@ def measure(module,e,dev,budget,pool,trial,ref,book,tile,shared,closed,*,observe
         before=frame.duplicate(e,dev)
         g.need(tile.keys.data.ptr==book.cash.data.ptr and stream.sent==0,
                'Daily workspace does not overlap route keys or was read early')
-    result.update(live.close_book(book,module,tile,ref,expected))
+    result.update(live.close_book(book,module,tile,ref,expected,baskets=baskets))
+    if baskets:
+        from scripts.gpu_basket_mix import verify
+        verify(result)
     dev.stream.synchronize()
     result['elapsed']=perf_counter()-start
     if audit and shared:
@@ -324,6 +330,8 @@ def main():
                         help='Use 4096 slots regardless of group limit in each timed window')
     parser.add_argument('--guarded',action='store_true',help='Reserve one full dispatch (automatic for --cold)')
     parser.add_argument('--audit-twice',action='store_true')
+    parser.add_argument('--baskets',action='store_true',
+                        help='Summarize direct trades separately from their size and basket fulfillment')
     parser.add_argument('--alternating',action='store_true')
     parser.add_argument('--transit',choices=('off','on','abba'),default='off')
     parser.add_argument('--out',type=Path,required=True)
@@ -360,6 +368,9 @@ def main():
                     standard=base.sha256,script=tower.digest(Path(__file__)),calendar=dag.kernel_digest(),
                     stream=code['sha'],quote=quote[1],ledger=digest,emitter=emit[2],reader=emit[3],
                     edges=rt.edges(cp,module),windows=[])
+        if opt.baskets:
+            result.update(basket_probe=tower.digest(Path(__file__).with_name('gpu_basket_mix.py')),
+                          closer=tower.digest(Path(live.__file__)))
         if transit is not None:
             result.update(transit=transit[2],slip_tests=slip.edges(cp,module,transit))
         if opt.cold:
@@ -377,9 +388,12 @@ def main():
             records=timed(cp,base,codec,code,opt.checkpoint,module,quote,emit,4096 if fixed else width,opt.chunk,i==0,
                           1 if i==0 else opt.copies,shared=shared,windows=2 if opt.cold or (i==0 and opt.audit_twice) else 1,
                           transit=narrow,cold=10000 if opt.cold and not i else opt.cold,
-                          guarded=opt.guarded,group_limit=width if fixed else None)
+                          guarded=opt.guarded,group_limit=width if fixed else None,baskets=opt.baskets)
             for record in records:
                 for x in result['windows']:
+                    if opt.baskets and record['sequence']==x['sequence']==0:
+                        g.need(record['baskets']['opening']==x['baskets']['opening'],
+                               'Different starting price vector')
                     if (width==x.get('group_limit',x['width']) and x['budget']['n']==record['budget']['n']
                             and x['sequence']==record['sequence']==0):
                         g.need(x['days'][0]['schedule']==record['days'][0]['schedule'],'Changed schedule')

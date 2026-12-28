@@ -1,6 +1,7 @@
 # Miljoonan agentin muisti ja rinnakkaisuus | 28.12.2026
 
 [Mitattu skaalaus](GPU_GROUP_HEADROOM.md) |
+[Ostojärjestys, kulutuserät ja maksun vastaanotto](GPU_BASKET_TIMING.md) |
 [Kalenteri ja tarjousten uudelleenkäyttö](GPU_CALENDAR_AND_QUOTES.md) |
 [Maksuliikenteen kirjanpito](GPU_ROUTE_SCALING.md) |
 [Tutkimusohjelma](GPU_YEAR_END.md)

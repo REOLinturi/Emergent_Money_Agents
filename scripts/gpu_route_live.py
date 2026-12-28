@@ -120,7 +120,7 @@ class Compact(rt.Recording):
         raise RuntimeError('Use the explicit tiled close, never the original table')
 
 
-def close_book(book, module, tile, ref=None, expected=None):
+def close_book(book, module, tile, ref=None, expected=None, *, baskets=False):
     if len(book.days)!=money.WINDOW or len(book.labels)!=money.WINDOW or book.stream.sent:
         raise ValueError('Expected exactly one unused completed window')
     cp = book.cp
@@ -168,10 +168,16 @@ def close_book(book, module, tile, ref=None, expected=None):
         errors = dict(positions=positions.max(axis=0).tolist(),
                       daily={k:rt.equality(k,v,expected[k]) for k,v in series.items()},
                       routes={k:rt.equality(k,v,expected[k]) for k,v in routes.items()})
-    return dict(close=perf_counter()-t, used=used, peak=peak, sides=coverage.tolist(),
+    result = dict(close=perf_counter()-t, used=used, peak=peak, sides=coverage.tolist(),
                 calls=book.stream.sent, transfers=len(book.stream.bounds), high_water=book.peak,
                 offload=book.flush_seconds, errors=errors,
                 issued=float(routes['issued'].sum()),medium=float(routes['medium'].sum()))
+    if baskets:
+        # Value both the direct leg and the route denominator before the first
+        # trade of the window. Never infer welfare from raw agreement counts.
+        from scripts.gpu_basket_mix import window
+        result['baskets'] = window(series, routes, book.quote)
+    return result
 
 
 def one(cp,codec,kernels,parts,args,method,*,copies=1,width=512,emit=None,
