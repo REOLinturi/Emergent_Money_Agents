@@ -24,7 +24,7 @@ def trial(key):
     doc.update(schema=2, kernel=g.PROPOSAL_KERNEL, runtime=g.PROPOSAL_CODE,
                native=g.PROPOSAL_NATIVE, endings=counts(2))
     data = doc['data']
-    for day in range(500, 3001, 500):
+    for day in (100, *range(500, 3001, 500)):
         data['networks'].append(dict(day=day, population=n, directed_arcs=n*100,
                                     mutual_pairs=n*50, one_way=0, no_incoming=0,
                                     max_incoming=100, contact_hhi=1/n, top_one_pct_share=.01))
@@ -58,9 +58,16 @@ def test_rejects_bad_series():
     doc = trial(pair.SMALL)
     data = doc['data']
     graph = data['networks'].pop()
-    with pytest.raises(ValueError, match='six graph'):
+    with pytest.raises(ValueError, match='six checkpoint graphs'):
         pair.read_result(doc)
     data['networks'].append(graph)
+    early = data['networks'].pop(0)
+    with pytest.raises(ValueError, match='day 100'):
+        pair.read_result(doc)
+    data['networks'].insert(0, dict(early, max_incoming=0))
+    with pytest.raises(ValueError, match='Invalid day 100 graph'):
+        pair.read_result(doc)
+    data['networks'][0] = early
     data['clocks']['choices'][900][-1] = 100
     with pytest.raises(ValueError, match='contact choices'):
         pair.read_result(doc)
@@ -104,6 +111,7 @@ def test_proposal_pair_only_after_verified_envelopes(box):
     assert small['time']['per_full_day_excluding_saves'] == pytest.approx(2897/2900)
     assert small['stats']['one_way'] is None and small['stats']['medium'] is None
     assert small['periods']['3000']['last_max_incoming'] == 100
+    assert small['initial_network']['day'] == 100
     assert small['budget']['inventory_ppm'] == pytest.approx(4/150)
     assert data['comparison']['seconds_ratio'] == 2 and data['comparison']['throughput_ratio'] == 1
     assert data['comparison']['differences']['medium'] is None

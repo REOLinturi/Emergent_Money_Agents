@@ -70,16 +70,21 @@ def read_result(doc):
     g.need(key in OLD and doc['status'] == 'complete', 'Not a complete revised trial')
     g.validate_response(g.proposal_job(key), doc)
     data = doc['data']
-    g.need([net['day'] for net in data['networks']] == list(range(500, 3001, 500)),
-           'Need six graph observations')
+    # tower.run takes one additional contact census when the address book fills.
+    # It is neither a checkpoint nor part of the mature payment interval.
+    g.need([net['day'] for net in data['networks']] == [100, *range(500, 3001, 500)],
+           'Need day 100 and six checkpoint graphs')
+    n = doc['population']
+    first = data['networks'][0]
+    g.need(first['directed_arcs'] == n*100 and 100 <= first['max_incoming'] < n and
+           first['no_incoming'] < n and 1.-1.e-10 <= first['contact_hhi']*n <= n and
+           first['top_one_pct_share'] <= 1, 'Invalid day 100 graph')
     col = data['columns'].index('accepted_trade_count')
     g.need(all(row[col] == int(row[col]) for row in data['rows']),
            'Fractional accepted trade count')
     result, windows = report.read_reply(doc)
     mature = result['mature']
     cycles = mature['cycles']
-    n = doc['population']
-
     def stats(item, end):
         start = item['mean']['start']
         g.need(item['money']['start'] == start and item['money']['through'] == end
@@ -93,7 +98,7 @@ def read_result(doc):
     pooled = stats(dict(mean=mature['mean'], money=result['money']), 3000)
     return dict(job=key, seed=doc['seed'], population=n, source=doc['runtime'],
                 native=doc['native'], kernel=doc['kernel'], observer=doc['observer'], sm=doc['sm'],
-                series=relay.digest(data), time=time_stats(doc),
+                series=relay.digest(data), time=time_stats(doc), initial_network=first,
                 budget=budget_stats(n, doc['endings']), sales=result['count'],
                 stats=pooled, periods=periods, cycles=cycles,
                 cycle_check=pairs.cycle_check(result, windows),
