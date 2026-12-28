@@ -416,6 +416,67 @@ voivat muuttaa aikaa. Kahden tai kolmen vuorokauden työvaraus on
 varovaisempi kuin laskennallinen tavoite, jos ensin saadaan
 riittävä muisti ja luotettava jatko.
 
+## Rahakirjan sulkeminen miljoonalle osoitteelle
+
+**Kymmenkertaisessa väestössä raportointi ei saa samanlaista
+rinnakkaisuusetua kuin ostoskorin haku.** Mittaus [kypsästä
+taloudesta](experiment_results/gpu_scale_ledger_mature.json) ja
+[alkuhuipusta](experiment_results/gpu_scale_ledger_opening.json).
+RTX 4090 Laptop, Idle, yksi GPU-työ kerrallaan, kahdeksan Rayon-työntekijää.
+Kymmenen päivän **yhden** jakson sulkeminen, kolme toistoa samoista
+kuiteista, taulukossa kokonaisaikojen mediaani. Järjestys 100k, 1M
+ja toisessa kokeessa 1M, 100k. Ei mitattu tornissa.
+
+| 10k lähde, siemen 2161 | Kauppoja 1M | 100k, s | 1M, s | Aikasuhde | 1M, s/päivä |
+|:--|--:|--:|--:|--:|--:|
+| 3 001–3 010, jatko alkuperäisestä tallenteesta | 822 009 900 | 1,875 | 19,691 | 10,50 | 1,969 |
+| 11–20, ensimmäiset 10 päivää mukana alustuksessa | 1 530 889 800 | 2,733 | 28,885 | 10,57 | 2,889 |
+
+Vain lähdetalouden 10 000 henkilöä tekivät päätöksiä. Sadan tuotteen
+ja sadan suunnatun tuttavapaikan laajuus pidettiin. Alkuhuipussa vasta
+10–19 täyttä paikkaa. Alkuperäisten 8 220 099 ja 15 308 898 vaihdon
+sekä niiden sulkemisen kaksoistarkistus ennen osoitemuutosta.
+[Laajennus](scripts/gpu_scale_ledger.cu) siirtää jo toteutuneen
+kaupan toisen osapuolen eri kopioon samalla parikohtaisella siirtymällä.
+Vastakkaiseen suuntaan siirtymä vaihtaa merkkiä. Tämä pitää myös
+myöhempien päivien saman kumppanin palautukset samoina. Se ei
+muodosta puuttuvia vastasuhteita tai tee uusia kauppoja.
+
+Lohko 25 600 henkilölle, kuittipuskuri 2^22, viimeinenkin osalohko mukana.
+Kellotuksessa ovat CPU-koonti lohkopareista, siirto GPU:lle ja purku,
+molemmat kirjaukset, palautusten yhdistys, kaikki tuotekohtaiset
+loppusummat ja avainmäärän tarkistus. Kokonaista miljoonan kuittinippua
+ei varattu kerralla: jokainen lohko luotiin ja järjestettiin etukäteen,
+ja kaikkien lohkojen ajat laskettiin yhteen toistoittain. Ei sisällä
+alkuperäistä kirjausta päivän aikana, ulossiirtoa, mittausaineiston
+muodostamista, levytallennusta tai riippumatonta tarkistusta. Oikeassa
+kokonaisajossa CPU:n lukemat jaksot voivat olla pirstaleisempia ja muisti
+kuormitetumpi. Lämpimät toistot eivät kuvaa sivutukseen joutuvaa ajoa.
+
+- Miljoonan tarkistuksessa 8 × 100 × 1 000 000 henkilökohtaista lukua
+  jokaisessa toistossa ja 14 × 100 koontiarvoa. Lisäksi kummankin
+  osapuolen lukumäärät ja täsmälleen odotettu määrä yksilöllisiä
+  (henkilö, tuote, kumppani tai vastike) -avaimia. Suurin poikkeama
+  alle 0,0001 kertaa sallittu virheraja, ei bittivertailu.
+- Sama kuitti tarvitsee kaksi lukua vain, jos osapuolet ovat eri
+  lohkoissa. Keskimäärin 1,75 lukua 100k:lla ja 1,97 miljoonalla.
+  Lukumäärä kasvoi noin 11,3-kertaiseksi, aika 10,5–10,6-kertaiseksi.
+  Yhtä lukua kohti työ jopa nopeutui. Kasvu ei jatku neliöllisesti:
+  lukujen määrä on korkeintaan kahdesti kauppojen määrä.
+  Alkuhuipun 3 023 487 905 lukua vaativat yli etumerkillisen 32 bitin
+  laskurin. Seuranta käyttää Pythonin kokonaislukua, osapuolilaskurit
+  on erotettu ja rajattu lohkoittain.
+- Kaikki kuitit säilyivät 24 tavussa. Miljoonan luettavat siirrot
+  olivat 38,96 ja 72,56 GB. Yksi henkilölohko vaati tästä enintään
+  1,00 tai 1,88 GB kuittitilaa. **Ei ole** koko jakson muistitarve:
+  kertaalleen tallennettuna kuitit yksin olisivat 19,73 ja 36,74 GB.
+- Jos kaikki 300 jaksoa maksaisivat kypsän ikkunan verran, tämä
+  sulkemisvaihe yksin veisi noin **1 h 38 min** tällä kannettavalla.
+  Ei koko rahamittauksen hinta eikä tornin lisäaika. Ei lisätä toiseen
+  kellotukseen, jossa sulkeminen jo sisältyy päivään. Jatkossa on
+  varmistettava erityisesti ajan ja muistin riittävyys samanaikaisesti.
+
+
 ## Katko ja jatko tilikauden rajalla
 
 [Palautuskoe](scripts/gpu_history_restart.py) käyttää vain paikallista
@@ -489,4 +550,6 @@ $matched = @('--shared','--transit','on','--guarded','--common-buffer','--chunk'
 & $py -m scripts.gpu_scale_pass "$a/gpu_0001500" --copies 100 10 --widths 4096 2048 512 --out tmp/pass1500.json
 & $py -m scripts.gpu_history_restart $x --out tmp/res10.json
 & $py -m scripts.gpu_history_restart "$b/gpu_0002500" $y --out tmp/res20.json
+& $py -m scripts.gpu_scale_ledger --path $x --copies 10 100 --tile 25600 --repeats 3 --out tmp/ledgerm.json
+& $py -m scripts.gpu_scale_ledger --cold --copies 100 10 --tile 25600 --repeats 3 --out tmp/ledgero.json
 ~~~

@@ -140,9 +140,11 @@ def timed(cp,base,codec,code,path,module,quote,emit,width,chunk,audit,copies=1,*
 
 
 def run_windows(e,dev,module,quote,emit,budget,audit,shared,windows,transit,
-                guarded,group_limit=None,fixture=None,previous=None):
+                guarded,group_limit=None,fixture=None,previous=None,*,observer=None):
     cp,width,chunk=dev.cp,dev.width,budget['chunk']
     n=int(dev.p)
+    if observer is not None:
+        g.need(audit and transit is None,'Receipt replay requires the original audited tape')
     g.need(1<=windows<=2 and n==budget['n'] and width==budget['width'] and
            dev.pages.folds==0,'Fresh window boundary required')
     pool=cp.get_default_memory_pool()
@@ -183,7 +185,8 @@ def run_windows(e,dev,module,quote,emit,budget,audit,shared,windows,transit,
     records=[]
     try:
         for i in range(windows):
-            record=measure(module,e,dev,budget,pool,trial,ref,book,tile,shared,i*money.WINDOW)
+            record=measure(module,e,dev,budget,pool,trial,ref,book,tile,shared,i*money.WINDOW,
+                           observer=observer if i+1==windows else None)
             if i==0 and previous is not None:
                 g.need(np.array_equal(book.lag,previous),'Missing consumption lag on restart')
                 record['lag_hash']=g.sha(book.lag)
@@ -237,7 +240,7 @@ class Events:
         return dict(dispatches=len(times),emission=sum(times),longest=max(times))
 
 
-def measure(module,e,dev,budget,pool,trial,ref,book,tile,shared,closed):
+def measure(module,e,dev,budget,pool,trial,ref,book,tile,shared,closed,*,observer=None):
     stream,n,audit=book.stream,int(dev.p),ref is not None
     result=dict(width=int(dev.width),audit=audit,budget=budget,days=[],settled=0,
                 host_before=frame.resident_bytes(e.state),ready=pool.used_bytes())
@@ -304,6 +307,8 @@ def measure(module,e,dev,budget,pool,trial,ref,book,tile,shared,closed):
     g.need(result['host_before']==result['host_after']==budget['host_arrays'] and
            result['saved_receipts']==32*result['settled']-8*result['short'] and
            result['saved_index']==result['transfers']*(stream.bins+1)*4,'Changed memory account')
+    if observer is not None:
+        observer(book,ref,expected)
     return result
 
 
