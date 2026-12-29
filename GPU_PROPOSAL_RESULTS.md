@@ -19,6 +19,8 @@ estää yhdistämisen vanhaan koesarjaan. Ei korvaavaa 100k–20k-tulosta.
 
 ## Aika ja ehdotusraja
 
+[Mitä tästä voi päätellä miljoonan kokeesta?](GPU_PROPOSAL_SCALE.md)
+
 | 3 000 kierrosta, sama torni | 50 000 | 100 000 |
 |---|---:|---:|
 | Päiväkellojen summa tallennuksineen | 2 h 27 min 35 s | 4 h 45 min 41 s |
