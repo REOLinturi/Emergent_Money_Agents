@@ -92,6 +92,8 @@ Pidä historiallinen G60-sarja erillään vertailussa.
 
 ## Kahden kokeen erilliskoonti
 
+[Molemmat 3 000 kierroksen tulokset, 29.12.2026](GPU_PROPOSAL_RESULTS.md)
+
 Lukijan [koonti](scripts/gpu_proposal_pair.py) käyttää tarkistettua
 paikallista viestihaaran kopiota, ei käynnistä laskentaa eikä muuta kuittauksia.
 Valitse uudet tulosnimet postilaatikon ulkopuolelta.
